@@ -185,4 +185,14 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get letterMatchTitle => 'Big and small letters';
+
+  @override
+  String get letterMatchInstruction =>
+      'Drag each big letter to its small letter.';
+
+  @override
+  String get letterMatchTapInstruction => 'Tap a letter to send it home.';
 }

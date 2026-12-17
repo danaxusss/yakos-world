@@ -185,4 +185,13 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get letterMatchTitle => 'أشكال الحروف';
+
+  @override
+  String get letterMatchInstruction => 'اسحب كل حرف إلى شكله في أول الكلمة.';
+
+  @override
+  String get letterMatchTapInstruction => 'المس حرفًا ليذهب إلى بيته.';
 }
