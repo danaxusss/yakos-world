@@ -426,6 +426,50 @@
   "@letterMatchTapInstruction": {
     "description": "Spoken instruction for ages 2-3, who tap instead of drag."
   },
+  "addingTitle": "Add the shells",
+  "@addingTitle": {
+    "description": "Name of the adding game on Number Beach."
+  },
+  "addingInstruction": "How many shells in all?",
+  "@addingInstruction": {
+    "description": "Spoken question of the adding game."
+  },
+  "sumAnswer": "{a} and {b} make {total}!",
+  "@sumAnswer": {
+    "description": "Spoken after the right sum is picked, e.g. 2 and 3 make 5.",
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "findNumberTitle": "Find the number",
+  "@findNumberTitle": {
+    "description": "Name of the number recognition game on Number Beach."
+  },
+  "findNumberInstruction": "Find the number {number}.",
+  "@findNumberInstruction": {
+    "description": "Spoken question of the find the number game.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "nextNumberTitle": "What comes next?",
+  "@nextNumberTitle": {
+    "description": "Name of the number sequence game on Number Beach."
+  },
+  "nextNumberInstruction": "Which number comes next?",
+  "@nextNumberInstruction": {
+    "description": "Spoken question of the number sequence game."
+  },
   "harakatTitle": "Short vowels",
   "@harakatTitle": {
     "description": "Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped."

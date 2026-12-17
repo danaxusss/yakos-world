@@ -334,6 +334,31 @@ class AppLocalizationsFr extends AppLocalizations {
       'Touche une lettre pour la ramener chez elle.';
 
   @override
+  String get addingTitle => 'Additionne les coquillages';
+
+  @override
+  String get addingInstruction => 'Combien de coquillages en tout ?';
+
+  @override
+  String sumAnswer(int a, int b, int total) {
+    return '$a et $b, ça fait $total !';
+  }
+
+  @override
+  String get findNumberTitle => 'Trouve le nombre';
+
+  @override
+  String findNumberInstruction(int number) {
+    return 'Trouve le nombre $number.';
+  }
+
+  @override
+  String get nextNumberTitle => 'Et après ?';
+
+  @override
+  String get nextNumberInstruction => 'Quel nombre vient après ?';
+
+  @override
   String get harakatTitle => 'Les voyelles courtes';
 
   @override

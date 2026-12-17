@@ -332,6 +332,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get letterMatchTapInstruction => 'Tap a letter to send it home.';
 
   @override
+  String get addingTitle => 'Add the shells';
+
+  @override
+  String get addingInstruction => 'How many shells in all?';
+
+  @override
+  String sumAnswer(int a, int b, int total) {
+    return '$a and $b make $total!';
+  }
+
+  @override
+  String get findNumberTitle => 'Find the number';
+
+  @override
+  String findNumberInstruction(int number) {
+    return 'Find the number $number.';
+  }
+
+  @override
+  String get nextNumberTitle => 'What comes next?';
+
+  @override
+  String get nextNumberInstruction => 'Which number comes next?';
+
+  @override
   String get harakatTitle => 'Short vowels';
 
   @override
