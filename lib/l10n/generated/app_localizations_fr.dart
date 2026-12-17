@@ -186,6 +186,30 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get parentChallengeTitle => 'Pour les adultes';
+
+  @override
+  String parentChallengeQuestion(String a, String b) {
+    return 'Combien font $a plus $b ?';
+  }
+
+  @override
+  String numberWord(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '2': 'deux',
+      '3': 'trois',
+      '4': 'quatre',
+      '5': 'cinq',
+      '6': 'six',
+      '7': 'sept',
+      '8': 'huit',
+      '9': 'neuf',
+      'other': '$n',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get addingTitle => 'Additionne les coquillages';
 
   @override
