@@ -76,5 +76,13 @@
   "soundSetting": "الصوت والمؤثرات",
   "highContrastSetting": "تباين عالٍ",
   "sleepGoodbye": "ياكو نعسان. حان وقت اللعب في الخارج! أراك غدًا.",
-  "moreTimeHint": "للكبار: اضغط مطوّلًا 3 ثوانٍ لإعطاء 10 دقائق إضافية"
+  "moreTimeHint": "للكبار: اضغط مطوّلًا 3 ثوانٍ لإعطاء 10 دقائق إضافية",
+  "progressTitle": "التقدّم",
+  "progressNote": "وقت اللعب والمهارات لكل طفل",
+  "noChildrenYet": "لا يوجد أطفال بعد.",
+  "progressPrivacyNote": "هذا التقدّم محفوظ على هذا الجهاز فقط.",
+  "playTimeSummary": "اليوم: {today} دقيقة · هذا الأسبوع: {week} دقيقة",
+  "skillsMastered": "أتقنها ({count})",
+  "skillsPractising": "قيد التعلّم ({count})",
+  "skillKind": "{kind, select, letter_sound{صوت الحرف} count{العدّ} other{مهارة}}"
 }

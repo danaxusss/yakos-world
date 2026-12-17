@@ -280,4 +280,41 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get moreTimeHint =>
       'للكبار: اضغط مطوّلًا 3 ثوانٍ لإعطاء 10 دقائق إضافية';
+
+  @override
+  String get progressTitle => 'التقدّم';
+
+  @override
+  String get progressNote => 'وقت اللعب والمهارات لكل طفل';
+
+  @override
+  String get noChildrenYet => 'لا يوجد أطفال بعد.';
+
+  @override
+  String get progressPrivacyNote => 'هذا التقدّم محفوظ على هذا الجهاز فقط.';
+
+  @override
+  String playTimeSummary(int today, int week) {
+    return 'اليوم: $today دقيقة · هذا الأسبوع: $week دقيقة';
+  }
+
+  @override
+  String skillsMastered(int count) {
+    return 'أتقنها ($count)';
+  }
+
+  @override
+  String skillsPractising(int count) {
+    return 'قيد التعلّم ($count)';
+  }
+
+  @override
+  String skillKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'letter_sound': 'صوت الحرف',
+      'count': 'العدّ',
+      'other': 'مهارة',
+    });
+    return '$_temp0';
+  }
 }
