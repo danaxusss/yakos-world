@@ -71,6 +71,8 @@ flutter:
     - assets/content/letter_sounds/
     - assets/content/memory/
     - assets/audio/
+    - assets/audio/sfx/
+    - assets/audio/music/
 
   fonts:
     # Andika (SIL, OFL): made for early readers; clear a/g and l/I shapes.

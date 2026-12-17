@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../app/app_services.dart';
+import '../audio/sounds.dart';
+
 import 'yako_motion.dart';
 
 export 'yako_motion.dart';
@@ -12,23 +15,35 @@ export 'yako_motion.dart';
 /// animator delivers one (the motions are the Rive triggers).
 enum YakoPose {
   waving('pose_waving', reaction: YakoMotion.wave),
-  jumping('pose_jumping', reaction: YakoMotion.celebrate),
-  clapping('pose_clapping', reaction: YakoMotion.celebrate),
+  jumping('pose_jumping', reaction: YakoMotion.celebrate, sound: Sfx.celebrate),
+  clapping('pose_clapping', reaction: YakoMotion.celebrate, sound: Sfx.star),
   pointing('pose_pointing', reaction: YakoMotion.encourage),
   listening('learning_listening', rest: YakoMotion.think),
   counting('learning_counting', rest: YakoMotion.think),
   happy('expression_happy', reaction: YakoMotion.encourage),
-  thinking('expression_thinking', rest: YakoMotion.think),
+  thinking('expression_thinking', rest: YakoMotion.think, sound: Sfx.tryAgain),
   curious('expression_curious', rest: YakoMotion.think),
-  laughing('expression_laughing', reaction: YakoMotion.celebrate),
-  proud('expression_proud', reaction: YakoMotion.celebrate),
+  laughing(
+    'expression_laughing',
+    reaction: YakoMotion.celebrate,
+    sound: Sfx.correct,
+  ),
+  proud('expression_proud', reaction: YakoMotion.celebrate, sound: Sfx.star),
   surprised('expression_surprised', reaction: YakoMotion.giggle),
   thumbsUp('pose_thumbs_up', reaction: YakoMotion.encourage),
-  highFive('pose_high_five', reaction: YakoMotion.celebrate),
+  highFive('pose_high_five', reaction: YakoMotion.celebrate, sound: Sfx.star),
   sleepy('expression_sleepy');
 
-  const YakoPose(this.file, {this.reaction, this.rest = YakoMotion.idle});
+  const YakoPose(
+    this.file, {
+    this.reaction,
+    this.rest = YakoMotion.idle,
+    this.sound,
+  });
   final String file;
+
+  /// Played when Yako switches to this pose (not when he first appears).
+  final Sfx? sound;
 
   /// Played once when Yako switches to this pose, if set.
   final YakoMotion? reaction;
@@ -60,6 +75,9 @@ class YakoImage extends StatefulWidget {
 
   /// Called when the child taps Yako (he giggles either way).
   final VoidCallback? onTap;
+
+  /// Width over height of Yako's box; every pose fits inside it.
+  static const double aspectRatio = 0.85;
 
   /// Pause between two rest motions.
   static const Duration restPause = Duration(milliseconds: 2600);
@@ -97,6 +115,8 @@ class _YakoImageState extends State<YakoImage>
     if (oldWidget.pose != widget.pose || oldWidget.motion != widget.motion) {
       final reaction = widget.motion ?? widget.pose.reaction;
       if (reaction != null) _play(reaction);
+      final sound = widget.pose.sound;
+      if (oldWidget.pose != widget.pose && sound != null) _sound(sound);
     }
   }
 
@@ -108,6 +128,8 @@ class _YakoImageState extends State<YakoImage>
       ..duration = motion.duration
       ..forward(from: 0);
   }
+
+  void _sound(Sfx sfx) => AppServices.maybeOf(context)?.sounds.play(sfx);
 
   void _onStatus(AnimationStatus status) {
     if (status != AnimationStatus.completed) return;
@@ -125,16 +147,22 @@ class _YakoImageState extends State<YakoImage>
   @override
   Widget build(BuildContext context) {
     final mirror = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
-    final image = AnimatedSwitcher(
-      duration: const Duration(milliseconds: 200),
-      transitionBuilder: (child, animation) =>
-          ScaleTransition(scale: animation, child: child),
-      child: Image.asset(
-        widget.pose.assetPath,
-        key: ValueKey(widget.pose),
-        height: widget.height,
-        fit: BoxFit.contain,
-        excludeFromSemantics: true,
+    // A fixed box, so the layout does not jump when the pose changes and the
+    // whole of Yako is a tap target even before his picture has loaded.
+    final image = SizedBox(
+      height: widget.height,
+      width: widget.height * YakoImage.aspectRatio,
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 200),
+        transitionBuilder: (child, animation) =>
+            ScaleTransition(scale: animation, child: child),
+        child: Image.asset(
+          widget.pose.assetPath,
+          key: ValueKey(widget.pose),
+          height: widget.height,
+          fit: BoxFit.contain,
+          excludeFromSemantics: true,
+        ),
       ),
     );
     // A Listener, not a GestureDetector, so a screen's own tap handler around
@@ -159,7 +187,10 @@ class _YakoImageState extends State<YakoImage>
     final onTap = widget.onTap;
     return Listener(
       behavior: HitTestBehavior.opaque,
-      onPointerDown: (_) => _play(YakoMotion.giggle),
+      onPointerDown: (_) {
+        _play(YakoMotion.giggle);
+        _sound(Sfx.giggle);
+      },
       child: onTap == null
           ? animated
           : GestureDetector(

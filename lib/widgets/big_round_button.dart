@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../app/app_services.dart';
 import '../app/theme.dart';
+import '../audio/sounds.dart';
 
 /// Minimum touch target for the youngest children (about 2 cm).
 const double minTouchTarget = 72;
@@ -37,7 +39,10 @@ class BigRoundButton extends StatelessWidget {
           elevation: 3,
           child: InkWell(
             customBorder: const CircleBorder(),
-            onTap: onPressed,
+            onTap: () {
+              AppServices.maybeOf(context)?.sounds.play(Sfx.tap);
+              onPressed();
+            },
             child: Icon(icon, size: size * 0.5, color: Colors.white),
           ),
         ),

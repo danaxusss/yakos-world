@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../audio/background_music.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../screens/home_screen.dart';
 import '../screens/welcome_screen.dart';
@@ -26,7 +27,7 @@ class YakosApp extends StatelessWidget {
           theme: yakoTheme(locale),
           home: settings.profiles.isEmpty
               ? const WelcomeScreen()
-              : const HomeScreen(),
+              : const BackgroundMusic(child: HomeScreen()),
         );
       },
     );

@@ -64,6 +64,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageSetting => 'اللغة';
 
   @override
+  String get soundSetting => 'الصوت';
+
+  @override
+  String get soundEffectsSetting => 'المؤثرات الصوتية';
+
+  @override
+  String get musicSetting => 'موسيقى الخلفية';
+
+  @override
   String get draftContentNote =>
       'تُنطق الحروف بصوت الحاسوب إلى أن يجهز الصوت المسجّل.';
 

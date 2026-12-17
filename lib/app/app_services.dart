@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../audio/sounds.dart';
 import '../audio/voice.dart';
 import '../data/app_database.dart';
 import '../profiles/age_band.dart';
@@ -102,17 +103,25 @@ class AppSettings extends ChangeNotifier {
 
 /// Gives every screen access to the database, voice and settings.
 class AppServices extends InheritedWidget {
-  const AppServices({
+  AppServices({
     super.key,
     required this.db,
     required this.voice,
     required this.settings,
+    Sounds? sounds,
     required super.child,
-  });
+  }) : sounds = sounds ?? RecordingSounds();
 
   final AppDatabase db;
   final Voice voice;
   final AppSettings settings;
+
+  /// Sound effects and music.
+  final Sounds sounds;
+
+  /// Null in widget tests that build a widget on its own.
+  static AppServices? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AppServices>();
 
   static AppServices of(BuildContext context) {
     final services = context.dependOnInheritedWidgetOfExactType<AppServices>();
@@ -124,5 +133,6 @@ class AppServices extends InheritedWidget {
   bool updateShouldNotify(AppServices oldWidget) =>
       db != oldWidget.db ||
       voice != oldWidget.voice ||
-      settings != oldWidget.settings;
+      settings != oldWidget.settings ||
+      sounds != oldWidget.sounds;
 }

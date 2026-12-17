@@ -65,6 +65,12 @@ class ParentAreaScreen extends StatelessWidget {
             ),
             const LanguagePicker(),
             const SizedBox(height: 24),
+            Text(
+              l10n.soundSetting,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SoundSwitches(),
+            const SizedBox(height: 24),
             Text(l10n.draftContentNote),
           ],
         ),
@@ -98,6 +104,36 @@ class LanguagePicker extends StatelessWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Switches for sound effects and background music.
+class SoundSwitches extends StatelessWidget {
+  const SoundSwitches({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final sounds = AppServices.of(context).sounds;
+    return ListenableBuilder(
+      listenable: sounds,
+      builder: (context, _) => Column(
+        children: [
+          SwitchListTile(
+            secondary: const Icon(Icons.volume_up_outlined),
+            title: Text(l10n.soundEffectsSetting),
+            value: sounds.effectsOn,
+            onChanged: sounds.setEffectsOn,
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.music_note_outlined),
+            title: Text(l10n.musicSetting),
+            value: sounds.musicOn,
+            onChanged: sounds.setMusicOn,
+          ),
+        ],
       ),
     );
   }

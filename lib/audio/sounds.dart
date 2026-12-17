@@ -1,0 +1,183 @@
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
+
+/// Short sound effects, made by `tools/audio/make_sounds.py`.
+enum Sfx {
+  /// Any button or object tap.
+  tap,
+
+  /// A right answer.
+  correct,
+
+  /// A wrong answer: soft and friendly, never a buzzer.
+  tryAgain('try_again'),
+
+  /// A finished round or game.
+  celebrate,
+
+  /// A star or sticker earned.
+  star,
+
+  /// Yako is tapped.
+  giggle,
+
+  /// Moving between screens or islands.
+  whoosh,
+
+  /// A card turns over.
+  flip;
+
+  const Sfx([this._file]);
+  final String? _file;
+
+  String get assetPath => 'assets/audio/sfx/${_file ?? name}.wav';
+}
+
+/// Sound effects and background music. Parents can turn each off.
+abstract class Sounds extends ChangeNotifier {
+  static const String effectsKey = 'sound.effects';
+  static const String musicKey = 'sound.music';
+
+  bool get effectsOn;
+  bool get musicOn;
+  Future<void> setEffectsOn(bool on);
+  Future<void> setMusicOn(bool on);
+
+  void play(Sfx sfx);
+
+  /// Starts (or keeps) the background loop, if music is on.
+  void startMusic();
+  void stopMusic();
+}
+
+/// Stores the two switches; subclasses make the noise.
+abstract class _StoredSounds extends Sounds {
+  _StoredSounds({this.effectsOn = true, this.musicOn = true, this.save});
+
+  /// Writes a setting (key, 'true'/'false'), for example to the database.
+  final Future<void> Function(String key, String value)? save;
+
+  @override
+  bool effectsOn;
+  @override
+  bool musicOn;
+  bool _musicWanted = false;
+
+  @override
+  Future<void> setEffectsOn(bool on) async {
+    effectsOn = on;
+    notifyListeners();
+    await save?.call(Sounds.effectsKey, '$on');
+  }
+
+  @override
+  Future<void> setMusicOn(bool on) async {
+    musicOn = on;
+    if (on && _musicWanted) {
+      startPlayingMusic();
+    } else if (!on) {
+      stopPlayingMusic();
+    }
+    notifyListeners();
+    await save?.call(Sounds.musicKey, '$on');
+  }
+
+  @override
+  void play(Sfx sfx) {
+    if (effectsOn) playEffect(sfx);
+  }
+
+  @override
+  void startMusic() {
+    _musicWanted = true;
+    if (musicOn) startPlayingMusic();
+  }
+
+  @override
+  void stopMusic() {
+    _musicWanted = false;
+    stopPlayingMusic();
+  }
+
+  @protected
+  void playEffect(Sfx sfx);
+  @protected
+  void startPlayingMusic();
+  @protected
+  void stopPlayingMusic();
+}
+
+/// Real sound through audioplayers. Fails silently on platforms without audio.
+class DeviceSounds extends _StoredSounds {
+  DeviceSounds({super.effectsOn, super.musicOn, super.save});
+
+  static const String musicAsset = 'audio/music/island_breeze.mp3';
+
+  /// Quiet, so Yako's voice is always clear above it.
+  static const double musicVolume = 0.18;
+
+  // A few players so quick taps can overlap.
+  final List<AudioPlayer> _effects = List.generate(
+    3,
+    (_) => AudioPlayer()..setPlayerMode(PlayerMode.lowLatency),
+  );
+  int _next = 0;
+  AudioPlayer? _music;
+  bool _musicPlaying = false;
+
+  @override
+  void playEffect(Sfx sfx) {
+    final player = _effects[_next];
+    _next = (_next + 1) % _effects.length;
+    // audioplayers' AssetSource is relative to `assets/`.
+    player
+        .play(AssetSource(sfx.assetPath.replaceFirst('assets/', '')))
+        .catchError((Object e) => debugPrint('Sound failed ($sfx): $e'));
+  }
+
+  @override
+  Future<void> startPlayingMusic() async {
+    if (_musicPlaying) return;
+    _musicPlaying = true;
+    try {
+      final music = _music ??= AudioPlayer();
+      await music.setReleaseMode(ReleaseMode.loop);
+      await music.play(AssetSource(musicAsset), volume: musicVolume);
+    } catch (e) {
+      debugPrint('Music failed: $e');
+    }
+  }
+
+  @override
+  Future<void> stopPlayingMusic() async {
+    if (!_musicPlaying) return;
+    _musicPlaying = false;
+    try {
+      await _music?.pause();
+    } catch (_) {}
+  }
+
+  @override
+  void dispose() {
+    for (final p in _effects) {
+      p.dispose();
+    }
+    _music?.dispose();
+    super.dispose();
+  }
+}
+
+/// Records what would have played. Used in tests and as the default.
+class RecordingSounds extends _StoredSounds {
+  RecordingSounds({super.effectsOn, super.musicOn, super.save});
+
+  final List<Sfx> played = [];
+  bool musicPlaying = false;
+
+  @override
+  void playEffect(Sfx sfx) => played.add(sfx);
+  @override
+  void startPlayingMusic() => musicPlaying = true;
+  @override
+  void stopPlayingMusic() => musicPlaying = false;
+}
