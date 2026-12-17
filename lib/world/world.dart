@@ -176,6 +176,23 @@ final ActivityEntry syllables = ActivityEntry(
   ),
 );
 
+/// Letter tracing in the app's language: `assets/content/tracing/<lang>.json`.
+final ActivityEntry traceLetters = ActivityEntry(
+  id: 'trace_letters',
+  titleKey: 'tracingLettersTitle',
+  title: (l10n) => l10n.tracingLettersTitle,
+  picture: YakoPose.drawing.assetPath,
+  icon: Icons.gesture_rounded,
+  builder: (context) {
+    final lang = Localizations.localeOf(context).languageCode;
+    return TracingScreen(
+      packName: lang,
+      skillPrefix: '$lang.trace',
+      fontFamily: lang == 'ar' ? 'NotoNaskhArabic' : 'Andika',
+    );
+  },
+);
+
 final ActivityEntry letterMatch = ActivityEntry(
   id: 'letter_match',
   titleKey: 'letterMatchTitle',
@@ -251,6 +268,7 @@ final List<Island> worldIslands = [
     activities: [
       letterSounds,
       letterMatch,
+      traceLetters,
       harakat,
       blending,
       sightWords,

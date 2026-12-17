@@ -54,6 +54,10 @@
       }
     }
   },
+  "tracingLettersTitle": "Trace the letters",
+  "@tracingLettersTitle": {
+    "description": "Name of the letter tracing activity, spoken when its tile is tapped."
+  },
   "blendingTitle": "Blend the sounds",
   "@blendingTitle": {
     "description": "Name of the English blending activity (sounds to a word), spoken when its tile is tapped."

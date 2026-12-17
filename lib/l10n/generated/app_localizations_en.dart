@@ -43,6 +43,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tracingLettersTitle => 'Trace the letters';
+
+  @override
   String get blendingTitle => 'Blend the sounds';
 
   @override
