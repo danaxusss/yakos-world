@@ -219,6 +219,23 @@
   "@memoryInstruction": {
     "description": "Spoken instruction of the memory game."
   },
+  "countingTitle": "Count the fish",
+  "@countingTitle": {
+    "description": "Name of the counting game on Number Beach."
+  },
+  "countingInstruction": "How many fish?",
+  "@countingInstruction": {
+    "description": "Spoken question of the counting game."
+  },
+  "fishCount": "{count, plural, =1{One fish!} other{{count} fish!}}",
+  "@fishCount": {
+    "description": "Spoken after the right number is picked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "noorSurahsTitle": "Short surahs",
   "@noorSurahsTitle": {
     "description": "Name of the short surahs activity in Noor Garden, spoken when its tile is tapped."

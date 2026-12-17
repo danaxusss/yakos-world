@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yakos_world/activities/counting/counting_screen.dart';
+import 'package:yakos_world/activities/counting/fish_pond.dart';
 import 'package:yakos_world/activities/memory/memory_screen.dart';
 import 'package:yakos_world/activities/tap_choice/letter_sounds_screen.dart';
 import 'package:yakos_world/app/app_services.dart';
@@ -242,5 +244,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(voice.said.last, isNotEmpty);
     await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('count the fish on Number Beach asks how many', (tester) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await tester.tap(find.bySemanticsLabel('Number Beach'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Count the fish'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(CountingScreen), findsOneWidget);
+    expect(voice.said.last, 'How many fish?');
+    final fish = find.byType(Fish).evaluate().length;
+    expect(fish, inInclusiveRange(1, 5));
   });
 }

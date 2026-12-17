@@ -391,6 +391,24 @@ abstract class AppLocalizations {
   /// **'Find two cards that are the same.'**
   String get memoryInstruction;
 
+  /// Name of the counting game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the fish'**
+  String get countingTitle;
+
+  /// Spoken question of the counting game.
+  ///
+  /// In en, this message translates to:
+  /// **'How many fish?'**
+  String get countingInstruction;
+
+  /// Spoken after the right number is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One fish!} other{{count} fish!}}'**
+  String fishCount(int count);
+
   /// Name of the short surahs activity in Noor Garden, spoken when its tile is tapped.
   ///
   /// In en, this message translates to:

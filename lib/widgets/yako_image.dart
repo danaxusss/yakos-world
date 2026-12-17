@@ -10,6 +10,7 @@ enum YakoPose {
   clapping('pose_clapping'),
   pointing('pose_pointing'),
   listening('learning_listening'),
+  counting('learning_counting'),
   happy('expression_happy'),
   thinking('expression_thinking'),
   curious('expression_curious'),

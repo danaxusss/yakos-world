@@ -167,6 +167,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get memoryInstruction => 'ابحث عن بطاقتين متشابهتين.';
 
   @override
+  String get countingTitle => 'عُدَّ الأسماك';
+
+  @override
+  String get countingInstruction => 'كم سمكة؟';
+
+  @override
+  String fishCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سمكة!',
+      many: '$count سمكة!',
+      few: '$count سمكات!',
+      two: 'سمكتان!',
+      one: 'سمكة واحدة!',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get noorSurahsTitle => 'سور قصيرة';
 
   @override

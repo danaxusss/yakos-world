@@ -169,6 +169,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get memoryInstruction => 'Trouve deux cartes pareilles.';
 
   @override
+  String get countingTitle => 'Compte les poissons';
+
+  @override
+  String get countingInstruction => 'Combien de poissons ?';
+
+  @override
+  String fishCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count poissons !',
+      one: 'Un poisson !',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get noorSurahsTitle => 'Petites sourates';
 
   @override
