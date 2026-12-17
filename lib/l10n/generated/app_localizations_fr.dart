@@ -237,6 +237,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get colorsTitle => 'Trouve la couleur';
+
+  @override
+  String whereIs(String thing) {
+    return 'Où est $thing ?';
+  }
+
+  @override
   String get memoryTitle => 'Le jeu de mémoire';
 
   @override

@@ -511,6 +511,18 @@ abstract class AppLocalizations {
   /// **'Who says {sound}?'**
   String zooInstruction(String sound);
 
+  /// Name of the find-the-colour game on Art Corner.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the colour'**
+  String get colorsTitle;
+
+  /// Spoken question; {thing} is a colour or a shape with its article, e.g. 'the star'. Record only the fixed part.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is {thing}?'**
+  String whereIs(String thing);
+
   /// Name of the memory game, spoken when its tile is tapped.
   ///
   /// In en, this message translates to:

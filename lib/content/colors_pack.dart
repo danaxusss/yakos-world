@@ -11,7 +11,12 @@ Color parseHexColor(String hex) {
 
 /// One named colour, with its word in each language.
 class ColorItem {
-  const ColorItem({required this.id, required this.color, required this.words});
+  const ColorItem({
+    required this.id,
+    required this.color,
+    required this.words,
+    this.definite = const {},
+  });
 
   factory ColorItem.fromJson(Map<String, dynamic> json) {
     final id = json['id'];
@@ -24,6 +29,7 @@ class ColorItem {
       id: id,
       color: parseHexColor(hex),
       words: Map<String, String>.from(words),
+      definite: Map<String, String>.from(json['the'] as Map? ?? const {}),
     );
   }
 
@@ -31,7 +37,11 @@ class ColorItem {
   final Color color;
   final Map<String, String> words;
 
+  /// The form used in a question, such as "le rouge" in "Où est le rouge ?".
+  final Map<String, String> definite;
+
   String word(String language) => words[language] ?? words['en'] ?? id;
+  String the(String language) => definite[language] ?? word(language);
 }
 
 /// The named colours shared by the creative activities.
