@@ -43,6 +43,60 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get friendKiki => 'Kiki';
+
+  @override
+  String get friendKikiHello =>
+      'Hello! I\'m Kiki the parrot. I repeat every sound. Let\'s play with letters!';
+
+  @override
+  String get friendJamal => 'Jamal';
+
+  @override
+  String get friendJamalHello =>
+      'Salam! I\'m Jamal the camel. Let\'s count together!';
+
+  @override
+  String get friendQonfod => 'Qonfod';
+
+  @override
+  String get friendQonfodHello =>
+      'Hi! I\'m Qonfod the hedgehog. I love puzzles!';
+
+  @override
+  String get friendBip => 'Bip';
+
+  @override
+  String get friendBipHello => 'Beep beep! I\'m Bip. Tell me where to go!';
+
+  @override
+  String get friendBellarej => 'Bellarej';
+
+  @override
+  String get friendBellarejHello =>
+      'Hello! I\'m Bellarej the stork. Come and meet the animals!';
+
+  @override
+  String get friendMimi => 'Mimi';
+
+  @override
+  String get friendMimiHello => 'Meow! I\'m Mimi. Let\'s make music!';
+
+  @override
+  String get friendTala => 'Tala';
+
+  @override
+  String get friendTalaHello =>
+      'Hi! I\'m Tala the chameleon. Tap me and I change colour!';
+
+  @override
+  String get friendSalma => 'Salma';
+
+  @override
+  String get friendSalmaHello =>
+      'Peace be upon you! I\'m Salma the dove. Let\'s be kind together.';
+
+  @override
   String get harakatTitle => 'Short vowels';
 
   @override
