@@ -151,6 +151,12 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Name of the letter tracing activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace the letters'**
+  String get tracingLettersTitle;
+
   /// Name of the English blending activity (sounds to a word), spoken when its tile is tapped.
   ///
   /// In en, this message translates to:

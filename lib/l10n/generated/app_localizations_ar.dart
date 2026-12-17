@@ -43,6 +43,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get tracingLettersTitle => 'أكتب الحروف';
+
+  @override
   String get blendingTitle => 'ادمج الأصوات';
 
   @override
