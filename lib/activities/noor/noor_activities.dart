@@ -1,34 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../widgets/picture_art.dart';
 import '../../world/world.dart';
 import '../sequence/sequence_screen.dart';
 import 'dua_screen.dart';
 import 'kind_choice_screen.dart';
 import 'surah_screens.dart';
 
-/// Placeholder pictures for the wudu steps until the illustrator's art
-/// arrives.
-const Map<String, IconData> wuduPictures = {
-  'bismillah': Icons.record_voice_over_rounded,
-  'hands': Icons.clean_hands_rounded,
-  'mouth': Icons.water_drop_rounded,
-  'nose': Icons.air_rounded,
-  'face': Icons.face_rounded,
-  'arms': Icons.pan_tool_rounded,
-  'head': Icons.psychology_rounded,
-  'ears': Icons.hearing_rounded,
-  'feet': Icons.directions_walk_rounded,
+/// Pictures for the wudu steps (tools/art/make_pictures.py).
+final Map<String, String> wuduPictures = {
+  for (final name in [
+    'bismillah', 'hands', 'mouth', 'nose', 'face', 'arms', 'head', 'ears',
+    'feet', //
+  ])
+    name: picturePath('noor/wudu', name),
 };
 
-/// Placeholder pictures for the salah positions. Yako's own poses replace
-/// them; no other person is ever drawn praying.
-const Map<String, IconData> salahPictures = {
-  'takbir': Icons.front_hand_rounded,
-  'qiyam': Icons.accessibility_new_rounded,
-  'ruku': Icons.south_rounded,
-  'sujud': Icons.keyboard_double_arrow_down_rounded,
-  'jalsa': Icons.self_improvement_rounded,
-  'taslim': Icons.waving_hand_rounded,
+/// Pictures for the salah positions. Only Yako is drawn praying.
+final Map<String, String> salahPictures = {
+  for (final name in ['takbir', 'qiyam', 'ruku', 'sujud', 'jalsa', 'taslim'])
+    name: picturePath('noor/salah', name),
 };
 
 /// Noor Garden (Islam and values). Kept here so the island's activities can

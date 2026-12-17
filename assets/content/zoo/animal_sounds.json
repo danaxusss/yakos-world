@@ -3,17 +3,17 @@
   "template": "tap_choice",
   "status": "draft",
   "rounds": 5,
-  "note": "Pictures are emoji until the illustrator's animals arrive. Real animal recordings go in assets/audio/animals/<id>.mp3; until then the voice says the animal sound word. Words and sound words need native-speaker review.",
+  "note": "Pictures are assets/pictures/zoo/<picture>.png, drawn by tools/art/make_pictures.py. Real animal recordings go in assets/audio/animals/<id>.mp3; until then the voice says the animal sound word. Words and sound words need native-speaker review.",
   "items": [
-    {"id": "cow", "picture": "🐮", "words": {"en": "cow", "ar": "بَقَرَة", "fr": "vache"}, "sounds": {"en": "Moo", "ar": "مُووو", "fr": "Meuh"}},
-    {"id": "sheep", "picture": "🐑", "words": {"en": "sheep", "ar": "خَرُوف", "fr": "mouton"}, "sounds": {"en": "Baa", "ar": "مَاااء", "fr": "Bêê"}},
-    {"id": "cat", "picture": "🐱", "words": {"en": "cat", "ar": "قِطَّة", "fr": "chat"}, "sounds": {"en": "Meow", "ar": "مِيَاو", "fr": "Miaou"}},
-    {"id": "dog", "picture": "🐶", "words": {"en": "dog", "ar": "كَلْب", "fr": "chien"}, "sounds": {"en": "Woof woof", "ar": "هَاو هَاو", "fr": "Ouaf ouaf"}},
-    {"id": "rooster", "picture": "🐓", "words": {"en": "rooster", "ar": "دِيك", "fr": "coq"}, "sounds": {"en": "Cock-a-doodle-doo", "ar": "كُوكُوكُو", "fr": "Cocorico"}},
-    {"id": "duck", "picture": "🦆", "words": {"en": "duck", "ar": "بَطَّة", "fr": "canard"}, "sounds": {"en": "Quack quack", "ar": "كَاك كَاك", "fr": "Coin coin"}},
-    {"id": "lion", "picture": "🦁", "words": {"en": "lion", "ar": "أَسَد", "fr": "lion"}, "sounds": {"en": "Roar", "ar": "غْرررر", "fr": "Grrr"}},
-    {"id": "frog", "picture": "🐸", "words": {"en": "frog", "ar": "ضِفْدَع", "fr": "grenouille"}, "sounds": {"en": "Ribbit", "ar": "نَقْ نَقْ", "fr": "Coâ coâ"}},
-    {"id": "bee", "picture": "🐝", "words": {"en": "bee", "ar": "نَحْلَة", "fr": "abeille"}, "sounds": {"en": "Buzz", "ar": "زززز", "fr": "Bzzz"}},
-    {"id": "owl", "picture": "🦉", "words": {"en": "owl", "ar": "بُومَة", "fr": "hibou"}, "sounds": {"en": "Hoo hoo", "ar": "هُوو هُوو", "fr": "Hou hou"}}
+    {"id": "cow", "picture": "cow", "words": {"en": "cow", "ar": "بَقَرَة", "fr": "vache"}, "sounds": {"en": "Moo", "ar": "مُووو", "fr": "Meuh"}},
+    {"id": "sheep", "picture": "sheep", "words": {"en": "sheep", "ar": "خَرُوف", "fr": "mouton"}, "sounds": {"en": "Baa", "ar": "مَاااء", "fr": "Bêê"}},
+    {"id": "cat", "picture": "cat", "words": {"en": "cat", "ar": "قِطَّة", "fr": "chat"}, "sounds": {"en": "Meow", "ar": "مِيَاو", "fr": "Miaou"}},
+    {"id": "dog", "picture": "dog", "words": {"en": "dog", "ar": "كَلْب", "fr": "chien"}, "sounds": {"en": "Woof woof", "ar": "هَاو هَاو", "fr": "Ouaf ouaf"}},
+    {"id": "rooster", "picture": "rooster", "words": {"en": "rooster", "ar": "دِيك", "fr": "coq"}, "sounds": {"en": "Cock-a-doodle-doo", "ar": "كُوكُوكُو", "fr": "Cocorico"}},
+    {"id": "duck", "picture": "duck", "words": {"en": "duck", "ar": "بَطَّة", "fr": "canard"}, "sounds": {"en": "Quack quack", "ar": "كَاك كَاك", "fr": "Coin coin"}},
+    {"id": "lion", "picture": "lion", "words": {"en": "lion", "ar": "أَسَد", "fr": "lion"}, "sounds": {"en": "Roar", "ar": "غْرررر", "fr": "Grrr"}},
+    {"id": "frog", "picture": "frog", "words": {"en": "frog", "ar": "ضِفْدَع", "fr": "grenouille"}, "sounds": {"en": "Ribbit", "ar": "نَقْ نَقْ", "fr": "Coâ coâ"}},
+    {"id": "bee", "picture": "bee", "words": {"en": "bee", "ar": "نَحْلَة", "fr": "abeille"}, "sounds": {"en": "Buzz", "ar": "زززز", "fr": "Bzzz"}},
+    {"id": "owl", "picture": "owl", "words": {"en": "owl", "ar": "بُومَة", "fr": "hibou"}, "sounds": {"en": "Hoo hoo", "ar": "هُوو هُوو", "fr": "Hou hou"}}
   ]
 }

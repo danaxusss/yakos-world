@@ -151,6 +151,102 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Name of Kiki the parrot, Yako's friend on Letter Island.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiki'**
+  String get friendKiki;
+
+  /// Kiki greets the child on Letter Island.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello! I\'m Kiki the parrot. I repeat every sound. Let\'s play with letters!'**
+  String get friendKikiHello;
+
+  /// Name of Jamal the camel, Yako's friend on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Jamal'**
+  String get friendJamal;
+
+  /// Jamal greets the child on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Salam! I\'m Jamal the camel. Let\'s count together!'**
+  String get friendJamalHello;
+
+  /// Name of Qonfod the hedgehog, Yako's friend in Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Qonfod'**
+  String get friendQonfod;
+
+  /// Qonfod greets the child in Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! I\'m Qonfod the hedgehog. I love puzzles!'**
+  String get friendQonfodHello;
+
+  /// Name of Bip the robot, Yako's friend in Robot Workshop.
+  ///
+  /// In en, this message translates to:
+  /// **'Bip'**
+  String get friendBip;
+
+  /// Bip greets the child in Robot Workshop.
+  ///
+  /// In en, this message translates to:
+  /// **'Beep beep! I\'m Bip. Tell me where to go!'**
+  String get friendBipHello;
+
+  /// Name of Bellarej the stork, Yako's friend in Discovery Zoo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bellarej'**
+  String get friendBellarej;
+
+  /// Bellarej greets the child in Discovery Zoo.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello! I\'m Bellarej the stork. Come and meet the animals!'**
+  String get friendBellarejHello;
+
+  /// Name of Mimi the cat, Yako's friend in Music Studio.
+  ///
+  /// In en, this message translates to:
+  /// **'Mimi'**
+  String get friendMimi;
+
+  /// Mimi greets the child in Music Studio.
+  ///
+  /// In en, this message translates to:
+  /// **'Meow! I\'m Mimi. Let\'s make music!'**
+  String get friendMimiHello;
+
+  /// Name of Tala the chameleon, Yako's friend in Art Corner.
+  ///
+  /// In en, this message translates to:
+  /// **'Tala'**
+  String get friendTala;
+
+  /// Tala greets the child in Art Corner.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! I\'m Tala the chameleon. Tap me and I change colour!'**
+  String get friendTalaHello;
+
+  /// Name of Salma the dove, Yako's friend in Values House and Noor Garden.
+  ///
+  /// In en, this message translates to:
+  /// **'Salma'**
+  String get friendSalma;
+
+  /// Salma greets the child in Values House and Noor Garden.
+  ///
+  /// In en, this message translates to:
+  /// **'Peace be upon you! I\'m Salma the dove. Let\'s be kind together.'**
+  String get friendSalmaHello;
+
   /// Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped.
   ///
   /// In en, this message translates to:

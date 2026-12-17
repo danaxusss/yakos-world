@@ -43,6 +43,60 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get friendKiki => 'Kiki';
+
+  @override
+  String get friendKikiHello =>
+      'Bonjour ! Je suis Kiki le perroquet. Je répète tous les sons. Jouons avec les lettres !';
+
+  @override
+  String get friendJamal => 'Jamal';
+
+  @override
+  String get friendJamalHello =>
+      'Salam ! Je suis Jamal le chameau. Comptons ensemble !';
+
+  @override
+  String get friendQonfod => 'Qonfod';
+
+  @override
+  String get friendQonfodHello =>
+      'Salut ! Je suis Qonfod le hérisson. J\'adore les énigmes !';
+
+  @override
+  String get friendBip => 'Bip';
+
+  @override
+  String get friendBipHello => 'Bip bip ! Je suis Bip. Dis-moi où aller !';
+
+  @override
+  String get friendBellarej => 'Bellarej';
+
+  @override
+  String get friendBellarejHello =>
+      'Bonjour ! Je suis Bellarej la cigogne. Viens voir les animaux !';
+
+  @override
+  String get friendMimi => 'Mimi';
+
+  @override
+  String get friendMimiHello => 'Miaou ! Je suis Mimi. Faisons de la musique !';
+
+  @override
+  String get friendTala => 'Tala';
+
+  @override
+  String get friendTalaHello =>
+      'Coucou ! Je suis Tala le caméléon. Touche-moi et je change de couleur !';
+
+  @override
+  String get friendSalma => 'Salma';
+
+  @override
+  String get friendSalmaHello =>
+      'Salam ! Je suis Salma la colombe. Soyons gentils ensemble.';
+
+  @override
   String get harakatTitle => 'Les voyelles courtes';
 
   @override

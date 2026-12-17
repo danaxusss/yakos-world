@@ -1,20 +1,63 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app/app_services.dart';
 import '../app/theme.dart';
 import '../audio/voice.dart';
+import '../characters/friends.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/big_round_button.dart';
 import '../widgets/yako_image.dart';
 import 'world.dart';
 
-/// One island: Yako points at the activities, one big picture tile each.
-class IslandScreen extends StatelessWidget {
+/// One island: Yako and the island's friend point at the activities, one big
+/// picture tile each. The friend says hello when the island opens.
+class IslandScreen extends StatefulWidget {
   const IslandScreen({super.key, required this.island});
 
   final Island island;
 
+  /// Pause before the friend's hello, so the island's name is heard first.
+  static const Duration helloDelay = Duration(milliseconds: 1400);
+
+  @override
+  State<IslandScreen> createState() => _IslandScreenState();
+}
+
+class _IslandScreenState extends State<IslandScreen> {
+  Timer? _hello;
+
+  Island get island => widget.island;
+
+  @override
+  void initState() {
+    super.initState();
+    _hello = Timer(IslandScreen.helloDelay, _sayHello);
+  }
+
+  @override
+  void dispose() {
+    _hello?.cancel();
+    super.dispose();
+  }
+
+  void _sayHello() {
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final friend = island.friend;
+    AppServices.of(context).voice.say(
+      Utterance(
+        friend.hello(l10n),
+        clips: ['assets/audio/$lang/ui/${friend.helloKey}.mp3'],
+      ),
+      language: lang,
+    );
+  }
+
   void _open(BuildContext context, ActivityEntry activity) {
+    _hello?.cancel();
     final l10n = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     AppServices.of(context).voice.say(
@@ -63,10 +106,26 @@ class IslandScreen extends StatelessWidget {
                     spacing: 32,
                     runSpacing: 24,
                     children: [
-                      // Yako points at the tiles, also in right-to-left.
-                      Transform.flip(
-                        flipX: Directionality.of(context) == TextDirection.rtl,
-                        child: const YakoImage(YakoPose.pointing, height: 220),
+                      // Yako points at the tiles, also in right-to-left, with
+                      // the island's friend beside him.
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          FriendView(
+                            island.friend,
+                            height: 150,
+                            onTap: _sayHello,
+                          ),
+                          Transform.flip(
+                            flipX:
+                                Directionality.of(context) == TextDirection.rtl,
+                            child: const YakoImage(
+                              YakoPose.pointing,
+                              height: 220,
+                            ),
+                          ),
+                        ],
                       ),
                       for (final activity in island.activities.where(
                         (a) => a.isFor(

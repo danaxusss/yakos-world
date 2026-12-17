@@ -29,3 +29,4 @@ key.properties
 # Temporary Quran recitation fetched by tool/quran/fetch_recitation.py:
 # not licensed for redistribution, so it never enters the repository.
 assets/audio/quran/warsh/*.mp3
+__pycache__/
