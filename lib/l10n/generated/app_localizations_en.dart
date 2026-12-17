@@ -184,6 +184,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get musicShaker => 'Shaker';
 
   @override
+  String get echoTitle => 'Copy the tune';
+
+  @override
+  String get echoInstruction => 'Listen to Yako, then play the same notes.';
+
+  @override
+  String get echoYourTurn => 'Your turn!';
+
+  @override
+  String get echoListenAgain => 'Listen again.';
+
+  @override
   String get memoryTitle => 'Memory match';
 
   @override

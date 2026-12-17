@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
+import 'package:yakos_world/activities/music/echo_screen.dart';
 import 'package:yakos_world/activities/music/music_pad_screen.dart';
 import 'package:yakos_world/audio/tone_player.dart';
 import 'package:yakos_world/profiles/age_band.dart';
@@ -52,5 +53,36 @@ void main() {
       tester.getSize(find.bySemanticsLabel('العمود 8')).width,
       greaterThanOrEqualTo(72),
     );
+  });
+
+  testWidgets('copy the tune: Yako plays, then the toddler copies it', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await tester.tap(find.bySemanticsLabel('Music Studio'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Copy the tune'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(EchoScreen), findsOneWidget);
+    expect(find.bySemanticsLabel('Bar 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('Bar 4'), findsNothing);
+
+    // Taps while Yako plays only make sound.
+    await tester.tap(find.bySemanticsLabel('Bar 1'));
+    await tester.pump(const Duration(seconds: 4));
+    expect(voice.said.last, 'Your turn!');
+    final yakoNotes = tones.played.length - 1;
+    expect(yakoNotes, 1, reason: 'toddler tunes start with one note');
+
+    final note = tones.played.last.split(':').last;
+    final bar = {'C5': 1, 'D5': 2, 'E5': 3}[note]!;
+    await tester.tap(find.bySemanticsLabel('Bar $bar'));
+    await tester.pump();
+    expect(voice.said.last, 'Great job!');
+    await tester.pump(const Duration(seconds: 5));
   });
 }

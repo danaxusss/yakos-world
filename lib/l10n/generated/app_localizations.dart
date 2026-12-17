@@ -415,6 +415,30 @@ abstract class AppLocalizations {
   /// **'Shaker'**
   String get musicShaker;
 
+  /// Name of the copy-the-tune game on Music Studio.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the tune'**
+  String get echoTitle;
+
+  /// Spoken instruction of copy the tune.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to Yako, then play the same notes.'**
+  String get echoInstruction;
+
+  /// Spoken when Yako has finished playing the tune.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn!'**
+  String get echoYourTurn;
+
+  /// Spoken before Yako plays the tune again; also the label of the listen button.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen again.'**
+  String get echoListenAgain;
+
   /// Name of the memory game, spoken when its tile is tapped.
   ///
   /// In en, this message translates to:
