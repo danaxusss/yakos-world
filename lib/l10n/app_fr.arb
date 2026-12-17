@@ -105,5 +105,8 @@
   "colorRed": "Rouge",
   "colorBlue": "Bleu",
   "colorYellow": "Jaune",
-  "colorGreen": "Vert"
+  "colorGreen": "Vert",
+  "moreOrFewerTitle": "Plus ou moins",
+  "compareMoreInstruction": "Où y a-t-il le plus d'étoiles de mer ?",
+  "compareFewerInstruction": "Où y a-t-il le moins d'étoiles de mer ?"
 }

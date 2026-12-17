@@ -54,3 +54,15 @@ final PictureGame bigAndSmallGame = PictureGame(
       ? 'sizeSmallestInstruction'
       : 'sizeBiggestInstruction',
 );
+
+/// Number Beach: two groups of starfish, "Which has more / fewer?"
+final PictureGame moreOrFewerGame = PictureGame(
+  id: 'more_or_fewer',
+  makePuzzle: comparePuzzle,
+  question: (l10n, p) => p.variant == 'fewer'
+      ? l10n.compareFewerInstruction
+      : l10n.compareMoreInstruction,
+  questionKey: (p) => p.variant == 'fewer'
+      ? 'compareFewerInstruction'
+      : 'compareMoreInstruction',
+);

@@ -384,4 +384,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get colorGreen => 'أَخْضَر';
+
+  @override
+  String get moreOrFewerTitle => 'أَكْثَر أَمْ أَقَلّ';
+
+  @override
+  String get compareMoreInstruction => 'أَيْنَ نُجومُ البَحْرِ أَكْثَر؟';
+
+  @override
+  String get compareFewerInstruction => 'أَيْنَ نُجومُ البَحْرِ أَقَلّ؟';
 }
