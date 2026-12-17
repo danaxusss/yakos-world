@@ -63,7 +63,11 @@ class IslandScreen extends StatelessWidget {
                     spacing: 32,
                     runSpacing: 24,
                     children: [
-                      const YakoImage(YakoPose.pointing, height: 220),
+                      // Yako points at the tiles, also in right-to-left.
+                      Transform.flip(
+                        flipX: Directionality.of(context) == TextDirection.rtl,
+                        child: const YakoImage(YakoPose.pointing, height: 220),
+                      ),
                       for (final activity in island.activities)
                         ActivityTile(
                           label: activity.title(l10n),

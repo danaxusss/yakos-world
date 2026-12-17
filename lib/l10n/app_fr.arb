@@ -46,5 +46,7 @@
   "islandArt": "Le coin des artistes",
   "islandValues": "La maison des valeurs",
   "islandNoor": "Le jardin de Noor",
-  "islandComingSoon": "Cette île pousse encore. Reviens bientôt !"
+  "islandComingSoon": "Cette île pousse encore. Reviens bientôt !",
+  "memoryTitle": "Le jeu de mémoire",
+  "memoryInstruction": "Trouve deux cartes pareilles."
 }

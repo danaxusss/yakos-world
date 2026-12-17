@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yakos_world/activities/memory/memory_screen.dart';
 import 'package:yakos_world/activities/tap_choice/letter_sounds_screen.dart';
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
@@ -191,7 +192,7 @@ void main() {
     tester,
   ) async {
     final (_, voice, _) = await pumpApp(tester);
-    await tester.tap(find.bySemanticsLabel('Number Beach'));
+    await tester.tap(find.bySemanticsLabel('Robot Workshop'));
     await tester.pumpAndSettle();
     expect(voice.said.last, 'This island is still growing. Come back soon!');
     expect(find.byType(IslandScreen), findsNothing);
@@ -218,5 +219,28 @@ void main() {
     final first = tester.getCenter(find.bySemanticsLabel('حديقة الحروف'));
     final second = tester.getCenter(find.bySemanticsLabel('شاطئ الأرقام'));
     expect(first.dx, greaterThan(second.dx));
+  });
+
+  testWidgets('memory match on Logic Forest: a toddler board of 4 cards', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await tester.tap(find.bySemanticsLabel('Logic Forest'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Memory match'));
+    await tester.pumpAndSettle();
+    expect(find.byType(MemoryScreen), findsOneWidget);
+    expect(voice.said.last, 'Find two cards that are the same.');
+    final cards = find.byType(MemoryCardView);
+    expect(cards, findsNWidgets(4));
+    expect(tester.getSize(cards.first).width, greaterThan(minTouchTarget));
+
+    await tester.tap(cards.first);
+    await tester.pumpAndSettle();
+    expect(voice.said.last, isNotEmpty);
+    await tester.pump(const Duration(seconds: 2));
   });
 }

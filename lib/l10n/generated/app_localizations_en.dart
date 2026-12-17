@@ -162,4 +162,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get islandComingSoon =>
       'This island is still growing. Come back soon!';
+
+  @override
+  String get memoryTitle => 'Memory match';
+
+  @override
+  String get memoryInstruction => 'Find two cards that are the same.';
 }
