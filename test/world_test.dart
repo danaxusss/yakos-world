@@ -24,4 +24,14 @@ void main() {
     expect(letters.isOpen, isTrue);
     expect(letters.activities.map((a) => a.id), contains('letter_sounds'));
   });
+  test('activities can be limited to some UI languages', () {
+    expect(letterSounds.isFor('fr'), isTrue);
+    expect(harakat.isFor('ar'), isTrue);
+    expect(harakat.isFor('en'), isFalse);
+    expect(blending.isFor('en'), isTrue);
+    expect(blending.isFor('ar'), isFalse);
+    expect(sightWords.isFor('fr'), isFalse);
+    expect(syllables.isFor('fr'), isTrue);
+    expect(syllables.isFor('en'), isFalse);
+  });
 }

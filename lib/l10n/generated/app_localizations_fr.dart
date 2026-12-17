@@ -43,6 +43,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get harakatTitle => 'Les voyelles courtes';
+
+  @override
+  String harakatInstruction(String sound) {
+    return 'Trouve $sound.';
+  }
+
+  @override
   String get celebration => 'Hourra ! Tu as réussi !';
 
   @override
@@ -332,6 +340,186 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get letterMatchTapInstruction =>
       'Touche une lettre pour la ramener chez elle.';
+
+  @override
+  String get addingTitle => 'Additionne les coquillages';
+
+  @override
+  String get addingInstruction => 'Combien de coquillages en tout ?';
+
+  @override
+  String sumAnswer(int a, int b, int total) {
+    return '$a et $b, ça fait $total !';
+  }
+
+  @override
+  String get findNumberTitle => 'Trouve le nombre';
+
+  @override
+  String findNumberInstruction(int number) {
+    return 'Trouve le nombre $number.';
+  }
+
+  @override
+  String get nextNumberTitle => 'Et après ?';
+
+  @override
+  String get nextNumberInstruction => 'Quel nombre vient après ?';
+
+  @override
+  String get patternsTitle => 'Les suites';
+
+  @override
+  String get patternsInstruction => 'Qu\'est-ce qui vient après ?';
+
+  @override
+  String get oddOneOutTitle => 'L\'intrus';
+
+  @override
+  String get oddOneOutInstruction => 'Lequel est différent ?';
+
+  @override
+  String get bigAndSmallTitle => 'Grand et petit';
+
+  @override
+  String get sizeBiggestInstruction => 'Touche le plus grand.';
+
+  @override
+  String get sizeSmallestInstruction => 'Touche le plus petit.';
+
+  @override
+  String get colorRed => 'Rouge';
+
+  @override
+  String get colorBlue => 'Bleu';
+
+  @override
+  String get colorYellow => 'Jaune';
+
+  @override
+  String get colorGreen => 'Vert';
+
+  @override
+  String get moreOrFewerTitle => 'Plus ou moins';
+
+  @override
+  String get compareMoreInstruction =>
+      'Où y a-t-il le plus d\'étoiles de mer ?';
+
+  @override
+  String get compareFewerInstruction =>
+      'Où y a-t-il le moins d\'étoiles de mer ?';
+
+  @override
+  String get tracingNumbersTitle => 'Trace les chiffres';
+
+  @override
+  String get tracingInstruction => 'Suis les points avec ton doigt.';
+
+  @override
+  String get robotDriveTitle => 'Conduis Bip';
+
+  @override
+  String get robotDriveInstruction =>
+      'Aide Bip à atteindre l\'étoile. Touche une flèche pour avancer.';
+
+  @override
+  String get robotPlanTitle => 'Prépare le chemin de Bip';
+
+  @override
+  String get robotPlanInstruction =>
+      'Mets les flèches dans l\'ordre, puis appuie sur jouer.';
+
+  @override
+  String get robotFixTitle => 'Répare le chemin de Bip';
+
+  @override
+  String get robotFixInstruction =>
+      'Une flèche est fausse. Touche-la pour la tourner, puis appuie sur jouer.';
+
+  @override
+  String get robotPlayButton => 'Jouer';
+
+  @override
+  String get robotTryAgain => 'Presque ! Essayons encore.';
+
+  @override
+  String get robotUp => 'Haut';
+
+  @override
+  String get robotDown => 'Bas';
+
+  @override
+  String get robotLeft => 'Gauche';
+
+  @override
+  String get robotRight => 'Droite';
+
+  @override
+  String get tracingLettersTitle => 'Trace les lettres';
+
+  @override
+  String get blendingTitle => 'Assemble les sons';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'Écoute : $sound. Quel est le mot ?';
+  }
+
+  @override
+  String get sightWordsTitle => 'Mots outils';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'Trouve le mot $sound.';
+  }
+
+  @override
+  String get syllablesTitle => 'Les syllabes';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'Trouve la syllabe $sound.';
+  }
+
+  @override
+  String get soundEffectsSetting => 'Effets sonores';
+
+  @override
+  String get musicSetting => 'Musique de fond';
+
+  @override
+  String get shapeHuntTitle => 'La chasse aux formes';
+
+  @override
+  String get findCircleInstruction => 'Trouve le cercle.';
+
+  @override
+  String get findSquareInstruction => 'Trouve le carré.';
+
+  @override
+  String get findTriangleInstruction => 'Trouve le triangle.';
+
+  @override
+  String get findStarInstruction => 'Trouve l\'étoile.';
+
+  @override
+  String get findHeartInstruction => 'Trouve le cœur.';
+
+  @override
+  String get shapeCircle => 'Cercle';
+
+  @override
+  String get shapeSquare => 'Carré';
+
+  @override
+  String get shapeTriangle => 'Triangle';
+
+  @override
+  String get shapeStar => 'Étoile';
+
+  @override
+  String get shapeHeart => 'Cœur';
 
   @override
   String get noorSurahsTitle => 'Petites sourates';

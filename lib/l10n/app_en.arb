@@ -54,6 +54,19 @@
       }
     }
   },
+  "harakatTitle": "Short vowels",
+  "@harakatTitle": {
+    "description": "Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped."
+  },
+  "harakatInstruction": "Find {sound}.",
+  "@harakatInstruction": {
+    "description": "Spoken instruction. {sound} is a letter with a short vowel, for example 'بُ'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
   "celebration": "Hooray! You did it!",
   "@celebration": {
     "description": "Spoken on the end-of-activity celebration screen."
@@ -425,6 +438,257 @@
   "letterMatchTapInstruction": "Tap a letter to send it home.",
   "@letterMatchTapInstruction": {
     "description": "Spoken instruction for ages 2-3, who tap instead of drag."
+  },
+  "addingTitle": "Add the shells",
+  "@addingTitle": {
+    "description": "Name of the adding game on Number Beach."
+  },
+  "addingInstruction": "How many shells in all?",
+  "@addingInstruction": {
+    "description": "Spoken question of the adding game."
+  },
+  "sumAnswer": "{a} and {b} make {total}!",
+  "@sumAnswer": {
+    "description": "Spoken after the right sum is picked, e.g. 2 and 3 make 5.",
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "findNumberTitle": "Find the number",
+  "@findNumberTitle": {
+    "description": "Name of the number recognition game on Number Beach."
+  },
+  "findNumberInstruction": "Find the number {number}.",
+  "@findNumberInstruction": {
+    "description": "Spoken question of the find the number game.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "nextNumberTitle": "What comes next?",
+  "@nextNumberTitle": {
+    "description": "Name of the number sequence game on Number Beach."
+  },
+  "nextNumberInstruction": "Which number comes next?",
+  "@nextNumberInstruction": {
+    "description": "Spoken question of the number sequence game."
+  },
+  "patternsTitle": "Patterns",
+  "@patternsTitle": {
+    "description": "Name of the pattern game in Logic Forest."
+  },
+  "patternsInstruction": "Which one comes next?",
+  "@patternsInstruction": {
+    "description": "Spoken question of the pattern game."
+  },
+  "oddOneOutTitle": "Odd one out",
+  "@oddOneOutTitle": {
+    "description": "Name of the odd one out game in Logic Forest."
+  },
+  "oddOneOutInstruction": "Which one is different?",
+  "@oddOneOutInstruction": {
+    "description": "Spoken question of the odd one out game."
+  },
+  "bigAndSmallTitle": "Big and small",
+  "@bigAndSmallTitle": {
+    "description": "Name of the size game in Logic Forest."
+  },
+  "sizeBiggestInstruction": "Tap the biggest one.",
+  "@sizeBiggestInstruction": {
+    "description": "Spoken question of the size game: pick the biggest picture."
+  },
+  "sizeSmallestInstruction": "Tap the smallest one.",
+  "@sizeSmallestInstruction": {
+    "description": "Spoken question of the size game: pick the smallest picture."
+  },
+  "colorRed": "Red",
+  "@colorRed": {
+    "description": "Colour name, spoken when a toddler taps a red picture."
+  },
+  "colorBlue": "Blue",
+  "@colorBlue": {
+    "description": "Colour name, spoken when a toddler taps a blue picture."
+  },
+  "colorYellow": "Yellow",
+  "@colorYellow": {
+    "description": "Colour name, spoken when a toddler taps a yellow picture."
+  },
+  "colorGreen": "Green",
+  "@colorGreen": {
+    "description": "Colour name, spoken when a toddler taps a green picture."
+  },
+  "moreOrFewerTitle": "More or fewer",
+  "@moreOrFewerTitle": {
+    "description": "Name of the comparing game on Number Beach."
+  },
+  "compareMoreInstruction": "Which has more starfish?",
+  "@compareMoreInstruction": {
+    "description": "Spoken question: pick the group with more starfish."
+  },
+  "compareFewerInstruction": "Which has fewer starfish?",
+  "@compareFewerInstruction": {
+    "description": "Spoken question: pick the group with fewer starfish."
+  },
+  "tracingNumbersTitle": "Trace the numbers",
+  "@tracingNumbersTitle": {
+    "description": "Name of the number tracing game."
+  },
+  "tracingInstruction": "Follow the dots with your finger.",
+  "@tracingInstruction": {
+    "description": "Spoken instruction of tracing games."
+  },
+  "robotDriveTitle": "Drive Bip",
+  "@robotDriveTitle": {
+    "description": "Robot Workshop activity: move Bip one arrow at a time."
+  },
+  "robotDriveInstruction": "Help Bip reach the star. Tap an arrow to move.",
+  "@robotDriveInstruction": {
+    "description": "Spoken instruction for Drive Bip."
+  },
+  "robotPlanTitle": "Plan Bip's path",
+  "@robotPlanTitle": {
+    "description": "Robot Workshop activity: build a row of arrows, then run it."
+  },
+  "robotPlanInstruction": "Put the arrows in order, then press play.",
+  "@robotPlanInstruction": {
+    "description": "Spoken instruction for Plan Bip's path."
+  },
+  "robotFixTitle": "Fix Bip's path",
+  "@robotFixTitle": {
+    "description": "Robot Workshop activity: fix one wrong arrow in a given row."
+  },
+  "robotFixInstruction": "One arrow is wrong. Tap it to turn it, then press play.",
+  "@robotFixInstruction": {
+    "description": "Spoken instruction for Fix Bip's path."
+  },
+  "robotPlayButton": "Play",
+  "@robotPlayButton": {
+    "description": "Button that runs Bip's row of arrows."
+  },
+  "robotTryAgain": "Almost! Let's try again.",
+  "@robotTryAgain": {
+    "description": "Gentle hint when Bip does not reach the star."
+  },
+  "robotUp": "Up",
+  "@robotUp": {
+    "description": "Arrow card label for screen readers."
+  },
+  "robotDown": "Down",
+  "@robotDown": {
+    "description": "Arrow card label for screen readers."
+  },
+  "robotLeft": "Left",
+  "@robotLeft": {
+    "description": "Arrow card label for screen readers."
+  },
+  "robotRight": "Right",
+  "@robotRight": {
+    "description": "Arrow card label for screen readers."
+  },
+  "tracingLettersTitle": "Trace the letters",
+  "@tracingLettersTitle": {
+    "description": "Name of the letter tracing activity, spoken when its tile is tapped."
+  },
+  "blendingTitle": "Blend the sounds",
+  "@blendingTitle": {
+    "description": "Name of the English blending activity (sounds to a word), spoken when its tile is tapped."
+  },
+  "blendingInstruction": "Listen: {sound}. Which word is it?",
+  "@blendingInstruction": {
+    "description": "Spoken instruction. {sound} is a word said sound by sound, for example 'kuh, ah, tuh'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "sightWordsTitle": "Tricky words",
+  "@sightWordsTitle": {
+    "description": "Name of the English sight words activity, spoken when its tile is tapped."
+  },
+  "sightWordsInstruction": "Find the word {sound}.",
+  "@sightWordsInstruction": {
+    "description": "Spoken instruction. {sound} is a word, for example 'the'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "syllablesTitle": "Syllables",
+  "@syllablesTitle": {
+    "description": "Name of the French syllables activity, spoken when its tile is tapped."
+  },
+  "syllablesInstruction": "Find the syllable {sound}.",
+  "@syllablesInstruction": {
+    "description": "Spoken instruction. {sound} is a syllable, for example 'ma'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "soundEffectsSetting": "Sound effects",
+  "@soundEffectsSetting": {
+    "description": "Switch for tap, right-answer and celebration sounds."
+  },
+  "musicSetting": "Background music",
+  "@musicSetting": {
+    "description": "Switch for the calm music on the world map."
+  },
+  "shapeHuntTitle": "Shapes hunt",
+  "@shapeHuntTitle": {
+    "description": "Name of the shapes game on Number Beach."
+  },
+  "findCircleInstruction": "Find the circle.",
+  "@findCircleInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findSquareInstruction": "Find the square.",
+  "@findSquareInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findTriangleInstruction": "Find the triangle.",
+  "@findTriangleInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findStarInstruction": "Find the star.",
+  "@findStarInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findHeartInstruction": "Find the heart.",
+  "@findHeartInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "shapeCircle": "Circle",
+  "@shapeCircle": {
+    "description": "Shape name, spoken when a toddler taps a circle."
+  },
+  "shapeSquare": "Square",
+  "@shapeSquare": {
+    "description": "Shape name, spoken when a toddler taps a square."
+  },
+  "shapeTriangle": "Triangle",
+  "@shapeTriangle": {
+    "description": "Shape name, spoken when a toddler taps a triangle."
+  },
+  "shapeStar": "Star",
+  "@shapeStar": {
+    "description": "Shape name, spoken when a toddler taps a star."
+  },
+  "shapeHeart": "Heart",
+  "@shapeHeart": {
+    "description": "Shape name, spoken when a toddler taps a heart."
   },
   "noorSurahsTitle": "Short surahs",
   "@noorSurahsTitle": {

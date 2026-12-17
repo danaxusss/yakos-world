@@ -45,8 +45,10 @@ class LetterItem implements ChoiceItem {
   String toString() => 'LetterItem($id)';
 }
 
-/// A letter sounds activity for one language, loaded from
-/// `assets/content/letter_sounds/<language>.json`.
+/// A "hear it, tap it" pack for one language, loaded from
+/// `assets/content/<activity>/<language>.json`: letter sounds, harakat,
+/// syllables, words to blend... Each item has a glyph to show, a sound to say
+/// and an example word.
 class LetterSoundsPack {
   const LetterSoundsPack({
     required this.id,
@@ -54,6 +56,7 @@ class LetterSoundsPack {
     required this.language,
     required this.status,
     this.review = '',
+    this.skill = 'letter_sound',
     required this.rounds,
     required this.items,
     this._sets,
@@ -83,6 +86,7 @@ class LetterSoundsPack {
       language: _requireString(json, 'language'),
       status: _requireString(json, 'status'),
       review: json['review'] as String? ?? '',
+      skill: json['skill'] as String? ?? 'letter_sound',
       rounds: rounds,
       items: items,
       sets: sets,
@@ -122,14 +126,19 @@ class LetterSoundsPack {
     return List.unmodifiable(sets);
   }
 
-  static String assetPath(String language) =>
-      'assets/content/letter_sounds/$language.json';
+  static String assetPath(
+    String language, {
+    String activity = 'letter_sounds',
+  }) => 'assets/content/$activity/$language.json';
 
   static Future<LetterSoundsPack> load(
     String language, {
+    String activity = 'letter_sounds',
     AssetBundle? bundle,
   }) async {
-    final text = await (bundle ?? rootBundle).loadString(assetPath(language));
+    final text = await (bundle ?? rootBundle).loadString(
+      assetPath(language, activity: activity),
+    );
     return LetterSoundsPack.fromJson(jsonDecode(text) as Map<String, dynamic>);
   }
 
@@ -142,6 +151,9 @@ class LetterSoundsPack {
 
   /// Who still has to check the content, e.g. "pending native-speaker review".
   final String review;
+
+  /// Skill name in progress ids, e.g. `letter_sound` or `haraka`.
+  final String skill;
 
   /// Rounds in one play session.
   final int rounds;
@@ -173,13 +185,14 @@ class LetterSoundsPack {
   }
 
   /// Skill id used for progress, e.g. `en.letter_sound.s`.
-  String skillId(LetterItem item) => '$language.letter_sound.${item.id}';
+  String skillId(LetterItem item) => '$language.$skill.${item.id}';
 
+  /// Clips live in `assets/audio/<language>/<pack id>/`.
   String soundClip(LetterItem item) =>
-      'assets/audio/$language/letter_sounds/${item.id}_sound.mp3';
+      'assets/audio/$language/$id/${item.id}_sound.mp3';
 
   String wordClip(LetterItem item) =>
-      'assets/audio/$language/letter_sounds/${item.id}_word.mp3';
+      'assets/audio/$language/$id/${item.id}_word.mp3';
 }
 
 String _requireString(Map<String, dynamic> json, String key) {

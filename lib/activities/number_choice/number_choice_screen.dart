@@ -11,36 +11,49 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../learning/adaptive_difficulty.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
+import '../counting/counting.dart';
 import '../tap_choice/tap_choice_game.dart';
 import '../tap_choice/tap_choice_session.dart';
-import 'counting.dart';
-import 'fish_pond.dart';
+import 'number_game.dart';
 
-/// Count the fish: Yako asks "How many fish?" and the child pops the balloon
-/// with that number. Uses the tap-choice template.
-class CountingScreen extends StatefulWidget {
-  const CountingScreen({super.key, this.random, this.rounds = 5});
+/// Screen shared by every Number Beach number game: the round's picture on
+/// top, number balloons below. See [NumberGame].
+class NumberChoiceScreen extends StatefulWidget {
+  const NumberChoiceScreen({
+    super.key,
+    required this.game,
+    this.random,
+    this.rounds = 5,
+  });
 
+  final NumberGame game;
   final Random? random;
   final int rounds;
 
   @override
-  State<CountingScreen> createState() => _CountingScreenState();
+  State<NumberChoiceScreen> createState() => _NumberChoiceScreenState();
 }
 
-class _CountingScreenState extends State<CountingScreen> {
+class _NumberChoiceScreenState extends State<NumberChoiceScreen> {
   TapChoiceSession<NumberItem>? _session;
   late final TapChoiceGame<NumberItem> _game;
+  late final int _seedBase = (widget.random ?? Random()).nextInt(1 << 20);
   String _sessionId = '';
   YakoPose _yako = YakoPose.curious;
   bool _busy = false;
   bool _celebrating = false;
   Timer? _next;
 
+  NumberGame get _config => widget.game;
   AppServices get _services => AppServices.of(context);
   String get _lang => Localizations.localeOf(context).languageCode;
   int? get _profileId => _services.settings.activeProfile?.id;
-  String get _difficultyKey => 'difficulty.counting.${_profileId ?? 0}';
+  String get _difficultyKey => 'difficulty.${_config.id}.${_profileId ?? 0}';
+
+  NumberRound get _round => NumberRound(
+    target: _session!.current.target.value,
+    seed: _seedBase + _session!.roundIndex,
+  );
 
   @override
   void didChangeDependencies() {
@@ -71,7 +84,7 @@ class _CountingScreenState extends State<CountingScreen> {
     setState(() {
       _sessionId = DateTime.now().microsecondsSinceEpoch.toString();
       _session = TapChoiceSession<NumberItem>(
-        items: countingItems(band),
+        items: _config.items(band),
         totalRounds: widget.rounds,
         difficulty: difficulty,
         errorless: band.errorless,
@@ -88,18 +101,17 @@ class _CountingScreenState extends State<CountingScreen> {
   void _say(String text, List<String> clips) =>
       _services.voice.say(Utterance(text, clips: clips), language: _lang);
 
-  String _ui(String key) => 'assets/audio/$_lang/ui/$key.mp3';
-
   void _ask() {
+    if (_session == null || _celebrating) return;
     final l10n = AppLocalizations.of(context);
-    _say(l10n.countingInstruction, [_ui('countingInstruction')]);
+    _say(_config.question(l10n, _round), _config.questionClips(_lang, _round));
   }
 
   void _onTap(NumberItem item) {
     final session = _session;
     if (session == null || _busy) return;
     final l10n = AppLocalizations.of(context);
-    final target = session.current.target;
+    final round = _round;
     switch (session.tap(item)) {
       case TapOutcome.correct:
         _busy = true;
@@ -107,15 +119,12 @@ class _CountingScreenState extends State<CountingScreen> {
         unawaited(
           _services.db.recordAttempt(
             profileId: _profileId,
-            skillId: countingSkill(target),
+            skillId: _config.skill(round.target),
             sessionId: _sessionId,
             correct: session.current.firstTry,
           ),
         );
-        _say('${l10n.fishCount(target.value)} ${l10n.praiseGreat}', [
-          'assets/audio/$_lang/counting/fish_${target.value}.mp3',
-          _ui('praiseGreat'),
-        ]);
+        _say(_config.answer(l10n, round), _config.answerClips(_lang, round));
         setState(() => _yako = YakoPose.laughing);
         _next = Timer(const Duration(milliseconds: 2400), _advance);
       case TapOutcome.tryAgain:
@@ -139,7 +148,7 @@ class _CountingScreenState extends State<CountingScreen> {
     );
     if (session.isFinished) {
       final l10n = AppLocalizations.of(context);
-      _say(l10n.celebration, [_ui('celebration')]);
+      _say(l10n.celebration, ['assets/audio/$_lang/ui/celebration.mp3']);
       setState(() {
         _celebrating = true;
         _yako = YakoPose.jumping;
@@ -208,10 +217,9 @@ class _CountingScreenState extends State<CountingScreen> {
                       flex: 3,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 24),
-                        child: FishPond(
+                        child: KeyedSubtree(
                           key: ValueKey(session.roundIndex),
-                          count: session.current.target.value,
-                          seed: session.roundIndex,
+                          child: _config.scene(context, _round, _ask),
                         ),
                       ),
                     ),

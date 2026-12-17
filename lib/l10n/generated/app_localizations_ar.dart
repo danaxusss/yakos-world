@@ -43,6 +43,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get harakatTitle => 'الحركات';
+
+  @override
+  String harakatInstruction(String sound) {
+    return 'أين $sound؟';
+  }
+
+  @override
   String get celebration => 'مرحى! لقد نجحت!';
 
   @override
@@ -326,6 +334,183 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get letterMatchTapInstruction => 'المس حرفًا ليذهب إلى بيته.';
+
+  @override
+  String get addingTitle => 'اِجْمَعِ الأَصْدَاف';
+
+  @override
+  String get addingInstruction => 'كَمْ صَدَفَةً في المَجْمُوع؟';
+
+  @override
+  String sumAnswer(int a, int b, int total) {
+    return '$a زائِد $b يُساوي $total!';
+  }
+
+  @override
+  String get findNumberTitle => 'اِبْحَثْ عَنِ العَدَد';
+
+  @override
+  String findNumberInstruction(int number) {
+    return 'أَيْنَ العَدَد $number؟';
+  }
+
+  @override
+  String get nextNumberTitle => 'ما العَدَدُ التّالي؟';
+
+  @override
+  String get nextNumberInstruction => 'ما العَدَدُ الَّذي يَأْتي بَعْدَ ذلِك؟';
+
+  @override
+  String get patternsTitle => 'الأَنْماط';
+
+  @override
+  String get patternsInstruction => 'ما الَّذي يَأْتي بَعْدَ ذلِك؟';
+
+  @override
+  String get oddOneOutTitle => 'المُخْتَلِف';
+
+  @override
+  String get oddOneOutInstruction => 'أَيُّها مُخْتَلِف؟';
+
+  @override
+  String get bigAndSmallTitle => 'كَبير وَصَغير';
+
+  @override
+  String get sizeBiggestInstruction => 'اُنْقُرْ عَلى الأَكْبَر.';
+
+  @override
+  String get sizeSmallestInstruction => 'اُنْقُرْ عَلى الأَصْغَر.';
+
+  @override
+  String get colorRed => 'أَحْمَر';
+
+  @override
+  String get colorBlue => 'أَزْرَق';
+
+  @override
+  String get colorYellow => 'أَصْفَر';
+
+  @override
+  String get colorGreen => 'أَخْضَر';
+
+  @override
+  String get moreOrFewerTitle => 'أَكْثَر أَمْ أَقَلّ';
+
+  @override
+  String get compareMoreInstruction => 'أَيْنَ نُجومُ البَحْرِ أَكْثَر؟';
+
+  @override
+  String get compareFewerInstruction => 'أَيْنَ نُجومُ البَحْرِ أَقَلّ؟';
+
+  @override
+  String get tracingNumbersTitle => 'ارسم الأرقام';
+
+  @override
+  String get tracingInstruction => 'اتبع النقاط بإصبعك.';
+
+  @override
+  String get robotDriveTitle => 'حرِّك بيب';
+
+  @override
+  String get robotDriveInstruction =>
+      'ساعد بيب ليصل إلى النجمة. اضغط على سهم ليتحرك.';
+
+  @override
+  String get robotPlanTitle => 'خطِّط طريق بيب';
+
+  @override
+  String get robotPlanInstruction => 'رتِّب الأسهم، ثم اضغط على تشغيل.';
+
+  @override
+  String get robotFixTitle => 'أصلح طريق بيب';
+
+  @override
+  String get robotFixInstruction =>
+      'هناك سهم خاطئ. اضغط عليه لتغييره، ثم اضغط على تشغيل.';
+
+  @override
+  String get robotPlayButton => 'تشغيل';
+
+  @override
+  String get robotTryAgain => 'اقتربت! لنحاول مرة أخرى.';
+
+  @override
+  String get robotUp => 'أعلى';
+
+  @override
+  String get robotDown => 'أسفل';
+
+  @override
+  String get robotLeft => 'يسار';
+
+  @override
+  String get robotRight => 'يمين';
+
+  @override
+  String get tracingLettersTitle => 'أكتب الحروف';
+
+  @override
+  String get blendingTitle => 'ادمج الأصوات';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'اسمع: $sound. ما هي الكلمة؟';
+  }
+
+  @override
+  String get sightWordsTitle => 'كلمات أتعرف عليها';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'أين الكلمة $sound؟';
+  }
+
+  @override
+  String get syllablesTitle => 'المقاطع';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'أين المقطع $sound؟';
+  }
+
+  @override
+  String get soundEffectsSetting => 'المؤثرات الصوتية';
+
+  @override
+  String get musicSetting => 'موسيقى الخلفية';
+
+  @override
+  String get shapeHuntTitle => 'صَيْدُ الأَشْكال';
+
+  @override
+  String get findCircleInstruction => 'أَيْنَ الدّائِرَة؟';
+
+  @override
+  String get findSquareInstruction => 'أَيْنَ المُرَبَّع؟';
+
+  @override
+  String get findTriangleInstruction => 'أَيْنَ المُثَلَّث؟';
+
+  @override
+  String get findStarInstruction => 'أَيْنَ النَّجْمَة؟';
+
+  @override
+  String get findHeartInstruction => 'أَيْنَ القَلْب؟';
+
+  @override
+  String get shapeCircle => 'دائِرَة';
+
+  @override
+  String get shapeSquare => 'مُرَبَّع';
+
+  @override
+  String get shapeTriangle => 'مُثَلَّث';
+
+  @override
+  String get shapeStar => 'نَجْمَة';
+
+  @override
+  String get shapeHeart => 'قَلْب';
 
   @override
   String get noorSurahsTitle => 'سور قصيرة';

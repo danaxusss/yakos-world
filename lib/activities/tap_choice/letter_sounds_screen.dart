@@ -15,10 +15,32 @@ import '../../widgets/yako_image.dart';
 import 'tap_choice_game.dart';
 import 'tap_choice_session.dart';
 
+/// Spoken instruction for one round, built from the target's sound.
+typedef SoundInstruction = String Function(AppLocalizations l10n, String sound);
+
+String _letterSoundsInstruction(AppLocalizations l10n, String sound) =>
+    l10n.letterSoundsInstruction(sound);
+
 /// The letter sounds activity: Yako says a sound, the child pops the balloon
 /// with that letter. Built on the reusable tap-choice template.
+///
+/// The same screen plays any "hear it, tap it" pack in
+/// `assets/content/<activity>/`: harakat, syllables, words to blend...
 class LetterSoundsScreen extends StatefulWidget {
-  const LetterSoundsScreen({super.key, this.random});
+  const LetterSoundsScreen({
+    super.key,
+    this.activity = 'letter_sounds',
+    this.instruction = _letterSoundsInstruction,
+    this.instructionKey = 'letterSoundsInstruction',
+    this.random,
+  });
+
+  /// Content folder of the pack, e.g. `letter_sounds` or `harakat`.
+  final String activity;
+
+  /// What Yako says each round, and the ARB key of its voice clip.
+  final SoundInstruction instruction;
+  final String instructionKey;
 
   /// Seeded in tests so rounds are predictable.
   final Random? random;
@@ -59,10 +81,13 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
   int? get _profileId => _services.settings.activeProfile?.id;
 
   String get _difficultyKey =>
-      'difficulty.letter_sounds.$_language.${_profileId ?? 0}';
+      'difficulty.${widget.activity}.$_language.${_profileId ?? 0}';
 
   Future<void> _load(String language) async {
-    final pack = await LetterSoundsPack.load(language);
+    final pack = await LetterSoundsPack.load(
+      language,
+      activity: widget.activity,
+    );
     final letters = await _lettersToPlay(pack);
     final saved = int.tryParse(
       await _services.db.readSetting(_difficultyKey) ?? '',
@@ -130,8 +155,8 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
     final target = _session!.current.target;
     _say(
       Utterance(
-        l10n.letterSoundsInstruction(target.sound),
-        clips: [_ui('letterSoundsInstruction'), _pack!.soundClip(target)],
+        widget.instruction(l10n, target.sound),
+        clips: [_ui(widget.instructionKey), _pack!.soundClip(target)],
       ),
     );
   }
