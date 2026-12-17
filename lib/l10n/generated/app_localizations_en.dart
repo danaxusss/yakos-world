@@ -185,4 +185,12 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get harakatTitle => 'Short vowels';
+
+  @override
+  String harakatInstruction(String sound) {
+    return 'Find $sound.';
+  }
 }

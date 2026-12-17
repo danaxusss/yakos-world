@@ -408,6 +408,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{One fish!} other{{count} fish!}}'**
   String fishCount(int count);
+
+  /// Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Short vowels'**
+  String get harakatTitle;
+
+  /// Spoken instruction. {sound} is a letter with a short vowel, for example 'بُ'.
+  ///
+  /// In en, this message translates to:
+  /// **'Find {sound}.'**
+  String harakatInstruction(String sound);
 }
 
 class _AppLocalizationsDelegate

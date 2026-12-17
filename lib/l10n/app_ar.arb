@@ -51,5 +51,7 @@
   "memoryInstruction": "ابحث عن بطاقتين متشابهتين.",
   "countingTitle": "عُدَّ الأسماك",
   "countingInstruction": "كم سمكة؟",
-  "fishCount": "{count, plural, =1{سمكة واحدة!} =2{سمكتان!} few{{count} سمكات!} many{{count} سمكة!} other{{count} سمكة!}}"
+  "fishCount": "{count, plural, =1{سمكة واحدة!} =2{سمكتان!} few{{count} سمكات!} many{{count} سمكة!} other{{count} سمكة!}}",
+  "harakatTitle": "الحركات",
+  "harakatInstruction": "أين {sound}؟"
 }

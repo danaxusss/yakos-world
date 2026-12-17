@@ -184,4 +184,12 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get harakatTitle => 'Les voyelles courtes';
+
+  @override
+  String harakatInstruction(String sound) {
+    return 'Trouve $sound.';
+  }
 }

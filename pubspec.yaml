@@ -69,6 +69,7 @@ flutter:
   assets:
     - assets/characters/yako/
     - assets/content/letter_sounds/
+    - assets/content/harakat/
     - assets/content/memory/
     - assets/audio/
 

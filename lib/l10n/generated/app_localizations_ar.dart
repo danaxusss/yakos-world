@@ -185,4 +185,12 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get harakatTitle => 'الحركات';
+
+  @override
+  String harakatInstruction(String sound) {
+    return 'أين $sound؟';
+  }
 }

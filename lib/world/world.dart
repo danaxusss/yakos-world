@@ -15,9 +15,16 @@ class ActivityEntry {
     required this.picture,
     required this.icon,
     required this.builder,
+    this.languages,
   });
 
   final String id;
+
+  /// UI languages that show this activity, e.g. `{'ar'}` for harakat.
+  /// `null` (the default) shows it in every language.
+  final Set<String>? languages;
+
+  bool isFor(String language) => languages?.contains(language) ?? true;
 
   /// ARB key of the title; its voice clip is `ui/<titleKey>.mp3`.
   final String titleKey;
@@ -80,6 +87,20 @@ final ActivityEntry countTheFish = ActivityEntry(
   builder: (_) => const CountingScreen(),
 );
 
+final ActivityEntry harakat = ActivityEntry(
+  id: 'harakat',
+  titleKey: 'harakatTitle',
+  title: (l10n) => l10n.harakatTitle,
+  picture: YakoPose.curious.assetPath,
+  icon: Icons.record_voice_over_rounded,
+  languages: const {'ar'},
+  builder: (_) => LetterSoundsScreen(
+    activity: 'harakat',
+    instruction: (l10n, sound) => l10n.harakatInstruction(sound),
+    instructionKey: 'harakatInstruction',
+  ),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -88,7 +109,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandLetters,
     icon: Icons.abc_rounded,
     color: const Color(0xFF2B7A9B),
-    activities: [letterSounds],
+    activities: [letterSounds, harakat],
   ),
   Island(
     id: 'numbers',
