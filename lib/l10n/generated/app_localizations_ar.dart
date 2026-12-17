@@ -43,6 +43,30 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get blendingTitle => 'ادمج الأصوات';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'اسمع: $sound. ما هي الكلمة؟';
+  }
+
+  @override
+  String get sightWordsTitle => 'كلمات أتعرف عليها';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'أين الكلمة $sound؟';
+  }
+
+  @override
+  String get syllablesTitle => 'المقاطع';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'أين المقطع $sound؟';
+  }
+
+  @override
   String get harakatTitle => 'الحركات';
 
   @override

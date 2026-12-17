@@ -134,6 +134,48 @@ final ActivityEntry harakat = ActivityEntry(
   ),
 );
 
+final ActivityEntry blending = ActivityEntry(
+  id: 'blending',
+  titleKey: 'blendingTitle',
+  title: (l10n) => l10n.blendingTitle,
+  picture: YakoPose.clapping.assetPath,
+  icon: Icons.join_inner_rounded,
+  languages: const {'en'},
+  builder: (_) => LetterSoundsScreen(
+    activity: 'blending',
+    instruction: (l10n, sound) => l10n.blendingInstruction(sound),
+    instructionKey: 'blendingInstruction',
+  ),
+);
+
+final ActivityEntry sightWords = ActivityEntry(
+  id: 'sight_words',
+  titleKey: 'sightWordsTitle',
+  title: (l10n) => l10n.sightWordsTitle,
+  picture: YakoPose.proud.assetPath,
+  icon: Icons.visibility_rounded,
+  languages: const {'en'},
+  builder: (_) => LetterSoundsScreen(
+    activity: 'sight_words',
+    instruction: (l10n, sound) => l10n.sightWordsInstruction(sound),
+    instructionKey: 'sightWordsInstruction',
+  ),
+);
+
+final ActivityEntry syllables = ActivityEntry(
+  id: 'syllables',
+  titleKey: 'syllablesTitle',
+  title: (l10n) => l10n.syllablesTitle,
+  picture: YakoPose.clapping.assetPath,
+  icon: Icons.join_inner_rounded,
+  languages: const {'fr'},
+  builder: (_) => LetterSoundsScreen(
+    activity: 'syllables',
+    instruction: (l10n, sound) => l10n.syllablesInstruction(sound),
+    instructionKey: 'syllablesInstruction',
+  ),
+);
+
 final ActivityEntry letterMatch = ActivityEntry(
   id: 'letter_match',
   titleKey: 'letterMatchTitle',
@@ -197,7 +239,14 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandLetters,
     icon: Icons.abc_rounded,
     color: const Color(0xFF2B7A9B),
-    activities: [letterSounds, letterMatch, harakat],
+    activities: [
+      letterSounds,
+      letterMatch,
+      harakat,
+      blending,
+      sightWords,
+      syllables,
+    ],
   ),
   Island(
     id: 'numbers',

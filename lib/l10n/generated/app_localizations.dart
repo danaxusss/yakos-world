@@ -151,6 +151,42 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Name of the English blending activity (sounds to a word), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Blend the sounds'**
+  String get blendingTitle;
+
+  /// Spoken instruction. {sound} is a word said sound by sound, for example 'kuh, ah, tuh'.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen: {sound}. Which word is it?'**
+  String blendingInstruction(String sound);
+
+  /// Name of the English sight words activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Tricky words'**
+  String get sightWordsTitle;
+
+  /// Spoken instruction. {sound} is a word, for example 'the'.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the word {sound}.'**
+  String sightWordsInstruction(String sound);
+
+  /// Name of the French syllables activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllables'**
+  String get syllablesTitle;
+
+  /// Spoken instruction. {sound} is a syllable, for example 'ma'.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the syllable {sound}.'**
+  String syllablesInstruction(String sound);
+
   /// Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped.
   ///
   /// In en, this message translates to:

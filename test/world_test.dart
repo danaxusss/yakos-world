@@ -28,5 +28,10 @@ void main() {
     expect(letterSounds.isFor('fr'), isTrue);
     expect(harakat.isFor('ar'), isTrue);
     expect(harakat.isFor('en'), isFalse);
+    expect(blending.isFor('en'), isTrue);
+    expect(blending.isFor('ar'), isFalse);
+    expect(sightWords.isFor('fr'), isFalse);
+    expect(syllables.isFor('fr'), isTrue);
+    expect(syllables.isFor('en'), isFalse);
   });
 }
