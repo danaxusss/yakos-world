@@ -355,4 +355,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextNumberInstruction => 'Which number comes next?';
+
+  @override
+  String get patternsTitle => 'Patterns';
+
+  @override
+  String get patternsInstruction => 'Which one comes next?';
+
+  @override
+  String get oddOneOutTitle => 'Odd one out';
+
+  @override
+  String get oddOneOutInstruction => 'Which one is different?';
+
+  @override
+  String get bigAndSmallTitle => 'Big and small';
+
+  @override
+  String get sizeBiggestInstruction => 'Tap the biggest one.';
+
+  @override
+  String get sizeSmallestInstruction => 'Tap the smallest one.';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorYellow => 'Yellow';
+
+  @override
+  String get colorGreen => 'Green';
 }

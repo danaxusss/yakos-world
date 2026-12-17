@@ -351,4 +351,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nextNumberInstruction => 'ما العَدَدُ الَّذي يَأْتي بَعْدَ ذلِك؟';
+
+  @override
+  String get patternsTitle => 'الأَنْماط';
+
+  @override
+  String get patternsInstruction => 'ما الَّذي يَأْتي بَعْدَ ذلِك؟';
+
+  @override
+  String get oddOneOutTitle => 'المُخْتَلِف';
+
+  @override
+  String get oddOneOutInstruction => 'أَيُّها مُخْتَلِف؟';
+
+  @override
+  String get bigAndSmallTitle => 'كَبير وَصَغير';
+
+  @override
+  String get sizeBiggestInstruction => 'اُنْقُرْ عَلى الأَكْبَر.';
+
+  @override
+  String get sizeSmallestInstruction => 'اُنْقُرْ عَلى الأَصْغَر.';
+
+  @override
+  String get colorRed => 'أَحْمَر';
+
+  @override
+  String get colorBlue => 'أَزْرَق';
+
+  @override
+  String get colorYellow => 'أَصْفَر';
+
+  @override
+  String get colorGreen => 'أَخْضَر';
 }

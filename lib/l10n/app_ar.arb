@@ -94,5 +94,16 @@
   "findNumberTitle": "اِبْحَثْ عَنِ العَدَد",
   "findNumberInstruction": "أَيْنَ العَدَد {number}؟",
   "nextNumberTitle": "ما العَدَدُ التّالي؟",
-  "nextNumberInstruction": "ما العَدَدُ الَّذي يَأْتي بَعْدَ ذلِك؟"
+  "nextNumberInstruction": "ما العَدَدُ الَّذي يَأْتي بَعْدَ ذلِك؟",
+  "patternsTitle": "الأَنْماط",
+  "patternsInstruction": "ما الَّذي يَأْتي بَعْدَ ذلِك؟",
+  "oddOneOutTitle": "المُخْتَلِف",
+  "oddOneOutInstruction": "أَيُّها مُخْتَلِف؟",
+  "bigAndSmallTitle": "كَبير وَصَغير",
+  "sizeBiggestInstruction": "اُنْقُرْ عَلى الأَكْبَر.",
+  "sizeSmallestInstruction": "اُنْقُرْ عَلى الأَصْغَر.",
+  "colorRed": "أَحْمَر",
+  "colorBlue": "أَزْرَق",
+  "colorYellow": "أَصْفَر",
+  "colorGreen": "أَخْضَر"
 }
