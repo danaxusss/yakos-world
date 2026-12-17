@@ -407,4 +407,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tracingInstruction => 'اتبع النقاط بإصبعك.';
+
+  @override
+  String get shapeHuntTitle => 'صَيْدُ الأَشْكال';
+
+  @override
+  String get findCircleInstruction => 'أَيْنَ الدّائِرَة؟';
+
+  @override
+  String get findSquareInstruction => 'أَيْنَ المُرَبَّع؟';
+
+  @override
+  String get findTriangleInstruction => 'أَيْنَ المُثَلَّث؟';
+
+  @override
+  String get findStarInstruction => 'أَيْنَ النَّجْمَة؟';
+
+  @override
+  String get findHeartInstruction => 'أَيْنَ القَلْب؟';
+
+  @override
+  String get shapeCircle => 'دائِرَة';
+
+  @override
+  String get shapeSquare => 'مُرَبَّع';
+
+  @override
+  String get shapeTriangle => 'مُثَلَّث';
+
+  @override
+  String get shapeStar => 'نَجْمَة';
+
+  @override
+  String get shapeHeart => 'قَلْب';
 }

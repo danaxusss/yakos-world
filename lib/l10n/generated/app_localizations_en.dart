@@ -411,4 +411,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tracingInstruction => 'Follow the dots with your finger.';
+
+  @override
+  String get shapeHuntTitle => 'Shapes hunt';
+
+  @override
+  String get findCircleInstruction => 'Find the circle.';
+
+  @override
+  String get findSquareInstruction => 'Find the square.';
+
+  @override
+  String get findTriangleInstruction => 'Find the triangle.';
+
+  @override
+  String get findStarInstruction => 'Find the star.';
+
+  @override
+  String get findHeartInstruction => 'Find the heart.';
+
+  @override
+  String get shapeCircle => 'Circle';
+
+  @override
+  String get shapeSquare => 'Square';
+
+  @override
+  String get shapeTriangle => 'Triangle';
+
+  @override
+  String get shapeStar => 'Star';
+
+  @override
+  String get shapeHeart => 'Heart';
 }

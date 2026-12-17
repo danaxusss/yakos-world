@@ -196,3 +196,28 @@ PicturePuzzle comparePuzzle(int level, Random random) {
     variant: variant,
   );
 }
+
+/// "Find the triangle": level 1 has 2 shapes of one colour; level 2 has 3
+/// shapes in mixed colours; level 3 has 4 shapes in mixed colours and sizes,
+/// so the child learns a shape stays the same whatever its colour or size.
+PicturePuzzle shapeHuntPuzzle(int level, Random random) {
+  final n = level + 1;
+  final shapes = _distinct(PictureShape.values, n, random);
+  final colors = _distinct(PictureColor.values, n, random);
+  const scales = [1.0, 0.6, 0.8, 0.7];
+  final choices = [
+    for (var i = 0; i < n; i++)
+      Picture(
+        shape: shapes[i],
+        color: level == 1 ? colors[0] : colors[i],
+        scale: level == 3 ? scales[i] : 1,
+      ),
+  ]..shuffle(random);
+  final target = shapes[0];
+  return PicturePuzzle(
+    choices: choices,
+    answer: choices.indexWhere((c) => c.shape == target),
+    skill: 'math.shape.${target.name}',
+    variant: target.name,
+  );
+}

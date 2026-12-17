@@ -774,6 +774,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow the dots with your finger.'**
   String get tracingInstruction;
+
+  /// Name of the shapes game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Shapes hunt'**
+  String get shapeHuntTitle;
+
+  /// Spoken question of the shapes game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the circle.'**
+  String get findCircleInstruction;
+
+  /// Spoken question of the shapes game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the square.'**
+  String get findSquareInstruction;
+
+  /// Spoken question of the shapes game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the triangle.'**
+  String get findTriangleInstruction;
+
+  /// Spoken question of the shapes game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the star.'**
+  String get findStarInstruction;
+
+  /// Spoken question of the shapes game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the heart.'**
+  String get findHeartInstruction;
+
+  /// Shape name, spoken when a toddler taps a circle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle'**
+  String get shapeCircle;
+
+  /// Shape name, spoken when a toddler taps a square.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get shapeSquare;
+
+  /// Shape name, spoken when a toddler taps a triangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Triangle'**
+  String get shapeTriangle;
+
+  /// Shape name, spoken when a toddler taps a star.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get shapeStar;
+
+  /// Shape name, spoken when a toddler taps a heart.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart'**
+  String get shapeHeart;
 }
 
 class _AppLocalizationsDelegate

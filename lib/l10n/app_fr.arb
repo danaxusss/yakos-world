@@ -112,5 +112,16 @@
   "compareMoreInstruction": "Où y a-t-il le plus d'étoiles de mer ?",
   "compareFewerInstruction": "Où y a-t-il le moins d'étoiles de mer ?",
   "tracingNumbersTitle": "Trace les chiffres",
-  "tracingInstruction": "Suis les points avec ton doigt."
+  "tracingInstruction": "Suis les points avec ton doigt.",
+  "shapeHuntTitle": "La chasse aux formes",
+  "findCircleInstruction": "Trouve le cercle.",
+  "findSquareInstruction": "Trouve le carré.",
+  "findTriangleInstruction": "Trouve le triangle.",
+  "findStarInstruction": "Trouve l'étoile.",
+  "findHeartInstruction": "Trouve le cœur.",
+  "shapeCircle": "Cercle",
+  "shapeSquare": "Carré",
+  "shapeTriangle": "Triangle",
+  "shapeStar": "Étoile",
+  "shapeHeart": "Cœur"
 }
