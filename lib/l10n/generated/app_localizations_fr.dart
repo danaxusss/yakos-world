@@ -72,7 +72,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get welcomeBody =>
-      'Choisis une langue, puis ajoute l\'enfant qui va jouer.';
+      'Choisissez une langue, puis ajoutez l\'enfant qui va jouer.';
 
   @override
   String get addChild => 'Ajouter un enfant';
@@ -123,7 +123,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get childrenSetting => 'Enfants';
 
   @override
-  String get maxChildrenNote => 'Tu peux ajouter jusqu\'à 6 enfants.';
+  String get maxChildrenNote => 'Vous pouvez ajouter jusqu\'à 6 enfants.';
 
   @override
   String get whoIsPlaying => 'Qui joue ?';
