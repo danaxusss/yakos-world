@@ -41,6 +41,11 @@ Recording voice: `python3 tools/audio/clip_list.py` writes a recording script pe
 `build/audio/<lang>_clips.csv` (file name, text to read, recorded yes/no). Save each clip at
 its file path; anything not recorded yet falls back to the device voice.
 
+## Privacy
+
+No ads, no tracking, no accounts; everything stays on the device. Read the policy in
+[English](docs/privacy/en.md), [العربية](docs/privacy/ar.md) or [français](docs/privacy/fr.md).
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Rules for AI coding agents are in [CLAUDE.md](CLAUDE.md).

@@ -543,4 +543,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shapeHeart => 'قَلْب';
+
+  @override
+  String get noorSurahsTitle => 'سور قصيرة';
+
+  @override
+  String get noorSurahsInstruction => 'اختر سورة. استمع، ثم ردّد بعد القارئ.';
+
+  @override
+  String get noorSurahDone => 'ما شاء الله! استمعت إلى السورة كلها.';
+
+  @override
+  String get noorRecitationPending =>
+      'التلاوة المسجلة برواية ورش قادمة قريبًا. إلى ذلك الحين، اقرأ مع طفلك.';
+
+  @override
+  String get backButton => 'رجوع';
+
+  @override
+  String get playButton => 'تشغيل';
+
+  @override
+  String get pauseButton => 'إيقاف مؤقت';
 }

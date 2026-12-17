@@ -1026,6 +1026,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Heart'**
   String get shapeHeart;
+
+  /// Name of the short surahs activity in Noor Garden, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Short surahs'**
+  String get noorSurahsTitle;
+
+  /// Spoken instruction of the short surahs activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a surah. Listen, then say it after the reciter.'**
+  String get noorSurahsInstruction;
+
+  /// Spoken when the child has listened to every ayah. Encouragement only, never a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Masha\'Allah! You listened to the whole surah.'**
+  String get noorSurahDone;
+
+  /// Note for parents while the qari's recitation is not recorded yet. Quran is never read by the computer voice.
+  ///
+  /// In en, this message translates to:
+  /// **'The recorded Warsh recitation is coming soon. Until then, read along with your child.'**
+  String get noorRecitationPending;
+
+  /// Screen-reader label of the back button.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backButton;
+
+  /// Screen-reader label of the play button.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playButton;
+
+  /// Screen-reader label of the pause button.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pauseButton;
 }
 
 class _AppLocalizationsDelegate

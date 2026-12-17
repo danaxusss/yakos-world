@@ -9,6 +9,7 @@ import '../activities/number_choice/number_choice_screen.dart';
 import '../activities/picture_choice/picture_choice_screen.dart';
 import '../activities/robot/robot_screen.dart';
 import '../activities/picture_choice/picture_game.dart';
+import '../activities/noor/noor_activities.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/yako_image.dart';
@@ -373,5 +374,6 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandNoor,
     icon: Icons.mosque_rounded,
     color: const Color(0xFF3E8E5E),
+    activities: noorActivities,
   ),
 ];

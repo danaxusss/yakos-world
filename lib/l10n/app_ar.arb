@@ -154,5 +154,12 @@
   "shapeSquare": "مُرَبَّع",
   "shapeTriangle": "مُثَلَّث",
   "shapeStar": "نَجْمَة",
-  "shapeHeart": "قَلْب"
+  "shapeHeart": "قَلْب",
+  "noorSurahsTitle": "سور قصيرة",
+  "noorSurahsInstruction": "اختر سورة. استمع، ثم ردّد بعد القارئ.",
+  "noorSurahDone": "ما شاء الله! استمعت إلى السورة كلها.",
+  "noorRecitationPending": "التلاوة المسجلة برواية ورش قادمة قريبًا. إلى ذلك الحين، اقرأ مع طفلك.",
+  "backButton": "رجوع",
+  "playButton": "تشغيل",
+  "pauseButton": "إيقاف مؤقت"
 }
