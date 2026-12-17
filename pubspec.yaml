@@ -68,6 +68,7 @@ flutter:
 
   assets:
     - assets/characters/yako/
+    - assets/content/colors/
     - assets/content/letter_sounds/
     - assets/content/harakat/
     - assets/content/blending/
@@ -83,6 +84,7 @@ flutter:
     - assets/audio/music/
     # Flutter bundles only the files directly inside a listed folder, so
     # every audio subfolder needs its own line (checked by test/assets_test.dart).
+    - assets/audio/ar/colors/
     - assets/audio/ar/counting/
     - assets/audio/ar/letter_match/
     - assets/audio/ar/letter_sounds/
@@ -92,7 +94,9 @@ flutter:
     - assets/audio/ar/tracing/
     - assets/audio/ar/robot/
     - assets/audio/ar/ui/
-    - assets/audio/en/adding/
+    - assets/audio/ar/adding/
+    - assets/audio/ar/harakat/
+    - assets/audio/en/colors/
     - assets/audio/en/counting/
     - assets/audio/en/letter_match/
     - assets/audio/en/letter_sounds/
@@ -102,6 +106,10 @@ flutter:
     - assets/audio/en/tracing/
     - assets/audio/en/robot/
     - assets/audio/en/ui/
+    - assets/audio/en/adding/
+    - assets/audio/en/blending/
+    - assets/audio/en/sight_words/
+    - assets/audio/fr/colors/
     - assets/audio/fr/counting/
     - assets/audio/fr/letter_match/
     - assets/audio/fr/letter_sounds/
@@ -111,6 +119,8 @@ flutter:
     - assets/audio/fr/tracing/
     - assets/audio/fr/robot/
     - assets/audio/fr/ui/
+    - assets/audio/fr/adding/
+    - assets/audio/fr/syllables/
     - assets/audio/quran/warsh/
 
   fonts:

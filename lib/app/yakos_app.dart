@@ -36,7 +36,8 @@ class _YakosAppState extends State<YakosApp> {
           locale: locale,
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
-          theme: yakoTheme(locale),
+          theme: yakoTheme(locale, highContrast: settings.parent.highContrast),
+          highContrastTheme: yakoTheme(locale, highContrast: true),
           builder: (context, child) => PlayTimeGate(child: child!),
           home: settings.profiles.isEmpty
               ? const WelcomeScreen()

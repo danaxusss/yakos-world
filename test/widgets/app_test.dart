@@ -223,6 +223,15 @@ void main() {
     expect(find.text('Letter sound (EN): s'), findsOneWidget);
   });
 
+  testWidgets('high contrast turns the background white', (tester) async {
+    final (_, _, settings) = await pumpApp(tester);
+    ThemeData theme() => Theme.of(tester.element(find.byType(HomeScreen)));
+    expect(theme().scaffoldBackgroundColor, isNot(Colors.white));
+    await settings.parent.setHighContrast(true);
+    await tester.pumpAndSettle();
+    expect(theme().scaffoldBackgroundColor, Colors.white);
+  });
+
   testWidgets('letter sounds speaks the instruction with big buttons', (
     tester,
   ) async {

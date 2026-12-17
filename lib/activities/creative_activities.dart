@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../widgets/yako_image.dart';
 import '../world/world.dart';
+import 'art/drawing_screen.dart';
 import 'music/echo_screen.dart';
 import 'music/music_pad_screen.dart';
 
@@ -27,3 +28,14 @@ final ActivityEntry copyTheTune = ActivityEntry(
 );
 
 final List<ActivityEntry> musicActivities = [musicPad, copyTheTune];
+
+final ActivityEntry freeDrawing = ActivityEntry(
+  id: 'drawing',
+  titleKey: 'drawingTitle',
+  title: (l10n) => l10n.drawingTitle,
+  picture: YakoPose.proud.assetPath,
+  icon: Icons.brush_rounded,
+  builder: (_) => const DrawingScreen(),
+);
+
+final List<ActivityEntry> artActivities = [freeDrawing];

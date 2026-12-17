@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../../audio/synth.dart';
+import '../../content/colors_pack.dart' show parseHexColor;
 
 /// One thing a child can tap to make a sound.
 class SoundPadItem {
@@ -37,12 +38,6 @@ class SoundPadItem {
   final Timbre timbre;
   final String note;
   final Color color;
-}
-
-Color parseHexColor(String hex) {
-  final match = RegExp(r'^#([0-9a-fA-F]{6})$').firstMatch(hex);
-  if (match == null) throw FormatException('Bad colour "$hex".');
-  return Color(0xFF000000 | int.parse(match[1]!, radix: 16));
 }
 
 /// The instruments of the music pad: xylophone bars and round pads.

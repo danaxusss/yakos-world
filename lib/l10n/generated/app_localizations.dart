@@ -451,6 +451,54 @@ abstract class AppLocalizations {
   /// **'Listen again.'**
   String get echoListenAgain;
 
+  /// Name of the free drawing board on Art Corner.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get drawingTitle;
+
+  /// Spoken instruction of the drawing board.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a colour and draw with your finger!'**
+  String get drawingInstruction;
+
+  /// Screen-reader label of the drawing area.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing paper'**
+  String get drawingPaper;
+
+  /// Screen-reader label of the undo button.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get drawingUndo;
+
+  /// Screen-reader label of the clear button. Clearing can be undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean the paper'**
+  String get drawingClear;
+
+  /// Screen-reader label of the thin brush.
+  ///
+  /// In en, this message translates to:
+  /// **'Thin brush'**
+  String get drawingThin;
+
+  /// Screen-reader label of the thick brush.
+  ///
+  /// In en, this message translates to:
+  /// **'Thick brush'**
+  String get drawingThick;
+
+  /// Screen-reader label of the eraser.
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get drawingEraser;
+
   /// Name of the memory game, spoken when its tile is tapped.
   ///
   /// In en, this message translates to:
