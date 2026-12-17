@@ -48,5 +48,12 @@
   "islandNoor": "Le jardin de Noor",
   "islandComingSoon": "Cette île pousse encore. Reviens bientôt !",
   "memoryTitle": "Le jeu de mémoire",
-  "memoryInstruction": "Trouve deux cartes pareilles."
+  "memoryInstruction": "Trouve deux cartes pareilles.",
+  "noorSurahsTitle": "Petites sourates",
+  "noorSurahsInstruction": "Choisis une sourate. Écoute, puis répète après le récitateur.",
+  "noorSurahDone": "Machallah ! Tu as écouté toute la sourate.",
+  "noorRecitationPending": "La récitation enregistrée en lecture Warch arrive bientôt. En attendant, lisez avec votre enfant.",
+  "backButton": "Retour",
+  "playButton": "Écouter",
+  "pauseButton": "Pause"
 }

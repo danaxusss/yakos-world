@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../activities/memory/memory_screen.dart';
+import '../activities/noor/surah_screens.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/yako_image.dart';
@@ -70,6 +71,15 @@ final ActivityEntry memoryMatch = ActivityEntry(
   builder: (_) => const MemoryScreen(),
 );
 
+final ActivityEntry noorSurahs = ActivityEntry(
+  id: 'noor_surahs',
+  titleKey: 'noorSurahsTitle',
+  title: (l10n) => l10n.noorSurahsTitle,
+  picture: 'assets/characters/yako/learning_reading.png',
+  icon: Icons.menu_book_rounded,
+  builder: (_) => const SurahsScreen(),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -136,5 +146,6 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandNoor,
     icon: Icons.mosque_rounded,
     color: const Color(0xFF3E8E5E),
+    activities: [noorSurahs],
   ),
 ];

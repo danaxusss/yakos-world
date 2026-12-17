@@ -48,5 +48,12 @@
   "islandNoor": "حديقة النور",
   "islandComingSoon": "هذه الجزيرة ما زالت تكبر. عُد قريبًا!",
   "memoryTitle": "لعبة الذاكرة",
-  "memoryInstruction": "ابحث عن بطاقتين متشابهتين."
+  "memoryInstruction": "ابحث عن بطاقتين متشابهتين.",
+  "noorSurahsTitle": "سور قصيرة",
+  "noorSurahsInstruction": "اختر سورة. استمع، ثم ردّد بعد القارئ.",
+  "noorSurahDone": "ما شاء الله! استمعت إلى السورة كلها.",
+  "noorRecitationPending": "التلاوة المسجلة برواية ورش قادمة قريبًا. إلى ذلك الحين، اقرأ مع طفلك.",
+  "backButton": "رجوع",
+  "playButton": "تشغيل",
+  "pauseButton": "إيقاف مؤقت"
 }

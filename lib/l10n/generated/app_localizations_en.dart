@@ -168,4 +168,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoryInstruction => 'Find two cards that are the same.';
+
+  @override
+  String get noorSurahsTitle => 'Short surahs';
+
+  @override
+  String get noorSurahsInstruction =>
+      'Choose a surah. Listen, then say it after the reciter.';
+
+  @override
+  String get noorSurahDone => 'Masha\'Allah! You listened to the whole surah.';
+
+  @override
+  String get noorRecitationPending =>
+      'The recorded Warsh recitation is coming soon. Until then, read along with your child.';
+
+  @override
+  String get backButton => 'Back';
+
+  @override
+  String get playButton => 'Play';
+
+  @override
+  String get pauseButton => 'Pause';
 }
