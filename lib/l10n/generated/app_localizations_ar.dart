@@ -328,6 +328,64 @@ class AppLocalizationsAr extends AppLocalizations {
   String get letterMatchTapInstruction => 'المس حرفًا ليذهب إلى بيته.';
 
   @override
+  String get addingTitle => 'اِجْمَعِ الأَصْدَاف';
+
+  @override
+  String get addingInstruction => 'كَمْ صَدَفَةً في المَجْمُوع؟';
+
+  @override
+  String sumAnswer(int a, int b, int total) {
+    return '$a زائِد $b يُساوي $total!';
+  }
+
+  @override
+  String get findNumberTitle => 'اِبْحَثْ عَنِ العَدَد';
+
+  @override
+  String findNumberInstruction(int number) {
+    return 'أَيْنَ العَدَد $number؟';
+  }
+
+  @override
+  String get nextNumberTitle => 'ما العَدَدُ التّالي؟';
+
+  @override
+  String get nextNumberInstruction => 'ما العَدَدُ الَّذي يَأْتي بَعْدَ ذلِك؟';
+
+  @override
+  String get patternsTitle => 'الأَنْماط';
+
+  @override
+  String get patternsInstruction => 'ما الَّذي يَأْتي بَعْدَ ذلِك؟';
+
+  @override
+  String get oddOneOutTitle => 'المُخْتَلِف';
+
+  @override
+  String get oddOneOutInstruction => 'أَيُّها مُخْتَلِف؟';
+
+  @override
+  String get bigAndSmallTitle => 'كَبير وَصَغير';
+
+  @override
+  String get sizeBiggestInstruction => 'اُنْقُرْ عَلى الأَكْبَر.';
+
+  @override
+  String get sizeSmallestInstruction => 'اُنْقُرْ عَلى الأَصْغَر.';
+
+  @override
+  String get colorRed => 'أَحْمَر';
+
+  @override
+  String get colorBlue => 'أَزْرَق';
+
+  @override
+  String get colorYellow => 'أَصْفَر';
+
+  @override
+  String get colorGreen => 'أَخْضَر';
+
+  @override
   String get tracingNumbersTitle => 'ارسم الأرقام';
 
   @override

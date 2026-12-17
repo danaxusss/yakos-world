@@ -332,6 +332,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get letterMatchTapInstruction => 'Tap a letter to send it home.';
 
   @override
+  String get addingTitle => 'Add the shells';
+
+  @override
+  String get addingInstruction => 'How many shells in all?';
+
+  @override
+  String sumAnswer(int a, int b, int total) {
+    return '$a and $b make $total!';
+  }
+
+  @override
+  String get findNumberTitle => 'Find the number';
+
+  @override
+  String findNumberInstruction(int number) {
+    return 'Find the number $number.';
+  }
+
+  @override
+  String get nextNumberTitle => 'What comes next?';
+
+  @override
+  String get nextNumberInstruction => 'Which number comes next?';
+
+  @override
+  String get patternsTitle => 'Patterns';
+
+  @override
+  String get patternsInstruction => 'Which one comes next?';
+
+  @override
+  String get oddOneOutTitle => 'Odd one out';
+
+  @override
+  String get oddOneOutInstruction => 'Which one is different?';
+
+  @override
+  String get bigAndSmallTitle => 'Big and small';
+
+  @override
+  String get sizeBiggestInstruction => 'Tap the biggest one.';
+
+  @override
+  String get sizeSmallestInstruction => 'Tap the smallest one.';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorYellow => 'Yellow';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
   String get tracingNumbersTitle => 'Trace the numbers';
 
   @override

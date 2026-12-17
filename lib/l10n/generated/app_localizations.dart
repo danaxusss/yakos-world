@@ -625,6 +625,114 @@ abstract class AppLocalizations {
   /// **'Tap a letter to send it home.'**
   String get letterMatchTapInstruction;
 
+  /// Name of the adding game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the shells'**
+  String get addingTitle;
+
+  /// Spoken question of the adding game.
+  ///
+  /// In en, this message translates to:
+  /// **'How many shells in all?'**
+  String get addingInstruction;
+
+  /// Spoken after the right sum is picked, e.g. 2 and 3 make 5.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} and {b} make {total}!'**
+  String sumAnswer(int a, int b, int total);
+
+  /// Name of the number recognition game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the number'**
+  String get findNumberTitle;
+
+  /// Spoken question of the find the number game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the number {number}.'**
+  String findNumberInstruction(int number);
+
+  /// Name of the number sequence game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'What comes next?'**
+  String get nextNumberTitle;
+
+  /// Spoken question of the number sequence game.
+  ///
+  /// In en, this message translates to:
+  /// **'Which number comes next?'**
+  String get nextNumberInstruction;
+
+  /// Name of the pattern game in Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns'**
+  String get patternsTitle;
+
+  /// Spoken question of the pattern game.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one comes next?'**
+  String get patternsInstruction;
+
+  /// Name of the odd one out game in Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Odd one out'**
+  String get oddOneOutTitle;
+
+  /// Spoken question of the odd one out game.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is different?'**
+  String get oddOneOutInstruction;
+
+  /// Name of the size game in Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Big and small'**
+  String get bigAndSmallTitle;
+
+  /// Spoken question of the size game: pick the biggest picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the biggest one.'**
+  String get sizeBiggestInstruction;
+
+  /// Spoken question of the size game: pick the smallest picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the smallest one.'**
+  String get sizeSmallestInstruction;
+
+  /// Colour name, spoken when a toddler taps a red picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get colorRed;
+
+  /// Colour name, spoken when a toddler taps a blue picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get colorBlue;
+
+  /// Colour name, spoken when a toddler taps a yellow picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get colorYellow;
+
+  /// Colour name, spoken when a toddler taps a green picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get colorGreen;
+
   /// Name of the number tracing game.
   ///
   /// In en, this message translates to:

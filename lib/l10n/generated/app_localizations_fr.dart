@@ -334,6 +334,64 @@ class AppLocalizationsFr extends AppLocalizations {
       'Touche une lettre pour la ramener chez elle.';
 
   @override
+  String get addingTitle => 'Additionne les coquillages';
+
+  @override
+  String get addingInstruction => 'Combien de coquillages en tout ?';
+
+  @override
+  String sumAnswer(int a, int b, int total) {
+    return '$a et $b, ça fait $total !';
+  }
+
+  @override
+  String get findNumberTitle => 'Trouve le nombre';
+
+  @override
+  String findNumberInstruction(int number) {
+    return 'Trouve le nombre $number.';
+  }
+
+  @override
+  String get nextNumberTitle => 'Et après ?';
+
+  @override
+  String get nextNumberInstruction => 'Quel nombre vient après ?';
+
+  @override
+  String get patternsTitle => 'Les suites';
+
+  @override
+  String get patternsInstruction => 'Qu\'est-ce qui vient après ?';
+
+  @override
+  String get oddOneOutTitle => 'L\'intrus';
+
+  @override
+  String get oddOneOutInstruction => 'Lequel est différent ?';
+
+  @override
+  String get bigAndSmallTitle => 'Grand et petit';
+
+  @override
+  String get sizeBiggestInstruction => 'Touche le plus grand.';
+
+  @override
+  String get sizeSmallestInstruction => 'Touche le plus petit.';
+
+  @override
+  String get colorRed => 'Rouge';
+
+  @override
+  String get colorBlue => 'Bleu';
+
+  @override
+  String get colorYellow => 'Jaune';
+
+  @override
+  String get colorGreen => 'Vert';
+
+  @override
   String get tracingNumbersTitle => 'Trace les chiffres';
 
   @override
