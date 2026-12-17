@@ -43,6 +43,47 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get babyAnimalsTitle => 'Baby animals';
+
+  @override
+  String babyAnimalsMother(String baby) {
+    return '$baby is looking for its mummy. Where is she?';
+  }
+
+  @override
+  String babyAnimalsHome(String animal) {
+    return 'Where does $animal live?';
+  }
+
+  @override
+  String get sortItTitle => 'Sort it';
+
+  @override
+  String get sortItByColor =>
+      'Put each one in the basket with the same colour!';
+
+  @override
+  String get sortItByShape => 'Put each one in the basket with the same shape!';
+
+  @override
+  String sortItBasket(String name) {
+    return '$name basket';
+  }
+
+  @override
+  String get colouringTitle => 'Colouring';
+
+  @override
+  String get colouringInstruction =>
+      'Pick a colour, then tap the picture to colour it in!';
+
+  @override
+  String get colouringNext => 'Next picture';
+
+  @override
+  String get colouringPicture => 'Picture to colour';
+
+  @override
   String get subtractTitle => 'Take away';
 
   @override

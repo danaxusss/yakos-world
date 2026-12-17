@@ -54,6 +54,68 @@
       }
     }
   },
+  "babyAnimalsTitle": "Baby animals",
+  "@babyAnimalsTitle": {
+    "description": "Title of the Discovery Zoo game where a baby animal finds its mother or an animal finds its home."
+  },
+  "babyAnimalsMother": "{baby} is looking for its mummy. Where is she?",
+  "@babyAnimalsMother": {
+    "description": "Spoken instruction: find the baby animal's mother. {baby} is the baby with its article, e.g. 'the kitten'.",
+    "placeholders": {
+      "baby": {
+        "type": "String",
+        "example": "the kitten"
+      }
+    }
+  },
+  "babyAnimalsHome": "Where does {animal} live?",
+  "@babyAnimalsHome": {
+    "description": "Spoken instruction: find where the animal lives. {animal} has its article, e.g. 'the bee'.",
+    "placeholders": {
+      "animal": {
+        "type": "String",
+        "example": "the bee"
+      }
+    }
+  },
+  "sortItTitle": "Sort it",
+  "@sortItTitle": {
+    "description": "Title of the Logic Forest game where things are sorted into two baskets."
+  },
+  "sortItByColor": "Put each one in the basket with the same colour!",
+  "@sortItByColor": {
+    "description": "Spoken instruction of Sort it when sorting by colour."
+  },
+  "sortItByShape": "Put each one in the basket with the same shape!",
+  "@sortItByShape": {
+    "description": "Spoken instruction of Sort it when sorting by shape."
+  },
+  "sortItBasket": "{name} basket",
+  "@sortItBasket": {
+    "description": "Screen-reader label of a basket in Sort it; {name} is a colour or shape name.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Red"
+      }
+    }
+  },
+  "colouringTitle": "Colouring",
+  "@colouringTitle": {
+    "description": "Title of the Art Corner colouring pages."
+  },
+  "colouringInstruction": "Pick a colour, then tap the picture to colour it in!",
+  "@colouringInstruction": {
+    "description": "Spoken instruction of the colouring pages."
+  },
+  "colouringNext": "Next picture",
+  "@colouringNext": {
+    "description": "Button that shows the next colouring page."
+  },
+  "colouringPicture": "Picture to colour",
+  "@colouringPicture": {
+    "description": "Screen-reader label of the colouring page."
+  },
   "subtractTitle": "Take away",
   "@subtractTitle": {
     "description": "Name of the subtraction game on Number Beach."

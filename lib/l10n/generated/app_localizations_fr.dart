@@ -43,6 +43,48 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get babyAnimalsTitle => 'Les bébés animaux';
+
+  @override
+  String babyAnimalsMother(String baby) {
+    return '$baby cherche sa maman. Où est-elle ?';
+  }
+
+  @override
+  String babyAnimalsHome(String animal) {
+    return 'Où habite $animal ?';
+  }
+
+  @override
+  String get sortItTitle => 'On range !';
+
+  @override
+  String get sortItByColor =>
+      'Mets chaque objet dans le panier de la même couleur !';
+
+  @override
+  String get sortItByShape =>
+      'Mets chaque objet dans le panier de la même forme !';
+
+  @override
+  String sortItBasket(String name) {
+    return 'Panier : $name';
+  }
+
+  @override
+  String get colouringTitle => 'Coloriage';
+
+  @override
+  String get colouringInstruction =>
+      'Choisis une couleur, puis touche le dessin pour le colorier !';
+
+  @override
+  String get colouringNext => 'Dessin suivant';
+
+  @override
+  String get colouringPicture => 'Dessin à colorier';
+
+  @override
   String get subtractTitle => 'Enlève les coquillages';
 
   @override
