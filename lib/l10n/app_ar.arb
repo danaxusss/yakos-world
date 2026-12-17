@@ -54,5 +54,15 @@
   "fishCount": "{count, plural, =1{سمكة واحدة!} =2{سمكتان!} few{{count} سمكات!} many{{count} سمكة!} other{{count} سمكة!}}",
   "parentChallengeTitle": "للكبار",
   "parentChallengeQuestion": "كم يساوي {a} زائد {b}؟",
-  "numberWord": "{n, select, 2{اثنان} 3{ثلاثة} 4{أربعة} 5{خمسة} 6{ستة} 7{سبعة} 8{ثمانية} 9{تسعة} other{{n}}}"
+  "numberWord": "{n, select, 2{اثنان} 3{ثلاثة} 4{أربعة} 5{خمسة} 6{ستة} 7{سبعة} 8{ثمانية} 9{تسعة} other{{n}}}",
+  "playSettings": "إعدادات اللعب",
+  "dailyLimitSetting": "وقت اللعب اليومي",
+  "dailyLimitNote": "عندما ينتهي الوقت، يودّع ياكو ويذهب للنوم.",
+  "limitByAge": "حسب العمر (20 أو 30 دقيقة)",
+  "noLimit": "بدون حدّ",
+  "minutes": "{count} دقيقة",
+  "noorGardenSetting": "حديقة النور",
+  "noorGardenNote": "قصص إسلامية وأدعية وسور قصيرة.",
+  "soundSetting": "الصوت والمؤثرات",
+  "highContrastSetting": "تباين عالٍ"
 }

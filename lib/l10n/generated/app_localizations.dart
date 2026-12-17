@@ -426,6 +426,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, select, 2{two} 3{three} 4{four} 5{five} 6{six} 7{seven} 8{eight} 9{nine} other{{n}}}'**
   String numberWord(String n);
+
+  /// Heading of the play settings in the parent area.
+  ///
+  /// In en, this message translates to:
+  /// **'Play settings'**
+  String get playSettings;
+
+  /// Label of the daily time limit setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily play time'**
+  String get dailyLimitSetting;
+
+  /// Explains the daily time limit to parents.
+  ///
+  /// In en, this message translates to:
+  /// **'When time is up, Yako says goodbye and goes to sleep.'**
+  String get dailyLimitNote;
+
+  /// Daily limit choice that follows the age band defaults: 20 minutes for ages 2–4, 30 for older.
+  ///
+  /// In en, this message translates to:
+  /// **'By age (20 or 30 min)'**
+  String get limitByAge;
+
+  /// Daily limit choice with no limit.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get noLimit;
+
+  /// A number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String minutes(int count);
+
+  /// Switch that shows or hides the Islamic content island.
+  ///
+  /// In en, this message translates to:
+  /// **'Noor Garden'**
+  String get noorGardenSetting;
+
+  /// Explains what the Noor Garden island holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic stories, du\'a and short surahs.'**
+  String get noorGardenNote;
+
+  /// Switch that turns Yako's voice and sounds on or off.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice and sounds'**
+  String get soundSetting;
+
+  /// Switch for stronger colours and outlines.
+  ///
+  /// In en, this message translates to:
+  /// **'High contrast'**
+  String get highContrastSetting;
 }
 
 class _AppLocalizationsDelegate

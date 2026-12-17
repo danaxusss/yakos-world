@@ -133,6 +133,26 @@ void main() {
     expect(find.byType(ParentAreaScreen), findsNothing);
   });
 
+  testWidgets('turning Noor Garden off hides its island', (tester) async {
+    final (_, _, settings) = await pumpApp(tester);
+    expect(find.bySemanticsLabel('Noor Garden'), findsOneWidget);
+    await settings.parent.setNoorGarden(false);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Noor Garden'), findsNothing);
+  });
+
+  testWidgets('the parent area shows the play settings', (tester) async {
+    await pumpApp(tester);
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    navigator.push(
+      MaterialPageRoute<void>(builder: (_) => const ParentAreaScreen()),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('High contrast'), 200);
+    expect(find.text('Daily play time'), findsOneWidget);
+    expect(find.text('Voice and sounds'), findsOneWidget);
+  });
+
   testWidgets('letter sounds speaks the instruction with big buttons', (
     tester,
   ) async {
