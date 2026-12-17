@@ -67,6 +67,8 @@
   "drawingThin": "Pinceau fin",
   "drawingThick": "Gros pinceau",
   "drawingEraser": "Gomme",
+  "zooTitle": "Les cris des animaux",
+  "zooInstruction": "Qui fait {sound} ?",
   "memoryTitle": "Le jeu de mémoire",
   "memoryInstruction": "Trouve deux cartes pareilles.",
   "countingTitle": "Compte les poissons",

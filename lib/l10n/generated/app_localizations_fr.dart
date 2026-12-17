@@ -229,6 +229,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get drawingEraser => 'Gomme';
 
   @override
+  String get zooTitle => 'Les cris des animaux';
+
+  @override
+  String zooInstruction(String sound) {
+    return 'Qui fait $sound ?';
+  }
+
+  @override
   String get memoryTitle => 'Le jeu de mémoire';
 
   @override

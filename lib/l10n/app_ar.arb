@@ -67,6 +67,8 @@
   "drawingThin": "فرشاة رفيعة",
   "drawingThick": "فرشاة عريضة",
   "drawingEraser": "ممحاة",
+  "zooTitle": "أصوات الحيوانات",
+  "zooInstruction": "مَن يقول {sound}؟",
   "memoryTitle": "لعبة الذاكرة",
   "memoryInstruction": "ابحث عن بطاقتين متشابهتين.",
   "countingTitle": "عُدَّ الأسماك",

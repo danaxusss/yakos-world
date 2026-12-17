@@ -329,6 +329,8 @@ void main() {
     if (sleeping.isEmpty) return; // Every island has activities.
     final en = lookupAppLocalizations(const Locale('en'));
     final (_, voice, _) = await pumpApp(tester);
+    await tester.ensureVisible(find.bySemanticsLabel(sleeping.first.name(en)));
+    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel(sleeping.first.name(en)));
     await tester.pumpAndSettle();
     expect(voice.said.last, 'This island is still growing. Come back soon!');
