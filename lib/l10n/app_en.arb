@@ -54,6 +54,19 @@
       }
     }
   },
+  "harakatTitle": "Short vowels",
+  "@harakatTitle": {
+    "description": "Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped."
+  },
+  "harakatInstruction": "Find {sound}.",
+  "@harakatInstruction": {
+    "description": "Spoken instruction. {sound} is a letter with a short vowel, for example 'بُ'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
   "celebration": "Hooray! You did it!",
   "@celebration": {
     "description": "Spoken on the end-of-activity celebration screen."
@@ -470,17 +483,48 @@
   "@nextNumberInstruction": {
     "description": "Spoken question of the number sequence game."
   },
-  "harakatTitle": "Short vowels",
-  "@harakatTitle": {
-    "description": "Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped."
+  "patternsTitle": "Patterns",
+  "@patternsTitle": {
+    "description": "Name of the pattern game in Logic Forest."
   },
-  "harakatInstruction": "Find {sound}.",
-  "@harakatInstruction": {
-    "description": "Spoken instruction. {sound} is a letter with a short vowel, for example 'بُ'.",
-    "placeholders": {
-      "sound": {
-        "type": "String"
-      }
-    }
+  "patternsInstruction": "Which one comes next?",
+  "@patternsInstruction": {
+    "description": "Spoken question of the pattern game."
+  },
+  "oddOneOutTitle": "Odd one out",
+  "@oddOneOutTitle": {
+    "description": "Name of the odd one out game in Logic Forest."
+  },
+  "oddOneOutInstruction": "Which one is different?",
+  "@oddOneOutInstruction": {
+    "description": "Spoken question of the odd one out game."
+  },
+  "bigAndSmallTitle": "Big and small",
+  "@bigAndSmallTitle": {
+    "description": "Name of the size game in Logic Forest."
+  },
+  "sizeBiggestInstruction": "Tap the biggest one.",
+  "@sizeBiggestInstruction": {
+    "description": "Spoken question of the size game: pick the biggest picture."
+  },
+  "sizeSmallestInstruction": "Tap the smallest one.",
+  "@sizeSmallestInstruction": {
+    "description": "Spoken question of the size game: pick the smallest picture."
+  },
+  "colorRed": "Red",
+  "@colorRed": {
+    "description": "Colour name, spoken when a toddler taps a red picture."
+  },
+  "colorBlue": "Blue",
+  "@colorBlue": {
+    "description": "Colour name, spoken when a toddler taps a blue picture."
+  },
+  "colorYellow": "Yellow",
+  "@colorYellow": {
+    "description": "Colour name, spoken when a toddler taps a yellow picture."
+  },
+  "colorGreen": "Green",
+  "@colorGreen": {
+    "description": "Colour name, spoken when a toddler taps a green picture."
   }
 }

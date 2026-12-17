@@ -43,6 +43,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get harakatTitle => 'الحركات';
+
+  @override
+  String harakatInstruction(String sound) {
+    return 'أين $sound؟';
+  }
+
+  @override
   String get celebration => 'مرحى! لقد نجحت!';
 
   @override
@@ -353,10 +361,35 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nextNumberInstruction => 'ما العَدَدُ الَّذي يَأْتي بَعْدَ ذلِك؟';
 
   @override
-  String get harakatTitle => 'الحركات';
+  String get patternsTitle => 'الأَنْماط';
 
   @override
-  String harakatInstruction(String sound) {
-    return 'أين $sound؟';
-  }
+  String get patternsInstruction => 'ما الَّذي يَأْتي بَعْدَ ذلِك؟';
+
+  @override
+  String get oddOneOutTitle => 'المُخْتَلِف';
+
+  @override
+  String get oddOneOutInstruction => 'أَيُّها مُخْتَلِف؟';
+
+  @override
+  String get bigAndSmallTitle => 'كَبير وَصَغير';
+
+  @override
+  String get sizeBiggestInstruction => 'اُنْقُرْ عَلى الأَكْبَر.';
+
+  @override
+  String get sizeSmallestInstruction => 'اُنْقُرْ عَلى الأَصْغَر.';
+
+  @override
+  String get colorRed => 'أَحْمَر';
+
+  @override
+  String get colorBlue => 'أَزْرَق';
+
+  @override
+  String get colorYellow => 'أَصْفَر';
+
+  @override
+  String get colorGreen => 'أَخْضَر';
 }

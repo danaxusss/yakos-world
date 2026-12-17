@@ -8,6 +8,7 @@ import 'package:yakos_world/activities/drag_match/letter_match_screen.dart';
 import 'package:yakos_world/activities/memory/memory_screen.dart';
 import 'package:yakos_world/activities/number_choice/beach_scenes.dart';
 import 'package:yakos_world/activities/number_choice/number_choice_screen.dart';
+import 'package:yakos_world/activities/picture_choice/picture_choice_screen.dart';
 import 'package:yakos_world/activities/tap_choice/letter_sounds_screen.dart';
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
@@ -488,5 +489,44 @@ void main() {
     await tester.pumpAndSettle();
     expect(voice.said.last, '$small! Well done!');
     expect(find.text(capital), findsNothing);
+  });
+
+  for (final (title, question) in [
+    ('Patterns', 'Which one comes next?'),
+    ('Odd one out', 'Which one is different?'),
+    ('Big and small', 'Tap the biggest one.'),
+  ]) {
+    testWidgets('$title in Logic Forest asks and reacts', (tester) async {
+      final (_, voice, _) = await pumpApp(tester);
+      await tester.tap(find.bySemanticsLabel('Logic Forest'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.bySemanticsLabel(title));
+      await tester.tap(find.bySemanticsLabel(title));
+      await tester.pumpAndSettle();
+      expect(find.byType(PictureChoiceScreen), findsOneWidget);
+      expect(voice.said.last, question);
+      final cards = find.byType(ChoiceCard);
+      expect(cards, findsAtLeastNWidgets(2));
+      expect(
+        tester.getSize(cards.first).shortestSide,
+        greaterThan(minTouchTarget),
+      );
+      final said = voice.said.length;
+      await tester.tap(cards.first);
+      await tester.pump();
+      expect(voice.said.length, said + 1, reason: 'every tap gets feedback');
+      await tester.pump(const Duration(seconds: 3));
+    });
+  }
+
+  testWidgets('patterns lay out right to left in Arabic', (tester) async {
+    await pumpApp(tester, language: 'ar');
+    await tester.tap(find.bySemanticsLabel('غابة الألغاز'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.bySemanticsLabel('الأَنْماط'));
+    await tester.tap(find.bySemanticsLabel('الأَنْماط'));
+    await tester.pumpAndSettle();
+    final gap = tester.getCenter(find.text('?'));
+    expect(gap.dx, lessThan(640), reason: 'the gap ends the row on the left');
   });
 }

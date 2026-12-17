@@ -5,6 +5,8 @@ import '../activities/creative_activities.dart';
 import '../activities/memory/memory_screen.dart';
 import '../activities/number_choice/number_beach_games.dart';
 import '../activities/number_choice/number_choice_screen.dart';
+import '../activities/picture_choice/picture_choice_screen.dart';
+import '../activities/picture_choice/picture_game.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/yako_image.dart';
@@ -140,6 +142,33 @@ final ActivityEntry letterMatch = ActivityEntry(
   builder: (_) => const LetterMatchScreen(),
 );
 
+final ActivityEntry patterns = ActivityEntry(
+  id: 'patterns',
+  titleKey: 'patternsTitle',
+  title: (l10n) => l10n.patternsTitle,
+  picture: YakoPose.thinking.assetPath,
+  icon: Icons.linear_scale_rounded,
+  builder: (_) => PictureChoiceScreen(game: patternsGame),
+);
+
+final ActivityEntry oddOneOut = ActivityEntry(
+  id: 'odd_one_out',
+  titleKey: 'oddOneOutTitle',
+  title: (l10n) => l10n.oddOneOutTitle,
+  picture: YakoPose.curious.assetPath,
+  icon: Icons.search_rounded,
+  builder: (_) => PictureChoiceScreen(game: oddOneOutGame),
+);
+
+final ActivityEntry bigAndSmall = ActivityEntry(
+  id: 'big_and_small',
+  titleKey: 'bigAndSmallTitle',
+  title: (l10n) => l10n.bigAndSmallTitle,
+  picture: YakoPose.jumping.assetPath,
+  icon: Icons.unfold_more_rounded,
+  builder: (_) => PictureChoiceScreen(game: bigAndSmallGame),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -164,7 +193,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandLogic,
     icon: Icons.extension_rounded,
     color: const Color(0xFF7A8B3C),
-    activities: [memoryMatch],
+    activities: [memoryMatch, patterns, oddOneOut, bigAndSmall],
   ),
   Island(
     id: 'robots',

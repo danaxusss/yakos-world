@@ -6,10 +6,10 @@ import '../../app/theme.dart';
 import '../../widgets/big_round_button.dart';
 
 const List<Color> _shellColors = [
-  Color(0xFFF2B8A0),
-  Color(0xFFE8C77E),
-  Color(0xFFF5DCC4),
-  Color(0xFFD99A8B),
+  Color(0xFFE07A5F),
+  Color(0xFFD9A441),
+  Color(0xFFC94F6D),
+  Color(0xFF6B5CA5),
 ];
 
 /// Wet sand behind every Number Beach picture.
@@ -53,7 +53,7 @@ class ShellGroup extends StatelessWidget {
             min(
               c.maxWidth / max(columns, 1),
               c.maxHeight / max(rows, 1),
-            ).clamp(24.0, 120.0) *
+            ).clamp(24.0, 180.0) *
             0.85;
         return Center(
           child: Wrap(
@@ -191,7 +191,7 @@ class ListenShell extends StatelessWidget {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  const Shell(color: Color(0xFFF2B8A0)),
+                  const Shell(color: Color(0xFFE07A5F)),
                   Icon(
                     Icons.hearing_rounded,
                     size: 64,
@@ -229,36 +229,46 @@ class _ShellPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    final hinge = Offset(w / 2, h * 0.92);
+    // The fan is twice as wide as it is tall; centre it in the box.
+    final r = min(w * 0.45, h * 0.8);
+    final hinge = Offset(w / 2, h / 2 + r * 0.5);
     final fan = Path()..moveTo(hinge.dx, hinge.dy);
     const lobes = 5;
     for (var i = 0; i <= lobes; i++) {
       final angle = pi + pi * i / lobes;
-      final p = hinge + Offset(cos(angle), sin(angle)) * (w * 0.48);
+      final p = hinge + Offset(cos(angle), sin(angle)) * r;
       if (i == 0) {
         fan.lineTo(p.dx, p.dy);
       } else {
         final mid = pi + pi * (i - 0.5) / lobes;
-        final c = hinge + Offset(cos(mid), sin(mid)) * (w * 0.56);
+        final c = hinge + Offset(cos(mid), sin(mid)) * (r * 1.15);
         fan.quadraticBezierTo(c.dx, c.dy, p.dx, p.dy);
       }
     }
     fan.close();
     canvas.drawPath(fan, Paint()..color = color);
+    canvas.drawPath(
+      fan,
+      Paint()
+        ..color = YakoColors.ink.withValues(alpha: 0.4)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = max(1.5, r * 0.05)
+        ..strokeJoin = StrokeJoin.round,
+    );
     final ridge = Paint()
       ..color = YakoColors.ink.withValues(alpha: 0.25)
-      ..strokeWidth = max(1.5, w * 0.02)
+      ..strokeWidth = max(1.5, r * 0.04)
       ..strokeCap = StrokeCap.round;
     for (var i = 1; i < lobes; i++) {
       final angle = pi + pi * i / lobes;
       canvas.drawLine(
         hinge,
-        hinge + Offset(cos(angle), sin(angle)) * (w * 0.44),
+        hinge + Offset(cos(angle), sin(angle)) * (r * 0.92),
         ridge,
       );
     }
     canvas.drawRect(
-      Rect.fromCenter(center: hinge, width: w * 0.22, height: h * 0.1),
+      Rect.fromCenter(center: hinge, width: r * 0.45, height: r * 0.2),
       Paint()..color = color,
     );
   }

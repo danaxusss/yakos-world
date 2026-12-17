@@ -151,6 +151,18 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Short vowels'**
+  String get harakatTitle;
+
+  /// Spoken instruction. {sound} is a letter with a short vowel, for example 'بُ'.
+  ///
+  /// In en, this message translates to:
+  /// **'Find {sound}.'**
+  String harakatInstruction(String sound);
+
   /// Spoken on the end-of-activity celebration screen.
   ///
   /// In en, this message translates to:
@@ -667,17 +679,71 @@ abstract class AppLocalizations {
   /// **'Which number comes next?'**
   String get nextNumberInstruction;
 
-  /// Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped.
+  /// Name of the pattern game in Logic Forest.
   ///
   /// In en, this message translates to:
-  /// **'Short vowels'**
-  String get harakatTitle;
+  /// **'Patterns'**
+  String get patternsTitle;
 
-  /// Spoken instruction. {sound} is a letter with a short vowel, for example 'بُ'.
+  /// Spoken question of the pattern game.
   ///
   /// In en, this message translates to:
-  /// **'Find {sound}.'**
-  String harakatInstruction(String sound);
+  /// **'Which one comes next?'**
+  String get patternsInstruction;
+
+  /// Name of the odd one out game in Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Odd one out'**
+  String get oddOneOutTitle;
+
+  /// Spoken question of the odd one out game.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is different?'**
+  String get oddOneOutInstruction;
+
+  /// Name of the size game in Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Big and small'**
+  String get bigAndSmallTitle;
+
+  /// Spoken question of the size game: pick the biggest picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the biggest one.'**
+  String get sizeBiggestInstruction;
+
+  /// Spoken question of the size game: pick the smallest picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the smallest one.'**
+  String get sizeSmallestInstruction;
+
+  /// Colour name, spoken when a toddler taps a red picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get colorRed;
+
+  /// Colour name, spoken when a toddler taps a blue picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get colorBlue;
+
+  /// Colour name, spoken when a toddler taps a yellow picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get colorYellow;
+
+  /// Colour name, spoken when a toddler taps a green picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get colorGreen;
 }
 
 class _AppLocalizationsDelegate
