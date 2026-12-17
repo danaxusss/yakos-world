@@ -11,3 +11,4 @@ Third-party files bundled in this repository:
 - assets/content/noor/surahs.json: Quran text (Warsh 'an Nafi') copied verbatim from the KFGQPC Uthmanic Warsh data v10 (https://qurancomplex.gov.sa/en/techquran/dev/) by tool/quran/extract_warsh.py. It keeps its source's terms and is not under CC BY-SA.
 - web/sqlite3.wasm: SQLite (public domain) built by the sqlite3 Dart package (MIT).
 - web/drift_worker.js: from the drift package (MIT).
+- assets/audio/{en,ar,fr}/**/*.mp3 (draft voice clips): generated with ElevenLabs text-to-speech on a free plan; Voice by ElevenLabs, non-commercial use only, to be replaced (see assets/audio/README.md).
