@@ -187,6 +187,30 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get parentChallengeTitle => 'للكبار';
+
+  @override
+  String parentChallengeQuestion(String a, String b) {
+    return 'كم يساوي $a زائد $b؟';
+  }
+
+  @override
+  String numberWord(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '2': 'اثنان',
+      '3': 'ثلاثة',
+      '4': 'أربعة',
+      '5': 'خمسة',
+      '6': 'ستة',
+      '7': 'سبعة',
+      '8': 'ثمانية',
+      '9': 'تسعة',
+      'other': '$n',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get letterMatchTitle => 'أشكال الحروف';
 
   @override
