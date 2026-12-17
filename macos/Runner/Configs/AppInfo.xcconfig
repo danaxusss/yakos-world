@@ -11,4 +11,4 @@ PRODUCT_NAME = yakos_world
 PRODUCT_BUNDLE_IDENTIFIER = org.yakosworld.yakosWorld
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 org.yakosworld. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 Nouredine and the Yako's World contributors. Apache-2.0.
