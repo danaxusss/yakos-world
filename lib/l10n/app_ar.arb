@@ -87,5 +87,12 @@
   "skillKind": "{kind, select, letter_sound{صوت الحرف} count{العدّ} other{مهارة}}",
   "letterMatchTitle": "أشكال الحروف",
   "letterMatchInstruction": "اسحب كل حرف إلى شكله في أول الكلمة.",
-  "letterMatchTapInstruction": "المس حرفًا ليذهب إلى بيته."
+  "letterMatchTapInstruction": "المس حرفًا ليذهب إلى بيته.",
+  "addingTitle": "اِجْمَعِ الأَصْدَاف",
+  "addingInstruction": "كَمْ صَدَفَةً في المَجْمُوع؟",
+  "sumAnswer": "{a} زائِد {b} يُساوي {total}!",
+  "findNumberTitle": "اِبْحَثْ عَنِ العَدَد",
+  "findNumberInstruction": "أَيْنَ العَدَد {number}؟",
+  "nextNumberTitle": "ما العَدَدُ التّالي؟",
+  "nextNumberInstruction": "ما العَدَدُ الَّذي يَأْتي بَعْدَ ذلِك؟"
 }
