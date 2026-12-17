@@ -43,6 +43,30 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get blendingTitle => 'Assemble les sons';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'Écoute : $sound. Quel est le mot ?';
+  }
+
+  @override
+  String get sightWordsTitle => 'Mots outils';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'Trouve le mot $sound.';
+  }
+
+  @override
+  String get syllablesTitle => 'Les syllabes';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'Trouve la syllabe $sound.';
+  }
+
+  @override
   String get harakatTitle => 'Les voyelles courtes';
 
   @override

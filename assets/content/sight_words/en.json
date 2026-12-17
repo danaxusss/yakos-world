@@ -1,0 +1,42 @@
+{
+  "id": "sight_words",
+  "template": "tap_choice",
+  "language": "en",
+  "status": "draft",
+  "review": "pending native-speaker review",
+  "skill": "sight_word",
+  "note": "Draft content. High-frequency \"tricky\" words that children learn to read by sight, in sets of 6 that unlock with mastery (from common early-years word lists). Yako says the word and the child taps it; the example phrase is said after a right tap. Words and phrases need review by a native English teacher before release.",
+  "rounds": 5,
+  "sets": [
+    ["the", "and", "a", "to", "i", "is"],
+    ["it", "in", "you", "we", "my", "go"],
+    ["see", "he", "she", "me", "at", "on"],
+    ["can", "said", "look", "like", "up", "no"]
+  ],
+  "items": [
+    {"id": "the", "glyph": "the", "sound": "the", "word": "the sun"},
+    {"id": "and", "glyph": "and", "sound": "and", "word": "you and me"},
+    {"id": "a", "glyph": "a", "sound": "a", "word": "a cat"},
+    {"id": "to", "glyph": "to", "sound": "to", "word": "go to bed"},
+    {"id": "i", "glyph": "I", "sound": "I", "word": "I am Yako"},
+    {"id": "is", "glyph": "is", "sound": "is", "word": "it is big"},
+    {"id": "it", "glyph": "it", "sound": "it", "word": "I see it"},
+    {"id": "in", "glyph": "in", "sound": "in", "word": "in the box"},
+    {"id": "you", "glyph": "you", "sound": "you", "word": "I love you"},
+    {"id": "we", "glyph": "we", "sound": "we", "word": "we play"},
+    {"id": "my", "glyph": "my", "sound": "my", "word": "my ball"},
+    {"id": "go", "glyph": "go", "sound": "go", "word": "let's go"},
+    {"id": "see", "glyph": "see", "sound": "see", "word": "I see a dog"},
+    {"id": "he", "glyph": "he", "sound": "he", "word": "he is happy"},
+    {"id": "she", "glyph": "she", "sound": "she", "word": "she can run"},
+    {"id": "me", "glyph": "me", "sound": "me", "word": "look at me"},
+    {"id": "at", "glyph": "at", "sound": "at", "word": "at home"},
+    {"id": "on", "glyph": "on", "sound": "on", "word": "on the bed"},
+    {"id": "can", "glyph": "can", "sound": "can", "word": "I can jump"},
+    {"id": "said", "glyph": "said", "sound": "said", "word": "Mum said yes"},
+    {"id": "look", "glyph": "look", "sound": "look", "word": "look up"},
+    {"id": "like", "glyph": "like", "sound": "like", "word": "I like apples"},
+    {"id": "up", "glyph": "up", "sound": "up", "word": "up and down"},
+    {"id": "no", "glyph": "no", "sound": "no", "word": "no, thank you"}
+  ]
+}

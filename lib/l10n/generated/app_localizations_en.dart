@@ -43,6 +43,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get blendingTitle => 'Blend the sounds';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'Listen: $sound. Which word is it?';
+  }
+
+  @override
+  String get sightWordsTitle => 'Tricky words';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'Find the word $sound.';
+  }
+
+  @override
+  String get syllablesTitle => 'Syllables';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'Find the syllable $sound.';
+  }
+
+  @override
   String get harakatTitle => 'Short vowels';
 
   @override
