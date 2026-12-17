@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../activities/counting/counting_screen.dart';
+import '../activities/creative_activities.dart';
 import '../activities/memory/memory_screen.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -126,6 +127,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandMusic,
     icon: Icons.music_note_rounded,
     color: const Color(0xFFC94F6D),
+    activities: musicActivities,
   ),
   Island(
     id: 'art',

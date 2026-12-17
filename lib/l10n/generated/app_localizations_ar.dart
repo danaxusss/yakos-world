@@ -161,6 +161,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get islandComingSoon => 'هذه الجزيرة ما زالت تكبر. عُد قريبًا!';
 
   @override
+  String get musicPadTitle => 'لنعزف الموسيقى';
+
+  @override
+  String get musicPadInstruction => 'المس الألوان والطبل لتعزف الموسيقى!';
+
+  @override
+  String musicBarLabel(int number) {
+    return 'العمود $number';
+  }
+
+  @override
+  String get musicDrum => 'طبل';
+
+  @override
+  String get musicBell => 'جرس';
+
+  @override
+  String get musicShaker => 'خشخيشة';
+
+  @override
   String get memoryTitle => 'لعبة الذاكرة';
 
   @override

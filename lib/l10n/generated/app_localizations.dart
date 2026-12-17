@@ -379,6 +379,42 @@ abstract class AppLocalizations {
   /// **'This island is still growing. Come back soon!'**
   String get islandComingSoon;
 
+  /// Name of the free-play music pad on Music Studio.
+  ///
+  /// In en, this message translates to:
+  /// **'Make music'**
+  String get musicPadTitle;
+
+  /// Spoken instruction of the music pad.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bars and the drum to make music!'**
+  String get musicPadInstruction;
+
+  /// Screen-reader label of one xylophone bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar {number}'**
+  String musicBarLabel(int number);
+
+  /// Screen-reader label of the drum pad.
+  ///
+  /// In en, this message translates to:
+  /// **'Drum'**
+  String get musicDrum;
+
+  /// Screen-reader label of the bell pad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bell'**
+  String get musicBell;
+
+  /// Screen-reader label of the shaker pad.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaker'**
+  String get musicShaker;
+
   /// Name of the memory game, spoken when its tile is tapped.
   ///
   /// In en, this message translates to:
