@@ -379,6 +379,66 @@ abstract class AppLocalizations {
   /// **'This island is still growing. Come back soon!'**
   String get islandComingSoon;
 
+  /// Name of the free-play music pad on Music Studio.
+  ///
+  /// In en, this message translates to:
+  /// **'Make music'**
+  String get musicPadTitle;
+
+  /// Spoken instruction of the music pad.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bars and the drum to make music!'**
+  String get musicPadInstruction;
+
+  /// Screen-reader label of one xylophone bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar {number}'**
+  String musicBarLabel(int number);
+
+  /// Screen-reader label of the drum pad.
+  ///
+  /// In en, this message translates to:
+  /// **'Drum'**
+  String get musicDrum;
+
+  /// Screen-reader label of the bell pad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bell'**
+  String get musicBell;
+
+  /// Screen-reader label of the shaker pad.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaker'**
+  String get musicShaker;
+
+  /// Name of the copy-the-tune game on Music Studio.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the tune'**
+  String get echoTitle;
+
+  /// Spoken instruction of copy the tune.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to Yako, then play the same notes.'**
+  String get echoInstruction;
+
+  /// Spoken when Yako has finished playing the tune.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn!'**
+  String get echoYourTurn;
+
+  /// Spoken before Yako plays the tune again; also the label of the listen button.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen again.'**
+  String get echoListenAgain;
+
   /// Name of the memory game, spoken when its tile is tapped.
   ///
   /// In en, this message translates to:
@@ -426,6 +486,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, select, 2{two} 3{three} 4{four} 5{five} 6{six} 7{seven} 8{eight} 9{nine} other{{n}}}'**
   String numberWord(String n);
+
+  /// Heading of the play settings in the parent area.
+  ///
+  /// In en, this message translates to:
+  /// **'Play settings'**
+  String get playSettings;
+
+  /// Label of the daily time limit setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily play time'**
+  String get dailyLimitSetting;
+
+  /// Explains the daily time limit to parents.
+  ///
+  /// In en, this message translates to:
+  /// **'When time is up, Yako says goodbye and goes to sleep.'**
+  String get dailyLimitNote;
+
+  /// Daily limit choice that follows the age band defaults: 20 minutes for ages 2–4, 30 for older.
+  ///
+  /// In en, this message translates to:
+  /// **'By age (20 or 30 min)'**
+  String get limitByAge;
+
+  /// Daily limit choice with no limit.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get noLimit;
+
+  /// A number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String minutes(int count);
+
+  /// Switch that shows or hides the Islamic content island.
+  ///
+  /// In en, this message translates to:
+  /// **'Noor Garden'**
+  String get noorGardenSetting;
+
+  /// Explains what the Noor Garden island holds.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic stories, du\'a and short surahs.'**
+  String get noorGardenNote;
+
+  /// Switch that turns Yako's voice and sounds on or off.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice and sounds'**
+  String get soundSetting;
+
+  /// Switch for stronger colours and outlines.
+  ///
+  /// In en, this message translates to:
+  /// **'High contrast'**
+  String get highContrastSetting;
+
+  /// Spoken when the daily play time is over, while Yako goes to sleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Yako is sleepy. Time to play outside! See you tomorrow.'**
+  String get sleepGoodbye;
+
+  /// Hint on the parent gate of the sleep screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Grown-ups: hold for 3 seconds to give 10 more minutes'**
+  String get moreTimeHint;
+
+  /// Title of the parent dashboard with each child's progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// Subtitle of the dashboard entry in the parent area.
+  ///
+  /// In en, this message translates to:
+  /// **'Play time and skills for each child'**
+  String get progressNote;
+
+  /// Shown on the dashboard when no child profile exists.
+  ///
+  /// In en, this message translates to:
+  /// **'No children yet.'**
+  String get noChildrenYet;
+
+  /// Privacy note under the dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'This progress is stored only on this device.'**
+  String get progressPrivacyNote;
+
+  /// Play time today and over the last 7 days, in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {today} min · This week: {week} min'**
+  String playTimeSummary(int today, int week);
+
+  /// Heading of the mastered skills list, with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered ({count})'**
+  String skillsMastered(int count);
+
+  /// Heading of the skills still being practised, with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Practising ({count})'**
+  String skillsPractising(int count);
+
+  /// Name of a kind of skill on the dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}'**
+  String skillKind(String kind);
+
+  /// Name of the letter matching game (English: capital to small letter).
+  ///
+  /// In en, this message translates to:
+  /// **'Big and small letters'**
+  String get letterMatchTitle;
+
+  /// Spoken instruction of the letter matching game.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each big letter to its small letter.'**
+  String get letterMatchInstruction;
+
+  /// Spoken instruction for ages 2-3, who tap instead of drag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a letter to send it home.'**
+  String get letterMatchTapInstruction;
 
   /// Name of the short surahs activity in Noor Garden, spoken when its tile is tapped.
   ///
