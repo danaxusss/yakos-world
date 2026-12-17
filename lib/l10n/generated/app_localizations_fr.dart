@@ -357,4 +357,37 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get nextNumberInstruction => 'Quel nombre vient après ?';
+
+  @override
+  String get patternsTitle => 'Les suites';
+
+  @override
+  String get patternsInstruction => 'Qu\'est-ce qui vient après ?';
+
+  @override
+  String get oddOneOutTitle => 'L\'intrus';
+
+  @override
+  String get oddOneOutInstruction => 'Lequel est différent ?';
+
+  @override
+  String get bigAndSmallTitle => 'Grand et petit';
+
+  @override
+  String get sizeBiggestInstruction => 'Touche le plus grand.';
+
+  @override
+  String get sizeSmallestInstruction => 'Touche le plus petit.';
+
+  @override
+  String get colorRed => 'Rouge';
+
+  @override
+  String get colorBlue => 'Bleu';
+
+  @override
+  String get colorYellow => 'Jaune';
+
+  @override
+  String get colorGreen => 'Vert';
 }

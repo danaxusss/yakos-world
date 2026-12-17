@@ -94,5 +94,16 @@
   "findNumberTitle": "Trouve le nombre",
   "findNumberInstruction": "Trouve le nombre {number}.",
   "nextNumberTitle": "Et après ?",
-  "nextNumberInstruction": "Quel nombre vient après ?"
+  "nextNumberInstruction": "Quel nombre vient après ?",
+  "patternsTitle": "Les suites",
+  "patternsInstruction": "Qu'est-ce qui vient après ?",
+  "oddOneOutTitle": "L'intrus",
+  "oddOneOutInstruction": "Lequel est différent ?",
+  "bigAndSmallTitle": "Grand et petit",
+  "sizeBiggestInstruction": "Touche le plus grand.",
+  "sizeSmallestInstruction": "Touche le plus petit.",
+  "colorRed": "Rouge",
+  "colorBlue": "Bleu",
+  "colorYellow": "Jaune",
+  "colorGreen": "Vert"
 }
