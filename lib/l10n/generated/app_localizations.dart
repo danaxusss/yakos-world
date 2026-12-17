@@ -151,6 +151,18 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Short vowels'**
+  String get harakatTitle;
+
+  /// Spoken instruction. {sound} is a letter with a short vowel, for example 'بُ'.
+  ///
+  /// In en, this message translates to:
+  /// **'Find {sound}.'**
+  String harakatInstruction(String sound);
+
   /// Spoken on the end-of-activity celebration screen.
   ///
   /// In en, this message translates to:
@@ -606,6 +618,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grown-ups: hold for 3 seconds to give 10 more minutes'**
   String get moreTimeHint;
+
+  /// Title of the parent dashboard with each child's progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// Subtitle of the dashboard entry in the parent area.
+  ///
+  /// In en, this message translates to:
+  /// **'Play time and skills for each child'**
+  String get progressNote;
+
+  /// Shown on the dashboard when no child profile exists.
+  ///
+  /// In en, this message translates to:
+  /// **'No children yet.'**
+  String get noChildrenYet;
+
+  /// Privacy note under the dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'This progress is stored only on this device.'**
+  String get progressPrivacyNote;
+
+  /// Play time today and over the last 7 days, in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {today} min · This week: {week} min'**
+  String playTimeSummary(int today, int week);
+
+  /// Heading of the mastered skills list, with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered ({count})'**
+  String skillsMastered(int count);
+
+  /// Heading of the skills still being practised, with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Practising ({count})'**
+  String skillsPractising(int count);
+
+  /// Name of a kind of skill on the dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}'**
+  String skillKind(String kind);
+
+  /// Name of the letter matching game (English: capital to small letter).
+  ///
+  /// In en, this message translates to:
+  /// **'Big and small letters'**
+  String get letterMatchTitle;
+
+  /// Spoken instruction of the letter matching game.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each big letter to its small letter.'**
+  String get letterMatchInstruction;
+
+  /// Spoken instruction for ages 2-3, who tap instead of drag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a letter to send it home.'**
+  String get letterMatchTapInstruction;
+
+  /// Name of the adding game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the shells'**
+  String get addingTitle;
+
+  /// Spoken question of the adding game.
+  ///
+  /// In en, this message translates to:
+  /// **'How many shells in all?'**
+  String get addingInstruction;
+
+  /// Spoken after the right sum is picked, e.g. 2 and 3 make 5.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} and {b} make {total}!'**
+  String sumAnswer(int a, int b, int total);
+
+  /// Name of the number recognition game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the number'**
+  String get findNumberTitle;
+
+  /// Spoken question of the find the number game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the number {number}.'**
+  String findNumberInstruction(int number);
+
+  /// Name of the number sequence game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'What comes next?'**
+  String get nextNumberTitle;
+
+  /// Spoken question of the number sequence game.
+  ///
+  /// In en, this message translates to:
+  /// **'Which number comes next?'**
+  String get nextNumberInstruction;
+
+  /// Name of the pattern game in Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns'**
+  String get patternsTitle;
+
+  /// Spoken question of the pattern game.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one comes next?'**
+  String get patternsInstruction;
+
+  /// Name of the odd one out game in Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Odd one out'**
+  String get oddOneOutTitle;
+
+  /// Spoken question of the odd one out game.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is different?'**
+  String get oddOneOutInstruction;
+
+  /// Name of the size game in Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Big and small'**
+  String get bigAndSmallTitle;
+
+  /// Spoken question of the size game: pick the biggest picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the biggest one.'**
+  String get sizeBiggestInstruction;
+
+  /// Spoken question of the size game: pick the smallest picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the smallest one.'**
+  String get sizeSmallestInstruction;
+
+  /// Colour name, spoken when a toddler taps a red picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get colorRed;
+
+  /// Colour name, spoken when a toddler taps a blue picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get colorBlue;
+
+  /// Colour name, spoken when a toddler taps a yellow picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get colorYellow;
+
+  /// Colour name, spoken when a toddler taps a green picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get colorGreen;
+
+  /// Name of the comparing game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'More or fewer'**
+  String get moreOrFewerTitle;
+
+  /// Spoken question: pick the group with more starfish.
+  ///
+  /// In en, this message translates to:
+  /// **'Which has more starfish?'**
+  String get compareMoreInstruction;
+
+  /// Spoken question: pick the group with fewer starfish.
+  ///
+  /// In en, this message translates to:
+  /// **'Which has fewer starfish?'**
+  String get compareFewerInstruction;
+
+  /// Name of the number tracing game.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace the numbers'**
+  String get tracingNumbersTitle;
+
+  /// Spoken instruction of tracing games.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the dots with your finger.'**
+  String get tracingInstruction;
 }
 
 class _AppLocalizationsDelegate

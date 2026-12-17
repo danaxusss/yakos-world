@@ -3,14 +3,19 @@ import 'dart:math';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:yakos_world/activities/counting/counting_screen.dart';
 import 'package:yakos_world/activities/counting/fish_pond.dart';
+import 'package:yakos_world/activities/drag_match/letter_match_screen.dart';
 import 'package:yakos_world/activities/memory/memory_screen.dart';
+import 'package:yakos_world/activities/number_choice/beach_scenes.dart';
+import 'package:yakos_world/activities/number_choice/number_choice_screen.dart';
+import 'package:yakos_world/activities/picture_choice/picture_choice_screen.dart';
+import 'package:yakos_world/activities/tracing/tracing_screen.dart';
 import 'package:yakos_world/activities/tap_choice/letter_sounds_screen.dart';
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/data/app_database.dart';
+import 'package:yakos_world/parent/dashboard_screen.dart';
 import 'package:yakos_world/parent/parent_challenge_dialog.dart';
 import 'package:yakos_world/parent/sleep_screen.dart';
 import 'package:yakos_world/profiles/age_band.dart';
@@ -184,6 +189,39 @@ void main() {
     expect((await db.playDay(id, today))!.extraSeconds, 600);
   });
 
+  testWidgets('the dashboard shows each child\'s time and skills', (
+    tester,
+  ) async {
+    final (db, _, settings) = await pumpApp(
+      tester,
+      children: const [
+        ('Yaakoub', AgeBand.curiousMinds),
+        ('Sara', AgeBand.youngLearners),
+      ],
+    );
+    final id = settings.profiles.first.id;
+    await db.addPlaySeconds(id, AppDatabase.dayKey(DateTime.now()), 600);
+    for (final session in ['a', 'b', 'c']) {
+      await db.recordAttempt(
+        profileId: id,
+        skillId: 'en.letter_sound.s',
+        sessionId: session,
+        correct: true,
+      );
+    }
+    final navigator = tester.state<NavigatorState>(
+      find.byType(Navigator).first,
+    );
+    navigator.push(
+      MaterialPageRoute<void>(builder: (_) => const DashboardScreen()),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(ChildProgressCard), findsNWidgets(2));
+    expect(find.text('Today: 10 min · This week: 10 min'), findsOneWidget);
+    expect(find.text('Mastered (1)'), findsOneWidget);
+    expect(find.text('Letter sound (EN): s'), findsOneWidget);
+  });
+
   testWidgets('letter sounds speaks the instruction with big buttons', (
     tester,
   ) async {
@@ -300,6 +338,30 @@ void main() {
     expect(voice.said, contains('Letter sounds'));
   });
 
+  testWidgets('harakat is on the letters island in Arabic only', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester, language: 'ar');
+    await tester.tap(find.bySemanticsLabel('حديقة الحروف'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('الحركات'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(LetterSoundsScreen), findsOneWidget);
+    expect(voice.said.last, startsWith('أين '));
+    await tester.tap(find.byIcon(Icons.home_rounded));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('harakat is hidden in English', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.bySemanticsLabel('Alphabet Meadow'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Short vowels'), findsNothing);
+    expect(find.bySemanticsLabel('Letter sounds'), findsOneWidget);
+  });
+
   testWidgets('the map runs right to left in Arabic', (tester) async {
     await pumpApp(tester, language: 'ar');
     final first = tester.getCenter(find.bySemanticsLabel('حديقة الحروف'));
@@ -338,9 +400,183 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.byType(CountingScreen), findsOneWidget);
+    expect(find.byType(NumberChoiceScreen), findsOneWidget);
     expect(voice.said.last, 'How many fish?');
     final fish = find.byType(Fish).evaluate().length;
     expect(fish, inInclusiveRange(1, 5));
+  });
+
+  for (final (title, question, scene) in [
+    ('Add the shells', 'How many shells in all?', ShellSum),
+    ('What comes next?', 'Which number comes next?', NumberTrack),
+  ]) {
+    testWidgets('$title on Number Beach asks its question', (tester) async {
+      final (_, voice, _) = await pumpApp(tester);
+      await tester.tap(find.bySemanticsLabel('Number Beach'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel(title));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(voice.said.last, question);
+      expect(find.byType(scene), findsOneWidget);
+    });
+  }
+
+  testWidgets('find the number says the number in Arabic', (tester) async {
+    final (_, voice, _) = await pumpApp(tester, language: 'ar');
+    await tester.tap(find.bySemanticsLabel('شاطئ الأرقام'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('اِبْحَثْ عَنِ العَدَد'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(voice.said.last, matches(RegExp(r'^أَيْنَ العَدَد [1-5]؟$')));
+    final said = voice.said.length;
+    await tester.tap(find.byType(ListenShell));
+    await tester.pump();
+    expect(voice.said.length, said + 1);
+  });
+
+  Future<void> openLetterMatch(WidgetTester tester) async {
+    await tester.tap(find.bySemanticsLabel('Alphabet Meadow'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Big and small letters'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LetterMatchScreen), findsOneWidget);
+  }
+
+  testWidgets('letter match: toddlers tap and each letter goes home', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await openLetterMatch(tester);
+    expect(voice.said.last, 'Tap a letter to send it home.');
+    final capitals = RegExp(r'^[A-Z]$');
+    final letters = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data ?? '')
+        .where(capitals.hasMatch)
+        .toList();
+    expect(letters.length, 2);
+    for (final l in letters) {
+      await tester.tap(find.text(l));
+      await tester.pumpAndSettle();
+    }
+    expect(voice.said.last, endsWith('Hooray! You did it!'));
+  });
+
+  testWidgets('letter match: drag a capital onto its small letter', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await openLetterMatch(tester);
+    expect(voice.said.last, 'Drag each big letter to its small letter.');
+    final capital = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data ?? '')
+        .firstWhere(RegExp(r'^[A-Z]$').hasMatch);
+    final small = capital.toLowerCase();
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text(capital)),
+    );
+    await tester.pump();
+    await gesture.moveTo(tester.getCenter(find.text(small)));
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(voice.said.last, '$small! Well done!');
+    expect(find.text(capital), findsNothing);
+  });
+
+  for (final (title, question) in [
+    ('Patterns', 'Which one comes next?'),
+    ('Odd one out', 'Which one is different?'),
+    ('Big and small', 'Tap the biggest one.'),
+  ]) {
+    testWidgets('$title in Logic Forest asks and reacts', (tester) async {
+      final (_, voice, _) = await pumpApp(tester);
+      await tester.tap(find.bySemanticsLabel('Logic Forest'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.bySemanticsLabel(title));
+      await tester.tap(find.bySemanticsLabel(title));
+      await tester.pumpAndSettle();
+      expect(find.byType(PictureChoiceScreen), findsOneWidget);
+      expect(voice.said.last, question);
+      final cards = find.byType(ChoiceCard);
+      expect(cards, findsAtLeastNWidgets(2));
+      expect(
+        tester.getSize(cards.first).shortestSide,
+        greaterThan(minTouchTarget),
+      );
+      final said = voice.said.length;
+      await tester.tap(cards.first);
+      await tester.pump();
+      expect(voice.said.length, said + 1, reason: 'every tap gets feedback');
+      await tester.pump(const Duration(seconds: 3));
+    });
+  }
+
+  testWidgets('patterns lay out right to left in Arabic', (tester) async {
+    await pumpApp(tester, language: 'ar');
+    await tester.tap(find.bySemanticsLabel('غابة الألغاز'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.bySemanticsLabel('الأَنْماط'));
+    await tester.tap(find.bySemanticsLabel('الأَنْماط'));
+    await tester.pumpAndSettle();
+    final gap = tester.getCenter(find.text('?'));
+    expect(gap.dx, lessThan(640), reason: 'the gap ends the row on the left');
+  });
+
+  testWidgets('more or fewer on Number Beach shows two groups', (tester) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await tester.tap(find.bySemanticsLabel('Number Beach'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.bySemanticsLabel('More or fewer'));
+    await tester.tap(find.bySemanticsLabel('More or fewer'));
+    await tester.pumpAndSettle();
+    expect(voice.said.last, 'Which has more starfish?');
+    expect(find.byType(ChoiceCard), findsNWidgets(2));
+  });
+
+  testWidgets('trace the numbers: dragging along "1" moves to the next', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await tester.tap(find.bySemanticsLabel('Number Beach'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Trace the numbers'));
+    // The bead pulses forever, so pump for a while instead of settling.
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(TracingScreen), findsOneWidget);
+    expect(voice.said.last, 'Follow the dots with your finger.');
+
+    final pad = find.byType(TracingPad);
+    final box = tester.getRect(pad);
+    Offset at(double x, double y) =>
+        Offset(box.left + x * box.width, box.top + y * box.height);
+    Future<void> trace(List<List<double>> pts) async {
+      final g = await tester.startGesture(at(pts.first[0], pts.first[1]));
+      for (final p in pts.skip(1)) {
+        await g.moveTo(at(p[0], p[1]));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await g.up();
+      await tester.pump();
+    }
+
+    await trace([
+      for (var i = 0; i <= 8; i++) [0.35 + 0.2 * i / 8, 0.25 - 0.15 * i / 8],
+    ]);
+    await trace([
+      for (var i = 0; i <= 24; i++) [0.55, 0.1 + 0.8 * i / 24],
+    ]);
+    expect(voice.said.last, '1! Great job!');
+    await tester.pump(const Duration(seconds: 2));
   });
 }

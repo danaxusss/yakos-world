@@ -43,6 +43,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get harakatTitle => 'Les voyelles courtes';
+
+  @override
+  String harakatInstruction(String sound) {
+    return 'Trouve $sound.';
+  }
+
+  @override
   String get celebration => 'Hourra ! Tu as réussi !';
 
   @override
@@ -308,4 +316,128 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get moreTimeHint =>
       'Adultes : appuyez 3 secondes pour donner 10 minutes de plus';
+
+  @override
+  String get progressTitle => 'Progrès';
+
+  @override
+  String get progressNote => 'Temps de jeu et compétences de chaque enfant';
+
+  @override
+  String get noChildrenYet => 'Pas encore d\'enfant.';
+
+  @override
+  String get progressPrivacyNote =>
+      'Ces progrès sont enregistrés uniquement sur cet appareil.';
+
+  @override
+  String playTimeSummary(int today, int week) {
+    return 'Aujourd\'hui : $today min · Cette semaine : $week min';
+  }
+
+  @override
+  String skillsMastered(int count) {
+    return 'Acquis ($count)';
+  }
+
+  @override
+  String skillsPractising(int count) {
+    return 'En cours ($count)';
+  }
+
+  @override
+  String skillKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'letter_sound': 'Son de lettre',
+      'count': 'Compter',
+      'other': 'Compétence',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get letterMatchTitle => 'Majuscules et minuscules';
+
+  @override
+  String get letterMatchInstruction =>
+      'Glisse chaque majuscule sur sa minuscule.';
+
+  @override
+  String get letterMatchTapInstruction =>
+      'Touche une lettre pour la ramener chez elle.';
+
+  @override
+  String get addingTitle => 'Additionne les coquillages';
+
+  @override
+  String get addingInstruction => 'Combien de coquillages en tout ?';
+
+  @override
+  String sumAnswer(int a, int b, int total) {
+    return '$a et $b, ça fait $total !';
+  }
+
+  @override
+  String get findNumberTitle => 'Trouve le nombre';
+
+  @override
+  String findNumberInstruction(int number) {
+    return 'Trouve le nombre $number.';
+  }
+
+  @override
+  String get nextNumberTitle => 'Et après ?';
+
+  @override
+  String get nextNumberInstruction => 'Quel nombre vient après ?';
+
+  @override
+  String get patternsTitle => 'Les suites';
+
+  @override
+  String get patternsInstruction => 'Qu\'est-ce qui vient après ?';
+
+  @override
+  String get oddOneOutTitle => 'L\'intrus';
+
+  @override
+  String get oddOneOutInstruction => 'Lequel est différent ?';
+
+  @override
+  String get bigAndSmallTitle => 'Grand et petit';
+
+  @override
+  String get sizeBiggestInstruction => 'Touche le plus grand.';
+
+  @override
+  String get sizeSmallestInstruction => 'Touche le plus petit.';
+
+  @override
+  String get colorRed => 'Rouge';
+
+  @override
+  String get colorBlue => 'Bleu';
+
+  @override
+  String get colorYellow => 'Jaune';
+
+  @override
+  String get colorGreen => 'Vert';
+
+  @override
+  String get moreOrFewerTitle => 'Plus ou moins';
+
+  @override
+  String get compareMoreInstruction =>
+      'Où y a-t-il le plus d\'étoiles de mer ?';
+
+  @override
+  String get compareFewerInstruction =>
+      'Où y a-t-il le moins d\'étoiles de mer ?';
+
+  @override
+  String get tracingNumbersTitle => 'Trace les chiffres';
+
+  @override
+  String get tracingInstruction => 'Suis les points avec ton doigt.';
 }

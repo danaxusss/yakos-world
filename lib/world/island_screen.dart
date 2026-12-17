@@ -68,7 +68,11 @@ class IslandScreen extends StatelessWidget {
                         flipX: Directionality.of(context) == TextDirection.rtl,
                         child: const YakoImage(YakoPose.pointing, height: 220),
                       ),
-                      for (final activity in island.activities)
+                      for (final activity in island.activities.where(
+                        (a) => a.isFor(
+                          Localizations.localeOf(context).languageCode,
+                        ),
+                      ))
                         ActivityTile(
                           label: activity.title(l10n),
                           picture: activity.picture,

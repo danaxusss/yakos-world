@@ -54,6 +54,19 @@
       }
     }
   },
+  "harakatTitle": "Short vowels",
+  "@harakatTitle": {
+    "description": "Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped."
+  },
+  "harakatInstruction": "Find {sound}.",
+  "@harakatInstruction": {
+    "description": "Spoken instruction. {sound} is a letter with a short vowel, for example 'بُ'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
   "celebration": "Hooray! You did it!",
   "@celebration": {
     "description": "Spoken on the end-of-activity celebration screen."
@@ -390,5 +403,180 @@
   "moreTimeHint": "Grown-ups: hold for 3 seconds to give 10 more minutes",
   "@moreTimeHint": {
     "description": "Hint on the parent gate of the sleep screen."
+  },
+  "progressTitle": "Progress",
+  "@progressTitle": {
+    "description": "Title of the parent dashboard with each child's progress."
+  },
+  "progressNote": "Play time and skills for each child",
+  "@progressNote": {
+    "description": "Subtitle of the dashboard entry in the parent area."
+  },
+  "noChildrenYet": "No children yet.",
+  "@noChildrenYet": {
+    "description": "Shown on the dashboard when no child profile exists."
+  },
+  "progressPrivacyNote": "This progress is stored only on this device.",
+  "@progressPrivacyNote": {
+    "description": "Privacy note under the dashboard."
+  },
+  "playTimeSummary": "Today: {today} min · This week: {week} min",
+  "@playTimeSummary": {
+    "description": "Play time today and over the last 7 days, in minutes.",
+    "placeholders": {
+      "today": {
+        "type": "int"
+      },
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "skillsMastered": "Mastered ({count})",
+  "@skillsMastered": {
+    "description": "Heading of the mastered skills list, with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillsPractising": "Practising ({count})",
+  "@skillsPractising": {
+    "description": "Heading of the skills still being practised, with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillKind": "{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}",
+  "@skillKind": {
+    "description": "Name of a kind of skill on the dashboard.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "letterMatchTitle": "Big and small letters",
+  "@letterMatchTitle": {
+    "description": "Name of the letter matching game (English: capital to small letter)."
+  },
+  "letterMatchInstruction": "Drag each big letter to its small letter.",
+  "@letterMatchInstruction": {
+    "description": "Spoken instruction of the letter matching game."
+  },
+  "letterMatchTapInstruction": "Tap a letter to send it home.",
+  "@letterMatchTapInstruction": {
+    "description": "Spoken instruction for ages 2-3, who tap instead of drag."
+  },
+  "addingTitle": "Add the shells",
+  "@addingTitle": {
+    "description": "Name of the adding game on Number Beach."
+  },
+  "addingInstruction": "How many shells in all?",
+  "@addingInstruction": {
+    "description": "Spoken question of the adding game."
+  },
+  "sumAnswer": "{a} and {b} make {total}!",
+  "@sumAnswer": {
+    "description": "Spoken after the right sum is picked, e.g. 2 and 3 make 5.",
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "findNumberTitle": "Find the number",
+  "@findNumberTitle": {
+    "description": "Name of the number recognition game on Number Beach."
+  },
+  "findNumberInstruction": "Find the number {number}.",
+  "@findNumberInstruction": {
+    "description": "Spoken question of the find the number game.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "nextNumberTitle": "What comes next?",
+  "@nextNumberTitle": {
+    "description": "Name of the number sequence game on Number Beach."
+  },
+  "nextNumberInstruction": "Which number comes next?",
+  "@nextNumberInstruction": {
+    "description": "Spoken question of the number sequence game."
+  },
+  "patternsTitle": "Patterns",
+  "@patternsTitle": {
+    "description": "Name of the pattern game in Logic Forest."
+  },
+  "patternsInstruction": "Which one comes next?",
+  "@patternsInstruction": {
+    "description": "Spoken question of the pattern game."
+  },
+  "oddOneOutTitle": "Odd one out",
+  "@oddOneOutTitle": {
+    "description": "Name of the odd one out game in Logic Forest."
+  },
+  "oddOneOutInstruction": "Which one is different?",
+  "@oddOneOutInstruction": {
+    "description": "Spoken question of the odd one out game."
+  },
+  "bigAndSmallTitle": "Big and small",
+  "@bigAndSmallTitle": {
+    "description": "Name of the size game in Logic Forest."
+  },
+  "sizeBiggestInstruction": "Tap the biggest one.",
+  "@sizeBiggestInstruction": {
+    "description": "Spoken question of the size game: pick the biggest picture."
+  },
+  "sizeSmallestInstruction": "Tap the smallest one.",
+  "@sizeSmallestInstruction": {
+    "description": "Spoken question of the size game: pick the smallest picture."
+  },
+  "colorRed": "Red",
+  "@colorRed": {
+    "description": "Colour name, spoken when a toddler taps a red picture."
+  },
+  "colorBlue": "Blue",
+  "@colorBlue": {
+    "description": "Colour name, spoken when a toddler taps a blue picture."
+  },
+  "colorYellow": "Yellow",
+  "@colorYellow": {
+    "description": "Colour name, spoken when a toddler taps a yellow picture."
+  },
+  "colorGreen": "Green",
+  "@colorGreen": {
+    "description": "Colour name, spoken when a toddler taps a green picture."
+  },
+  "moreOrFewerTitle": "More or fewer",
+  "@moreOrFewerTitle": {
+    "description": "Name of the comparing game on Number Beach."
+  },
+  "compareMoreInstruction": "Which has more starfish?",
+  "@compareMoreInstruction": {
+    "description": "Spoken question: pick the group with more starfish."
+  },
+  "compareFewerInstruction": "Which has fewer starfish?",
+  "@compareFewerInstruction": {
+    "description": "Spoken question: pick the group with fewer starfish."
+  },
+  "tracingNumbersTitle": "Trace the numbers",
+  "@tracingNumbersTitle": {
+    "description": "Name of the number tracing game."
+  },
+  "tracingInstruction": "Follow the dots with your finger.",
+  "@tracingInstruction": {
+    "description": "Spoken instruction of tracing games."
   }
 }

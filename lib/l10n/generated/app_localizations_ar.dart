@@ -43,6 +43,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get harakatTitle => 'الحركات';
+
+  @override
+  String harakatInstruction(String sound) {
+    return 'أين $sound؟';
+  }
+
+  @override
   String get celebration => 'مرحى! لقد نجحت!';
 
   @override
@@ -304,4 +312,123 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get moreTimeHint =>
       'للكبار: اضغط مطوّلًا 3 ثوانٍ لإعطاء 10 دقائق إضافية';
+
+  @override
+  String get progressTitle => 'التقدّم';
+
+  @override
+  String get progressNote => 'وقت اللعب والمهارات لكل طفل';
+
+  @override
+  String get noChildrenYet => 'لا يوجد أطفال بعد.';
+
+  @override
+  String get progressPrivacyNote => 'هذا التقدّم محفوظ على هذا الجهاز فقط.';
+
+  @override
+  String playTimeSummary(int today, int week) {
+    return 'اليوم: $today دقيقة · هذا الأسبوع: $week دقيقة';
+  }
+
+  @override
+  String skillsMastered(int count) {
+    return 'أتقنها ($count)';
+  }
+
+  @override
+  String skillsPractising(int count) {
+    return 'قيد التعلّم ($count)';
+  }
+
+  @override
+  String skillKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'letter_sound': 'صوت الحرف',
+      'count': 'العدّ',
+      'other': 'مهارة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get letterMatchTitle => 'أشكال الحروف';
+
+  @override
+  String get letterMatchInstruction => 'اسحب كل حرف إلى شكله في أول الكلمة.';
+
+  @override
+  String get letterMatchTapInstruction => 'المس حرفًا ليذهب إلى بيته.';
+
+  @override
+  String get addingTitle => 'اِجْمَعِ الأَصْدَاف';
+
+  @override
+  String get addingInstruction => 'كَمْ صَدَفَةً في المَجْمُوع؟';
+
+  @override
+  String sumAnswer(int a, int b, int total) {
+    return '$a زائِد $b يُساوي $total!';
+  }
+
+  @override
+  String get findNumberTitle => 'اِبْحَثْ عَنِ العَدَد';
+
+  @override
+  String findNumberInstruction(int number) {
+    return 'أَيْنَ العَدَد $number؟';
+  }
+
+  @override
+  String get nextNumberTitle => 'ما العَدَدُ التّالي؟';
+
+  @override
+  String get nextNumberInstruction => 'ما العَدَدُ الَّذي يَأْتي بَعْدَ ذلِك؟';
+
+  @override
+  String get patternsTitle => 'الأَنْماط';
+
+  @override
+  String get patternsInstruction => 'ما الَّذي يَأْتي بَعْدَ ذلِك؟';
+
+  @override
+  String get oddOneOutTitle => 'المُخْتَلِف';
+
+  @override
+  String get oddOneOutInstruction => 'أَيُّها مُخْتَلِف؟';
+
+  @override
+  String get bigAndSmallTitle => 'كَبير وَصَغير';
+
+  @override
+  String get sizeBiggestInstruction => 'اُنْقُرْ عَلى الأَكْبَر.';
+
+  @override
+  String get sizeSmallestInstruction => 'اُنْقُرْ عَلى الأَصْغَر.';
+
+  @override
+  String get colorRed => 'أَحْمَر';
+
+  @override
+  String get colorBlue => 'أَزْرَق';
+
+  @override
+  String get colorYellow => 'أَصْفَر';
+
+  @override
+  String get colorGreen => 'أَخْضَر';
+
+  @override
+  String get moreOrFewerTitle => 'أَكْثَر أَمْ أَقَلّ';
+
+  @override
+  String get compareMoreInstruction => 'أَيْنَ نُجومُ البَحْرِ أَكْثَر؟';
+
+  @override
+  String get compareFewerInstruction => 'أَيْنَ نُجومُ البَحْرِ أَقَلّ؟';
+
+  @override
+  String get tracingNumbersTitle => 'ارسم الأرقام';
+
+  @override
+  String get tracingInstruction => 'اتبع النقاط بإصبعك.';
 }

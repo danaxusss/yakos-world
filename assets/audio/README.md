@@ -13,3 +13,12 @@ For a string with a placeholder (such as `letterSoundsInstruction`), record only
 the fixed part; the app plays the letter sound clip right after it.
 
 Clips are content (CC BY-SA 4.0) and must be recorded by native speakers.
+
+## Adding a new audio folder
+
+Flutter bundles only the files directly inside a folder listed in
+`pubspec.yaml`, not its subfolders. When you add a folder here, add a line for
+it under `flutter: assets:`. `test/assets_test.dart` fails if you forget.
+
+Quran recitation goes in `assets/audio/quran/warsh/` (default) and, later,
+`assets/audio/quran/hafs/`.
