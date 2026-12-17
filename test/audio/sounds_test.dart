@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yakos_world/app/app_services.dart';
+import 'package:yakos_world/app/transitions.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/sounds.dart';
 import 'package:yakos_world/audio/voice.dart';
@@ -101,5 +102,53 @@ void main() {
     nav.pop();
     await tester.pumpAndSettle();
     expect(sounds.musicPlaying, isFalse);
+  });
+
+  testWidgets('opening and closing a screen whooshes', (tester) async {
+    final sounds = await pumpApp(tester);
+    expect(sounds.played, isNot(contains(Sfx.whoosh)));
+    final nav = tester.state<NavigatorState>(find.byType(Navigator));
+    nav.push(MaterialPageRoute<void>(builder: (_) => const ParentAreaScreen()));
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(sounds.played.where((s) => s == Sfx.whoosh), hasLength(1));
+    await tester.pumpAndSettle();
+    nav.pop();
+    await tester.pumpAndSettle();
+    expect(sounds.played.where((s) => s == Sfx.whoosh), hasLength(2));
+  });
+
+  testWidgets('a new screen grows in, and only fades with reduced motion', (
+    tester,
+  ) async {
+    Future<int> scalesDuringPush({required bool reduce}) async {
+      final key = GlobalKey<NavigatorState>();
+      await tester.pumpWidget(
+        MediaQuery(
+          data: MediaQueryData(disableAnimations: reduce),
+          child: MaterialApp(
+            navigatorKey: key,
+            theme: ThemeData(pageTransitionsTheme: yakoPageTransitions),
+            home: const SizedBox(),
+          ),
+        ),
+      );
+      key.currentState!.push(
+        MaterialPageRoute<void>(builder: (_) => const Text('island')),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      final count = find
+          .ancestor(
+            of: find.text('island'),
+            matching: find.byType(ScaleTransition),
+          )
+          .evaluate()
+          .length;
+      await tester.pumpAndSettle();
+      return count;
+    }
+
+    expect(await scalesDuringPush(reduce: false), greaterThan(0));
+    expect(await scalesDuringPush(reduce: true), 0);
   });
 }

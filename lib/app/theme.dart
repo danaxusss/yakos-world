@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'transitions.dart';
+
 /// Warm Mediterranean palette from the plan.
 abstract final class YakoColors {
   static const Color sand = Color(0xFFF6E7C8);
@@ -24,6 +26,7 @@ ThemeData yakoTheme(Locale locale) {
     scaffoldBackgroundColor: YakoColors.sand,
     fontFamily: family,
     fontFamilyFallback: [fallback],
+    pageTransitionsTheme: yakoPageTransitions,
   );
   return base.copyWith(
     textTheme: base.textTheme.apply(
