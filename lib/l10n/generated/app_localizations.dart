@@ -151,6 +151,54 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Noor Garden activity: the five pillars of Islam.
+  ///
+  /// In en, this message translates to:
+  /// **'Five pillars'**
+  String get noorPillarsTitle;
+
+  /// Spoken instruction of the five pillars game.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to Yako and tap the right pillar of Islam.'**
+  String get noorPillarsInstruction;
+
+  /// Noor Garden activity: Ramadan and Eid traditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan and Eid'**
+  String get noorRamadanTitle;
+
+  /// Spoken instruction of the Ramadan and Eid game.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan is here! Listen to Yako and tap the right picture.'**
+  String get noorRamadanInstruction;
+
+  /// Noor Garden activity: discover the blessings Allah created.
+  ///
+  /// In en, this message translates to:
+  /// **'Allah\'s creation'**
+  String get noorCreationTitle;
+
+  /// Spoken instruction of the Allah's creation game.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap each gift to discover what Allah created!'**
+  String get noorCreationInstruction;
+
+  /// Said when every picture of Allah's creation is discovered.
+  ///
+  /// In en, this message translates to:
+  /// **'You found them all! Alhamdulillah for all these blessings!'**
+  String get noorCreationDone;
+
+  /// Screen-reader label of the row of stars in a discover game.
+  ///
+  /// In en, this message translates to:
+  /// **'{found} of {total} found'**
+  String noorFoundCount(int found, int total);
+
   /// Title of the Values House activity where the child names Yako's feeling.
   ///
   /// In en, this message translates to:

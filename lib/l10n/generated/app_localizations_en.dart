@@ -43,6 +43,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get noorPillarsTitle => 'Five pillars';
+
+  @override
+  String get noorPillarsInstruction =>
+      'Listen to Yako and tap the right pillar of Islam.';
+
+  @override
+  String get noorRamadanTitle => 'Ramadan and Eid';
+
+  @override
+  String get noorRamadanInstruction =>
+      'Ramadan is here! Listen to Yako and tap the right picture.';
+
+  @override
+  String get noorCreationTitle => 'Allah\'s creation';
+
+  @override
+  String get noorCreationInstruction =>
+      'Tap each gift to discover what Allah created!';
+
+  @override
+  String get noorCreationDone =>
+      'You found them all! Alhamdulillah for all these blessings!';
+
+  @override
+  String noorFoundCount(int found, int total) {
+    return '$found of $total found';
+  }
+
+  @override
   String get valuesFeelingsTitle => 'How does Yako feel?';
 
   @override

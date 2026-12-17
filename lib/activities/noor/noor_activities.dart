@@ -5,6 +5,7 @@ import '../../world/world.dart';
 import '../sequence/sequence_screen.dart';
 import 'dua_screen.dart';
 import 'kind_choice_screen.dart';
+import 'noor_quiz_screen.dart';
 import 'surah_screens.dart';
 
 /// Pictures for the wudu steps (tools/art/make_pictures.py).
@@ -76,5 +77,43 @@ final List<ActivityEntry> noorActivities = [
     picture: 'assets/characters/yako/values_sharing.png',
     icon: Icons.favorite_rounded,
     builder: (_) => const KindChoiceScreen(),
+  ),
+  ActivityEntry(
+    id: 'noor_creation',
+    titleKey: 'noorCreationTitle',
+    title: (l10n) => l10n.noorCreationTitle,
+    picture: 'assets/characters/yako/expression_curious.png',
+    icon: Icons.wb_sunny_rounded,
+    builder: (_) => NoorQuizScreen(
+      assetPath: 'assets/content/noor/creation.json',
+      instructionKey: 'noorCreationInstruction',
+      instruction: (l10n) => l10n.noorCreationInstruction,
+      doneKey: 'noorCreationDone',
+      done: (l10n) => l10n.noorCreationDone,
+    ),
+  ),
+  ActivityEntry(
+    id: 'noor_ramadan',
+    titleKey: 'noorRamadanTitle',
+    title: (l10n) => l10n.noorRamadanTitle,
+    picture: 'assets/characters/yako/values_ramadan_lantern.png',
+    icon: Icons.nightlight_round,
+    builder: (_) => NoorQuizScreen(
+      assetPath: 'assets/content/noor/ramadan_eid.json',
+      instructionKey: 'noorRamadanInstruction',
+      instruction: (l10n) => l10n.noorRamadanInstruction,
+    ),
+  ),
+  ActivityEntry(
+    id: 'noor_pillars',
+    titleKey: 'noorPillarsTitle',
+    title: (l10n) => l10n.noorPillarsTitle,
+    picture: 'assets/characters/yako/values_giving.png',
+    icon: Icons.account_balance_rounded,
+    builder: (_) => NoorQuizScreen(
+      assetPath: 'assets/content/noor/pillars.json',
+      instructionKey: 'noorPillarsInstruction',
+      instruction: (l10n) => l10n.noorPillarsInstruction,
+    ),
   ),
 ];

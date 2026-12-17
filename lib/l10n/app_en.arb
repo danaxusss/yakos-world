@@ -54,6 +54,46 @@
       }
     }
   },
+  "noorPillarsTitle": "Five pillars",
+  "@noorPillarsTitle": {
+    "description": "Noor Garden activity: the five pillars of Islam."
+  },
+  "noorPillarsInstruction": "Listen to Yako and tap the right pillar of Islam.",
+  "@noorPillarsInstruction": {
+    "description": "Spoken instruction of the five pillars game."
+  },
+  "noorRamadanTitle": "Ramadan and Eid",
+  "@noorRamadanTitle": {
+    "description": "Noor Garden activity: Ramadan and Eid traditions."
+  },
+  "noorRamadanInstruction": "Ramadan is here! Listen to Yako and tap the right picture.",
+  "@noorRamadanInstruction": {
+    "description": "Spoken instruction of the Ramadan and Eid game."
+  },
+  "noorCreationTitle": "Allah's creation",
+  "@noorCreationTitle": {
+    "description": "Noor Garden activity: discover the blessings Allah created."
+  },
+  "noorCreationInstruction": "Tap each gift to discover what Allah created!",
+  "@noorCreationInstruction": {
+    "description": "Spoken instruction of the Allah's creation game."
+  },
+  "noorCreationDone": "You found them all! Alhamdulillah for all these blessings!",
+  "@noorCreationDone": {
+    "description": "Said when every picture of Allah's creation is discovered."
+  },
+  "noorFoundCount": "{found} of {total} found",
+  "@noorFoundCount": {
+    "description": "Screen-reader label of the row of stars in a discover game.",
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "valuesFeelingsTitle": "How does Yako feel?",
   "@valuesFeelingsTitle": {
     "description": "Title of the Values House activity where the child names Yako's feeling."
