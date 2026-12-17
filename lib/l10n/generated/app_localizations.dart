@@ -151,6 +151,72 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Title of the Discovery Zoo game where a baby animal finds its mother or an animal finds its home.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby animals'**
+  String get babyAnimalsTitle;
+
+  /// Spoken instruction: find the baby animal's mother. {baby} is the baby with its article, e.g. 'the kitten'.
+  ///
+  /// In en, this message translates to:
+  /// **'{baby} is looking for its mummy. Where is she?'**
+  String babyAnimalsMother(String baby);
+
+  /// Spoken instruction: find where the animal lives. {animal} has its article, e.g. 'the bee'.
+  ///
+  /// In en, this message translates to:
+  /// **'Where does {animal} live?'**
+  String babyAnimalsHome(String animal);
+
+  /// Title of the Logic Forest game where things are sorted into two baskets.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort it'**
+  String get sortItTitle;
+
+  /// Spoken instruction of Sort it when sorting by colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Put each one in the basket with the same colour!'**
+  String get sortItByColor;
+
+  /// Spoken instruction of Sort it when sorting by shape.
+  ///
+  /// In en, this message translates to:
+  /// **'Put each one in the basket with the same shape!'**
+  String get sortItByShape;
+
+  /// Screen-reader label of a basket in Sort it; {name} is a colour or shape name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} basket'**
+  String sortItBasket(String name);
+
+  /// Title of the Art Corner colouring pages.
+  ///
+  /// In en, this message translates to:
+  /// **'Colouring'**
+  String get colouringTitle;
+
+  /// Spoken instruction of the colouring pages.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a colour, then tap the picture to colour it in!'**
+  String get colouringInstruction;
+
+  /// Button that shows the next colouring page.
+  ///
+  /// In en, this message translates to:
+  /// **'Next picture'**
+  String get colouringNext;
+
+  /// Screen-reader label of the colouring page.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture to colour'**
+  String get colouringPicture;
+
   /// Name of the subtraction game on Number Beach.
   ///
   /// In en, this message translates to:

@@ -365,7 +365,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandLogic,
     icon: Icons.extension_rounded,
     color: const Color(0xFF7A8B3C),
-    activities: [memoryMatch, patterns, oddOneOut, bigAndSmall],
+    activities: [memoryMatch, patterns, oddOneOut, bigAndSmall, sortIt],
   ),
   Island(
     id: 'robots',

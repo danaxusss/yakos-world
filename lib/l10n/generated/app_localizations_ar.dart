@@ -43,6 +43,48 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get babyAnimalsTitle => 'صِغارُ الحَيَوانات';
+
+  @override
+  String babyAnimalsMother(String baby) {
+    return '$baby يَبْحَثُ عَنْ أُمِّهِ. أَيْنَ هِيَ؟';
+  }
+
+  @override
+  String babyAnimalsHome(String animal) {
+    return 'أَيْنَ بَيْتُ $animal؟';
+  }
+
+  @override
+  String get sortItTitle => 'رَتِّبِ الأَشْياء';
+
+  @override
+  String get sortItByColor =>
+      'ضَعْ كُلَّ شَيْءٍ في السَّلَّةِ الَّتي لَها نَفْسُ اللَّوْن!';
+
+  @override
+  String get sortItByShape =>
+      'ضَعْ كُلَّ شَيْءٍ في السَّلَّةِ الَّتي لَها نَفْسُ الشَّكْل!';
+
+  @override
+  String sortItBasket(String name) {
+    return 'السَّلَّة: $name';
+  }
+
+  @override
+  String get colouringTitle => 'لِنُلَوِّن';
+
+  @override
+  String get colouringInstruction =>
+      'اخْتَرْ لَوْنًا، ثُمَّ انْقُرْ عَلى الصّورَةِ لِتُلَوِّنَها!';
+
+  @override
+  String get colouringNext => 'الصّورَةُ التّالِيَة';
+
+  @override
+  String get colouringPicture => 'صورَةٌ لِلتَّلْوين';
+
+  @override
   String get subtractTitle => 'اِطْرَحِ الأَصْداف';
 
   @override
