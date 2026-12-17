@@ -12,6 +12,7 @@ import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/parent/parent_challenge_dialog.dart';
+import 'package:yakos_world/parent/sleep_screen.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/profiles/avatars.dart';
 import 'package:yakos_world/screens/profile_editor_screen.dart';
@@ -151,6 +152,36 @@ void main() {
     await tester.scrollUntilVisible(find.text('High contrast'), 200);
     expect(find.text('Daily play time'), findsOneWidget);
     expect(find.text('Voice and sounds'), findsOneWidget);
+  });
+
+  testWidgets('Yako goes to sleep when the daily time is up', (tester) async {
+    final (db, voice, settings) = await pumpApp(tester);
+    await settings.parent.setDailyLimit(10);
+    await tester.pump(const Duration(minutes: 9, seconds: 50));
+    expect(find.byType(SleepScreen), findsNothing);
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(find.byType(SleepScreen), findsOneWidget);
+    expect(voice.said.last, startsWith('Yako is sleepy.'));
+    final today = AppDatabase.dayKey(DateTime.now());
+    final id = settings.activeProfile!.id;
+    expect((await db.playDay(id, today))!.seconds, 600);
+
+    // A parent unlocks 10 more minutes.
+    final gesture = await tester.startGesture(
+      tester.getCenter(
+        find.descendant(
+          of: find.byType(SleepScreen),
+          matching: find.byIcon(Icons.lock_outline),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await gesture.up();
+    await solveParentChallenge(tester);
+    expect(find.byType(SleepScreen), findsNothing);
+    expect((await db.playDay(id, today))!.extraSeconds, 600);
   });
 
   testWidgets('letter sounds speaks the instruction with big buttons', (

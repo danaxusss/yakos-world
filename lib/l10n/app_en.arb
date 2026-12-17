@@ -334,5 +334,13 @@
   "highContrastSetting": "High contrast",
   "@highContrastSetting": {
     "description": "Switch for stronger colours and outlines."
+  },
+  "sleepGoodbye": "Yako is sleepy. Time to play outside! See you tomorrow.",
+  "@sleepGoodbye": {
+    "description": "Spoken when the daily play time is over, while Yako goes to sleep."
+  },
+  "moreTimeHint": "Grown-ups: hold for 3 seconds to give 10 more minutes",
+  "@moreTimeHint": {
+    "description": "Hint on the parent gate of the sleep screen."
   }
 }

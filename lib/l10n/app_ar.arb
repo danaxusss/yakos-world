@@ -70,5 +70,7 @@
   "noorGardenSetting": "حديقة النور",
   "noorGardenNote": "قصص إسلامية وأدعية وسور قصيرة.",
   "soundSetting": "الصوت والمؤثرات",
-  "highContrastSetting": "تباين عالٍ"
+  "highContrastSetting": "تباين عالٍ",
+  "sleepGoodbye": "ياكو نعسان. حان وقت اللعب في الخارج! أراك غدًا.",
+  "moreTimeHint": "للكبار: اضغط مطوّلًا 3 ثوانٍ لإعطاء 10 دقائق إضافية"
 }

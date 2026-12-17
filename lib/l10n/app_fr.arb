@@ -70,5 +70,7 @@
   "noorGardenSetting": "Le jardin de Noor",
   "noorGardenNote": "Histoires islamiques, du'a et sourates courtes.",
   "soundSetting": "Voix et sons",
-  "highContrastSetting": "Contraste élevé"
+  "highContrastSetting": "Contraste élevé",
+  "sleepGoodbye": "Yako a sommeil. C'est l'heure de jouer dehors ! À demain.",
+  "moreTimeHint": "Adultes : appuyez 3 secondes pour donner 10 minutes de plus"
 }
