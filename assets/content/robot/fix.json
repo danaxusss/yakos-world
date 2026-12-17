@@ -1,0 +1,11 @@
+{
+  "id": "fix",
+  "mode": "fix",
+  "levels": [
+    { "id": "f1", "map": ["S.G"], "program": ["right", "up"] },
+    { "id": "f2", "map": ["S..", "..G"], "program": ["right", "right", "right"] },
+    { "id": "f3", "map": ["S#.", "..G"], "program": ["right", "right", "right"] },
+    { "id": "f4", "map": ["S..", "##.", "..G"], "program": ["right", "right", "down", "left"] },
+    { "id": "f5", "map": ["S.#.", ".#..", "...G"], "program": ["down", "down", "right", "right", "up"] }
+  ]
+}

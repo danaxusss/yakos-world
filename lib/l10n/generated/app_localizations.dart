@@ -151,48 +151,6 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
-  /// Name of the letter tracing activity, spoken when its tile is tapped.
-  ///
-  /// In en, this message translates to:
-  /// **'Trace the letters'**
-  String get tracingLettersTitle;
-
-  /// Name of the English blending activity (sounds to a word), spoken when its tile is tapped.
-  ///
-  /// In en, this message translates to:
-  /// **'Blend the sounds'**
-  String get blendingTitle;
-
-  /// Spoken instruction. {sound} is a word said sound by sound, for example 'kuh, ah, tuh'.
-  ///
-  /// In en, this message translates to:
-  /// **'Listen: {sound}. Which word is it?'**
-  String blendingInstruction(String sound);
-
-  /// Name of the English sight words activity, spoken when its tile is tapped.
-  ///
-  /// In en, this message translates to:
-  /// **'Tricky words'**
-  String get sightWordsTitle;
-
-  /// Spoken instruction. {sound} is a word, for example 'the'.
-  ///
-  /// In en, this message translates to:
-  /// **'Find the word {sound}.'**
-  String sightWordsInstruction(String sound);
-
-  /// Name of the French syllables activity, spoken when its tile is tapped.
-  ///
-  /// In en, this message translates to:
-  /// **'Syllables'**
-  String get syllablesTitle;
-
-  /// Spoken instruction. {sound} is a syllable, for example 'ma'.
-  ///
-  /// In en, this message translates to:
-  /// **'Find the syllable {sound}.'**
-  String syllablesInstruction(String sound);
-
   /// Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped.
   ///
   /// In en, this message translates to:
@@ -246,18 +204,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get languageSetting;
-
-  /// Switch for tap, right-answer and celebration sounds.
-  ///
-  /// In en, this message translates to:
-  /// **'Sound effects'**
-  String get soundEffectsSetting;
-
-  /// Switch for the calm music on the world map.
-  ///
-  /// In en, this message translates to:
-  /// **'Background music'**
-  String get musicSetting;
 
   /// Note for parents in the parent area while voice clips are not recorded yet.
   ///
@@ -828,6 +774,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow the dots with your finger.'**
   String get tracingInstruction;
+
+  /// Robot Workshop activity: move Bip one arrow at a time.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive Bip'**
+  String get robotDriveTitle;
+
+  /// Spoken instruction for Drive Bip.
+  ///
+  /// In en, this message translates to:
+  /// **'Help Bip reach the star. Tap an arrow to move.'**
+  String get robotDriveInstruction;
+
+  /// Robot Workshop activity: build a row of arrows, then run it.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan Bip\'s path'**
+  String get robotPlanTitle;
+
+  /// Spoken instruction for Plan Bip's path.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the arrows in order, then press play.'**
+  String get robotPlanInstruction;
+
+  /// Robot Workshop activity: fix one wrong arrow in a given row.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix Bip\'s path'**
+  String get robotFixTitle;
+
+  /// Spoken instruction for Fix Bip's path.
+  ///
+  /// In en, this message translates to:
+  /// **'One arrow is wrong. Tap it to turn it, then press play.'**
+  String get robotFixInstruction;
+
+  /// Button that runs Bip's row of arrows.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get robotPlayButton;
+
+  /// Gentle hint when Bip does not reach the star.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost! Let\'s try again.'**
+  String get robotTryAgain;
+
+  /// Arrow card label for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Up'**
+  String get robotUp;
+
+  /// Arrow card label for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Down'**
+  String get robotDown;
+
+  /// Arrow card label for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get robotLeft;
+
+  /// Arrow card label for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get robotRight;
+
+  /// Name of the letter tracing activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace the letters'**
+  String get tracingLettersTitle;
+
+  /// Name of the English blending activity (sounds to a word), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Blend the sounds'**
+  String get blendingTitle;
+
+  /// Spoken instruction. {sound} is a word said sound by sound, for example 'kuh, ah, tuh'.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen: {sound}. Which word is it?'**
+  String blendingInstruction(String sound);
+
+  /// Name of the English sight words activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Tricky words'**
+  String get sightWordsTitle;
+
+  /// Spoken instruction. {sound} is a word, for example 'the'.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the word {sound}.'**
+  String sightWordsInstruction(String sound);
+
+  /// Name of the French syllables activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllables'**
+  String get syllablesTitle;
+
+  /// Spoken instruction. {sound} is a syllable, for example 'ma'.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the syllable {sound}.'**
+  String syllablesInstruction(String sound);
+
+  /// Switch for tap, right-answer and celebration sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get soundEffectsSetting;
+
+  /// Switch for the calm music on the world map.
+  ///
+  /// In en, this message translates to:
+  /// **'Background music'**
+  String get musicSetting;
 
   /// Name of the shapes game on Number Beach.
   ///
