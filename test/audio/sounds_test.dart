@@ -44,6 +44,16 @@ void main() {
     expect(sounds.musicPlaying, isFalse, reason: 'not wanted here');
   });
 
+  test('the main sound switch silences everything', () {
+    final sounds = RecordingSounds()..startMusic();
+    sounds.allowed = false;
+    sounds.play(Sfx.tap);
+    expect(sounds.played, isEmpty);
+    expect(sounds.musicPlaying, isFalse);
+    sounds.allowed = true;
+    expect(sounds.musicPlaying, isTrue);
+  });
+
   Future<RecordingSounds> pumpApp(WidgetTester tester) async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -94,8 +104,19 @@ void main() {
     final nav = tester.state<NavigatorState>(find.byType(Navigator));
     nav.push(MaterialPageRoute<void>(builder: (_) => const ParentAreaScreen()));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Background music'), 100);
-    await tester.tap(find.text('Background music'));
+    final music = find.widgetWithText(SwitchListTile, 'Background music');
+    await tester.scrollUntilVisible(
+      music,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(music);
     await tester.pumpAndSettle();
     expect(sounds.musicOn, isFalse);
 

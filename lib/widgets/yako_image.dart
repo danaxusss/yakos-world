@@ -20,6 +20,7 @@ enum YakoPose {
   pointing('pose_pointing', reaction: YakoMotion.encourage),
   listening('learning_listening', rest: YakoMotion.think),
   counting('learning_counting', rest: YakoMotion.think),
+  reading('learning_reading', rest: YakoMotion.think),
   happy('expression_happy', reaction: YakoMotion.encourage),
   thinking('expression_thinking', rest: YakoMotion.think, sound: Sfx.tryAgain),
   curious('expression_curious', rest: YakoMotion.think),

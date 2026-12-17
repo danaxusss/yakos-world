@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../audio/background_music.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../parent/sleep_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/welcome_screen.dart';
 import 'app_services.dart';
@@ -36,6 +37,7 @@ class _YakosAppState extends State<YakosApp> {
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           theme: yakoTheme(locale),
+          builder: (context, child) => PlayTimeGate(child: child!),
           home: settings.profiles.isEmpty
               ? const WelcomeScreen()
               : const BackgroundMusic(child: HomeScreen()),

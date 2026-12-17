@@ -70,9 +70,38 @@ flutter:
     - assets/characters/yako/
     - assets/content/letter_sounds/
     - assets/content/memory/
+    - assets/content/letter_match/
+    - assets/content/music/
     - assets/audio/
     - assets/audio/sfx/
     - assets/audio/music/
+    # Flutter bundles only the files directly inside a listed folder, so
+    # every audio subfolder needs its own line (checked by test/assets_test.dart).
+    - assets/audio/ar/counting/
+    - assets/audio/ar/letter_match/
+    - assets/audio/ar/letter_sounds/
+    - assets/audio/ar/memory/
+    - assets/audio/ar/music/
+    - assets/audio/ar/numbers/
+    - assets/audio/ar/tracing/
+    - assets/audio/ar/ui/
+    - assets/audio/en/counting/
+    - assets/audio/en/letter_match/
+    - assets/audio/en/letter_sounds/
+    - assets/audio/en/memory/
+    - assets/audio/en/music/
+    - assets/audio/en/numbers/
+    - assets/audio/en/tracing/
+    - assets/audio/en/ui/
+    - assets/audio/fr/counting/
+    - assets/audio/fr/letter_match/
+    - assets/audio/fr/letter_sounds/
+    - assets/audio/fr/memory/
+    - assets/audio/fr/music/
+    - assets/audio/fr/numbers/
+    - assets/audio/fr/tracing/
+    - assets/audio/fr/ui/
+    - assets/audio/quran/warsh/
 
   fonts:
     # Andika (SIL, OFL): made for early readers; clear a/g and l/I shapes.

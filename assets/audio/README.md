@@ -21,3 +21,12 @@ waves and noise (no samples), so they are original and CC BY-SA 4.0. Re-run the
 script to change them. `music/island_breeze.mp3` is a placeholder loop until the
 composer's songs arrive; it plays quietly on the world map only. Parents can
 turn effects and music off in the parent area.
+
+## Adding a new audio folder
+
+Flutter bundles only the files directly inside a folder listed in
+`pubspec.yaml`, not its subfolders. When you add a folder here, add a line for
+it under `flutter: assets:`. `test/assets_test.dart` fails if you forget.
+
+Quran recitation goes in `assets/audio/quran/warsh/` (default) and, later,
+`assets/audio/quran/hafs/`.

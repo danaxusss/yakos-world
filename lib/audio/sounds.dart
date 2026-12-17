@@ -40,6 +40,11 @@ abstract class Sounds extends ChangeNotifier {
 
   bool get effectsOn;
   bool get musicOn;
+
+  /// The parent area's main "Voice and sounds" switch. When false, nothing
+  /// plays, whatever [effectsOn] and [musicOn] say.
+  bool get allowed;
+  set allowed(bool value);
   Future<void> setEffectsOn(bool on);
   Future<void> setMusicOn(bool on);
 
@@ -62,6 +67,21 @@ abstract class _StoredSounds extends Sounds {
   @override
   bool musicOn;
   bool _musicWanted = false;
+  bool _allowed = true;
+
+  @override
+  bool get allowed => _allowed;
+
+  @override
+  set allowed(bool value) {
+    if (value == _allowed) return;
+    _allowed = value;
+    if (!value) {
+      stopPlayingMusic();
+    } else if (musicOn && _musicWanted) {
+      startPlayingMusic();
+    }
+  }
 
   @override
   Future<void> setEffectsOn(bool on) async {
@@ -73,7 +93,7 @@ abstract class _StoredSounds extends Sounds {
   @override
   Future<void> setMusicOn(bool on) async {
     musicOn = on;
-    if (on && _musicWanted) {
+    if (on && _musicWanted && _allowed) {
       startPlayingMusic();
     } else if (!on) {
       stopPlayingMusic();
@@ -84,13 +104,13 @@ abstract class _StoredSounds extends Sounds {
 
   @override
   void play(Sfx sfx) {
-    if (effectsOn) playEffect(sfx);
+    if (effectsOn && _allowed) playEffect(sfx);
   }
 
   @override
   void startMusic() {
     _musicWanted = true;
-    if (musicOn) startPlayingMusic();
+    if (musicOn && _allowed) startPlayingMusic();
   }
 
   @override

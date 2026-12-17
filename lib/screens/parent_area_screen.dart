@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/app_services.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../parent/dashboard_screen.dart';
+import '../parent/parent_settings_section.dart';
 import '../profiles/age_band.dart';
 import '../profiles/age_band_labels.dart';
 import '../profiles/avatars.dart';
@@ -30,6 +32,20 @@ class ParentAreaScreen extends StatelessWidget {
         builder: (context, _) => ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.insights_outlined),
+                title: Text(l10n.progressTitle),
+                subtitle: Text(l10n.progressNote),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const DashboardScreen(),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
             Text(
               l10n.childrenSetting,
               style: Theme.of(context).textTheme.titleLarge,
@@ -65,10 +81,7 @@ class ParentAreaScreen extends StatelessWidget {
             ),
             const LanguagePicker(),
             const SizedBox(height: 24),
-            Text(
-              l10n.soundSetting,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
+            const ParentSettingsSection(),
             const SoundSwitches(),
             const SizedBox(height: 24),
             Text(l10n.draftContentNote),

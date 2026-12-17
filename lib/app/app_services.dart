@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../audio/sounds.dart';
 import '../audio/voice.dart';
 import '../data/app_database.dart';
+import '../parent/parent_settings.dart';
 import '../profiles/age_band.dart';
 
 /// The languages the app ships with, in order of priority.
@@ -19,12 +20,20 @@ class AppSettings extends ChangeNotifier {
     this._locale = const Locale('en'),
     List<Profile> profiles = const [],
     this._activeProfileId,
-  }) : _profiles = List.of(profiles);
+    ParentSettings? parent,
+  }) : _profiles = List.of(profiles),
+       parent = parent ?? ParentSettings(_db) {
+    // Screens that listen to the app settings also follow parent choices.
+    this.parent.addListener(notifyListeners);
+  }
 
   static const String localeKey = 'locale';
   static const String activeProfileKey = 'activeProfileId';
 
   final AppDatabase _db;
+
+  /// Parent choices: Noor Garden, sound, contrast, daily time limit.
+  final ParentSettings parent;
   Locale _locale;
   List<Profile> _profiles;
   int? _activeProfileId;
@@ -54,6 +63,7 @@ class AppSettings extends ChangeNotifier {
       activeProfileId: int.tryParse(
         await db.readSetting(activeProfileKey) ?? '',
       ),
+      parent: await ParentSettings.load(db),
     );
   }
 

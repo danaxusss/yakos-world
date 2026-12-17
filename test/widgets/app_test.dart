@@ -3,15 +3,19 @@ import 'dart:math';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:yakos_world/activities/counting/counting_screen.dart';
 import 'package:yakos_world/activities/counting/fish_pond.dart';
+import 'package:yakos_world/activities/drag_match/letter_match_screen.dart';
 import 'package:yakos_world/activities/memory/memory_screen.dart';
+import 'package:yakos_world/activities/number_choice/beach_scenes.dart';
+import 'package:yakos_world/activities/number_choice/number_choice_screen.dart';
 import 'package:yakos_world/activities/tap_choice/letter_sounds_screen.dart';
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/data/app_database.dart';
+import 'package:yakos_world/parent/dashboard_screen.dart';
 import 'package:yakos_world/parent/parent_challenge_dialog.dart';
+import 'package:yakos_world/parent/sleep_screen.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/profiles/avatars.dart';
 import 'package:yakos_world/screens/profile_editor_screen.dart';
@@ -131,6 +135,89 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ParentChallengeDialog), findsNothing);
     expect(find.byType(ParentAreaScreen), findsNothing);
+  });
+
+  testWidgets('turning Noor Garden off hides its island', (tester) async {
+    final (_, _, settings) = await pumpApp(tester);
+    expect(find.bySemanticsLabel('Noor Garden'), findsOneWidget);
+    await settings.parent.setNoorGarden(false);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Noor Garden'), findsNothing);
+  });
+
+  testWidgets('the parent area shows the play settings', (tester) async {
+    await pumpApp(tester);
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    navigator.push(
+      MaterialPageRoute<void>(builder: (_) => const ParentAreaScreen()),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('High contrast'), 200);
+    expect(find.text('Daily play time'), findsOneWidget);
+    expect(find.text('Voice and sounds'), findsOneWidget);
+  });
+
+  testWidgets('Yako goes to sleep when the daily time is up', (tester) async {
+    final (db, voice, settings) = await pumpApp(tester);
+    await settings.parent.setDailyLimit(10);
+    await tester.pump(const Duration(minutes: 9, seconds: 50));
+    expect(find.byType(SleepScreen), findsNothing);
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    expect(find.byType(SleepScreen), findsOneWidget);
+    expect(voice.said.last, startsWith('Yako is sleepy.'));
+    final today = AppDatabase.dayKey(DateTime.now());
+    final id = settings.activeProfile!.id;
+    expect((await db.playDay(id, today))!.seconds, 600);
+
+    // A parent unlocks 10 more minutes.
+    final gesture = await tester.startGesture(
+      tester.getCenter(
+        find.descendant(
+          of: find.byType(SleepScreen),
+          matching: find.byIcon(Icons.lock_outline),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await gesture.up();
+    await solveParentChallenge(tester);
+    expect(find.byType(SleepScreen), findsNothing);
+    expect((await db.playDay(id, today))!.extraSeconds, 600);
+  });
+
+  testWidgets('the dashboard shows each child\'s time and skills', (
+    tester,
+  ) async {
+    final (db, _, settings) = await pumpApp(
+      tester,
+      children: const [
+        ('Yaakoub', AgeBand.curiousMinds),
+        ('Sara', AgeBand.youngLearners),
+      ],
+    );
+    final id = settings.profiles.first.id;
+    await db.addPlaySeconds(id, AppDatabase.dayKey(DateTime.now()), 600);
+    for (final session in ['a', 'b', 'c']) {
+      await db.recordAttempt(
+        profileId: id,
+        skillId: 'en.letter_sound.s',
+        sessionId: session,
+        correct: true,
+      );
+    }
+    final navigator = tester.state<NavigatorState>(
+      find.byType(Navigator).first,
+    );
+    navigator.push(
+      MaterialPageRoute<void>(builder: (_) => const DashboardScreen()),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(ChildProgressCard), findsNWidgets(2));
+    expect(find.text('Today: 10 min · This week: 10 min'), findsOneWidget);
+    expect(find.text('Mastered (1)'), findsOneWidget);
+    expect(find.text('Letter sound (EN): s'), findsOneWidget);
   });
 
   testWidgets('letter sounds speaks the instruction with big buttons', (
@@ -287,9 +374,95 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.byType(CountingScreen), findsOneWidget);
+    expect(find.byType(NumberChoiceScreen), findsOneWidget);
     expect(voice.said.last, 'How many fish?');
     final fish = find.byType(Fish).evaluate().length;
     expect(fish, inInclusiveRange(1, 5));
+  });
+
+  for (final (title, question, scene) in [
+    ('Add the shells', 'How many shells in all?', ShellSum),
+    ('What comes next?', 'Which number comes next?', NumberTrack),
+  ]) {
+    testWidgets('$title on Number Beach asks its question', (tester) async {
+      final (_, voice, _) = await pumpApp(tester);
+      await tester.tap(find.bySemanticsLabel('Number Beach'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel(title));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(voice.said.last, question);
+      expect(find.byType(scene), findsOneWidget);
+    });
+  }
+
+  testWidgets('find the number says the number in Arabic', (tester) async {
+    final (_, voice, _) = await pumpApp(tester, language: 'ar');
+    await tester.tap(find.bySemanticsLabel('شاطئ الأرقام'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('اِبْحَثْ عَنِ العَدَد'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(voice.said.last, matches(RegExp(r'^أَيْنَ العَدَد [1-5]؟$')));
+    final said = voice.said.length;
+    await tester.tap(find.byType(ListenShell));
+    await tester.pump();
+    expect(voice.said.length, said + 1);
+  });
+
+  Future<void> openLetterMatch(WidgetTester tester) async {
+    await tester.tap(find.bySemanticsLabel('Alphabet Meadow'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Big and small letters'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LetterMatchScreen), findsOneWidget);
+  }
+
+  testWidgets('letter match: toddlers tap and each letter goes home', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await openLetterMatch(tester);
+    expect(voice.said.last, 'Tap a letter to send it home.');
+    final capitals = RegExp(r'^[A-Z]$');
+    final letters = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data ?? '')
+        .where(capitals.hasMatch)
+        .toList();
+    expect(letters.length, 2);
+    for (final l in letters) {
+      await tester.tap(find.text(l));
+      await tester.pumpAndSettle();
+    }
+    expect(voice.said.last, endsWith('Hooray! You did it!'));
+  });
+
+  testWidgets('letter match: drag a capital onto its small letter', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await openLetterMatch(tester);
+    expect(voice.said.last, 'Drag each big letter to its small letter.');
+    final capital = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data ?? '')
+        .firstWhere(RegExp(r'^[A-Z]$').hasMatch);
+    final small = capital.toLowerCase();
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text(capital)),
+    );
+    await tester.pump();
+    await gesture.moveTo(tester.getCenter(find.text(small)));
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(voice.said.last, '$small! Well done!');
+    expect(find.text(capital), findsNothing);
   });
 }

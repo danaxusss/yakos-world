@@ -82,10 +82,6 @@
   "@languageSetting": {
     "description": "Label of the language picker in the parent area."
   },
-  "soundSetting": "Sound",
-  "@soundSetting": {
-    "description": "Heading of the sound switches in the parent area."
-  },
   "soundEffectsSetting": "Sound effects",
   "@soundEffectsSetting": {
     "description": "Switch for tap, right-answer and celebration sounds."
@@ -223,6 +219,51 @@
   "@islandComingSoon": {
     "description": "Spoken when an island that is not ready yet is tapped."
   },
+  "musicPadTitle": "Make music",
+  "@musicPadTitle": {
+    "description": "Name of the free-play music pad on Music Studio."
+  },
+  "musicPadInstruction": "Tap the bars and the drum to make music!",
+  "@musicPadInstruction": {
+    "description": "Spoken instruction of the music pad."
+  },
+  "musicBarLabel": "Bar {number}",
+  "@musicBarLabel": {
+    "description": "Screen-reader label of one xylophone bar.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "musicDrum": "Drum",
+  "@musicDrum": {
+    "description": "Screen-reader label of the drum pad."
+  },
+  "musicBell": "Bell",
+  "@musicBell": {
+    "description": "Screen-reader label of the bell pad."
+  },
+  "musicShaker": "Shaker",
+  "@musicShaker": {
+    "description": "Screen-reader label of the shaker pad."
+  },
+  "echoTitle": "Copy the tune",
+  "@echoTitle": {
+    "description": "Name of the copy-the-tune game on Music Studio."
+  },
+  "echoInstruction": "Listen to Yako, then play the same notes.",
+  "@echoInstruction": {
+    "description": "Spoken instruction of copy the tune."
+  },
+  "echoYourTurn": "Your turn!",
+  "@echoYourTurn": {
+    "description": "Spoken when Yako has finished playing the tune."
+  },
+  "echoListenAgain": "Listen again.",
+  "@echoListenAgain": {
+    "description": "Spoken before Yako plays the tune again; also the label of the listen button."
+  },
   "memoryTitle": "Memory match",
   "@memoryTitle": {
     "description": "Name of the memory game, spoken when its tile is tapped."
@@ -272,5 +313,169 @@
         "type": "String"
       }
     }
+  },
+  "playSettings": "Play settings",
+  "@playSettings": {
+    "description": "Heading of the play settings in the parent area."
+  },
+  "dailyLimitSetting": "Daily play time",
+  "@dailyLimitSetting": {
+    "description": "Label of the daily time limit setting."
+  },
+  "dailyLimitNote": "When time is up, Yako says goodbye and goes to sleep.",
+  "@dailyLimitNote": {
+    "description": "Explains the daily time limit to parents."
+  },
+  "limitByAge": "By age (20 or 30 min)",
+  "@limitByAge": {
+    "description": "Daily limit choice that follows the age band defaults: 20 minutes for ages 2–4, 30 for older."
+  },
+  "noLimit": "No limit",
+  "@noLimit": {
+    "description": "Daily limit choice with no limit."
+  },
+  "minutes": "{count} min",
+  "@minutes": {
+    "description": "A number of minutes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noorGardenSetting": "Noor Garden",
+  "@noorGardenSetting": {
+    "description": "Switch that shows or hides the Islamic content island."
+  },
+  "noorGardenNote": "Islamic stories, du'a and short surahs.",
+  "@noorGardenNote": {
+    "description": "Explains what the Noor Garden island holds."
+  },
+  "soundSetting": "Voice and sounds",
+  "@soundSetting": {
+    "description": "Switch that turns Yako's voice and sounds on or off."
+  },
+  "highContrastSetting": "High contrast",
+  "@highContrastSetting": {
+    "description": "Switch for stronger colours and outlines."
+  },
+  "sleepGoodbye": "Yako is sleepy. Time to play outside! See you tomorrow.",
+  "@sleepGoodbye": {
+    "description": "Spoken when the daily play time is over, while Yako goes to sleep."
+  },
+  "moreTimeHint": "Grown-ups: hold for 3 seconds to give 10 more minutes",
+  "@moreTimeHint": {
+    "description": "Hint on the parent gate of the sleep screen."
+  },
+  "progressTitle": "Progress",
+  "@progressTitle": {
+    "description": "Title of the parent dashboard with each child's progress."
+  },
+  "progressNote": "Play time and skills for each child",
+  "@progressNote": {
+    "description": "Subtitle of the dashboard entry in the parent area."
+  },
+  "noChildrenYet": "No children yet.",
+  "@noChildrenYet": {
+    "description": "Shown on the dashboard when no child profile exists."
+  },
+  "progressPrivacyNote": "This progress is stored only on this device.",
+  "@progressPrivacyNote": {
+    "description": "Privacy note under the dashboard."
+  },
+  "playTimeSummary": "Today: {today} min · This week: {week} min",
+  "@playTimeSummary": {
+    "description": "Play time today and over the last 7 days, in minutes.",
+    "placeholders": {
+      "today": {
+        "type": "int"
+      },
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "skillsMastered": "Mastered ({count})",
+  "@skillsMastered": {
+    "description": "Heading of the mastered skills list, with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillsPractising": "Practising ({count})",
+  "@skillsPractising": {
+    "description": "Heading of the skills still being practised, with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillKind": "{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}",
+  "@skillKind": {
+    "description": "Name of a kind of skill on the dashboard.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "letterMatchTitle": "Big and small letters",
+  "@letterMatchTitle": {
+    "description": "Name of the letter matching game (English: capital to small letter)."
+  },
+  "letterMatchInstruction": "Drag each big letter to its small letter.",
+  "@letterMatchInstruction": {
+    "description": "Spoken instruction of the letter matching game."
+  },
+  "letterMatchTapInstruction": "Tap a letter to send it home.",
+  "@letterMatchTapInstruction": {
+    "description": "Spoken instruction for ages 2-3, who tap instead of drag."
+  },
+  "addingTitle": "Add the shells",
+  "@addingTitle": {
+    "description": "Name of the adding game on Number Beach."
+  },
+  "addingInstruction": "How many shells in all?",
+  "@addingInstruction": {
+    "description": "Spoken question of the adding game."
+  },
+  "sumAnswer": "{a} and {b} make {total}!",
+  "@sumAnswer": {
+    "description": "Spoken after the right sum is picked, e.g. 2 and 3 make 5.",
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "findNumberTitle": "Find the number",
+  "@findNumberTitle": {
+    "description": "Name of the number recognition game on Number Beach."
+  },
+  "findNumberInstruction": "Find the number {number}.",
+  "@findNumberInstruction": {
+    "description": "Spoken question of the find the number game.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "nextNumberTitle": "What comes next?",
+  "@nextNumberTitle": {
+    "description": "Name of the number sequence game on Number Beach."
+  },
+  "nextNumberInstruction": "Which number comes next?",
+  "@nextNumberInstruction": {
+    "description": "Spoken question of the number sequence game."
   }
 }

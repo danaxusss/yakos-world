@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../activities/counting/counting_screen.dart';
+import '../activities/drag_match/letter_match_screen.dart';
+import '../activities/creative_activities.dart';
 import '../activities/memory/memory_screen.dart';
+import '../activities/number_choice/number_beach_games.dart';
+import '../activities/number_choice/number_choice_screen.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/yako_image.dart';
@@ -77,7 +80,43 @@ final ActivityEntry countTheFish = ActivityEntry(
   title: (l10n) => l10n.countingTitle,
   picture: YakoPose.counting.assetPath,
   icon: Icons.set_meal_rounded,
-  builder: (_) => const CountingScreen(),
+  builder: (_) => NumberChoiceScreen(game: countingGame),
+);
+
+final ActivityEntry addTheShells = ActivityEntry(
+  id: 'adding',
+  titleKey: 'addingTitle',
+  title: (l10n) => l10n.addingTitle,
+  picture: YakoPose.clapping.assetPath,
+  icon: Icons.add_circle_rounded,
+  builder: (_) => NumberChoiceScreen(game: addingGame),
+);
+
+final ActivityEntry findTheNumber = ActivityEntry(
+  id: 'find_number',
+  titleKey: 'findNumberTitle',
+  title: (l10n) => l10n.findNumberTitle,
+  picture: YakoPose.curious.assetPath,
+  icon: Icons.hearing_rounded,
+  builder: (_) => NumberChoiceScreen(game: findNumberGame),
+);
+
+final ActivityEntry whatComesNext = ActivityEntry(
+  id: 'next_number',
+  titleKey: 'nextNumberTitle',
+  title: (l10n) => l10n.nextNumberTitle,
+  picture: YakoPose.pointing.assetPath,
+  icon: Icons.format_list_numbered_rounded,
+  builder: (_) => NumberChoiceScreen(game: nextNumberGame),
+);
+
+final ActivityEntry letterMatch = ActivityEntry(
+  id: 'letter_match',
+  titleKey: 'letterMatchTitle',
+  title: (l10n) => l10n.letterMatchTitle,
+  picture: YakoPose.reading.assetPath,
+  icon: Icons.compare_arrows_rounded,
+  builder: (_) => const LetterMatchScreen(),
 );
 
 /// The islands in map order (mirrored automatically in Arabic).
@@ -88,7 +127,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandLetters,
     icon: Icons.abc_rounded,
     color: const Color(0xFF2B7A9B),
-    activities: [letterSounds],
+    activities: [letterSounds, letterMatch],
   ),
   Island(
     id: 'numbers',
@@ -96,7 +135,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandNumbers,
     icon: Icons.calculate_rounded,
     color: const Color(0xFFD9A441),
-    activities: [countTheFish],
+    activities: [countTheFish, findTheNumber, addTheShells, whatComesNext],
   ),
   Island(
     id: 'logic',
@@ -126,6 +165,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandMusic,
     icon: Icons.music_note_rounded,
     color: const Color(0xFFC94F6D),
+    activities: musicActivities,
   ),
   Island(
     id: 'art',
