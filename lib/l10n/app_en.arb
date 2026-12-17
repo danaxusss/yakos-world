@@ -210,5 +210,13 @@
   "islandComingSoon": "This island is still growing. Come back soon!",
   "@islandComingSoon": {
     "description": "Spoken when an island that is not ready yet is tapped."
+  },
+  "memoryTitle": "Memory match",
+  "@memoryTitle": {
+    "description": "Name of the memory game, spoken when its tile is tapped."
+  },
+  "memoryInstruction": "Find two cards that are the same.",
+  "@memoryInstruction": {
+    "description": "Spoken instruction of the memory game."
   }
 }

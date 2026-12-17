@@ -46,5 +46,7 @@
   "islandArt": "ركن الرسم",
   "islandValues": "بيت القيم",
   "islandNoor": "حديقة النور",
-  "islandComingSoon": "هذه الجزيرة ما زالت تكبر. عُد قريبًا!"
+  "islandComingSoon": "هذه الجزيرة ما زالت تكبر. عُد قريبًا!",
+  "memoryTitle": "لعبة الذاكرة",
+  "memoryInstruction": "ابحث عن بطاقتين متشابهتين."
 }

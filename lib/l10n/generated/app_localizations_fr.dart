@@ -161,4 +161,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get islandComingSoon => 'Cette île pousse encore. Reviens bientôt !';
+
+  @override
+  String get memoryTitle => 'Le jeu de mémoire';
+
+  @override
+  String get memoryInstruction => 'Trouve deux cartes pareilles.';
 }

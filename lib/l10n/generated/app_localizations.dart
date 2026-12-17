@@ -378,6 +378,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This island is still growing. Come back soon!'**
   String get islandComingSoon;
+
+  /// Name of the memory game, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory match'**
+  String get memoryTitle;
+
+  /// Spoken instruction of the memory game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find two cards that are the same.'**
+  String get memoryInstruction;
 }
 
 class _AppLocalizationsDelegate

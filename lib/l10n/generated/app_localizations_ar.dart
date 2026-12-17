@@ -159,4 +159,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get islandComingSoon => 'هذه الجزيرة ما زالت تكبر. عُد قريبًا!';
+
+  @override
+  String get memoryTitle => 'لعبة الذاكرة';
+
+  @override
+  String get memoryInstruction => 'ابحث عن بطاقتين متشابهتين.';
 }

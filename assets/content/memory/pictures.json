@@ -1,0 +1,18 @@
+{
+  "id": "memory_pictures",
+  "template": "memory",
+  "status": "draft",
+  "note": "Picture cards use built-in icons until the illustrator's pictures arrive. Words need native-speaker review.",
+  "items": [
+    {"id": "sun", "words": {"en": "sun", "ar": "شَمْس", "fr": "soleil"}},
+    {"id": "star", "words": {"en": "star", "ar": "نَجْمَة", "fr": "étoile"}},
+    {"id": "heart", "words": {"en": "heart", "ar": "قَلْب", "fr": "cœur"}},
+    {"id": "flower", "words": {"en": "flower", "ar": "زَهْرَة", "fr": "fleur"}},
+    {"id": "car", "words": {"en": "car", "ar": "سَيَّارَة", "fr": "voiture"}},
+    {"id": "boat", "words": {"en": "boat", "ar": "قَارِب", "fr": "bateau"}},
+    {"id": "cake", "words": {"en": "cake", "ar": "كَعْكَة", "fr": "gâteau"}},
+    {"id": "bee", "words": {"en": "bee", "ar": "نَحْلَة", "fr": "abeille"}},
+    {"id": "moon", "words": {"en": "moon", "ar": "قَمَر", "fr": "lune"}},
+    {"id": "tree", "words": {"en": "tree", "ar": "شَجَرَة", "fr": "arbre"}}
+  ]
+}

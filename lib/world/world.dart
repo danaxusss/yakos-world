@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../activities/memory/memory_screen.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/yako_image.dart';
@@ -60,6 +61,15 @@ final ActivityEntry letterSounds = ActivityEntry(
   builder: (_) => const LetterSoundsScreen(),
 );
 
+final ActivityEntry memoryMatch = ActivityEntry(
+  id: 'memory',
+  titleKey: 'memoryTitle',
+  title: (l10n) => l10n.memoryTitle,
+  picture: YakoPose.thinking.assetPath,
+  icon: Icons.style_rounded,
+  builder: (_) => const MemoryScreen(),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -83,6 +93,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandLogic,
     icon: Icons.extension_rounded,
     color: const Color(0xFF7A8B3C),
+    activities: [memoryMatch],
   ),
   Island(
     id: 'robots',
