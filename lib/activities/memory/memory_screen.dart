@@ -8,23 +8,18 @@ import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
 import 'memory_pack.dart';
 import 'memory_session.dart';
 
-/// Pictures for the memory cards: built-in icons until the illustrator's
-/// pictures arrive.
-const Map<String, (IconData, Color)> memoryPictures = {
-  'sun': (Icons.wb_sunny_rounded, Color(0xFFE08A2E)),
-  'star': (Icons.star_rounded, Color(0xFFD9A441)),
-  'heart': (Icons.favorite_rounded, Color(0xFFC94F6D)),
-  'flower': (Icons.local_florist_rounded, Color(0xFF7A8B3C)),
-  'car': (Icons.directions_car_rounded, Color(0xFF2B7A9B)),
-  'boat': (Icons.sailing_rounded, Color(0xFF4E9A8A)),
-  'cake': (Icons.cake_rounded, Color(0xFFC8643B)),
-  'bee': (Icons.emoji_nature_rounded, Color(0xFFB8860B)),
-  'moon': (Icons.nightlight_round, Color(0xFF6B5CA5)),
-  'tree': (Icons.park_rounded, Color(0xFF3E8E5E)),
+/// Pictures for the memory cards (tools/art/make_pictures.py).
+final Map<String, String> memoryPictures = {
+  for (final name in [
+    'sun', 'star', 'heart', 'flower', 'car', 'boat', 'cake', 'bee', 'moon', //
+    'tree',
+  ])
+    name: picturePath('memory', name),
 };
 
 /// Memory match: turn two cards; same picture stays up. Board size follows
@@ -239,8 +234,6 @@ class MemoryCardView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final up = card.faceUp || card.matched;
-    final (icon, color) =
-        memoryPictures[card.item.id] ?? (Icons.help_rounded, Colors.grey);
     return GestureDetector(
       onTap: onTap,
       child: AnimatedSwitcher(
@@ -274,11 +267,19 @@ class MemoryCardView extends StatelessWidget {
               ],
             ),
             child: LayoutBuilder(
-              builder: (context, c) => Icon(
-                up ? icon : Icons.star_rounded,
-                size: c.maxWidth * 0.6,
-                color: up ? color : const Color(0x66FFFFFF),
-              ),
+              builder: (context, c) => up
+                  ? Padding(
+                      padding: EdgeInsets.all(c.maxWidth * 0.06),
+                      child: PictureArt(
+                        memoryPictures[card.item.id],
+                        size: c.biggest.shortestSide * 0.88,
+                      ),
+                    )
+                  : Icon(
+                      Icons.star_rounded,
+                      size: c.maxWidth * 0.6,
+                      color: const Color(0x66FFFFFF),
+                    ),
             ),
           ),
         ),

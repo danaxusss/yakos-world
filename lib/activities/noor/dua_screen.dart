@@ -7,17 +7,16 @@ import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'dua_pack.dart';
 import 'surah_screens.dart' show noorGreen;
 
-/// Scenes of Yako's day. Icons until the illustrator's scenes arrive.
-const Map<String, IconData> duaScenes = {
-  'eating': Icons.restaurant_rounded,
-  'sleeping': Icons.bedtime_rounded,
-  'waking': Icons.wb_sunny_rounded,
-  'leaving_home': Icons.door_front_door_rounded,
+/// Scenes of Yako's day (tools/art/make_pictures.py).
+final Map<String, String> duaScenes = {
+  for (final name in ['eating', 'sleeping', 'waking', 'leaving_home'])
+    name: picturePath('noor/dua', name),
 };
 
 /// Daily du'a: Yako says a du'a, the child taps the moment of the day when we
@@ -210,9 +209,7 @@ class _DuaScreenState extends State<DuaScreen> {
                           children: [
                             for (final item in session.current.choices)
                               _SceneCard(
-                                icon:
-                                    duaScenes[item.picture] ??
-                                    Icons.help_rounded,
+                                picture: duaScenes[item.picture],
                                 label: item.sceneText(_lang),
                                 highlighted:
                                     (session.isSolved &&
@@ -259,13 +256,13 @@ class _DuaScreenState extends State<DuaScreen> {
 
 class _SceneCard extends StatelessWidget {
   const _SceneCard({
-    required this.icon,
+    required this.picture,
     required this.label,
     required this.highlighted,
     required this.onTap,
   });
 
-  final IconData icon;
+  final String? picture;
   final String label;
   final bool highlighted;
   final VoidCallback onTap;
@@ -284,7 +281,7 @@ class _SceneCard extends StatelessWidget {
           onTap: onTap,
           child: SizedBox.square(
             dimension: 160,
-            child: Icon(icon, size: 96, color: noorGreen),
+            child: PictureArt(picture, size: 120, fallbackColor: noorGreen),
           ),
         ),
       ),

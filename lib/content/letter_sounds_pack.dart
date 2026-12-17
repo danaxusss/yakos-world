@@ -9,6 +9,12 @@ abstract interface class ChoiceItem {
   String get glyph;
 }
 
+/// A choice shown as a picture (an image asset) instead of a glyph.
+abstract interface class PictureChoiceItem implements ChoiceItem {
+  /// Asset path of the picture.
+  String get pictureAsset;
+}
+
 /// One letter in a letter sounds content pack.
 class LetterItem implements ChoiceItem {
   const LetterItem({

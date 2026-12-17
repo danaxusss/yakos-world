@@ -8,6 +8,7 @@ import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
 import 'sequence_pack.dart';
 import 'sequence_session.dart';
@@ -32,9 +33,8 @@ class SequenceScreen extends StatefulWidget {
   final String instructionKey;
   final String Function(AppLocalizations l10n) instruction;
 
-  /// Picture key of a step to its picture. Icons until the illustrator's
-  /// pictures arrive.
-  final Map<String, IconData> pictures;
+  /// Picture key of a step to its picture asset.
+  final Map<String, String> pictures;
   final Color color;
 
   /// Injected in tests; loaded from [assetPath] otherwise.
@@ -199,9 +199,10 @@ class _SequenceScreenState extends State<SequenceScreen> {
                         for (var i = 0; i < session.pack.steps.length; i++)
                           _Place(
                             number: i + 1,
-                            icon: i < session.placedCount
+                            picture: i < session.placedCount
                                 ? widget.pictures[session.pack.steps[i].picture]
                                 : null,
+                            filled: i < session.placedCount,
                             next: i == session.placedCount,
                             color: widget.color,
                           ),
@@ -221,12 +222,8 @@ class _SequenceScreenState extends State<SequenceScreen> {
                             for (final i in session.pool)
                               StepCard(
                                 key: ValueKey(session.pack.steps[i].id),
-                                icon:
-                                    widget.pictures[session
-                                        .pack
-                                        .steps[i]
-                                        .picture] ??
-                                    Icons.help_rounded,
+                                picture: widget
+                                    .pictures[session.pack.steps[i].picture],
                                 label: session.pack.steps[i].word(_lang),
                                 color: widget.color,
                                 glow: _showHint && session.hint == i,
@@ -248,25 +245,26 @@ class _SequenceScreenState extends State<SequenceScreen> {
 class _Place extends StatelessWidget {
   const _Place({
     required this.number,
-    required this.icon,
+    required this.picture,
+    required this.filled,
     required this.next,
     required this.color,
   });
 
   final int number;
-  final IconData? icon;
+  final String? picture;
+  final bool filled;
   final bool next;
   final Color color;
 
   @override
   Widget build(BuildContext context) {
-    final filled = icon != null;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),
       width: 76,
       height: 76,
       decoration: BoxDecoration(
-        color: filled ? color : Colors.white.withValues(alpha: 0.7),
+        color: filled ? Colors.white : Colors.white.withValues(alpha: 0.7),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: next ? const Color(0xFFD9A441) : color,
@@ -275,7 +273,7 @@ class _Place extends StatelessWidget {
       ),
       child: Center(
         child: filled
-            ? Icon(icon, color: Colors.white, size: 44)
+            ? PictureArt(picture, size: 60, fallbackColor: color)
             : Text('$number', style: TextStyle(fontSize: 28, color: color)),
       ),
     );
@@ -287,7 +285,7 @@ class _Place extends StatelessWidget {
 class StepCard extends StatelessWidget {
   const StepCard({
     super.key,
-    required this.icon,
+    required this.picture,
     required this.label,
     required this.color,
     required this.glow,
@@ -295,7 +293,7 @@ class StepCard extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final String? picture;
   final String label;
   final Color color;
   final bool glow;
@@ -334,7 +332,7 @@ class StepCard extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(icon, size: 72, color: color),
+                  PictureArt(picture, size: 96, fallbackColor: color),
                   const SizedBox(height: 6),
                   ExcludeSemantics(
                     child: Text(

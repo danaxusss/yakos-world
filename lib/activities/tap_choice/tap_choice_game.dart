@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
 import 'package:flame/events.dart';
+import 'package:flame/cache.dart';
 import 'package:flame/game.dart';
 import 'package:flame/particles.dart';
 import 'package:flutter/animation.dart';
@@ -146,6 +147,20 @@ class ChoiceBalloon extends PositionComponent with TapCallbacks {
         paint: Paint()..color = const Color(0x55FFFFFF),
       ),
     );
+    final item = this.item;
+    if (item is PictureChoiceItem) {
+      add(
+        CircleComponent(
+          radius: radius * 0.8,
+          anchor: Anchor.center,
+          position: Vector2(radius, radius),
+          paint: Paint()..color = const Color(0xF2FFFFFF),
+        ),
+      );
+      // Not awaited: the balloon floats and takes taps while the picture
+      // loads.
+      _addPicture(item.pictureAsset, radius);
+    }
     add(
       TextComponent(
         text: item.glyph,
@@ -174,6 +189,26 @@ class ChoiceBalloon extends PositionComponent with TapCallbacks {
         ),
       ),
     );
+  }
+
+  /// Picture assets are full paths, so the cache has no prefix.
+  static final Images _pictures = Images(prefix: '');
+
+  Future<void> _addPicture(String asset, double radius) async {
+    try {
+      final image = await _pictures.load(asset);
+      if (isRemoved) return;
+      add(
+        SpriteComponent(
+          sprite: Sprite(image),
+          size: Vector2.all(radius * 1.5),
+          anchor: Anchor.center,
+          position: Vector2(radius, radius),
+        ),
+      );
+    } catch (_) {
+      // A missing picture leaves a plain balloon; content tests catch it.
+    }
   }
 
   @override
