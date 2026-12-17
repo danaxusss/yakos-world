@@ -43,6 +43,58 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get friendKiki => 'كيكي';
+
+  @override
+  String get friendKikiHello =>
+      'مرحبًا! أنا كيكي الببغاء. أردّد كل صوت. هيّا نلعب بالحروف!';
+
+  @override
+  String get friendJamal => 'جمال';
+
+  @override
+  String get friendJamalHello =>
+      'السلام عليكم! أنا جمال الجمل. هيّا نعدّ معًا!';
+
+  @override
+  String get friendQonfod => 'قنفود';
+
+  @override
+  String get friendQonfodHello => 'مرحبًا! أنا قنفود القنفذ. أحبّ الألغاز!';
+
+  @override
+  String get friendBip => 'بيب';
+
+  @override
+  String get friendBipHello => 'بيب بيب! أنا بيب. قل لي إلى أين أذهب!';
+
+  @override
+  String get friendBellarej => 'بلّارج';
+
+  @override
+  String get friendBellarejHello =>
+      'مرحبًا! أنا بلّارج اللقلق. تعال نتعرّف على الحيوانات!';
+
+  @override
+  String get friendMimi => 'ميمي';
+
+  @override
+  String get friendMimiHello => 'مياو! أنا ميمي. هيّا نصنع الموسيقى!';
+
+  @override
+  String get friendTala => 'تالا';
+
+  @override
+  String get friendTalaHello => 'مرحبًا! أنا تالا الحرباء. المسني فأغيّر لوني!';
+
+  @override
+  String get friendSalma => 'سلمى';
+
+  @override
+  String get friendSalmaHello =>
+      'السلام عليكم! أنا سلمى الحمامة. هيّا نكون لطفاء معًا.';
+
+  @override
   String get harakatTitle => 'الحركات';
 
   @override

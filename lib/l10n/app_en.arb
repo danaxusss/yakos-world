@@ -54,6 +54,70 @@
       }
     }
   },
+  "friendKiki": "Kiki",
+  "@friendKiki": {
+    "description": "Name of Kiki the parrot, Yako's friend on Letter Island."
+  },
+  "friendKikiHello": "Hello! I'm Kiki the parrot. I repeat every sound. Let's play with letters!",
+  "@friendKikiHello": {
+    "description": "Kiki greets the child on Letter Island."
+  },
+  "friendJamal": "Jamal",
+  "@friendJamal": {
+    "description": "Name of Jamal the camel, Yako's friend on Number Beach."
+  },
+  "friendJamalHello": "Salam! I'm Jamal the camel. Let's count together!",
+  "@friendJamalHello": {
+    "description": "Jamal greets the child on Number Beach."
+  },
+  "friendQonfod": "Qonfod",
+  "@friendQonfod": {
+    "description": "Name of Qonfod the hedgehog, Yako's friend in Logic Forest."
+  },
+  "friendQonfodHello": "Hi! I'm Qonfod the hedgehog. I love puzzles!",
+  "@friendQonfodHello": {
+    "description": "Qonfod greets the child in Logic Forest."
+  },
+  "friendBip": "Bip",
+  "@friendBip": {
+    "description": "Name of Bip the robot, Yako's friend in Robot Workshop."
+  },
+  "friendBipHello": "Beep beep! I'm Bip. Tell me where to go!",
+  "@friendBipHello": {
+    "description": "Bip greets the child in Robot Workshop."
+  },
+  "friendBellarej": "Bellarej",
+  "@friendBellarej": {
+    "description": "Name of Bellarej the stork, Yako's friend in Discovery Zoo."
+  },
+  "friendBellarejHello": "Hello! I'm Bellarej the stork. Come and meet the animals!",
+  "@friendBellarejHello": {
+    "description": "Bellarej greets the child in Discovery Zoo."
+  },
+  "friendMimi": "Mimi",
+  "@friendMimi": {
+    "description": "Name of Mimi the cat, Yako's friend in Music Studio."
+  },
+  "friendMimiHello": "Meow! I'm Mimi. Let's make music!",
+  "@friendMimiHello": {
+    "description": "Mimi greets the child in Music Studio."
+  },
+  "friendTala": "Tala",
+  "@friendTala": {
+    "description": "Name of Tala the chameleon, Yako's friend in Art Corner."
+  },
+  "friendTalaHello": "Hi! I'm Tala the chameleon. Tap me and I change colour!",
+  "@friendTalaHello": {
+    "description": "Tala greets the child in Art Corner."
+  },
+  "friendSalma": "Salma",
+  "@friendSalma": {
+    "description": "Name of Salma the dove, Yako's friend in Values House and Noor Garden."
+  },
+  "friendSalmaHello": "Peace be upon you! I'm Salma the dove. Let's be kind together.",
+  "@friendSalmaHello": {
+    "description": "Salma greets the child in Values House and Noor Garden."
+  },
   "harakatTitle": "Short vowels",
   "@harakatTitle": {
     "description": "Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped."

@@ -11,6 +11,7 @@ import '../activities/robot/robot_screen.dart';
 import '../activities/picture_choice/picture_game.dart';
 import '../activities/noor/noor_activities.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
+import '../characters/friends.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/yako_image.dart';
 
@@ -52,6 +53,7 @@ class Island {
     required this.name,
     required this.icon,
     required this.color,
+    required this.friend,
     this.activities = const [],
   });
 
@@ -62,6 +64,9 @@ class Island {
   final String Function(AppLocalizations l10n) name;
   final IconData icon;
   final Color color;
+
+  /// Yako's friend who lives on this island and greets the child there.
+  final Friend friend;
   final List<ActivityEntry> activities;
 
   /// Islands without activities yet are shown asleep and say "coming soon".
@@ -291,6 +296,7 @@ final fixBipPath = ActivityEntry(
 final List<Island> worldIslands = [
   Island(
     id: 'letters',
+    friend: Friend.kiki,
     nameKey: 'islandLetters',
     name: (l10n) => l10n.islandLetters,
     icon: Icons.abc_rounded,
@@ -307,6 +313,7 @@ final List<Island> worldIslands = [
   ),
   Island(
     id: 'numbers',
+    friend: Friend.jamal,
     nameKey: 'islandNumbers',
     name: (l10n) => l10n.islandNumbers,
     icon: Icons.calculate_rounded,
@@ -323,6 +330,7 @@ final List<Island> worldIslands = [
   ),
   Island(
     id: 'logic',
+    friend: Friend.qonfod,
     nameKey: 'islandLogic',
     name: (l10n) => l10n.islandLogic,
     icon: Icons.extension_rounded,
@@ -331,6 +339,7 @@ final List<Island> worldIslands = [
   ),
   Island(
     id: 'robots',
+    friend: Friend.bip,
     nameKey: 'islandRobots',
     name: (l10n) => l10n.islandRobots,
     icon: Icons.smart_toy_rounded,
@@ -339,6 +348,7 @@ final List<Island> worldIslands = [
   ),
   Island(
     id: 'zoo',
+    friend: Friend.bellarej,
     nameKey: 'islandZoo',
     name: (l10n) => l10n.islandZoo,
     icon: Icons.pets_rounded,
@@ -347,6 +357,7 @@ final List<Island> worldIslands = [
   ),
   Island(
     id: 'music',
+    friend: Friend.mimi,
     nameKey: 'islandMusic',
     name: (l10n) => l10n.islandMusic,
     icon: Icons.music_note_rounded,
@@ -355,6 +366,7 @@ final List<Island> worldIslands = [
   ),
   Island(
     id: 'art',
+    friend: Friend.tala,
     nameKey: 'islandArt',
     name: (l10n) => l10n.islandArt,
     icon: Icons.palette_rounded,
@@ -363,6 +375,7 @@ final List<Island> worldIslands = [
   ),
   Island(
     id: 'values',
+    friend: Friend.salma,
     nameKey: 'islandValues',
     name: (l10n) => l10n.islandValues,
     icon: Icons.volunteer_activism_rounded,
@@ -370,6 +383,7 @@ final List<Island> worldIslands = [
   ),
   Island(
     id: 'noor',
+    friend: Friend.salma,
     nameKey: 'islandNoor',
     name: (l10n) => l10n.islandNoor,
     icon: Icons.mosque_rounded,
