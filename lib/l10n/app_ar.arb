@@ -51,5 +51,8 @@
   "memoryInstruction": "ابحث عن بطاقتين متشابهتين.",
   "countingTitle": "عُدَّ الأسماك",
   "countingInstruction": "كم سمكة؟",
-  "fishCount": "{count, plural, =1{سمكة واحدة!} =2{سمكتان!} few{{count} سمكات!} many{{count} سمكة!} other{{count} سمكة!}}"
+  "fishCount": "{count, plural, =1{سمكة واحدة!} =2{سمكتان!} few{{count} سمكات!} many{{count} سمكة!} other{{count} سمكة!}}",
+  "parentChallengeTitle": "للكبار",
+  "parentChallengeQuestion": "كم يساوي {a} زائد {b}؟",
+  "numberWord": "{n, select, 2{اثنان} 3{ثلاثة} 4{أربعة} 5{خمسة} 6{ستة} 7{سبعة} 8{ثمانية} 9{تسعة} other{{n}}}"
 }
