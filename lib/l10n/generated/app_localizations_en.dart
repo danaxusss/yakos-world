@@ -43,6 +43,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get harakatTitle => 'Short vowels';
+
+  @override
+  String harakatInstruction(String sound) {
+    return 'Find $sound.';
+  }
+
+  @override
   String get celebration => 'Hooray! You did it!';
 
   @override

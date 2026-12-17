@@ -151,6 +151,18 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Short vowels'**
+  String get harakatTitle;
+
+  /// Spoken instruction. {sound} is a letter with a short vowel, for example 'بُ'.
+  ///
+  /// In en, this message translates to:
+  /// **'Find {sound}.'**
+  String harakatInstruction(String sound);
+
   /// Spoken on the end-of-activity celebration screen.
   ///
   /// In en, this message translates to:

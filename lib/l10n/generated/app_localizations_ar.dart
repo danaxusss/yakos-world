@@ -43,6 +43,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get harakatTitle => 'الحركات';
+
+  @override
+  String harakatInstruction(String sound) {
+    return 'أين $sound؟';
+  }
+
+  @override
   String get celebration => 'مرحى! لقد نجحت!';
 
   @override

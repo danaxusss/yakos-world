@@ -9,6 +9,8 @@
   "praiseWellDone": "Super !",
   "praiseYouFoundIt": "Tu l'as trouvée !",
   "letterSaysWord": "{letter} comme dans {word}",
+  "harakatTitle": "Les voyelles courtes",
+  "harakatInstruction": "Trouve {sound}.",
   "celebration": "Hourra ! Tu as réussi !",
   "homeButton": "Accueil",
   "repeatButton": "Répète",

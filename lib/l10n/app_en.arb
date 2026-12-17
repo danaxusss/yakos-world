@@ -54,6 +54,19 @@
       }
     }
   },
+  "harakatTitle": "Short vowels",
+  "@harakatTitle": {
+    "description": "Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped."
+  },
+  "harakatInstruction": "Find {sound}.",
+  "@harakatInstruction": {
+    "description": "Spoken instruction. {sound} is a letter with a short vowel, for example 'بُ'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
   "celebration": "Hooray! You did it!",
   "@celebration": {
     "description": "Spoken on the end-of-activity celebration screen."

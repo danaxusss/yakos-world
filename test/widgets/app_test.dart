@@ -338,6 +338,30 @@ void main() {
     expect(voice.said, contains('Letter sounds'));
   });
 
+  testWidgets('harakat is on the letters island in Arabic only', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester, language: 'ar');
+    await tester.tap(find.bySemanticsLabel('حديقة الحروف'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('الحركات'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(LetterSoundsScreen), findsOneWidget);
+    expect(voice.said.last, startsWith('أين '));
+    await tester.tap(find.byIcon(Icons.home_rounded));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('harakat is hidden in English', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.bySemanticsLabel('Alphabet Meadow'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Short vowels'), findsNothing);
+    expect(find.bySemanticsLabel('Letter sounds'), findsOneWidget);
+  });
+
   testWidgets('the map runs right to left in Arabic', (tester) async {
     await pumpApp(tester, language: 'ar');
     final first = tester.getCenter(find.bySemanticsLabel('حديقة الحروف'));
