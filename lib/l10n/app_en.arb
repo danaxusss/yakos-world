@@ -54,6 +54,76 @@
       }
     }
   },
+  "subtractTitle": "Take away",
+  "@subtractTitle": {
+    "description": "Name of the subtraction game on Number Beach."
+  },
+  "subtractInstruction": "Some shells rolled away. How many are left?",
+  "@subtractInstruction": {
+    "description": "Spoken question of the subtraction game: some shells roll away and the child counts the ones left."
+  },
+  "differenceAnswer": "{total} take away {taken} leaves {left}!",
+  "@differenceAnswer": {
+    "description": "Spoken after the right difference is picked, e.g. 5 take away 2 leaves 3.",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "taken": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "clockTitle": "What time is it?",
+  "@clockTitle": {
+    "description": "Name of the clock-reading game on Number Beach."
+  },
+  "clockInstruction": "Look at the clock. What time is it?",
+  "@clockInstruction": {
+    "description": "Spoken question of the clock game."
+  },
+  "clockOClock": "It's {hour} o'clock!",
+  "@clockOClock": {
+    "description": "Spoken after the right o'clock time is picked, e.g. It's 3 o'clock.",
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "clockHalfPast": "It's half past {hour}!",
+  "@clockHalfPast": {
+    "description": "Spoken after the right half-past time is picked, e.g. It's half past 3.",
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "dirhamTitle": "Dirham shop",
+  "@dirhamTitle": {
+    "description": "Name of the money game on Number Beach, with Moroccan dirham coins."
+  },
+  "dirhamInstruction": "How many dirhams are there?",
+  "@dirhamInstruction": {
+    "description": "Spoken question of the dirham game: the child adds up the coins."
+  },
+  "dirhamCount": "{count, plural, =1{One dirham!} other{{count} dirhams!}}",
+  "@dirhamCount": {
+    "description": "Spoken after the right amount of dirhams is picked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dirhamSymbol": "DH",
+  "@dirhamSymbol": {
+    "description": "Short currency label painted on each dirham coin, under its value."
+  },
   "stickerBookTitle": "My stickers",
   "@stickerBookTitle": {
     "description": "Button and title of the child's sticker book."

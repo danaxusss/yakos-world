@@ -120,7 +120,7 @@ class _NumberChoiceScreenState extends State<NumberChoiceScreen> {
         unawaited(
           _services.db.recordAttempt(
             profileId: _profileId,
-            skillId: _config.skill(round.target),
+            skillId: _config.roundSkill(round),
             sessionId: _sessionId,
             correct: session.current.firstTry,
           ),
@@ -134,7 +134,7 @@ class _NumberChoiceScreenState extends State<NumberChoiceScreen> {
         setState(() => _yako = YakoPose.thinking);
       case TapOutcome.explored:
         _game.celebrate(item);
-        _say(item.glyph, ['assets/audio/$_lang/numbers/${item.value}.mp3']);
+        _say(item.glyph, _config.clipsFor(_lang, item));
         setState(() => _yako = YakoPose.happy);
       case TapOutcome.ignored:
         break;

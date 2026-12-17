@@ -31,6 +31,9 @@ class NumberGame {
     required this.answer,
     required this.answerClips,
     required this.scene,
+    this.itemOf = NumberItem.new,
+    this.skillOf,
+    this.itemClips,
   });
 
   /// Activity id, also used for the saved difficulty.
@@ -57,12 +60,31 @@ class NumberGame {
   )
   scene;
 
+  /// The balloon for an answer value: a plain number by default, or e.g. a
+  /// [ClockTime] whose balloon reads `3:30`.
+  final NumberItem Function(int value) itemOf;
+
+  /// Progress skill id of a round, when it needs more than the answer (e.g.
+  /// `math.subtract.5-2`). Defaults to [skill] of the answer.
+  final String Function(NumberRound round)? skillOf;
+
+  /// Voice clips naming a balloon a toddler pops by exploring. Defaults to
+  /// the number's clip.
+  final List<String> Function(String lang, NumberItem item)? itemClips;
+
   List<NumberItem> items(AgeBand band) {
     final r = range(band);
-    return [for (var n = r.min; n <= r.max; n++) NumberItem(n)];
+    return [for (var n = r.min; n <= r.max; n++) itemOf(n)];
   }
 
-  String skill(int number) => 'math.$skillPrefix.$number';
+  String skill(int number) => 'math.$skillPrefix.${itemOf(number).id}';
+
+  String roundSkill(NumberRound round) =>
+      skillOf?.call(round) ?? skill(round.target);
+
+  List<String> clipsFor(String lang, NumberItem item) =>
+      itemClips?.call(lang, item) ??
+      ['assets/audio/$lang/numbers/${item.value}.mp3'];
 }
 
 /// Splits [total] (2 or more) into two groups of at least one, the same way
@@ -100,5 +122,78 @@ List<int> numbersBefore(int target, {int length = 3}) => [
   AgeBand.littleExplorers => (min: 2, max: 3),
   AgeBand.curiousMinds => (min: 2, max: 5),
   AgeBand.youngLearners => (min: 3, max: 10),
+  AgeBand.brightStars => (min: 5, max: 20),
+};
+
+/// How many shells roll away so that [left] stay: at least one, never more
+/// than are left, and never more than 10 shells in all. Stable per [seed].
+(int total, int taken) takeAway(int left, int seed) {
+  assert(left >= 1 && left <= 9);
+  final most = max(1, min(left, 10 - left));
+  final taken = 1 + Random(seed).nextInt(most);
+  return (left + taken, taken);
+}
+
+/// Differences to find: tiny for toddlers, up to 9 (from 10) for ages 6–8.
+({int min, int max}) subtractRange(AgeBand band) => switch (band) {
+  AgeBand.littleExplorers => (min: 1, max: 2),
+  AgeBand.curiousMinds => (min: 1, max: 3),
+  AgeBand.youngLearners => (min: 1, max: 5),
+  AgeBand.brightStars => (min: 1, max: 9),
+};
+
+/// A time on the clock, o'clock or half past, as a balloon that reads
+/// `3:00` or `3:30`. Its [value] counts half hours: 6 is 3:00, 7 is 3:30.
+class ClockTime extends NumberItem {
+  const ClockTime(super.value) : assert(value >= 2 && value <= 25);
+
+  /// 1 to 12.
+  int get hour => value ~/ 2;
+  int get minute => value.isOdd ? 30 : 0;
+  bool get isHalfPast => minute == 30;
+
+  String get _minutes => isHalfPast ? '30' : '00';
+
+  @override
+  String get id => '$hour-$_minutes';
+
+  @override
+  String get glyph => '$hour:$_minutes';
+}
+
+/// Times to read: from 1:00, the first hours for younger children, the whole
+/// clock face (to 12:30) for ages 6–8.
+({int min, int max}) clockRange(AgeBand band) => switch (band) {
+  AgeBand.littleExplorers || AgeBand.curiousMinds => (min: 2, max: 7),
+  AgeBand.youngLearners => (min: 2, max: 13),
+  AgeBand.brightStars => (min: 2, max: 25),
+};
+
+/// Moroccan dirham coins used in the shop.
+const List<int> dirhamCoinValues = [10, 5, 2, 1];
+
+/// Coins that make [total] dirhams, biggest first. Each step takes the
+/// biggest coin that fits or, now and then, the next one down, so the same
+/// amount looks different from round to round. Stable per [seed].
+List<int> dirhamCoins(int total, int seed) {
+  assert(total >= 1);
+  final random = Random(seed);
+  final coins = <int>[];
+  var rest = total;
+  while (rest > 0) {
+    final fits = dirhamCoinValues.where((c) => c <= rest).toList();
+    final pick = fits.length > 1 && random.nextInt(3) == 0 ? fits[1] : fits[0];
+    coins.add(pick);
+    rest -= pick;
+  }
+  return coins..sort((a, b) => b.compareTo(a));
+}
+
+/// Amounts to add up: 1, 2 and 5 dirham coins for the youngest, up to 20
+/// dirhams for ages 6–8.
+({int min, int max}) dirhamRange(AgeBand band) => switch (band) {
+  AgeBand.littleExplorers => (min: 1, max: 3),
+  AgeBand.curiousMinds => (min: 1, max: 5),
+  AgeBand.youngLearners => (min: 2, max: 10),
   AgeBand.brightStars => (min: 5, max: 20),
 };

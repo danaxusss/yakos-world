@@ -170,7 +170,8 @@ class ChoiceBalloon extends PositionComponent with TapCallbacks {
           textDirection: textDirection,
           style: TextStyle(
             fontFamily: fontFamily,
-            fontSize: radius * 1.1,
+            // Longer labels such as a time (`12:30`) shrink to fit.
+            fontSize: radius * 1.1 * min(1.0, 2.4 / max(item.glyph.length, 1)),
             color: const Color(0xFFFFFFFF),
             fontWeight: FontWeight.w700,
           ),

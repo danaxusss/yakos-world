@@ -127,6 +127,33 @@ final ActivityEntry whatComesNext = ActivityEntry(
   builder: (_) => NumberChoiceScreen(game: nextNumberGame),
 );
 
+final ActivityEntry takeAwayShells = ActivityEntry(
+  id: 'subtract',
+  titleKey: 'subtractTitle',
+  title: (l10n) => l10n.subtractTitle,
+  picture: YakoPose.thinking.assetPath,
+  icon: Icons.remove_circle_rounded,
+  builder: (_) => NumberChoiceScreen(game: subtractGame),
+);
+
+final ActivityEntry whatTimeIsIt = ActivityEntry(
+  id: 'clock',
+  titleKey: 'clockTitle',
+  title: (l10n) => l10n.clockTitle,
+  picture: YakoPose.surprised.assetPath,
+  icon: Icons.schedule_rounded,
+  builder: (_) => NumberChoiceScreen(game: clockGame),
+);
+
+final ActivityEntry dirhamShop = ActivityEntry(
+  id: 'dirham_shop',
+  titleKey: 'dirhamTitle',
+  title: (l10n) => l10n.dirhamTitle,
+  picture: YakoPose.thumbsUp.assetPath,
+  icon: Icons.storefront_rounded,
+  builder: (_) => NumberChoiceScreen(game: dirhamGame),
+);
+
 final ActivityEntry harakat = ActivityEntry(
   id: 'harakat',
   titleKey: 'harakatTitle',
@@ -322,10 +349,13 @@ final List<Island> worldIslands = [
       countTheFish,
       findTheNumber,
       addTheShells,
+      takeAwayShells,
       whatComesNext,
       traceNumbers,
       moreOrFewer,
       shapesHunt,
+      whatTimeIsIt,
+      dirhamShop,
     ],
   ),
   Island(
