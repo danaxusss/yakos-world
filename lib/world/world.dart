@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../activities/drag_match/letter_match_screen.dart';
 import '../activities/creative_activities.dart';
 import '../activities/memory/memory_screen.dart';
+import '../activities/tracing/tracing_screen.dart';
 import '../activities/number_choice/number_beach_games.dart';
 import '../activities/number_choice/number_choice_screen.dart';
 import '../activities/picture_choice/picture_choice_screen.dart';
@@ -121,6 +122,16 @@ final ActivityEntry letterMatch = ActivityEntry(
   builder: (_) => const LetterMatchScreen(),
 );
 
+final ActivityEntry traceNumbers = ActivityEntry(
+  id: 'trace_numbers',
+  titleKey: 'tracingNumbersTitle',
+  title: (l10n) => l10n.tracingNumbersTitle,
+  picture: YakoPose.drawing.assetPath,
+  icon: Icons.gesture_rounded,
+  builder: (_) =>
+      const TracingScreen(packName: 'numbers', skillPrefix: 'math.trace'),
+);
+
 final ActivityEntry patterns = ActivityEntry(
   id: 'patterns',
   titleKey: 'patternsTitle',
@@ -178,6 +189,7 @@ final List<Island> worldIslands = [
       findTheNumber,
       addTheShells,
       whatComesNext,
+      traceNumbers,
       moreOrFewer,
     ],
   ),

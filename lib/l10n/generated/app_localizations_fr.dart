@@ -401,4 +401,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get compareFewerInstruction =>
       'Où y a-t-il le moins d\'étoiles de mer ?';
+
+  @override
+  String get tracingNumbersTitle => 'Trace les chiffres';
+
+  @override
+  String get tracingInstruction => 'Suis les points avec ton doigt.';
 }

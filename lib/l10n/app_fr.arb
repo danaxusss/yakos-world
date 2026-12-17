@@ -108,5 +108,7 @@
   "colorGreen": "Vert",
   "moreOrFewerTitle": "Plus ou moins",
   "compareMoreInstruction": "Où y a-t-il le plus d'étoiles de mer ?",
-  "compareFewerInstruction": "Où y a-t-il le moins d'étoiles de mer ?"
+  "compareFewerInstruction": "Où y a-t-il le moins d'étoiles de mer ?",
+  "tracingNumbersTitle": "Trace les chiffres",
+  "tracingInstruction": "Suis les points avec ton doigt."
 }

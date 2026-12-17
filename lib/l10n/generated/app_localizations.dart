@@ -750,6 +750,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Which has fewer starfish?'**
   String get compareFewerInstruction;
+
+  /// Name of the number tracing game.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace the numbers'**
+  String get tracingNumbersTitle;
+
+  /// Spoken instruction of tracing games.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the dots with your finger.'**
+  String get tracingInstruction;
 }
 
 class _AppLocalizationsDelegate

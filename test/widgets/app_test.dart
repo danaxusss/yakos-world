@@ -9,6 +9,7 @@ import 'package:yakos_world/activities/memory/memory_screen.dart';
 import 'package:yakos_world/activities/number_choice/beach_scenes.dart';
 import 'package:yakos_world/activities/number_choice/number_choice_screen.dart';
 import 'package:yakos_world/activities/picture_choice/picture_choice_screen.dart';
+import 'package:yakos_world/activities/tracing/tracing_screen.dart';
 import 'package:yakos_world/activities/tap_choice/letter_sounds_screen.dart';
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
@@ -506,6 +507,42 @@ void main() {
     expect(gap.dx, lessThan(640), reason: 'the gap ends the row on the left');
   });
 
+  testWidgets('trace the numbers: dragging along "1" moves to the next', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await tester.tap(find.bySemanticsLabel('Number Beach'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Trace the numbers'));
+    // The bead pulses forever, so pump for a while instead of settling.
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(TracingScreen), findsOneWidget);
+    expect(voice.said.last, 'Follow the dots with your finger.');
+
+    final pad = find.byType(TracingPad);
+    final box = tester.getRect(pad);
+    Offset at(double x, double y) =>
+        Offset(box.left + x * box.width, box.top + y * box.height);
+    Future<void> trace(List<List<double>> pts) async {
+      final g = await tester.startGesture(at(pts.first[0], pts.first[1]));
+      for (final p in pts.skip(1)) {
+        await g.moveTo(at(p[0], p[1]));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await g.up();
+      await tester.pump();
+    }
+
+    await trace([
+      for (var i = 0; i <= 8; i++) [0.35 + 0.2 * i / 8, 0.25 - 0.15 * i / 8],
+    ]);
+    await trace([
+      for (var i = 0; i <= 24; i++) [0.55, 0.1 + 0.8 * i / 24],
+    ]);
+    expect(voice.said.last, '1! Great job!');
+    await tester.pump(const Duration(seconds: 2));
   testWidgets('more or fewer on Number Beach shows two groups', (tester) async {
     final (_, voice, _) = await pumpApp(tester);
     await tester.tap(find.bySemanticsLabel('Number Beach'));

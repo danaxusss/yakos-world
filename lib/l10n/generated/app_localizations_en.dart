@@ -397,4 +397,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compareFewerInstruction => 'Which has fewer starfish?';
+
+  @override
+  String get tracingNumbersTitle => 'Trace the numbers';
+
+  @override
+  String get tracingInstruction => 'Follow the dots with your finger.';
 }

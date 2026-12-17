@@ -393,4 +393,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get compareFewerInstruction => 'أَيْنَ نُجومُ البَحْرِ أَقَلّ؟';
+
+  @override
+  String get tracingNumbersTitle => 'ارسم الأرقام';
+
+  @override
+  String get tracingInstruction => 'اتبع النقاط بإصبعك.';
 }
