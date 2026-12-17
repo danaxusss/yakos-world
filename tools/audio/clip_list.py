@@ -55,6 +55,28 @@ def _split_cases(body):
     return cases
 
 
+def plural_category(lang, n):
+    """CLDR plural category for a whole number, as Flutter's intl uses it.
+
+    Arabic needs this: 3 to 10 take "few" (3 سمكات), 11 to 99 take "many".
+    """
+    if lang == "ar":
+        if n == 0:
+            return "zero"
+        if n == 1:
+            return "one"
+        if n == 2:
+            return "two"
+        if 3 <= n % 100 <= 10:
+            return "few"
+        if 11 <= n % 100 <= 99:
+            return "many"
+        return "other"
+    if lang == "fr":
+        return "one" if n in (0, 1) else "other"
+    return "one" if n == 1 else "other"
+
+
 def icu(message, args):
     """Fill a simple ICU message (placeholders, plural and select)."""
     out, i = "", 0
@@ -76,8 +98,8 @@ def icu(message, args):
         else:
             cases = _split_cases(parts[2])
             if parts[1] == "plural":
-                case = cases.get(f"={value}") or (
-                    cases.get("one") if value == 1 else None
+                case = cases.get(f"={value}") or cases.get(
+                    plural_category(args.get("_lang", "en"), value)
                 ) or cases["other"]
             else:
                 case = cases.get(str(value), cases["other"])
@@ -108,7 +130,7 @@ def counting_clips(lang):
     arb = load(f"lib/l10n/app_{lang}.arb")
     # Matches countingRange in lib/activities/counting/counting.dart.
     for n in range(1, 11):
-        yield audio(lang, "counting", f"fish_{n}"), icu(arb["fishCount"], {"count": n})
+        yield audio(lang, "counting", f"fish_{n}"), icu(arb["fishCount"], {"count": n, "_lang": lang})
 
 
 def adding_clips(lang):
@@ -118,7 +140,7 @@ def adding_clips(lang):
         for a in range(1, total):
             b = total - a
             yield audio(lang, "adding", f"{a}_plus_{b}"), icu(
-                arb["sumAnswer"], {"a": a, "b": b, "total": total}
+                arb["sumAnswer"], {"a": a, "b": b, "total": total, "_lang": lang}
             )
 
 
