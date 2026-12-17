@@ -1,0 +1,88 @@
+{
+  "id": "salah",
+  "review": "pending",
+  "note": "Positions of one rak'ah for children. Pending review by a qualified teacher.",
+  "steps": [
+    {
+      "id": "takbir",
+      "picture": "takbir",
+      "words": {
+        "en": "Raise your hands: Allahu akbar",
+        "ar": "اِرْفَعْ يَدَيْكَ: اللَّهُ أَكْبَرُ",
+        "fr": "Lève les mains : Allahou akbar"
+      }
+    },
+    {
+      "id": "qiyam",
+      "picture": "qiyam",
+      "words": {
+        "en": "Stand and recite",
+        "ar": "قِفْ وَاقْرَأْ",
+        "fr": "Debout, récite"
+      }
+    },
+    {
+      "id": "ruku",
+      "picture": "ruku",
+      "words": {
+        "en": "Bow",
+        "ar": "اِرْكَعْ",
+        "fr": "Incline-toi"
+      }
+    },
+    {
+      "id": "itidal",
+      "picture": "qiyam",
+      "words": {
+        "en": "Stand up again",
+        "ar": "اِرْفَعْ مِنَ الرُّكُوعِ",
+        "fr": "Redresse-toi"
+      }
+    },
+    {
+      "id": "sujud1",
+      "picture": "sujud",
+      "words": {
+        "en": "Prostrate",
+        "ar": "اُسْجُدْ",
+        "fr": "Prosterne-toi"
+      }
+    },
+    {
+      "id": "jalsa",
+      "picture": "jalsa",
+      "words": {
+        "en": "Sit",
+        "ar": "اِجْلِسْ",
+        "fr": "Assieds-toi"
+      }
+    },
+    {
+      "id": "sujud2",
+      "picture": "sujud",
+      "words": {
+        "en": "Prostrate again",
+        "ar": "اُسْجُدْ مَرَّةً ثَانِيَةً",
+        "fr": "Prosterne-toi encore"
+      }
+    },
+    {
+      "id": "tashahhud",
+      "picture": "jalsa",
+      "words": {
+        "en": "Sit for the tashahhud",
+        "ar": "اِجْلِسْ لِلتَّشَهُّدِ",
+        "fr": "Assieds-toi pour le tachahoud"
+      }
+    },
+    {
+      "id": "taslim",
+      "picture": "taslim",
+      "words": {
+        "en": "Say salam to the right",
+        "ar": "سَلِّمْ عَلَى الْيَمِينِ",
+        "fr": "Fais le salam à droite"
+      }
+    }
+  ]
+}

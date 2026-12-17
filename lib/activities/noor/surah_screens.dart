@@ -1,0 +1,495 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/app_services.dart';
+import '../../app/theme.dart';
+import '../../audio/voice.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../../widgets/big_round_button.dart';
+import '../../widgets/yako_image.dart';
+import 'recitation_session.dart';
+import 'surah_pack.dart';
+
+/// Font for Quran text: KFGQPC Uthmanic Warsh, matching the source data.
+const String quranFontFamily = 'KFGQPCWarsh';
+
+/// Noor Garden green.
+const Color noorGreen = Color(0xFF3E8E5E);
+
+/// Tells whether a recitation clip has been recorded yet.
+typedef ClipCheck = Future<bool> Function(String assetPath);
+
+Future<bool> _clipInBundle(String assetPath) async {
+  try {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    return manifest.listAssets().contains(assetPath);
+  } catch (_) {
+    return false;
+  }
+}
+
+/// Short surahs: pick a surah, then listen and repeat ayah by ayah.
+class SurahsScreen extends StatefulWidget {
+  const SurahsScreen({super.key, this.pack, this.hasClip});
+
+  /// Injected in tests; loaded from the assets otherwise.
+  final SurahPack? pack;
+  final ClipCheck? hasClip;
+
+  @override
+  State<SurahsScreen> createState() => _SurahsScreenState();
+}
+
+class _SurahsScreenState extends State<SurahsScreen> {
+  SurahPack? _pack;
+  Map<int, int> _listens = {};
+  bool _greeted = false;
+
+  AppServices get _services => AppServices.of(context);
+  String get _lang => Localizations.localeOf(context).languageCode;
+
+  @override
+  void initState() {
+    super.initState();
+    final pack = widget.pack;
+    if (pack != null) {
+      _pack = pack;
+    } else {
+      SurahPack.load().then((p) {
+        if (!mounted) return;
+        setState(() => _pack = p);
+        _loadProgress();
+      });
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_greeted) {
+      _greeted = true;
+      if (_pack != null) _loadProgress();
+      _sayInstruction();
+    }
+  }
+
+  Future<void> _loadProgress() async {
+    final pack = _pack;
+    if (pack == null) return;
+    final profile = _services.settings.activeProfile?.id;
+    final listens = <int, int>{};
+    for (final s in pack.surahs) {
+      final value = await _services.db.readSetting(
+        SurahProgress.key(profile, s.number),
+      );
+      listens[s.number] = int.tryParse(value ?? '') ?? 0;
+    }
+    if (mounted) setState(() => _listens = listens);
+  }
+
+  void _sayInstruction() {
+    final l10n = AppLocalizations.of(context);
+    _services.voice.say(
+      Utterance(
+        l10n.noorSurahsInstruction,
+        clips: ['assets/audio/$_lang/ui/noorSurahsInstruction.mp3'],
+      ),
+      language: _lang,
+    );
+  }
+
+  Future<void> _open(Surah surah) async {
+    final pack = _pack!;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            RecitationScreen(pack: pack, surah: surah, hasClip: widget.hasClip),
+      ),
+    );
+    if (mounted) await _loadProgress();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final pack = _pack;
+    return Scaffold(
+      backgroundColor: Color.lerp(YakoColors.sand, noorGreen, 0.12),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                  const Expanded(
+                    child: Center(
+                      child: YakoImage(YakoPose.listening, height: 150),
+                    ),
+                  ),
+                  BigRoundButton(
+                    icon: Icons.volume_up_rounded,
+                    label: l10n.repeatButton,
+                    color: YakoColors.terracotta,
+                    onPressed: _sayInstruction,
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: pack == null
+                  ? const Center(child: CircularProgressIndicator())
+                  : Center(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.all(24),
+                        child: Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 24,
+                          runSpacing: 24,
+                          children: [
+                            for (final surah in pack.surahs)
+                              SurahTile(
+                                surah: surah,
+                                showTransliteration: _lang != 'ar',
+                                stars: SurahProgress.stars(
+                                  _listens[surah.number] ?? 0,
+                                ),
+                                onTap: () => _open(surah),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class SurahTile extends StatelessWidget {
+  const SurahTile({
+    super.key,
+    required this.surah,
+    required this.showTransliteration,
+    required this.stars,
+    required this.onTap,
+  });
+
+  final Surah surah;
+  final bool showTransliteration;
+  final int stars;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: surah.nameEn,
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28),
+        elevation: 4,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(28),
+          onTap: onTap,
+          child: Container(
+            width: 220,
+            constraints: const BoxConstraints(minHeight: 170),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(28),
+              border: Border.all(color: noorGreen, width: 5),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  surah.nameAr,
+                  textDirection: TextDirection.rtl,
+                  style: const TextStyle(
+                    fontFamily: quranFontFamily,
+                    fontSize: 40,
+                    color: noorGreen,
+                  ),
+                ),
+                if (showTransliteration)
+                  Text(surah.nameEn, style: const TextStyle(fontSize: 18)),
+                const SizedBox(height: 6),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < SurahProgress.maxStars; i++)
+                      Icon(
+                        Icons.star_rounded,
+                        size: 26,
+                        color: i < stars
+                            ? const Color(0xFFD9A441)
+                            : const Color(0x22000000),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Listen and repeat: the qari recites one ayah, then a quiet pause lets the
+/// child repeat it. The current ayah is highlighted.
+class RecitationScreen extends StatefulWidget {
+  const RecitationScreen({
+    super.key,
+    required this.pack,
+    required this.surah,
+    this.hasClip,
+  });
+
+  final SurahPack pack;
+  final Surah surah;
+  final ClipCheck? hasClip;
+
+  @override
+  State<RecitationScreen> createState() => _RecitationScreenState();
+}
+
+class _RecitationScreenState extends State<RecitationScreen> {
+  late final RecitationSession _session = RecitationSession(widget.surah);
+  int _generation = 0;
+  bool? _hasRecitation;
+
+  AppServices get _services => AppServices.of(context);
+  String get _lang => Localizations.localeOf(context).languageCode;
+  ClipCheck get _hasClip => widget.hasClip ?? _clipInBundle;
+
+  @override
+  void initState() {
+    super.initState();
+    _hasClip(widget.pack.ayahClip(widget.surah, widget.surah.ayat.first))
+        .then((has) {
+          if (mounted) setState(() => _hasRecitation = has);
+        });
+  }
+
+  @override
+  void dispose() {
+    _generation++;
+    super.dispose();
+  }
+
+  void _play({int? from}) {
+    final generation = ++_generation;
+    _services.voice.stop();
+    setState(() => _session.play(from: from));
+    _run(generation);
+  }
+
+  void _pause() {
+    _generation++;
+    _services.voice.stop();
+    setState(_session.pause);
+  }
+
+  Future<void> _run(int generation) async {
+    bool live() => mounted && generation == _generation;
+    while (live() && _session.isPlaying) {
+      if (_session.phase == RecitationPhase.listening) {
+        final clip = widget.pack.ayahClip(widget.surah, _session.current);
+        if (await _hasClip(clip)) {
+          if (!live()) return;
+          // Quran is never read by text-to-speech: only recorded recitation.
+          await _services.voice.say(
+            Utterance('', clips: [clip]),
+            language: 'ar',
+          );
+        } else {
+          await Future<void>.delayed(_session.readAlongTime);
+        }
+        if (!live()) return;
+        setState(_session.recited);
+      } else {
+        await Future<void>.delayed(_session.repeatTime);
+        if (!live()) return;
+        var finished = false;
+        setState(() => finished = _session.repeated());
+        if (finished) await _celebrate();
+      }
+    }
+  }
+
+  Future<void> _celebrate() async {
+    final l10n = AppLocalizations.of(context);
+    _services.voice.say(
+      Utterance(
+        l10n.noorSurahDone,
+        clips: ['assets/audio/$_lang/ui/noorSurahDone.mp3'],
+      ),
+      language: _lang,
+    );
+    final db = _services.db;
+    final key = SurahProgress.key(
+      _services.settings.activeProfile?.id,
+      widget.surah.number,
+    );
+    final listens = int.tryParse(await db.readSetting(key) ?? '') ?? 0;
+    await db.writeSetting(key, '${listens + 1}');
+  }
+
+  YakoPose get _yako => switch (_session.phase) {
+    RecitationPhase.idle => YakoPose.curious,
+    RecitationPhase.listening => YakoPose.listening,
+    RecitationPhase.repeating => YakoPose.happy,
+    RecitationPhase.finished => YakoPose.jumping,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final playing = _session.isPlaying;
+    return Scaffold(
+      backgroundColor: Color.lerp(YakoColors.sand, noorGreen, 0.08),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  BigRoundButton(
+                    icon: Icons.arrow_back_rounded,
+                    label: l10n.backButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _pause();
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 130))),
+                  BigRoundButton(
+                    icon: playing
+                        ? Icons.pause_rounded
+                        : (_session.isFinished
+                              ? Icons.replay_rounded
+                              : Icons.play_arrow_rounded),
+                    label: playing ? l10n.pauseButton : l10n.playButton,
+                    color: noorGreen,
+                    onPressed: playing ? _pause : _play,
+                  ),
+                ],
+              ),
+            ),
+            if (_hasRecitation == false)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Text(
+                  l10n.noorRecitationPending,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 14),
+                ),
+              ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(20),
+                // Quran text is always right-to-left, whatever the app
+                // language.
+                child: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var i = 0; i < widget.surah.ayat.length; i++)
+                        AyahView(
+                          ayah: widget.surah.ayat[i],
+                          highlighted:
+                              _session.index == i &&
+                              (playing || _session.isFinished),
+                          repeating:
+                              _session.index == i &&
+                              _session.phase == RecitationPhase.repeating,
+                          onTap: () => _play(from: i),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class AyahView extends StatelessWidget {
+  const AyahView({
+    super.key,
+    required this.ayah,
+    required this.highlighted,
+    required this.repeating,
+    required this.onTap,
+  });
+
+  final Ayah ayah;
+  final bool highlighted;
+  final bool repeating;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 250),
+            constraints: const BoxConstraints(minHeight: minTouchTarget),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            decoration: BoxDecoration(
+              color: highlighted
+                  ? (repeating
+                        ? const Color(0xFFFFF4D6)
+                        : const Color(0xFFDDF0E3))
+                  : Colors.white.withValues(alpha: 0.6),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: highlighted ? noorGreen : Colors.transparent,
+                width: 3,
+              ),
+            ),
+            child: Text(
+              ayah.text.trim(),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: quranFontFamily,
+                fontSize: 34,
+                height: 1.9,
+                color: YakoColors.ink,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

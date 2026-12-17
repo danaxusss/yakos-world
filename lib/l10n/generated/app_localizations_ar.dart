@@ -225,6 +225,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drawingEraser => 'ممحاة';
 
   @override
+  String get zooTitle => 'أصوات الحيوانات';
+
+  @override
+  String zooInstruction(String sound) {
+    return 'مَن يقول $sound؟';
+  }
+
+  @override
+  String get colorsTitle => 'ابحث عن اللون';
+
+  @override
+  String whereIs(String thing) {
+    return 'أين $thing؟';
+  }
+
+  @override
   String get memoryTitle => 'لعبة الذاكرة';
 
   @override
@@ -535,4 +551,60 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shapeHeart => 'قَلْب';
+
+  @override
+  String get noorSurahsTitle => 'سور قصيرة';
+
+  @override
+  String get noorSurahsInstruction => 'اختر سورة. استمع، ثم ردّد بعد القارئ.';
+
+  @override
+  String get noorSurahDone => 'ما شاء الله! استمعت إلى السورة كلها.';
+
+  @override
+  String get noorRecitationPending =>
+      'التلاوة المسجلة برواية ورش قادمة قريبًا. إلى ذلك الحين، اقرأ مع طفلك.';
+
+  @override
+  String get backButton => 'رجوع';
+
+  @override
+  String get playButton => 'تشغيل';
+
+  @override
+  String get pauseButton => 'إيقاف مؤقت';
+
+  @override
+  String get noorWuduTitle => 'خطوات الوضوء';
+
+  @override
+  String get noorWuduInstruction => 'هيا نتوضأ! اضغط على الخطوة التالية.';
+
+  @override
+  String get noorSalahTitle => 'حركات الصلاة';
+
+  @override
+  String get noorSalahInstruction => 'هيا نصلي ركعة! اضغط على الحركة التالية.';
+
+  @override
+  String get sequenceWhatNext => 'هممم، ماذا يأتي بعد ذلك؟';
+
+  @override
+  String get noorDuaTitle => 'أدعية يومية';
+
+  @override
+  String get noorDuaInstruction =>
+      'استمع إلى دعاء ياكو. متى نقوله؟ اضغط على الصورة.';
+
+  @override
+  String get nextButton => 'التالي';
+
+  @override
+  String get noorKindTitle => 'اختيارات طيبة';
+
+  @override
+  String get kindPraise => 'هذا لطيف! ما شاء الله!';
+
+  @override
+  String get kindThinkAgain => 'هممم، بماذا سيشعر؟ انظر مرة أخرى.';
 }

@@ -229,6 +229,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get drawingEraser => 'Gomme';
 
   @override
+  String get zooTitle => 'Les cris des animaux';
+
+  @override
+  String zooInstruction(String sound) {
+    return 'Qui fait $sound ?';
+  }
+
+  @override
+  String get colorsTitle => 'Trouve la couleur';
+
+  @override
+  String whereIs(String thing) {
+    return 'Où est $thing ?';
+  }
+
+  @override
   String get memoryTitle => 'Le jeu de mémoire';
 
   @override
@@ -545,4 +561,64 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shapeHeart => 'Cœur';
+
+  @override
+  String get noorSurahsTitle => 'Petites sourates';
+
+  @override
+  String get noorSurahsInstruction =>
+      'Choisis une sourate. Écoute, puis répète après le récitateur.';
+
+  @override
+  String get noorSurahDone => 'Machallah ! Tu as écouté toute la sourate.';
+
+  @override
+  String get noorRecitationPending =>
+      'La récitation enregistrée en lecture Warch arrive bientôt. En attendant, lisez avec votre enfant.';
+
+  @override
+  String get backButton => 'Retour';
+
+  @override
+  String get playButton => 'Écouter';
+
+  @override
+  String get pauseButton => 'Pause';
+
+  @override
+  String get noorWuduTitle => 'Les étapes du woudou';
+
+  @override
+  String get noorWuduInstruction =>
+      'Faisons le woudou ! Touche l\'étape suivante.';
+
+  @override
+  String get noorSalahTitle => 'Les positions de la prière';
+
+  @override
+  String get noorSalahInstruction =>
+      'Prions une raka ! Touche la position suivante.';
+
+  @override
+  String get sequenceWhatNext => 'Hmm, qu\'est-ce qui vient après ?';
+
+  @override
+  String get noorDuaTitle => 'Les douas du jour';
+
+  @override
+  String get noorDuaInstruction =>
+      'Écoute la doua de Yako. Quand la dit-on ? Touche l\'image.';
+
+  @override
+  String get nextButton => 'Suivant';
+
+  @override
+  String get noorKindTitle => 'Les gestes gentils';
+
+  @override
+  String get kindPraise => 'C\'est gentil ! Machallah !';
+
+  @override
+  String get kindThinkAgain =>
+      'Hmm, qu\'est-ce qu\'il ressentirait ? Regarde encore.';
 }

@@ -228,6 +228,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get drawingEraser => 'Eraser';
 
   @override
+  String get zooTitle => 'Animal sounds';
+
+  @override
+  String zooInstruction(String sound) {
+    return 'Who says $sound?';
+  }
+
+  @override
+  String get colorsTitle => 'Find the colour';
+
+  @override
+  String whereIs(String thing) {
+    return 'Where is $thing?';
+  }
+
+  @override
   String get memoryTitle => 'Memory match';
 
   @override
@@ -540,4 +556,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shapeHeart => 'Heart';
+
+  @override
+  String get noorSurahsTitle => 'Short surahs';
+
+  @override
+  String get noorSurahsInstruction =>
+      'Choose a surah. Listen, then say it after the reciter.';
+
+  @override
+  String get noorSurahDone => 'Masha\'Allah! You listened to the whole surah.';
+
+  @override
+  String get noorRecitationPending =>
+      'The recorded Warsh recitation is coming soon. Until then, read along with your child.';
+
+  @override
+  String get backButton => 'Back';
+
+  @override
+  String get playButton => 'Play';
+
+  @override
+  String get pauseButton => 'Pause';
+
+  @override
+  String get noorWuduTitle => 'Wudu steps';
+
+  @override
+  String get noorWuduInstruction =>
+      'Let\'s make wudu! Tap the step that comes next.';
+
+  @override
+  String get noorSalahTitle => 'Salah positions';
+
+  @override
+  String get noorSalahInstruction =>
+      'Let\'s pray one rak\'ah! Tap the position that comes next.';
+
+  @override
+  String get sequenceWhatNext => 'Hmm, what comes next?';
+
+  @override
+  String get noorDuaTitle => 'Daily du\'a';
+
+  @override
+  String get noorDuaInstruction =>
+      'Listen to Yako\'s du\'a. When do we say it? Tap the picture.';
+
+  @override
+  String get nextButton => 'Next';
+
+  @override
+  String get noorKindTitle => 'Kind choices';
+
+  @override
+  String get kindPraise => 'That is kind! Masha\'Allah!';
+
+  @override
+  String get kindThinkAgain => 'Hmm, how would they feel? Look again.';
 }

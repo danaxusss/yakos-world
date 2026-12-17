@@ -5,6 +5,8 @@ import 'package:yakos_world/activities/art/drawing.dart';
 import 'package:yakos_world/activities/art/drawing_screen.dart';
 import 'package:yakos_world/activities/music/echo_screen.dart';
 import 'package:yakos_world/activities/music/music_pad_screen.dart';
+import 'package:yakos_world/activities/shapes/color_shape_screen.dart';
+import 'package:yakos_world/activities/zoo/animal_sounds_screen.dart';
 import 'package:yakos_world/audio/tone_player.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 
@@ -132,5 +134,39 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Undo'));
     await tester.pump();
     expect(drawing.strokes, hasLength(1));
+  });
+
+  testWidgets('animal sounds on Discovery Zoo asks who makes a sound', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester, language: 'fr');
+    await tester.tap(find.bySemanticsLabel('Le zoo des découvertes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Les cris des animaux'));
+    // Balloons bob forever, so pump a fixed time instead of settling.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(AnimalSoundsScreen), findsOneWidget);
+    expect(voice.said.last, startsWith('Qui fait '));
+  });
+
+  testWidgets('find the colour asks where a colour is, in Arabic', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(
+      tester,
+      language: 'ar',
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await open(tester, 'ركن الرسم', 'ابحث عن اللون');
+    expect(find.byType(ColorShapeScreen), findsOneWidget);
+    expect(voice.said.last, startsWith('أين '));
+    expect(
+      find.descendant(
+        of: find.byType(ColorShapeScreen),
+        matching: find.byType(CustomPaint),
+      ),
+      findsAtLeastNWidgets(2),
+    );
   });
 }

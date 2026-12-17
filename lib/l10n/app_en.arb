@@ -301,6 +301,32 @@
   "@drawingEraser": {
     "description": "Screen-reader label of the eraser."
   },
+  "zooTitle": "Animal sounds",
+  "@zooTitle": {
+    "description": "Name of the animal sounds game on Discovery Zoo."
+  },
+  "zooInstruction": "Who says {sound}?",
+  "@zooInstruction": {
+    "description": "Spoken question; {sound} is the animal sound word, e.g. 'Moo'. Record only the fixed part; the animal sound plays after it.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsTitle": "Find the colour",
+  "@colorsTitle": {
+    "description": "Name of the find-the-colour game on Art Corner."
+  },
+  "whereIs": "Where is {thing}?",
+  "@whereIs": {
+    "description": "Spoken question; {thing} is a colour or a shape with its article, e.g. 'the star'. Record only the fixed part.",
+    "placeholders": {
+      "thing": {
+        "type": "String"
+      }
+    }
+  },
   "memoryTitle": "Memory match",
   "@memoryTitle": {
     "description": "Name of the memory game, spoken when its tile is tapped."
@@ -721,5 +747,77 @@
   "shapeHeart": "Heart",
   "@shapeHeart": {
     "description": "Shape name, spoken when a toddler taps a heart."
+  },
+  "noorSurahsTitle": "Short surahs",
+  "@noorSurahsTitle": {
+    "description": "Name of the short surahs activity in Noor Garden, spoken when its tile is tapped."
+  },
+  "noorSurahsInstruction": "Choose a surah. Listen, then say it after the reciter.",
+  "@noorSurahsInstruction": {
+    "description": "Spoken instruction of the short surahs activity."
+  },
+  "noorSurahDone": "Masha'Allah! You listened to the whole surah.",
+  "@noorSurahDone": {
+    "description": "Spoken when the child has listened to every ayah. Encouragement only, never a score."
+  },
+  "noorRecitationPending": "The recorded Warsh recitation is coming soon. Until then, read along with your child.",
+  "@noorRecitationPending": {
+    "description": "Note for parents while the qari's recitation is not recorded yet. Quran is never read by the computer voice."
+  },
+  "backButton": "Back",
+  "@backButton": {
+    "description": "Screen-reader label of the back button."
+  },
+  "playButton": "Play",
+  "@playButton": {
+    "description": "Screen-reader label of the play button."
+  },
+  "pauseButton": "Pause",
+  "@pauseButton": {
+    "description": "Screen-reader label of the pause button."
+  },
+  "noorWuduTitle": "Wudu steps",
+  "@noorWuduTitle": {
+    "description": "Name of the wudu (ablution) activity, spoken when its tile is tapped."
+  },
+  "noorWuduInstruction": "Let's make wudu! Tap the step that comes next.",
+  "@noorWuduInstruction": {
+    "description": "Spoken instruction of the wudu order activity."
+  },
+  "noorSalahTitle": "Salah positions",
+  "@noorSalahTitle": {
+    "description": "Name of the salah positions activity, spoken when its tile is tapped."
+  },
+  "noorSalahInstruction": "Let's pray one rak'ah! Tap the position that comes next.",
+  "@noorSalahInstruction": {
+    "description": "Spoken instruction of the salah order activity."
+  },
+  "sequenceWhatNext": "Hmm, what comes next?",
+  "@sequenceWhatNext": {
+    "description": "Gentle hint in 'put in order' activities after a card that is not next. Never says 'wrong'."
+  },
+  "noorDuaTitle": "Daily du'a",
+  "@noorDuaTitle": {
+    "description": "Name of the daily du'a activity, spoken when its tile is tapped."
+  },
+  "noorDuaInstruction": "Listen to Yako's du'a. When do we say it? Tap the picture.",
+  "@noorDuaInstruction": {
+    "description": "Spoken instruction of the daily du'a activity."
+  },
+  "nextButton": "Next",
+  "@nextButton": {
+    "description": "Screen-reader label of the button that goes to the next round."
+  },
+  "noorKindTitle": "Kind choices",
+  "@noorKindTitle": {
+    "description": "Name of the good character activity, spoken when its tile is tapped."
+  },
+  "kindPraise": "That is kind! Masha'Allah!",
+  "@kindPraise": {
+    "description": "Spoken after the child chooses the kind action."
+  },
+  "kindThinkAgain": "Hmm, how would they feel? Look again.",
+  "@kindThinkAgain": {
+    "description": "Gentle hint after the other action. Never says 'wrong'."
   }
 }
