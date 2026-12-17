@@ -18,6 +18,11 @@ Quran recitation is recorded by a qualified qari (Warsh 'an Nafi' by default)
 and is never replaced by text-to-speech: until a clip exists the ayah is only
 highlighted.
 
+To hear the read-along before the qari's recording exists, run
+`python3 -I tool/quran/fetch_recitation.py`. It downloads a public Warsh
+recitation (EveryAyah, Ibrahim Al-Dosary) onto your machine only; those files
+are git-ignored because no licence lets us redistribute them yet.
+
 For a string with a placeholder (such as `letterSoundsInstruction`), record only
 the fixed part; the app plays the letter sound clip right after it.
 
