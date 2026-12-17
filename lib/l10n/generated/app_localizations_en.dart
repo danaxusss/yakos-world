@@ -164,6 +164,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'This island is still growing. Come back soon!';
 
   @override
+  String get musicPadTitle => 'Make music';
+
+  @override
+  String get musicPadInstruction => 'Tap the bars and the drum to make music!';
+
+  @override
+  String musicBarLabel(int number) {
+    return 'Bar $number';
+  }
+
+  @override
+  String get musicDrum => 'Drum';
+
+  @override
+  String get musicBell => 'Bell';
+
+  @override
+  String get musicShaker => 'Shaker';
+
+  @override
   String get memoryTitle => 'Memory match';
 
   @override

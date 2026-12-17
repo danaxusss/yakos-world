@@ -163,6 +163,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get islandComingSoon => 'Cette île pousse encore. Reviens bientôt !';
 
   @override
+  String get musicPadTitle => 'Faisons de la musique';
+
+  @override
+  String get musicPadInstruction =>
+      'Touche les barres et le tambour pour faire de la musique !';
+
+  @override
+  String musicBarLabel(int number) {
+    return 'Barre $number';
+  }
+
+  @override
+  String get musicDrum => 'Tambour';
+
+  @override
+  String get musicBell => 'Cloche';
+
+  @override
+  String get musicShaker => 'Maracas';
+
+  @override
   String get memoryTitle => 'Le jeu de mémoire';
 
   @override

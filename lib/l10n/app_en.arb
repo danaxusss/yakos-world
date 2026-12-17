@@ -211,6 +211,35 @@
   "@islandComingSoon": {
     "description": "Spoken when an island that is not ready yet is tapped."
   },
+  "musicPadTitle": "Make music",
+  "@musicPadTitle": {
+    "description": "Name of the free-play music pad on Music Studio."
+  },
+  "musicPadInstruction": "Tap the bars and the drum to make music!",
+  "@musicPadInstruction": {
+    "description": "Spoken instruction of the music pad."
+  },
+  "musicBarLabel": "Bar {number}",
+  "@musicBarLabel": {
+    "description": "Screen-reader label of one xylophone bar.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "musicDrum": "Drum",
+  "@musicDrum": {
+    "description": "Screen-reader label of the drum pad."
+  },
+  "musicBell": "Bell",
+  "@musicBell": {
+    "description": "Screen-reader label of the bell pad."
+  },
+  "musicShaker": "Shaker",
+  "@musicShaker": {
+    "description": "Screen-reader label of the shaker pad."
+  },
   "memoryTitle": "Memory match",
   "@memoryTitle": {
     "description": "Name of the memory game, spoken when its tile is tapped."
