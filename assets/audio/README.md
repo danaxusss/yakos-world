@@ -14,6 +14,13 @@ the fixed part; the app plays the letter sound clip right after it.
 
 Clips are content (CC BY-SA 4.0) and must be recorded by native speakers.
 
+**Draft English clips (Dec 2026):** the files in `en/` were generated with
+ElevenLabs text-to-speech (voice "Teddy Twinkle", model eleven_v4) from the
+unreviewed scripts, as placeholders. They were made on a free ElevenLabs plan,
+which requires attribution ("Voice by ElevenLabs") and allows non-commercial use
+only, so they are not CC BY-SA. Replace them with reviewed recordings, or
+regenerate on a paid plan, before any release. Arabic and French are not done yet.
+
 # Sound effects and music
 
 `sfx/` and `music/` are made by `tools/audio/make_sounds.py` from plain sine

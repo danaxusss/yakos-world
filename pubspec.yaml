@@ -92,6 +92,7 @@ flutter:
     - assets/audio/ar/tracing/
     - assets/audio/ar/robot/
     - assets/audio/ar/ui/
+    - assets/audio/en/adding/
     - assets/audio/en/counting/
     - assets/audio/en/letter_match/
     - assets/audio/en/letter_sounds/
