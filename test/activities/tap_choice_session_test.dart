@@ -90,4 +90,35 @@ void main() {
     );
     expect(s.current.choices.length, 2);
   });
+
+  group('toddler mode (errorless)', () {
+    test('another letter is explored, never "try again"', () {
+      final s = TapChoiceSession(
+        items: items,
+        totalRounds: 3,
+        errorless: true,
+        random: Random(8),
+      );
+      expect(s.tap(wrongChoice(s)), TapOutcome.explored);
+      expect(s.isSolved, isFalse);
+      expect(s.tap(s.current.target), TapOutcome.correct);
+    });
+
+    test('always 2 choices and the level never changes', () {
+      final s = TapChoiceSession(
+        items: items,
+        totalRounds: 6,
+        difficulty: const AdaptiveDifficulty(level: 3),
+        errorless: true,
+        random: Random(9),
+      );
+      while (true) {
+        expect(s.current.choices.length, 2);
+        s.tap(s.current.target);
+        if (s.isFinished) break;
+        s.next();
+      }
+      expect(s.difficulty.level, 1);
+    });
+  });
 }

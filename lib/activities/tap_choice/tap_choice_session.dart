@@ -23,6 +23,9 @@ enum TapOutcome {
   /// Another letter: gentle wobble and the sound again. Never a failure.
   tryAgain,
 
+  /// Toddler mode: another letter is popped and named. Still a good tap.
+  explored,
+
   /// The round is already solved; the tap is ignored.
   ignored,
 }
@@ -34,17 +37,23 @@ class TapChoiceSession {
     required List<LetterItem> items,
     required this.totalRounds,
     this._difficulty = const AdaptiveDifficulty(),
+    this.errorless = false,
     Random? random,
   }) : assert(items.length >= 2),
        assert(totalRounds > 0),
        _items = List.unmodifiable(items),
        _random = random ?? Random() {
+    if (errorless) _difficulty = const AdaptiveDifficulty();
     _current = _makeRound(previous: null);
   }
 
   final List<LetterItem> _items;
   final Random _random;
   final int totalRounds;
+
+  /// Toddler mode (ages 2–3): no "try again". Tapping another letter pops it
+  /// and names it; the difficulty stays at its lowest level.
+  final bool errorless;
   AdaptiveDifficulty _difficulty;
   late TapChoiceRound _current;
   int _roundIndex = 0;
@@ -63,11 +72,13 @@ class TapChoiceSession {
     if (choice.id == _current.target.id) {
       _solved = true;
       _finished.add(_current);
-      _difficulty = _difficulty.afterRound(win: _current.firstTry);
+      if (!errorless) {
+        _difficulty = _difficulty.afterRound(win: _current.firstTry);
+      }
       return TapOutcome.correct;
     }
     _current.wrongTaps++;
-    return TapOutcome.tryAgain;
+    return errorless ? TapOutcome.explored : TapOutcome.tryAgain;
   }
 
   /// Starts the next round. Call after a correct tap.

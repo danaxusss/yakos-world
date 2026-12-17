@@ -66,4 +66,69 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get draftContentNote =>
       'Letter sounds use a computer voice until the recorded voice is ready.';
+
+  @override
+  String get welcomeTitle => 'Welcome to Yako\'s World';
+
+  @override
+  String get welcomeBody =>
+      'Choose a language, then add the child who will play.';
+
+  @override
+  String get addChild => 'Add a child';
+
+  @override
+  String get editChild => 'Edit child';
+
+  @override
+  String get childName => 'First name or nickname';
+
+  @override
+  String get ageBandSetting => 'Age';
+
+  @override
+  String get ageBandLittleExplorers => '2–3 years: Little Explorers';
+
+  @override
+  String get ageBandCuriousMinds => '3–4 years: Curious Minds';
+
+  @override
+  String get ageBandYoungLearners => '4–6 years: Young Learners';
+
+  @override
+  String get ageBandBrightStars => '6–8 years: Bright Stars';
+
+  @override
+  String get avatarSetting => 'Picture';
+
+  @override
+  String get saveButton => 'Save';
+
+  @override
+  String get deleteButton => 'Delete';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
+  String deleteChildTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteChildBody =>
+      'This deletes the child\'s progress on this device.';
+
+  @override
+  String get childrenSetting => 'Children';
+
+  @override
+  String get maxChildrenNote => 'You can add up to 6 children.';
+
+  @override
+  String get whoIsPlaying => 'Who is playing?';
+
+  @override
+  String get toddlerModeNote =>
+      'Ages 2–3 play in toddler mode: every tap is a good tap.';
 }

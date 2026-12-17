@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import '../screens/home_screen.dart';
+import '../screens/welcome_screen.dart';
 import 'app_services.dart';
 import 'theme.dart';
 
@@ -23,7 +24,9 @@ class YakosApp extends StatelessWidget {
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           theme: yakoTheme(locale),
-          home: const HomeScreen(),
+          home: settings.profiles.isEmpty
+              ? const WelcomeScreen()
+              : const HomeScreen(),
         );
       },
     );

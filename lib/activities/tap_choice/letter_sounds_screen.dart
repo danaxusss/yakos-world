@@ -56,7 +56,10 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
     super.dispose();
   }
 
-  String get _difficultyKey => 'difficulty.letter_sounds.$_language';
+  int? get _profileId => _services.settings.activeProfile?.id;
+
+  String get _difficultyKey =>
+      'difficulty.letter_sounds.$_language.${_profileId ?? 0}';
 
   Future<void> _load(String language) async {
     final pack = await LetterSoundsPack.load(language);
@@ -86,6 +89,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
       items: pack.items,
       totalRounds: pack.rounds,
       difficulty: difficulty,
+      errorless: _services.settings.ageBand.errorless,
       random: widget.random,
     );
     _celebrating = false;
@@ -123,6 +127,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
         final firstTry = session.current.firstTry;
         unawaited(
           _services.db.recordAttempt(
+            profileId: _profileId,
             skillId: _pack!.skillId(target),
             sessionId: _sessionId,
             correct: firstTry,
@@ -150,6 +155,15 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
           ),
         );
         setState(() => _yako = YakoPose.thinking);
+      case TapOutcome.explored:
+        _game!.celebrate(item);
+        _say(
+          Utterance(
+            l10n.letterSaysWord(item.sound, item.word),
+            clips: [_pack!.soundClip(item), _pack!.wordClip(item)],
+          ),
+        );
+        setState(() => _yako = YakoPose.happy);
       case TapOutcome.ignored:
         break;
     }
