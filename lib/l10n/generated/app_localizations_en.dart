@@ -43,6 +43,54 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get subtractTitle => 'Take away';
+
+  @override
+  String get subtractInstruction =>
+      'Some shells rolled away. How many are left?';
+
+  @override
+  String differenceAnswer(int total, int taken, int left) {
+    return '$total take away $taken leaves $left!';
+  }
+
+  @override
+  String get clockTitle => 'What time is it?';
+
+  @override
+  String get clockInstruction => 'Look at the clock. What time is it?';
+
+  @override
+  String clockOClock(String hour) {
+    return 'It\'s $hour o\'clock!';
+  }
+
+  @override
+  String clockHalfPast(String hour) {
+    return 'It\'s half past $hour!';
+  }
+
+  @override
+  String get dirhamTitle => 'Dirham shop';
+
+  @override
+  String get dirhamInstruction => 'How many dirhams are there?';
+
+  @override
+  String dirhamCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dirhams!',
+      one: 'One dirham!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dirhamSymbol => 'DH';
+
+  @override
   String get stickerBookTitle => 'My stickers';
 
   @override

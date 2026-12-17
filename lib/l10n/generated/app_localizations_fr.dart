@@ -43,6 +43,62 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get subtractTitle => 'Enlève les coquillages';
+
+  @override
+  String get subtractInstruction =>
+      'Des coquillages ont roulé plus loin. Combien en reste-t-il ?';
+
+  @override
+  String differenceAnswer(int total, int taken, int left) {
+    return '$total moins $taken, il en reste $left !';
+  }
+
+  @override
+  String get clockTitle => 'Quelle heure est-il ?';
+
+  @override
+  String get clockInstruction => 'Regarde l\'horloge. Quelle heure est-il ?';
+
+  @override
+  String clockOClock(String hour) {
+    String _temp0 = intl.Intl.selectLogic(hour, {
+      '1': 'Il est une heure !',
+      'other': 'Il est $hour heures !',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String clockHalfPast(String hour) {
+    String _temp0 = intl.Intl.selectLogic(hour, {
+      '1': 'Il est une heure et demie !',
+      'other': 'Il est $hour heures et demie !',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get dirhamTitle => 'La boutique des dirhams';
+
+  @override
+  String get dirhamInstruction => 'Combien de dirhams y a-t-il ?';
+
+  @override
+  String dirhamCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dirhams !',
+      one: 'Un dirham !',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dirhamSymbol => 'DH';
+
+  @override
   String get stickerBookTitle => 'Mes autocollants';
 
   @override

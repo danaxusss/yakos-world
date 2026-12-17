@@ -37,11 +37,20 @@ class BeachBackdrop extends StatelessWidget {
 }
 
 /// A group of [count] shells laid out in neat rows, so they are easy to count.
+///
+/// The last [rollAway] shells roll off towards the end of the line (left in
+/// Arabic) and fade, for "take away".
 class ShellGroup extends StatelessWidget {
-  const ShellGroup({super.key, required this.count, this.colorOffset = 0});
+  const ShellGroup({
+    super.key,
+    required this.count,
+    this.colorOffset = 0,
+    this.rollAway = 0,
+  }) : assert(rollAway >= 0 && rollAway <= count);
 
   final int count;
   final int colorOffset;
+  final int rollAway;
 
   @override
   Widget build(BuildContext context) {
@@ -62,18 +71,73 @@ class ShellGroup extends StatelessWidget {
             runSpacing: size * 0.1,
             children: [
               for (var i = 0; i < count; i++)
-                SizedBox(
-                  width: size,
-                  height: size,
-                  child: Shell(
-                    color:
-                        _shellColors[(i + colorOffset) % _shellColors.length],
+                _maybeRolling(
+                  rolls: i >= count - rollAway,
+                  size: size,
+                  child: SizedBox(
+                    width: size,
+                    height: size,
+                    child: Shell(
+                      color:
+                          _shellColors[(i + colorOffset) % _shellColors.length],
+                    ),
                   ),
                 ),
             ],
           ),
         );
       },
+    );
+  }
+}
+
+Widget _maybeRolling({
+  required bool rolls,
+  required double size,
+  required Widget child,
+}) => rolls ? RollingAway(distance: size, child: child) : child;
+
+/// A shell that waits a moment, then rolls away towards the end of the line
+/// and fades, so the child sees it is taken away but can still count it.
+class RollingAway extends StatelessWidget {
+  const RollingAway({super.key, required this.distance, required this.child});
+
+  final double distance;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final forward = Directionality.of(context) == TextDirection.ltr ? 1 : -1;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 1800),
+      curve: const Interval(0.4, 1, curve: Curves.easeInOut),
+      builder: (context, t, child) => Transform.translate(
+        offset: Offset(forward * t * distance * 1.2, t * distance * 0.25),
+        child: Transform.rotate(
+          angle: forward * t * 2 * pi,
+          child: Opacity(opacity: 1 - 0.7 * t, child: child),
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// Shells on the sand, then some of them roll away: "5 take away 2".
+class ShellTakeAway extends StatelessWidget {
+  const ShellTakeAway({super.key, required this.total, required this.taken});
+
+  final int total;
+  final int taken;
+
+  @override
+  Widget build(BuildContext context) {
+    return BeachBackdrop(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: ShellGroup(count: total, rollAway: taken),
+      ),
     );
   }
 }

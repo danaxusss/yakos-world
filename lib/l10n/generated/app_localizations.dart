@@ -151,6 +151,72 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Name of the subtraction game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Take away'**
+  String get subtractTitle;
+
+  /// Spoken question of the subtraction game: some shells roll away and the child counts the ones left.
+  ///
+  /// In en, this message translates to:
+  /// **'Some shells rolled away. How many are left?'**
+  String get subtractInstruction;
+
+  /// Spoken after the right difference is picked, e.g. 5 take away 2 leaves 3.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} take away {taken} leaves {left}!'**
+  String differenceAnswer(int total, int taken, int left);
+
+  /// Name of the clock-reading game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'What time is it?'**
+  String get clockTitle;
+
+  /// Spoken question of the clock game.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the clock. What time is it?'**
+  String get clockInstruction;
+
+  /// Spoken after the right o'clock time is picked, e.g. It's 3 o'clock.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s {hour} o\'clock!'**
+  String clockOClock(String hour);
+
+  /// Spoken after the right half-past time is picked, e.g. It's half past 3.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s half past {hour}!'**
+  String clockHalfPast(String hour);
+
+  /// Name of the money game on Number Beach, with Moroccan dirham coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Dirham shop'**
+  String get dirhamTitle;
+
+  /// Spoken question of the dirham game: the child adds up the coins.
+  ///
+  /// In en, this message translates to:
+  /// **'How many dirhams are there?'**
+  String get dirhamInstruction;
+
+  /// Spoken after the right amount of dirhams is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One dirham!} other{{count} dirhams!}}'**
+  String dirhamCount(int count);
+
+  /// Short currency label painted on each dirham coin, under its value.
+  ///
+  /// In en, this message translates to:
+  /// **'DH'**
+  String get dirhamSymbol;
+
   /// Button and title of the child's sticker book.
   ///
   /// In en, this message translates to:

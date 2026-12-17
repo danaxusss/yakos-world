@@ -43,6 +43,87 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get subtractTitle => 'اِطْرَحِ الأَصْداف';
+
+  @override
+  String get subtractInstruction =>
+      'تَدَحْرَجَتْ بَعْضُ الأَصْدافِ بَعيدًا. كَمْ صَدَفَةً بَقِيَتْ؟';
+
+  @override
+  String differenceAnswer(int total, int taken, int left) {
+    return '$total ناقِص $taken يُساوي $left!';
+  }
+
+  @override
+  String get clockTitle => 'كَمِ السّاعَة؟';
+
+  @override
+  String get clockInstruction => 'اُنْظُرْ إلى السّاعَة. كَمِ السّاعَةُ الآن؟';
+
+  @override
+  String clockOClock(String hour) {
+    String _temp0 = intl.Intl.selectLogic(hour, {
+      '1': 'السّاعَةُ الواحِدَةُ تَمامًا!',
+      '2': 'السّاعَةُ الثّانِيَةُ تَمامًا!',
+      '3': 'السّاعَةُ الثّالِثَةُ تَمامًا!',
+      '4': 'السّاعَةُ الرّابِعَةُ تَمامًا!',
+      '5': 'السّاعَةُ الخامِسَةُ تَمامًا!',
+      '6': 'السّاعَةُ السّادِسَةُ تَمامًا!',
+      '7': 'السّاعَةُ السّابِعَةُ تَمامًا!',
+      '8': 'السّاعَةُ الثّامِنَةُ تَمامًا!',
+      '9': 'السّاعَةُ التّاسِعَةُ تَمامًا!',
+      '10': 'السّاعَةُ العاشِرَةُ تَمامًا!',
+      '11': 'السّاعَةُ الحادِيَةَ عَشْرَةَ تَمامًا!',
+      '12': 'السّاعَةُ الثّانِيَةَ عَشْرَةَ تَمامًا!',
+      'other': 'السّاعَةُ $hour تَمامًا!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String clockHalfPast(String hour) {
+    String _temp0 = intl.Intl.selectLogic(hour, {
+      '1': 'السّاعَةُ الواحِدَةُ والنِّصْف!',
+      '2': 'السّاعَةُ الثّانِيَةُ والنِّصْف!',
+      '3': 'السّاعَةُ الثّالِثَةُ والنِّصْف!',
+      '4': 'السّاعَةُ الرّابِعَةُ والنِّصْف!',
+      '5': 'السّاعَةُ الخامِسَةُ والنِّصْف!',
+      '6': 'السّاعَةُ السّادِسَةُ والنِّصْف!',
+      '7': 'السّاعَةُ السّابِعَةُ والنِّصْف!',
+      '8': 'السّاعَةُ الثّامِنَةُ والنِّصْف!',
+      '9': 'السّاعَةُ التّاسِعَةُ والنِّصْف!',
+      '10': 'السّاعَةُ العاشِرَةُ والنِّصْف!',
+      '11': 'السّاعَةُ الحادِيَةَ عَشْرَةَ والنِّصْف!',
+      '12': 'السّاعَةُ الثّانِيَةَ عَشْرَةَ والنِّصْف!',
+      'other': 'السّاعَةُ $hour والنِّصْف!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get dirhamTitle => 'دُكّانُ الدَّراهِم';
+
+  @override
+  String get dirhamInstruction => 'كَمْ دِرْهَمًا هُنا؟';
+
+  @override
+  String dirhamCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دِرْهَم!',
+      many: '$count دِرْهَمًا!',
+      few: '$count دَراهِم!',
+      two: 'دِرْهَمان!',
+      one: 'دِرْهَمٌ واحِد!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dirhamSymbol => 'درهم';
+
+  @override
   String get stickerBookTitle => 'ملصقاتي';
 
   @override
