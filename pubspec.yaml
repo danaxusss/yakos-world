@@ -88,6 +88,7 @@ flutter:
     - assets/content/tracing/
     - assets/content/robot/
     - assets/content/noor/
+    - assets/content/values/
     - assets/content/zoo/
     - assets/content/shapes/
     - assets/audio/

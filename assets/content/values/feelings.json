@@ -1,0 +1,117 @@
+{
+  "id": "feelings",
+  "review": "pending native-speaker review",
+  "note": "Feelings for ages 2-6: look at Yako's face, or listen to a short story, and pick the feeling. Toddlers only get the pictures. Pending review by a teacher and native speakers.",
+  "choices": [
+    {
+      "id": "happy",
+      "words": { "en": "Happy", "ar": "سَعيد", "fr": "Content" }
+    },
+    {
+      "id": "sad",
+      "words": { "en": "Sad", "ar": "حَزين", "fr": "Triste" }
+    },
+    {
+      "id": "surprised",
+      "words": { "en": "Surprised", "ar": "مُتَفاجِئ", "fr": "Surpris" }
+    },
+    {
+      "id": "sleepy",
+      "words": { "en": "Sleepy", "ar": "نَعْسان", "fr": "Fatigué" }
+    },
+    {
+      "id": "proud",
+      "words": { "en": "Proud", "ar": "فَخور", "fr": "Fier" }
+    },
+    {
+      "id": "thinking",
+      "words": { "en": "Thinking", "ar": "يُفَكِّر", "fr": "Pensif" }
+    }
+  ],
+  "scenes": [
+    { "id": "face_happy", "yako": "expression_happy", "answer": "happy" },
+    { "id": "face_laughing", "yako": "expression_laughing", "answer": "happy" },
+    { "id": "face_sad", "yako": "expression_sad", "answer": "sad" },
+    { "id": "face_surprised", "yako": "expression_surprised", "answer": "surprised" },
+    { "id": "face_sleepy", "yako": "expression_sleepy", "answer": "sleepy" },
+    { "id": "face_proud", "yako": "expression_proud", "answer": "proud" },
+    { "id": "face_thinking", "yako": "expression_thinking", "answer": "thinking" },
+    {
+      "id": "tower",
+      "icon": "tower",
+      "reveal": "expression_sad",
+      "answer": "sad",
+      "prompt": {
+        "en": "Yako's tower fell down. How does he feel?",
+        "ar": "سَقَطَ بُرْجُ ياكو. بِماذا يَشْعُر؟",
+        "fr": "La tour de Yako est tombée. Comment se sent-il ?"
+      }
+    },
+    {
+      "id": "present",
+      "icon": "present",
+      "reveal": "expression_surprised",
+      "answer": "surprised",
+      "prompt": {
+        "en": "Yako opens a box and finds a present inside! How does he feel?",
+        "ar": "فَتَحَ ياكو عُلْبَةً فَوَجَدَ فيها هَدِيَّة! بِماذا يَشْعُر؟",
+        "fr": "Yako ouvre une boîte et trouve un cadeau dedans ! Comment se sent-il ?"
+      }
+    },
+    {
+      "id": "bedtime",
+      "icon": "bedtime",
+      "reveal": "expression_sleepy",
+      "answer": "sleepy",
+      "prompt": {
+        "en": "It is late at night and Yako is yawning. How does he feel?",
+        "ar": "اللَّيْلُ مُتَأَخِّر وياكو يَتَثاءَب. بِماذا يَشْعُر؟",
+        "fr": "Il est tard le soir et Yako bâille. Comment se sent-il ?"
+      }
+    },
+    {
+      "id": "drawing",
+      "icon": "drawing",
+      "reveal": "expression_proud",
+      "answer": "proud",
+      "prompt": {
+        "en": "Yako finished a beautiful drawing all by himself. How does he feel?",
+        "ar": "أَنْهى ياكو رَسْمَةً جَميلَةً وَحْدَه. بِماذا يَشْعُر؟",
+        "fr": "Yako a fini un beau dessin tout seul. Comment se sent-il ?"
+      }
+    },
+    {
+      "id": "park",
+      "icon": "park",
+      "reveal": "expression_laughing",
+      "answer": "happy",
+      "prompt": {
+        "en": "Yako plays in the park with his friends. How does he feel?",
+        "ar": "يَلْعَبُ ياكو في الحَديقَةِ مَعَ أَصْدِقائِه. بِماذا يَشْعُر؟",
+        "fr": "Yako joue au parc avec ses amis. Comment se sent-il ?"
+      }
+    },
+    {
+      "id": "balloon",
+      "icon": "balloon",
+      "reveal": "expression_sad",
+      "answer": "sad",
+      "prompt": {
+        "en": "Oh no, Yako's balloon flew away. How does he feel?",
+        "ar": "أوه، طارَ بالونُ ياكو بَعيدًا. بِماذا يَشْعُر؟",
+        "fr": "Oh non, le ballon de Yako s'est envolé. Comment se sent-il ?"
+      }
+    },
+    {
+      "id": "puzzle",
+      "icon": "puzzle",
+      "reveal": "expression_thinking",
+      "answer": "thinking",
+      "prompt": {
+        "en": "Yako looks at a tricky puzzle. Where does this piece go? How does he feel?",
+        "ar": "يَنْظُرُ ياكو إلى لُغْزٍ صَعْب. أَيْنَ تَذْهَبُ هذِهِ القِطْعَة؟ بِماذا يَشْعُر؟",
+        "fr": "Yako regarde un puzzle difficile. Où va cette pièce ? Comment se sent-il ?"
+      }
+    }
+  ]
+}

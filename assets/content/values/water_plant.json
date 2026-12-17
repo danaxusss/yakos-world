@@ -1,0 +1,39 @@
+{
+  "id": "water_plant",
+  "review": "pending native-speaker review",
+  "note": "Look after a plant. A helping routine for ages 2-8. Pending review by a teacher and native speakers.",
+  "steps": [
+    {
+      "id": "fill_can",
+      "words": {
+        "en": "Fill the watering can",
+        "ar": "أَمْلَأُ المِرَشَّة",
+        "fr": "Je remplis l'arrosoir"
+      }
+    },
+    {
+      "id": "carry_can",
+      "words": {
+        "en": "Carry it to the plant",
+        "ar": "أَحْمِلُها إلى النَّبْتَة",
+        "fr": "Je l'apporte à la plante"
+      }
+    },
+    {
+      "id": "pour",
+      "words": {
+        "en": "Water the plant gently",
+        "ar": "أَسْقي النَّبْتَةَ بِلُطْف",
+        "fr": "J'arrose doucement la plante"
+      }
+    },
+    {
+      "id": "bloom",
+      "words": {
+        "en": "The flower grows!",
+        "ar": "تَكْبُرُ الزَّهْرَة!",
+        "fr": "La fleur pousse !"
+      }
+    }
+  ]
+}

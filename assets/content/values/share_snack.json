@@ -1,0 +1,39 @@
+{
+  "id": "share_snack",
+  "review": "pending native-speaker review",
+  "note": "Share a snack with a friend. A helping routine for ages 2-8. Pending review by a teacher and native speakers.",
+  "steps": [
+    {
+      "id": "wash_hands",
+      "words": {
+        "en": "Wash your hands",
+        "ar": "أَغْسِلُ يَدَيّ",
+        "fr": "Je me lave les mains"
+      }
+    },
+    {
+      "id": "break_bread",
+      "words": {
+        "en": "Break the bread in two",
+        "ar": "أَقْسِمُ الخُبْزَ نِصْفَيْن",
+        "fr": "Je coupe le pain en deux"
+      }
+    },
+    {
+      "id": "give_piece",
+      "words": {
+        "en": "Give a piece to your friend",
+        "ar": "أُعْطي قِطْعَةً لِصَديقي",
+        "fr": "Je donne un morceau à mon ami"
+      }
+    },
+    {
+      "id": "eat_together",
+      "words": {
+        "en": "Eat together",
+        "ar": "نَأْكُلُ مَعًا",
+        "fr": "On mange ensemble"
+      }
+    }
+  ]
+}
