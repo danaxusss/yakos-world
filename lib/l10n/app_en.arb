@@ -240,6 +240,22 @@
   "@musicShaker": {
     "description": "Screen-reader label of the shaker pad."
   },
+  "echoTitle": "Copy the tune",
+  "@echoTitle": {
+    "description": "Name of the copy-the-tune game on Music Studio."
+  },
+  "echoInstruction": "Listen to Yako, then play the same notes.",
+  "@echoInstruction": {
+    "description": "Spoken instruction of copy the tune."
+  },
+  "echoYourTurn": "Your turn!",
+  "@echoYourTurn": {
+    "description": "Spoken when Yako has finished playing the tune."
+  },
+  "echoListenAgain": "Listen again.",
+  "@echoListenAgain": {
+    "description": "Spoken before Yako plays the tune again; also the label of the listen button."
+  },
   "memoryTitle": "Memory match",
   "@memoryTitle": {
     "description": "Name of the memory game, spoken when its tile is tapped."
@@ -342,6 +358,73 @@
   "moreTimeHint": "Grown-ups: hold for 3 seconds to give 10 more minutes",
   "@moreTimeHint": {
     "description": "Hint on the parent gate of the sleep screen."
+  },
+  "progressTitle": "Progress",
+  "@progressTitle": {
+    "description": "Title of the parent dashboard with each child's progress."
+  },
+  "progressNote": "Play time and skills for each child",
+  "@progressNote": {
+    "description": "Subtitle of the dashboard entry in the parent area."
+  },
+  "noChildrenYet": "No children yet.",
+  "@noChildrenYet": {
+    "description": "Shown on the dashboard when no child profile exists."
+  },
+  "progressPrivacyNote": "This progress is stored only on this device.",
+  "@progressPrivacyNote": {
+    "description": "Privacy note under the dashboard."
+  },
+  "playTimeSummary": "Today: {today} min · This week: {week} min",
+  "@playTimeSummary": {
+    "description": "Play time today and over the last 7 days, in minutes.",
+    "placeholders": {
+      "today": {
+        "type": "int"
+      },
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "skillsMastered": "Mastered ({count})",
+  "@skillsMastered": {
+    "description": "Heading of the mastered skills list, with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillsPractising": "Practising ({count})",
+  "@skillsPractising": {
+    "description": "Heading of the skills still being practised, with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillKind": "{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}",
+  "@skillKind": {
+    "description": "Name of a kind of skill on the dashboard.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "letterMatchTitle": "Big and small letters",
+  "@letterMatchTitle": {
+    "description": "Name of the letter matching game (English: capital to small letter)."
+  },
+  "letterMatchInstruction": "Drag each big letter to its small letter.",
+  "@letterMatchInstruction": {
+    "description": "Spoken instruction of the letter matching game."
+  },
+  "letterMatchTapInstruction": "Tap a letter to send it home.",
+  "@letterMatchTapInstruction": {
+    "description": "Spoken instruction for ages 2-3, who tap instead of drag."
   },
   "harakatTitle": "Short vowels",
   "@harakatTitle": {

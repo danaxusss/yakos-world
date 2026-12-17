@@ -184,6 +184,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get musicShaker => 'Shaker';
 
   @override
+  String get echoTitle => 'Copy the tune';
+
+  @override
+  String get echoInstruction => 'Listen to Yako, then play the same notes.';
+
+  @override
+  String get echoYourTurn => 'Your turn!';
+
+  @override
+  String get echoListenAgain => 'Listen again.';
+
+  @override
   String get memoryTitle => 'Memory match';
 
   @override
@@ -270,6 +282,54 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get moreTimeHint =>
       'Grown-ups: hold for 3 seconds to give 10 more minutes';
+
+  @override
+  String get progressTitle => 'Progress';
+
+  @override
+  String get progressNote => 'Play time and skills for each child';
+
+  @override
+  String get noChildrenYet => 'No children yet.';
+
+  @override
+  String get progressPrivacyNote =>
+      'This progress is stored only on this device.';
+
+  @override
+  String playTimeSummary(int today, int week) {
+    return 'Today: $today min · This week: $week min';
+  }
+
+  @override
+  String skillsMastered(int count) {
+    return 'Mastered ($count)';
+  }
+
+  @override
+  String skillsPractising(int count) {
+    return 'Practising ($count)';
+  }
+
+  @override
+  String skillKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'letter_sound': 'Letter sound',
+      'count': 'Counting',
+      'other': 'Skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get letterMatchTitle => 'Big and small letters';
+
+  @override
+  String get letterMatchInstruction =>
+      'Drag each big letter to its small letter.';
+
+  @override
+  String get letterMatchTapInstruction => 'Tap a letter to send it home.';
 
   @override
   String get harakatTitle => 'Short vowels';

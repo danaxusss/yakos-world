@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../activities/counting/counting_screen.dart';
+import '../activities/drag_match/letter_match_screen.dart';
 import '../activities/creative_activities.dart';
 import '../activities/memory/memory_screen.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
@@ -102,6 +103,15 @@ final ActivityEntry harakat = ActivityEntry(
   ),
 );
 
+final ActivityEntry letterMatch = ActivityEntry(
+  id: 'letter_match',
+  titleKey: 'letterMatchTitle',
+  title: (l10n) => l10n.letterMatchTitle,
+  picture: YakoPose.reading.assetPath,
+  icon: Icons.compare_arrows_rounded,
+  builder: (_) => const LetterMatchScreen(),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -110,7 +120,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandLetters,
     icon: Icons.abc_rounded,
     color: const Color(0xFF2B7A9B),
-    activities: [letterSounds, harakat],
+    activities: [letterSounds, letterMatch, harakat],
   ),
   Island(
     id: 'numbers',
