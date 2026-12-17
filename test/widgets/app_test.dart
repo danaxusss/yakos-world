@@ -8,6 +8,10 @@ import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/data/app_database.dart';
+import 'package:yakos_world/profiles/age_band.dart';
+import 'package:yakos_world/profiles/avatars.dart';
+import 'package:yakos_world/screens/profile_editor_screen.dart';
+import 'package:yakos_world/screens/welcome_screen.dart';
 import 'package:yakos_world/screens/home_screen.dart';
 import 'package:yakos_world/screens/parent_area_screen.dart';
 import 'package:yakos_world/widgets/big_round_button.dart';
@@ -15,11 +19,19 @@ import 'package:yakos_world/widgets/big_round_button.dart';
 Future<(AppDatabase, RecordingVoice, AppSettings)> pumpApp(
   WidgetTester tester, {
   String language = 'en',
+  List<(String, AgeBand)> children = const [('Yaakoub', AgeBand.curiousMinds)],
 }) async {
   final db = AppDatabase(NativeDatabase.memory());
   addTearDown(db.close);
   final voice = RecordingVoice();
-  final settings = AppSettings(db, locale: Locale(language));
+  for (final (name, band) in children) {
+    await db.addProfile(name: name, ageBand: band.name);
+  }
+  final settings = AppSettings(
+    db,
+    locale: Locale(language),
+    profiles: await db.allProfiles(),
+  );
   tester.view.physicalSize = const Size(1280, 800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -110,5 +122,53 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(LetterSoundsScreen), findsNothing);
+  });
+
+  testWidgets('first launch: welcome, add a child, then home', (tester) async {
+    final (db, _, settings) = await pumpApp(tester, children: const []);
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(find.byType(HomeScreen), findsNothing);
+
+    await tester.tap(find.text('Add a child'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProfileEditorScreen), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), '  Yaakoub ');
+    await tester.tap(find.text('2–3 years: Little Explorers'));
+    await tester.pump();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(settings.activeProfile?.name, 'Yaakoub');
+    expect(settings.ageBand, AgeBand.littleExplorers);
+    expect((await db.allProfiles()).single.name, 'Yaakoub');
+  });
+
+  testWidgets('with two children, the player can be switched by picture', (
+    tester,
+  ) async {
+    final (_, voice, settings) = await pumpApp(
+      tester,
+      children: const [
+        ('Yaakoub', AgeBand.littleExplorers),
+        ('Sara', AgeBand.youngLearners),
+      ],
+    );
+    expect(settings.activeProfile?.name, 'Yaakoub');
+    await tester.tap(find.bySemanticsLabel('Who is playing?'));
+    await tester.pumpAndSettle();
+    expect(voice.said.last, 'Who is playing?');
+    expect(find.byType(AvatarCircle), findsNWidgets(3));
+
+    await tester.tap(find.text('Sara'));
+    await tester.pumpAndSettle();
+    expect(settings.activeProfile?.name, 'Sara');
+    expect(settings.ageBand, AgeBand.youngLearners);
+  });
+
+  testWidgets('one child: no player switcher on home', (tester) async {
+    await pumpApp(tester);
+    expect(find.byType(AvatarCircle), findsNothing);
   });
 }

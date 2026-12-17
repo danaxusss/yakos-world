@@ -66,4 +66,69 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get draftContentNote =>
       'Les sons des lettres utilisent une voix de synthèse en attendant la voix enregistrée.';
+
+  @override
+  String get welcomeTitle => 'Bienvenue dans le monde de Yako';
+
+  @override
+  String get welcomeBody =>
+      'Choisissez une langue, puis ajoutez l\'enfant qui va jouer.';
+
+  @override
+  String get addChild => 'Ajouter un enfant';
+
+  @override
+  String get editChild => 'Modifier l\'enfant';
+
+  @override
+  String get childName => 'Prénom ou surnom';
+
+  @override
+  String get ageBandSetting => 'Âge';
+
+  @override
+  String get ageBandLittleExplorers => '2–3 ans : Petits explorateurs';
+
+  @override
+  String get ageBandCuriousMinds => '3–4 ans : Esprits curieux';
+
+  @override
+  String get ageBandYoungLearners => '4–6 ans : Jeunes apprentis';
+
+  @override
+  String get ageBandBrightStars => '6–8 ans : Étoiles brillantes';
+
+  @override
+  String get avatarSetting => 'Image';
+
+  @override
+  String get saveButton => 'Enregistrer';
+
+  @override
+  String get deleteButton => 'Supprimer';
+
+  @override
+  String get cancelButton => 'Annuler';
+
+  @override
+  String deleteChildTitle(String name) {
+    return 'Supprimer $name ?';
+  }
+
+  @override
+  String get deleteChildBody =>
+      'Cela supprime la progression de l\'enfant sur cet appareil.';
+
+  @override
+  String get childrenSetting => 'Enfants';
+
+  @override
+  String get maxChildrenNote => 'Vous pouvez ajouter jusqu\'à 6 enfants.';
+
+  @override
+  String get whoIsPlaying => 'Qui joue ?';
+
+  @override
+  String get toddlerModeNote =>
+      'De 2 à 3 ans, on joue en mode tout-petits : chaque appui est un bon appui.';
 }

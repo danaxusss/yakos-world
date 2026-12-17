@@ -66,4 +66,67 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get draftContentNote =>
       'تُنطق الحروف بصوت الحاسوب إلى أن يجهز الصوت المسجّل.';
+
+  @override
+  String get welcomeTitle => 'مرحبًا بك في عالم ياكو';
+
+  @override
+  String get welcomeBody => 'اختر اللغة، ثم أضف الطفل الذي سيلعب.';
+
+  @override
+  String get addChild => 'أضف طفلًا';
+
+  @override
+  String get editChild => 'تعديل بيانات الطفل';
+
+  @override
+  String get childName => 'الاسم الأول أو اسم الدلع';
+
+  @override
+  String get ageBandSetting => 'العمر';
+
+  @override
+  String get ageBandLittleExplorers => '2–3 سنوات: المستكشفون الصغار';
+
+  @override
+  String get ageBandCuriousMinds => '3–4 سنوات: العقول الفضولية';
+
+  @override
+  String get ageBandYoungLearners => '4–6 سنوات: المتعلّمون الصغار';
+
+  @override
+  String get ageBandBrightStars => '6–8 سنوات: النجوم اللامعة';
+
+  @override
+  String get avatarSetting => 'الصورة';
+
+  @override
+  String get saveButton => 'حفظ';
+
+  @override
+  String get deleteButton => 'حذف';
+
+  @override
+  String get cancelButton => 'إلغاء';
+
+  @override
+  String deleteChildTitle(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get deleteChildBody => 'سيُحذف تقدّم الطفل على هذا الجهاز.';
+
+  @override
+  String get childrenSetting => 'الأطفال';
+
+  @override
+  String get maxChildrenNote => 'يمكنك إضافة 6 أطفال على الأكثر.';
+
+  @override
+  String get whoIsPlaying => 'من سيلعب؟';
+
+  @override
+  String get toddlerModeNote =>
+      'يلعب أطفال 2–3 سنوات في وضع الصغار: كل لمسة لمسة جيدة.';
 }

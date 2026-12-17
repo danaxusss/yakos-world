@@ -5,6 +5,7 @@ import '../app/app_services.dart';
 import '../app/theme.dart';
 import '../audio/voice.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../profiles/avatars.dart';
 import '../widgets/parent_gate.dart';
 import '../widgets/yako_image.dart';
 import 'parent_area_screen.dart';
@@ -44,13 +45,80 @@ class HomeScreen extends StatelessWidget {
     ).push(MaterialPageRoute<void>(builder: (_) => const LetterSoundsScreen()));
   }
 
-  @override
-  Widget build(BuildContext context) {
+  void _pickPlayer(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final lang = _lang(context);
+    final services = AppServices.of(context);
+    services.voice.say(
+      Utterance(
+        l10n.whoIsPlaying,
+        clips: ['assets/audio/$lang/ui/whoIsPlaying.mp3'],
+      ),
+      language: lang,
+    );
+    showDialog<void>(
+      context: context,
+      builder: (context) => Dialog(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Wrap(
+            spacing: 24,
+            runSpacing: 24,
+            alignment: WrapAlignment.center,
+            children: [
+              for (final profile in services.settings.profiles)
+                Semantics(
+                  button: true,
+                  label: profile.name,
+                  child: GestureDetector(
+                    onTap: () {
+                      services.settings.selectProfile(profile.id);
+                      Navigator.of(context).pop();
+                    },
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AvatarCircle(profile.avatar, size: 112),
+                        const SizedBox(height: 8),
+                        Text(profile.name),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: AppServices.of(context).settings,
+    builder: (context, _) => _build(context),
+  );
+
+  Widget _build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final settings = AppServices.of(context).settings;
+    final player = settings.activeProfile;
     return Scaffold(
       body: SafeArea(
         child: Stack(
           children: [
+            if (player != null && settings.profiles.length > 1)
+              PositionedDirectional(
+                top: 12,
+                start: 12,
+                child: Semantics(
+                  button: true,
+                  label: l10n.whoIsPlaying,
+                  child: GestureDetector(
+                    onTap: () => _pickPlayer(context),
+                    child: AvatarCircle(player.avatar, size: 80),
+                  ),
+                ),
+              ),
             PositionedDirectional(
               top: 12,
               end: 12,

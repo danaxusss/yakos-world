@@ -198,6 +198,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Letter sounds use a computer voice until the recorded voice is ready.'**
   String get draftContentNote;
+
+  /// Title of the first-launch setup screen, for parents.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Yako\'s World'**
+  String get welcomeTitle;
+
+  /// Text on the first-launch setup screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a language, then add the child who will play.'**
+  String get welcomeBody;
+
+  /// Button that opens the child profile form.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a child'**
+  String get addChild;
+
+  /// Title of the form for an existing child profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit child'**
+  String get editChild;
+
+  /// Label of the child's name field. Only a nickname is needed.
+  ///
+  /// In en, this message translates to:
+  /// **'First name or nickname'**
+  String get childName;
+
+  /// Label of the age band picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get ageBandSetting;
+
+  /// Age band name.
+  ///
+  /// In en, this message translates to:
+  /// **'2–3 years: Little Explorers'**
+  String get ageBandLittleExplorers;
+
+  /// Age band name.
+  ///
+  /// In en, this message translates to:
+  /// **'3–4 years: Curious Minds'**
+  String get ageBandCuriousMinds;
+
+  /// Age band name.
+  ///
+  /// In en, this message translates to:
+  /// **'4–6 years: Young Learners'**
+  String get ageBandYoungLearners;
+
+  /// Age band name.
+  ///
+  /// In en, this message translates to:
+  /// **'6–8 years: Bright Stars'**
+  String get ageBandBrightStars;
+
+  /// Label of the avatar picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get avatarSetting;
+
+  /// Save button in parent forms.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveButton;
+
+  /// Delete button in parent forms.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteButton;
+
+  /// Cancel button in dialogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelButton;
+
+  /// Confirm dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteChildTitle(String name);
+
+  /// Confirm dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes the child\'s progress on this device.'**
+  String get deleteChildBody;
+
+  /// Heading of the child profiles list in the parent area.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get childrenSetting;
+
+  /// Shown when the profile limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 6 children.'**
+  String get maxChildrenNote;
+
+  /// Spoken when the player picker opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is playing?'**
+  String get whoIsPlaying;
+
+  /// Note under the age picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Ages 2–3 play in toddler mode: every tap is a good tap.'**
+  String get toddlerModeNote;
 }
 
 class _AppLocalizationsDelegate

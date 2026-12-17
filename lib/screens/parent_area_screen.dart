@@ -2,6 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/app_services.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../profiles/age_band.dart';
+import '../profiles/age_band_labels.dart';
+import '../profiles/avatars.dart';
+import 'profile_editor_screen.dart';
 
 /// Settings for grown-ups, behind the parent gate.
 class ParentAreaScreen extends StatelessWidget {
@@ -27,26 +31,71 @@ class ParentAreaScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Text(
+              l10n.childrenSetting,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            for (final profile in settings.profiles)
+              ListTile(
+                leading: AvatarCircle(profile.avatar, size: 44),
+                title: Text(profile.name),
+                subtitle: Text(AgeBand.fromName(profile.ageBand).label(l10n)),
+                trailing: const Icon(Icons.edit_outlined),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ProfileEditorScreen(profile: profile),
+                  ),
+                ),
+              ),
+            if (settings.canAddProfile)
+              ListTile(
+                leading: const Icon(Icons.person_add_alt_1_outlined),
+                title: Text(l10n.addChild),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ProfileEditorScreen(),
+                  ),
+                ),
+              )
+            else
+              Text(l10n.maxChildrenNote),
+            const SizedBox(height: 24),
+            Text(
               l10n.languageSetting,
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            RadioGroup<String>(
-              groupValue: settings.locale.languageCode,
-              onChanged: (code) {
-                if (code != null) settings.setLocale(Locale(code));
-              },
-              child: Column(
-                children: [
-                  for (final locale in supportedAppLocales)
-                    RadioListTile<String>(
-                      value: locale.languageCode,
-                      title: Text(languageNames[locale.languageCode]!),
-                    ),
-                ],
-              ),
-            ),
+            const LanguagePicker(),
             const SizedBox(height: 24),
             Text(l10n.draftContentNote),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Radio list of the app languages, each named in its own language.
+class LanguagePicker extends StatelessWidget {
+  const LanguagePicker({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = AppServices.of(context).settings;
+    return ListenableBuilder(
+      listenable: settings,
+      builder: (context, _) => RadioGroup<String>(
+        groupValue: settings.locale.languageCode,
+        onChanged: (code) {
+          if (code != null) settings.setLocale(Locale(code));
+        },
+        child: Column(
+          children: [
+            for (final locale in supportedAppLocales)
+              RadioListTile<String>(
+                value: locale.languageCode,
+                title: Text(
+                  ParentAreaScreen.languageNames[locale.languageCode]!,
+                ),
+              ),
           ],
         ),
       ),

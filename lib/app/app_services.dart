@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../audio/voice.dart';
 import '../data/app_database.dart';
+import '../profiles/age_band.dart';
 
 /// The languages the app ships with, in order of priority.
 const List<Locale> supportedAppLocales = [
@@ -10,16 +11,37 @@ const List<Locale> supportedAppLocales = [
   Locale('fr'),
 ];
 
-/// App-wide settings that the UI listens to.
+/// App-wide settings and child profiles that the UI listens to.
 class AppSettings extends ChangeNotifier {
-  AppSettings(this._db, {this._locale = const Locale('en')});
+  AppSettings(
+    this._db, {
+    this._locale = const Locale('en'),
+    List<Profile> profiles = const [],
+    this._activeProfileId,
+  }) : _profiles = List.of(profiles);
 
   static const String localeKey = 'locale';
+  static const String activeProfileKey = 'activeProfileId';
 
   final AppDatabase _db;
   Locale _locale;
+  List<Profile> _profiles;
+  int? _activeProfileId;
 
   Locale get locale => _locale;
+  List<Profile> get profiles => List.unmodifiable(_profiles);
+  bool get canAddProfile => _profiles.length < AppDatabase.maxProfiles;
+
+  /// The child who is playing, or null before the first profile is made.
+  Profile? get activeProfile {
+    for (final p in _profiles) {
+      if (p.id == _activeProfileId) return p;
+    }
+    return _profiles.isEmpty ? null : _profiles.first;
+  }
+
+  AgeBand get ageBand =>
+      AgeBand.fromName(activeProfile?.ageBand ?? AgeBand.curiousMinds.name);
 
   static Future<AppSettings> load(AppDatabase db) async {
     final code = await db.readSetting(localeKey);
@@ -27,7 +49,47 @@ class AppSettings extends ChangeNotifier {
     return AppSettings(
       db,
       locale: match.isEmpty ? supportedAppLocales.first : match.first,
+      profiles: await db.allProfiles(),
+      activeProfileId: int.tryParse(
+        await db.readSetting(activeProfileKey) ?? '',
+      ),
     );
+  }
+
+  Future<Profile> addProfile({
+    required String name,
+    required AgeBand ageBand,
+    int avatar = 0,
+  }) async {
+    final profile = await _db.addProfile(
+      name: name,
+      ageBand: ageBand.name,
+      avatar: avatar,
+    );
+    _profiles = await _db.allProfiles();
+    await selectProfile(profile.id);
+    return profile;
+  }
+
+  Future<void> updateProfile(Profile profile) async {
+    await _db.updateProfile(profile);
+    _profiles = await _db.allProfiles();
+    notifyListeners();
+  }
+
+  Future<void> deleteProfile(int id) async {
+    await _db.deleteProfile(id);
+    _profiles = await _db.allProfiles();
+    if (_activeProfileId == id) {
+      _activeProfileId = _profiles.isEmpty ? null : _profiles.first.id;
+    }
+    notifyListeners();
+  }
+
+  Future<void> selectProfile(int id) async {
+    _activeProfileId = id;
+    notifyListeners();
+    await _db.writeSetting(activeProfileKey, '$id');
   }
 
   Future<void> setLocale(Locale locale) async {

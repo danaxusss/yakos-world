@@ -1,46 +1,174 @@
 {
   "@@locale": "en",
   "appTitle": "Yako's World",
-  "@appTitle": {"description": "App name shown in the window title and app switcher."},
+  "@appTitle": {
+    "description": "App name shown in the window title and app switcher."
+  },
   "homeGreeting": "Hello! I'm Yako. Let's play!",
-  "@homeGreeting": {"description": "Spoken by Yako when the home screen opens."},
+  "@homeGreeting": {
+    "description": "Spoken by Yako when the home screen opens."
+  },
   "letterSoundsTitle": "Letter sounds",
-  "@letterSoundsTitle": {"description": "Name of the letter sounds activity, spoken when its tile is tapped."},
+  "@letterSoundsTitle": {
+    "description": "Name of the letter sounds activity, spoken when its tile is tapped."
+  },
   "letterSoundsInstruction": "Find the letter that says {sound}.",
   "@letterSoundsInstruction": {
     "description": "Spoken instruction. {sound} is the letter sound, for example 'sss'.",
-    "placeholders": {"sound": {"type": "String"}}
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
   },
   "tryAgainHint": "Listen again: {sound}.",
   "@tryAgainHint": {
     "description": "Gentle hint after a wrong tap. Never says 'wrong'.",
-    "placeholders": {"sound": {"type": "String"}}
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
   },
   "praiseGreat": "Great job!",
-  "@praiseGreat": {"description": "Praise after a correct answer."},
+  "@praiseGreat": {
+    "description": "Praise after a correct answer."
+  },
   "praiseWellDone": "Well done!",
-  "@praiseWellDone": {"description": "Praise after a correct answer."},
+  "@praiseWellDone": {
+    "description": "Praise after a correct answer."
+  },
   "praiseYouFoundIt": "You found it!",
-  "@praiseYouFoundIt": {"description": "Praise after a correct answer."},
+  "@praiseYouFoundIt": {
+    "description": "Praise after a correct answer."
+  },
   "letterSaysWord": "{letter} as in {word}",
   "@letterSaysWord": {
     "description": "Spoken after a correct answer, e.g. 's as in sun'.",
-    "placeholders": {"letter": {"type": "String"}, "word": {"type": "String"}}
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
   },
   "celebration": "Hooray! You did it!",
-  "@celebration": {"description": "Spoken on the end-of-activity celebration screen."},
+  "@celebration": {
+    "description": "Spoken on the end-of-activity celebration screen."
+  },
   "homeButton": "Home",
-  "@homeButton": {"description": "Screen-reader label of the home button."},
+  "@homeButton": {
+    "description": "Screen-reader label of the home button."
+  },
   "repeatButton": "Say it again",
-  "@repeatButton": {"description": "Screen-reader label of the speaker button that repeats the instruction."},
+  "@repeatButton": {
+    "description": "Screen-reader label of the speaker button that repeats the instruction."
+  },
   "playAgainButton": "Play again",
-  "@playAgainButton": {"description": "Screen-reader label of the play again button."},
+  "@playAgainButton": {
+    "description": "Screen-reader label of the play again button."
+  },
   "parentGateHint": "Grown-ups: press and hold for 3 seconds",
-  "@parentGateHint": {"description": "Text next to the parent gate button. Children of this age cannot read, so text is fine here."},
+  "@parentGateHint": {
+    "description": "Text next to the parent gate button. Children of this age cannot read, so text is fine here."
+  },
   "parentAreaTitle": "Parent area",
-  "@parentAreaTitle": {"description": "Title of the parent settings screen."},
+  "@parentAreaTitle": {
+    "description": "Title of the parent settings screen."
+  },
   "languageSetting": "Language",
-  "@languageSetting": {"description": "Label of the language picker in the parent area."},
+  "@languageSetting": {
+    "description": "Label of the language picker in the parent area."
+  },
   "draftContentNote": "Letter sounds use a computer voice until the recorded voice is ready.",
-  "@draftContentNote": {"description": "Note for parents in the parent area while voice clips are not recorded yet."}
+  "@draftContentNote": {
+    "description": "Note for parents in the parent area while voice clips are not recorded yet."
+  },
+  "welcomeTitle": "Welcome to Yako's World",
+  "@welcomeTitle": {
+    "description": "Title of the first-launch setup screen, for parents."
+  },
+  "welcomeBody": "Choose a language, then add the child who will play.",
+  "@welcomeBody": {
+    "description": "Text on the first-launch setup screen."
+  },
+  "addChild": "Add a child",
+  "@addChild": {
+    "description": "Button that opens the child profile form."
+  },
+  "editChild": "Edit child",
+  "@editChild": {
+    "description": "Title of the form for an existing child profile."
+  },
+  "childName": "First name or nickname",
+  "@childName": {
+    "description": "Label of the child's name field. Only a nickname is needed."
+  },
+  "ageBandSetting": "Age",
+  "@ageBandSetting": {
+    "description": "Label of the age band picker."
+  },
+  "ageBandLittleExplorers": "2–3 years: Little Explorers",
+  "@ageBandLittleExplorers": {
+    "description": "Age band name."
+  },
+  "ageBandCuriousMinds": "3–4 years: Curious Minds",
+  "@ageBandCuriousMinds": {
+    "description": "Age band name."
+  },
+  "ageBandYoungLearners": "4–6 years: Young Learners",
+  "@ageBandYoungLearners": {
+    "description": "Age band name."
+  },
+  "ageBandBrightStars": "6–8 years: Bright Stars",
+  "@ageBandBrightStars": {
+    "description": "Age band name."
+  },
+  "avatarSetting": "Picture",
+  "@avatarSetting": {
+    "description": "Label of the avatar picker."
+  },
+  "saveButton": "Save",
+  "@saveButton": {
+    "description": "Save button in parent forms."
+  },
+  "deleteButton": "Delete",
+  "@deleteButton": {
+    "description": "Delete button in parent forms."
+  },
+  "cancelButton": "Cancel",
+  "@cancelButton": {
+    "description": "Cancel button in dialogs."
+  },
+  "deleteChildTitle": "Delete {name}?",
+  "@deleteChildTitle": {
+    "description": "Confirm dialog title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteChildBody": "This deletes the child's progress on this device.",
+  "@deleteChildBody": {
+    "description": "Confirm dialog text."
+  },
+  "childrenSetting": "Children",
+  "@childrenSetting": {
+    "description": "Heading of the child profiles list in the parent area."
+  },
+  "maxChildrenNote": "You can add up to 6 children.",
+  "@maxChildrenNote": {
+    "description": "Shown when the profile limit is reached."
+  },
+  "whoIsPlaying": "Who is playing?",
+  "@whoIsPlaying": {
+    "description": "Spoken when the player picker opens."
+  },
+  "toddlerModeNote": "Ages 2–3 play in toddler mode: every tap is a good tap.",
+  "@toddlerModeNote": {
+    "description": "Note under the age picker."
+  }
 }
