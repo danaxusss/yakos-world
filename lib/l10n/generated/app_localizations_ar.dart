@@ -261,4 +261,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get highContrastSetting => 'تباين عالٍ';
+
+  @override
+  String get sleepGoodbye => 'ياكو نعسان. حان وقت اللعب في الخارج! أراك غدًا.';
+
+  @override
+  String get moreTimeHint =>
+      'للكبار: اضغط مطوّلًا 3 ثوانٍ لإعطاء 10 دقائق إضافية';
 }

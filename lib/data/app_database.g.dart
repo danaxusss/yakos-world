@@ -956,12 +956,331 @@ class AttemptsCompanion extends UpdateCompanion<Attempt> {
   }
 }
 
+class $PlayDaysTable extends PlayDays with TableInfo<$PlayDaysTable, PlayDay> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlayDaysTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<int> profileId = GeneratedColumn<int>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES profiles (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<String> day = GeneratedColumn<String>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _secondsMeta = const VerificationMeta(
+    'seconds',
+  );
+  @override
+  late final GeneratedColumn<int> seconds = GeneratedColumn<int>(
+    'seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _extraSecondsMeta = const VerificationMeta(
+    'extraSeconds',
+  );
+  @override
+  late final GeneratedColumn<int> extraSeconds = GeneratedColumn<int>(
+    'extra_seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [profileId, day, seconds, extraSeconds];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'play_days';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlayDay> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    if (data.containsKey('seconds')) {
+      context.handle(
+        _secondsMeta,
+        seconds.isAcceptableOrUnknown(data['seconds']!, _secondsMeta),
+      );
+    }
+    if (data.containsKey('extra_seconds')) {
+      context.handle(
+        _extraSecondsMeta,
+        extraSeconds.isAcceptableOrUnknown(
+          data['extra_seconds']!,
+          _extraSecondsMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {profileId, day};
+  @override
+  PlayDay map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlayDay(
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day'],
+      )!,
+      seconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seconds'],
+      )!,
+      extraSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}extra_seconds'],
+      )!,
+    );
+  }
+
+  @override
+  $PlayDaysTable createAlias(String alias) {
+    return $PlayDaysTable(attachedDatabase, alias);
+  }
+}
+
+class PlayDay extends DataClass implements Insertable<PlayDay> {
+  final int profileId;
+  final String day;
+  final int seconds;
+
+  /// Extra time a parent granted that day, on top of the daily limit.
+  final int extraSeconds;
+  const PlayDay({
+    required this.profileId,
+    required this.day,
+    required this.seconds,
+    required this.extraSeconds,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['profile_id'] = Variable<int>(profileId);
+    map['day'] = Variable<String>(day);
+    map['seconds'] = Variable<int>(seconds);
+    map['extra_seconds'] = Variable<int>(extraSeconds);
+    return map;
+  }
+
+  PlayDaysCompanion toCompanion(bool nullToAbsent) {
+    return PlayDaysCompanion(
+      profileId: Value(profileId),
+      day: Value(day),
+      seconds: Value(seconds),
+      extraSeconds: Value(extraSeconds),
+    );
+  }
+
+  factory PlayDay.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlayDay(
+      profileId: serializer.fromJson<int>(json['profileId']),
+      day: serializer.fromJson<String>(json['day']),
+      seconds: serializer.fromJson<int>(json['seconds']),
+      extraSeconds: serializer.fromJson<int>(json['extraSeconds']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'profileId': serializer.toJson<int>(profileId),
+      'day': serializer.toJson<String>(day),
+      'seconds': serializer.toJson<int>(seconds),
+      'extraSeconds': serializer.toJson<int>(extraSeconds),
+    };
+  }
+
+  PlayDay copyWith({
+    int? profileId,
+    String? day,
+    int? seconds,
+    int? extraSeconds,
+  }) => PlayDay(
+    profileId: profileId ?? this.profileId,
+    day: day ?? this.day,
+    seconds: seconds ?? this.seconds,
+    extraSeconds: extraSeconds ?? this.extraSeconds,
+  );
+  PlayDay copyWithCompanion(PlayDaysCompanion data) {
+    return PlayDay(
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      day: data.day.present ? data.day.value : this.day,
+      seconds: data.seconds.present ? data.seconds.value : this.seconds,
+      extraSeconds: data.extraSeconds.present
+          ? data.extraSeconds.value
+          : this.extraSeconds,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlayDay(')
+          ..write('profileId: $profileId, ')
+          ..write('day: $day, ')
+          ..write('seconds: $seconds, ')
+          ..write('extraSeconds: $extraSeconds')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(profileId, day, seconds, extraSeconds);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlayDay &&
+          other.profileId == this.profileId &&
+          other.day == this.day &&
+          other.seconds == this.seconds &&
+          other.extraSeconds == this.extraSeconds);
+}
+
+class PlayDaysCompanion extends UpdateCompanion<PlayDay> {
+  final Value<int> profileId;
+  final Value<String> day;
+  final Value<int> seconds;
+  final Value<int> extraSeconds;
+  final Value<int> rowid;
+  const PlayDaysCompanion({
+    this.profileId = const Value.absent(),
+    this.day = const Value.absent(),
+    this.seconds = const Value.absent(),
+    this.extraSeconds = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlayDaysCompanion.insert({
+    required int profileId,
+    required String day,
+    this.seconds = const Value.absent(),
+    this.extraSeconds = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       day = Value(day);
+  static Insertable<PlayDay> custom({
+    Expression<int>? profileId,
+    Expression<String>? day,
+    Expression<int>? seconds,
+    Expression<int>? extraSeconds,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (profileId != null) 'profile_id': profileId,
+      if (day != null) 'day': day,
+      if (seconds != null) 'seconds': seconds,
+      if (extraSeconds != null) 'extra_seconds': extraSeconds,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlayDaysCompanion copyWith({
+    Value<int>? profileId,
+    Value<String>? day,
+    Value<int>? seconds,
+    Value<int>? extraSeconds,
+    Value<int>? rowid,
+  }) {
+    return PlayDaysCompanion(
+      profileId: profileId ?? this.profileId,
+      day: day ?? this.day,
+      seconds: seconds ?? this.seconds,
+      extraSeconds: extraSeconds ?? this.extraSeconds,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (profileId.present) {
+      map['profile_id'] = Variable<int>(profileId.value);
+    }
+    if (day.present) {
+      map['day'] = Variable<String>(day.value);
+    }
+    if (seconds.present) {
+      map['seconds'] = Variable<int>(seconds.value);
+    }
+    if (extraSeconds.present) {
+      map['extra_seconds'] = Variable<int>(extraSeconds.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlayDaysCompanion(')
+          ..write('profileId: $profileId, ')
+          ..write('day: $day, ')
+          ..write('seconds: $seconds, ')
+          ..write('extraSeconds: $extraSeconds, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $SettingEntriesTable settingEntries = $SettingEntriesTable(this);
   late final $ProfilesTable profiles = $ProfilesTable(this);
   late final $AttemptsTable attempts = $AttemptsTable(this);
+  late final $PlayDaysTable playDays = $PlayDaysTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -970,7 +1289,18 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     settingEntries,
     profiles,
     attempts,
+    playDays,
   ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'profiles',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('play_days', kind: UpdateKind.delete)],
+    ),
+  ]);
 }
 
 typedef $$SettingEntriesTableCreateCompanionBuilder =
@@ -1159,6 +1489,25 @@ final class $$ProfilesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$PlayDaysTable, List<PlayDay>> _playDaysRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.playDays,
+    aliasName: 'profiles__id__play_days__profile_id',
+  );
+
+  $$PlayDaysTableProcessedTableManager get playDaysRefs {
+    final manager = $$PlayDaysTableTableManager(
+      $_db,
+      $_db.playDays,
+    ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_playDaysRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ProfilesTableFilterComposer
@@ -1211,6 +1560,31 @@ class $$ProfilesTableFilterComposer
           }) => $$AttemptsTableFilterComposer(
             $db: $db,
             $table: $db.attempts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> playDaysRefs(
+    Expression<bool> Function($$PlayDaysTableFilterComposer f) f,
+  ) {
+    final $$PlayDaysTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.playDays,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlayDaysTableFilterComposer(
+            $db: $db,
+            $table: $db.playDays,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -1304,6 +1678,31 @@ class $$ProfilesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> playDaysRefs<T extends Object>(
+    Expression<T> Function($$PlayDaysTableAnnotationComposer a) f,
+  ) {
+    final $$PlayDaysTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.playDays,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PlayDaysTableAnnotationComposer(
+            $db: $db,
+            $table: $db.playDays,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProfilesTableTableManager
@@ -1319,7 +1718,7 @@ class $$ProfilesTableTableManager
           $$ProfilesTableUpdateCompanionBuilder,
           (Profile, $$ProfilesTableReferences),
           Profile,
-          PrefetchHooks Function({bool attemptsRefs})
+          PrefetchHooks Function({bool attemptsRefs, bool playDaysRefs})
         > {
   $$ProfilesTableTableManager(_$AppDatabase db, $ProfilesTable table)
     : super(
@@ -1368,33 +1767,61 @@ class $$ProfilesTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({attemptsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (attemptsRefs) db.attempts],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (attemptsRefs)
-                    await $_getPrefetchedDataByColumns<
-                      Profile,
-                      $ProfilesTable,
-                      Attempt,
-                      $AttemptsTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$ProfilesTableReferences
-                          ._attemptsRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$ProfilesTableReferences(db, table, p0).attemptsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'profile_id',
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({attemptsRefs = false, playDaysRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (attemptsRefs) db.attempts,
+                    if (playDaysRefs) db.playDays,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (attemptsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Profile,
+                          $ProfilesTable,
+                          Attempt,
+                          $AttemptsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProfilesTableReferences
+                              ._attemptsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).attemptsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'profile_id',
+                          typedResults: items,
+                        ),
+                      if (playDaysRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Profile,
+                          $ProfilesTable,
+                          PlayDay,
+                          $PlayDaysTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProfilesTableReferences
+                              ._playDaysRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).playDaysRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'profile_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -1411,7 +1838,7 @@ typedef $$ProfilesTableProcessedTableManager =
       $$ProfilesTableUpdateCompanionBuilder,
       (Profile, $$ProfilesTableReferences),
       Profile,
-      PrefetchHooks Function({bool attemptsRefs})
+      PrefetchHooks Function({bool attemptsRefs, bool playDaysRefs})
     >;
 typedef $$AttemptsTableCreateCompanionBuilder = AttemptsCompanion Function({
   Value<int> id,
@@ -1739,6 +2166,302 @@ typedef $$AttemptsTableProcessedTableManager =
       Attempt,
       PrefetchHooks Function({bool profileId})
     >;
+typedef $$PlayDaysTableCreateCompanionBuilder = PlayDaysCompanion Function({
+  required int profileId,
+  required String day,
+  Value<int> seconds,
+  Value<int> extraSeconds,
+  Value<int> rowid,
+});
+typedef $$PlayDaysTableUpdateCompanionBuilder = PlayDaysCompanion Function({
+  Value<int> profileId,
+  Value<String> day,
+  Value<int> seconds,
+  Value<int> extraSeconds,
+  Value<int> rowid,
+});
+
+final class $$PlayDaysTableReferences
+    extends BaseReferences<_$AppDatabase, $PlayDaysTable, PlayDay> {
+  $$PlayDaysTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ProfilesTable _profileIdTable(_$AppDatabase db) =>
+      db.profiles.createAlias('play_days__profile_id__profiles__id');
+
+  $$ProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<int>('profile_id')!;
+
+    final manager = $$ProfilesTableTableManager(
+      $_db,
+      $_db.profiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PlayDaysTableFilterComposer
+    extends Composer<_$AppDatabase, $PlayDaysTable> {
+  $$PlayDaysTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get seconds => $composableBuilder(
+    column: $table.seconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get extraSeconds => $composableBuilder(
+    column: $table.extraSeconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProfilesTableFilterComposer get profileId {
+    final $$ProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlayDaysTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlayDaysTable> {
+  $$PlayDaysTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get seconds => $composableBuilder(
+    column: $table.seconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get extraSeconds => $composableBuilder(
+    column: $table.extraSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProfilesTableOrderingComposer get profileId {
+    final $$ProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlayDaysTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlayDaysTable> {
+  $$PlayDaysTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
+
+  GeneratedColumn<int> get seconds =>
+      $composableBuilder(column: $table.seconds, builder: (column) => column);
+
+  GeneratedColumn<int> get extraSeconds => $composableBuilder(
+    column: $table.extraSeconds,
+    builder: (column) => column,
+  );
+
+  $$ProfilesTableAnnotationComposer get profileId {
+    final $$ProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PlayDaysTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlayDaysTable,
+          PlayDay,
+          $$PlayDaysTableFilterComposer,
+          $$PlayDaysTableOrderingComposer,
+          $$PlayDaysTableAnnotationComposer,
+          $$PlayDaysTableCreateCompanionBuilder,
+          $$PlayDaysTableUpdateCompanionBuilder,
+          (PlayDay, $$PlayDaysTableReferences),
+          PlayDay,
+          PrefetchHooks Function({bool profileId})
+        > {
+  $$PlayDaysTableTableManager(_$AppDatabase db, $PlayDaysTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlayDaysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlayDaysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlayDaysTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> profileId = const Value.absent(),
+                Value<String> day = const Value.absent(),
+                Value<int> seconds = const Value.absent(),
+                Value<int> extraSeconds = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlayDaysCompanion(
+                profileId: profileId,
+                day: day,
+                seconds: seconds,
+                extraSeconds: extraSeconds,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int profileId,
+                required String day,
+                Value<int> seconds = const Value.absent(),
+                Value<int> extraSeconds = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlayDaysCompanion.insert(
+                profileId: profileId,
+                day: day,
+                seconds: seconds,
+                extraSeconds: extraSeconds,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PlayDaysTable, PlayDay>(table),
+                  $$PlayDaysTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({profileId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (profileId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.profileId,
+                        referencedTable: $$PlayDaysTableReferences
+                            ._profileIdTable(db),
+                        referencedColumn: $$PlayDaysTableReferences
+                            ._profileIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PlayDaysTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlayDaysTable,
+      PlayDay,
+      $$PlayDaysTableFilterComposer,
+      $$PlayDaysTableOrderingComposer,
+      $$PlayDaysTableAnnotationComposer,
+      $$PlayDaysTableCreateCompanionBuilder,
+      $$PlayDaysTableUpdateCompanionBuilder,
+      (PlayDay, $$PlayDaysTableReferences),
+      PlayDay,
+      PrefetchHooks Function({bool profileId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1749,4 +2472,6 @@ class $AppDatabaseManager {
       $$ProfilesTableTableManager(_db, _db.profiles);
   $$AttemptsTableTableManager get attempts =>
       $$AttemptsTableTableManager(_db, _db.attempts);
+  $$PlayDaysTableTableManager get playDays =>
+      $$PlayDaysTableTableManager(_db, _db.playDays);
 }

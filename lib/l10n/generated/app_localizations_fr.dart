@@ -263,4 +263,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get highContrastSetting => 'Contraste élevé';
+
+  @override
+  String get sleepGoodbye =>
+      'Yako a sommeil. C\'est l\'heure de jouer dehors ! À demain.';
+
+  @override
+  String get moreTimeHint =>
+      'Adultes : appuyez 3 secondes pour donner 10 minutes de plus';
 }

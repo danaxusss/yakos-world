@@ -522,6 +522,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'High contrast'**
   String get highContrastSetting;
+
+  /// Spoken when the daily play time is over, while Yako goes to sleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Yako is sleepy. Time to play outside! See you tomorrow.'**
+  String get sleepGoodbye;
+
+  /// Hint on the parent gate of the sleep screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Grown-ups: hold for 3 seconds to give 10 more minutes'**
+  String get moreTimeHint;
 }
 
 class _AppLocalizationsDelegate

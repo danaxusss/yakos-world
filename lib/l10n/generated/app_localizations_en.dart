@@ -262,4 +262,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get highContrastSetting => 'High contrast';
+
+  @override
+  String get sleepGoodbye =>
+      'Yako is sleepy. Time to play outside! See you tomorrow.';
+
+  @override
+  String get moreTimeHint =>
+      'Grown-ups: hold for 3 seconds to give 10 more minutes';
 }
