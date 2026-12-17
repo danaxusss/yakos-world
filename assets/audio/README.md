@@ -7,6 +7,10 @@ falls back to the device's own text-to-speech voice (prototype only).
 assets/audio/<lang>/ui/<arbKey>.mp3                     e.g. en/ui/praiseGreat.mp3
 assets/audio/<lang>/letter_sounds/<itemId>_sound.mp3    e.g. ar/letter_sounds/ba_sound.mp3
 assets/audio/<lang>/letter_sounds/<itemId>_word.mp3     e.g. fr/letter_sounds/l_word.mp3
+assets/audio/<lang>/sequence/<packId>_<stepId>.mp3        e.g. en/sequence/wudu_hands.mp3
+assets/audio/ar/dua/<duaId>.mp3                          e.g. ar/dua/eating.mp3 (the du'a itself)
+assets/audio/<lang>/dua/<duaId>_scene.mp3                e.g. fr/dua/sleeping_scene.mp3
+assets/audio/<lang>/kind/<storyId>.mp3 and <storyId>_<picture>.mp3
 assets/audio/quran/warsh/<sss><aaa>.mp3                   e.g. quran/warsh/112001.mp3 (surah 112, ayah 1)
 ```
 

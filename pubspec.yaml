@@ -123,6 +123,15 @@ flutter:
     - assets/audio/fr/adding/
     - assets/audio/fr/syllables/
     - assets/audio/quran/warsh/
+    - assets/audio/ar/sequence/
+    - assets/audio/ar/dua/
+    - assets/audio/ar/kind/
+    - assets/audio/en/sequence/
+    - assets/audio/en/dua/
+    - assets/audio/en/kind/
+    - assets/audio/fr/sequence/
+    - assets/audio/fr/dua/
+    - assets/audio/fr/kind/
 
   fonts:
     # Andika (SIL, OFL): made for early readers; clear a/g and l/I shapes.
