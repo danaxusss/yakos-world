@@ -543,5 +543,14 @@ void main() {
     ]);
     expect(voice.said.last, '1! Great job!');
     await tester.pump(const Duration(seconds: 2));
+  testWidgets('more or fewer on Number Beach shows two groups', (tester) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await tester.tap(find.bySemanticsLabel('Number Beach'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.bySemanticsLabel('More or fewer'));
+    await tester.tap(find.bySemanticsLabel('More or fewer'));
+    await tester.pumpAndSettle();
+    expect(voice.said.last, 'Which has more starfish?');
+    expect(find.byType(ChoiceCard), findsNWidgets(2));
   });
 }

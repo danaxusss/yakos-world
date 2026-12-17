@@ -159,6 +159,15 @@ final ActivityEntry bigAndSmall = ActivityEntry(
   builder: (_) => PictureChoiceScreen(game: bigAndSmallGame),
 );
 
+final ActivityEntry moreOrFewer = ActivityEntry(
+  id: 'more_or_fewer',
+  titleKey: 'moreOrFewerTitle',
+  title: (l10n) => l10n.moreOrFewerTitle,
+  picture: YakoPose.proud.assetPath,
+  icon: Icons.balance_rounded,
+  builder: (_) => PictureChoiceScreen(game: moreOrFewerGame),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -181,6 +190,7 @@ final List<Island> worldIslands = [
       addTheShells,
       whatComesNext,
       traceNumbers,
+      moreOrFewer,
     ],
   ),
   Island(

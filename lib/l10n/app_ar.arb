@@ -106,6 +106,9 @@
   "colorBlue": "أَزْرَق",
   "colorYellow": "أَصْفَر",
   "colorGreen": "أَخْضَر",
+  "moreOrFewerTitle": "أَكْثَر أَمْ أَقَلّ",
+  "compareMoreInstruction": "أَيْنَ نُجومُ البَحْرِ أَكْثَر؟",
+  "compareFewerInstruction": "أَيْنَ نُجومُ البَحْرِ أَقَلّ؟",
   "tracingNumbersTitle": "ارسم الأرقام",
   "tracingInstruction": "اتبع النقاط بإصبعك."
 }
