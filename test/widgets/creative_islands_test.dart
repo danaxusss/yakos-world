@@ -1,11 +1,37 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:yakos_world/activities/art/drawing.dart';
+import 'package:yakos_world/activities/art/drawing_screen.dart';
 import 'package:yakos_world/activities/music/echo_screen.dart';
 import 'package:yakos_world/activities/music/music_pad_screen.dart';
 import 'package:yakos_world/audio/tone_player.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 
 import 'app_test.dart' show pumpApp;
+
+/// Opens [activity] on [island]; the map and island scroll, so make each
+/// visible before tapping.
+Future<void> open(
+  WidgetTester tester,
+  String island,
+  String activity, {
+  bool settle = true,
+}) async {
+  await tester.ensureVisible(find.bySemanticsLabel(island));
+  await tester.pumpAndSettle();
+  await tester.tap(find.bySemanticsLabel(island));
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(find.bySemanticsLabel(activity));
+  await tester.pumpAndSettle();
+  await tester.tap(find.bySemanticsLabel(activity));
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+  }
+}
 
 void main() {
   late RecordingTonePlayer tones;
@@ -24,10 +50,7 @@ void main() {
       tester,
       children: const [('Yaakoub', AgeBand.littleExplorers)],
     );
-    await tester.tap(find.bySemanticsLabel('Music Studio'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel('Make music'));
-    await tester.pumpAndSettle();
+    await open(tester, 'Music Studio', 'Make music');
     expect(find.byType(MusicPadScreen), findsOneWidget);
     expect(voice.said.last, 'Tap the bars and the drum to make music!');
 
@@ -42,10 +65,7 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester, language: 'ar');
-    await tester.tap(find.bySemanticsLabel('استوديو الموسيقى'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel('لنعزف الموسيقى'));
-    await tester.pumpAndSettle();
+    await open(tester, 'استوديو الموسيقى', 'لنعزف الموسيقى');
     final first = tester.getCenter(find.bySemanticsLabel('العمود 1'));
     final last = tester.getCenter(find.bySemanticsLabel('العمود 8'));
     expect(first.dx, lessThan(last.dx));
@@ -62,11 +82,7 @@ void main() {
       tester,
       children: const [('Yaakoub', AgeBand.littleExplorers)],
     );
-    await tester.tap(find.bySemanticsLabel('Music Studio'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel('Copy the tune'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 600));
+    await open(tester, 'Music Studio', 'Copy the tune', settle: false);
     expect(find.byType(EchoScreen), findsOneWidget);
     expect(find.bySemanticsLabel('Bar 3'), findsOneWidget);
     expect(find.bySemanticsLabel('Bar 4'), findsNothing);
@@ -84,5 +100,37 @@ void main() {
     await tester.pump();
     expect(voice.said.last, 'Great job!');
     await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('drawing on Art Corner: colours speak, fingers draw', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await open(tester, 'Art Corner', 'Draw');
+    expect(find.byType(DrawingScreen), findsOneWidget);
+    expect(voice.said.last, 'Pick a colour and draw with your finger!');
+
+    await tester.tap(find.bySemanticsLabel('blue'));
+    await tester.pump();
+    expect(voice.said.last, 'blue');
+
+    final paper = find.bySemanticsLabel('Drawing paper');
+    final painter = find.descendant(
+      of: paper,
+      matching: find.byType(CustomPaint),
+    );
+    await tester.drag(paper, const Offset(200, 100));
+    await tester.pump();
+    var drawing =
+        (tester.widget<CustomPaint>(painter).painter! as DrawingPainter)
+            .drawing;
+    expect(drawing.strokes.single.color, const Color(0xFF2F6FD0));
+
+    await tester.tap(find.bySemanticsLabel('Clean the paper'));
+    await tester.pump();
+    expect(drawing.isEmpty, isTrue);
+    await tester.tap(find.bySemanticsLabel('Undo'));
+    await tester.pump();
+    expect(drawing.strokes, hasLength(1));
   });
 }
