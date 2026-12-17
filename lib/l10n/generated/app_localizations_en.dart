@@ -563,4 +563,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pauseButton => 'Pause';
+
+  @override
+  String get noorWuduTitle => 'Wudu steps';
+
+  @override
+  String get noorWuduInstruction =>
+      'Let\'s make wudu! Tap the step that comes next.';
+
+  @override
+  String get noorSalahTitle => 'Salah positions';
+
+  @override
+  String get noorSalahInstruction =>
+      'Let\'s pray one rak\'ah! Tap the position that comes next.';
+
+  @override
+  String get sequenceWhatNext => 'Hmm, what comes next?';
 }

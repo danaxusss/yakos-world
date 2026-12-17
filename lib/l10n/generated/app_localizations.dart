@@ -1056,6 +1056,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pause'**
   String get pauseButton;
+
+  /// Name of the wudu (ablution) activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Wudu steps'**
+  String get noorWuduTitle;
+
+  /// Spoken instruction of the wudu order activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s make wudu! Tap the step that comes next.'**
+  String get noorWuduInstruction;
+
+  /// Name of the salah positions activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Salah positions'**
+  String get noorSalahTitle;
+
+  /// Spoken instruction of the salah order activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s pray one rak\'ah! Tap the position that comes next.'**
+  String get noorSalahInstruction;
+
+  /// Gentle hint in 'put in order' activities after a card that is not next. Never says 'wrong'.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm, what comes next?'**
+  String get sequenceWhatNext;
 }
 
 class _AppLocalizationsDelegate

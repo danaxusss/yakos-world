@@ -568,4 +568,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pauseButton => 'Pause';
+
+  @override
+  String get noorWuduTitle => 'Les étapes du woudou';
+
+  @override
+  String get noorWuduInstruction =>
+      'Faisons le woudou ! Touche l\'étape suivante.';
+
+  @override
+  String get noorSalahTitle => 'Les positions de la prière';
+
+  @override
+  String get noorSalahInstruction =>
+      'Prions une raka ! Touche la position suivante.';
+
+  @override
+  String get sequenceWhatNext => 'Hmm, qu\'est-ce qui vient après ?';
 }

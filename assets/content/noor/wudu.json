@@ -1,0 +1,88 @@
+{
+  "id": "wudu",
+  "review": "pending",
+  "note": "Steps of wudu for children, Maliki practice as taught in Morocco. Pending review by a qualified teacher.",
+  "steps": [
+    {
+      "id": "bismillah",
+      "picture": "bismillah",
+      "words": {
+        "en": "Say Bismillah",
+        "ar": "قُلْ: بِسْمِ اللَّه",
+        "fr": "Dire Bismillah"
+      }
+    },
+    {
+      "id": "hands",
+      "picture": "hands",
+      "words": {
+        "en": "Wash your hands",
+        "ar": "اِغْسِلْ كَفَّيْكَ",
+        "fr": "Lave tes mains"
+      }
+    },
+    {
+      "id": "mouth",
+      "picture": "mouth",
+      "words": {
+        "en": "Rinse your mouth",
+        "ar": "تَمَضْمَضْ",
+        "fr": "Rince ta bouche"
+      }
+    },
+    {
+      "id": "nose",
+      "picture": "nose",
+      "words": {
+        "en": "Rinse your nose",
+        "ar": "اِسْتَنْشِقْ",
+        "fr": "Rince ton nez"
+      }
+    },
+    {
+      "id": "face",
+      "picture": "face",
+      "words": {
+        "en": "Wash your face",
+        "ar": "اِغْسِلْ وَجْهَكَ",
+        "fr": "Lave ton visage"
+      }
+    },
+    {
+      "id": "arms",
+      "picture": "arms",
+      "words": {
+        "en": "Wash your arms up to the elbows",
+        "ar": "اِغْسِلْ ذِرَاعَيْكَ إِلَى الْمِرْفَقَيْنِ",
+        "fr": "Lave tes bras jusqu'aux coudes"
+      }
+    },
+    {
+      "id": "head",
+      "picture": "head",
+      "words": {
+        "en": "Wipe your head",
+        "ar": "اِمْسَحْ رَأْسَكَ",
+        "fr": "Passe tes mains mouillées sur ta tête"
+      }
+    },
+    {
+      "id": "ears",
+      "picture": "ears",
+      "words": {
+        "en": "Wipe your ears",
+        "ar": "اِمْسَحْ أُذُنَيْكَ",
+        "fr": "Passe tes doigts mouillés sur tes oreilles"
+      }
+    },
+    {
+      "id": "feet",
+      "picture": "feet",
+      "words": {
+        "en": "Wash your feet",
+        "ar": "اِغْسِلْ رِجْلَيْكَ",
+        "fr": "Lave tes pieds"
+      }
+    }
+  ]
+}

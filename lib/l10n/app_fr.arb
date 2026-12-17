@@ -159,5 +159,10 @@
   "noorRecitationPending": "La récitation enregistrée en lecture Warch arrive bientôt. En attendant, lisez avec votre enfant.",
   "backButton": "Retour",
   "playButton": "Écouter",
-  "pauseButton": "Pause"
+  "pauseButton": "Pause",
+  "noorWuduTitle": "Les étapes du woudou",
+  "noorWuduInstruction": "Faisons le woudou ! Touche l'étape suivante.",
+  "noorSalahTitle": "Les positions de la prière",
+  "noorSalahInstruction": "Prions une raka ! Touche la position suivante.",
+  "sequenceWhatNext": "Hmm, qu'est-ce qui vient après ?"
 }

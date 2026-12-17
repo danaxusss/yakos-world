@@ -557,4 +557,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pauseButton => 'إيقاف مؤقت';
+
+  @override
+  String get noorWuduTitle => 'خطوات الوضوء';
+
+  @override
+  String get noorWuduInstruction => 'هيا نتوضأ! اضغط على الخطوة التالية.';
+
+  @override
+  String get noorSalahTitle => 'حركات الصلاة';
+
+  @override
+  String get noorSalahInstruction => 'هيا نصلي ركعة! اضغط على الحركة التالية.';
+
+  @override
+  String get sequenceWhatNext => 'هممم، ماذا يأتي بعد ذلك؟';
 }

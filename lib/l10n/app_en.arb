@@ -749,5 +749,25 @@
   "pauseButton": "Pause",
   "@pauseButton": {
     "description": "Screen-reader label of the pause button."
+  },
+  "noorWuduTitle": "Wudu steps",
+  "@noorWuduTitle": {
+    "description": "Name of the wudu (ablution) activity, spoken when its tile is tapped."
+  },
+  "noorWuduInstruction": "Let's make wudu! Tap the step that comes next.",
+  "@noorWuduInstruction": {
+    "description": "Spoken instruction of the wudu order activity."
+  },
+  "noorSalahTitle": "Salah positions",
+  "@noorSalahTitle": {
+    "description": "Name of the salah positions activity, spoken when its tile is tapped."
+  },
+  "noorSalahInstruction": "Let's pray one rak'ah! Tap the position that comes next.",
+  "@noorSalahInstruction": {
+    "description": "Spoken instruction of the salah order activity."
+  },
+  "sequenceWhatNext": "Hmm, what comes next?",
+  "@sequenceWhatNext": {
+    "description": "Gentle hint in 'put in order' activities after a card that is not next. Never says 'wrong'."
   }
 }
