@@ -13,22 +13,25 @@ abstract final class YakoColors {
 String fontFamilyFor(Locale locale) =>
     locale.languageCode == 'ar' ? 'NotoNaskhArabic' : 'Andika';
 
-ThemeData yakoTheme(Locale locale) {
+/// The app theme. [highContrast] (a parent setting, or the device's own
+/// accessibility setting) uses a white background, black text and stronger
+/// colours.
+ThemeData yakoTheme(Locale locale, {bool highContrast = false}) {
   final family = fontFamilyFor(locale);
   final fallback = family == 'Andika' ? 'NotoNaskhArabic' : 'Andika';
+  final background = highContrast ? Colors.white : YakoColors.sand;
+  final ink = highContrast ? Colors.black : YakoColors.ink;
   final base = ThemeData(
     colorScheme: ColorScheme.fromSeed(
       seedColor: YakoColors.sea,
-      surface: YakoColors.sand,
+      surface: background,
+      contrastLevel: highContrast ? 1.0 : 0.0,
     ),
-    scaffoldBackgroundColor: YakoColors.sand,
+    scaffoldBackgroundColor: background,
     fontFamily: family,
     fontFamilyFallback: [fallback],
   );
   return base.copyWith(
-    textTheme: base.textTheme.apply(
-      bodyColor: YakoColors.ink,
-      displayColor: YakoColors.ink,
-    ),
+    textTheme: base.textTheme.apply(bodyColor: ink, displayColor: ink),
   );
 }
