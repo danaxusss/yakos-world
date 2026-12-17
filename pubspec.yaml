@@ -57,6 +57,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   drift_dev: ^2.36.0
   build_runner: ^2.17.2
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.7
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -119,3 +121,35 @@ flutter:
     - family: NotoNaskhArabic
       fonts:
         - asset: assets/fonts/NotoNaskhArabic.ttf
+
+# App icon: `dart run flutter_launcher_icons` (images from tools/art/make_app_icon.py).
+flutter_launcher_icons:
+  image_path: branding/app_icon.png
+  android: true
+  adaptive_icon_background: "#0EB29C"
+  adaptive_icon_foreground: branding/app_icon_foreground.png
+  ios: true
+  remove_alpha_ios: true
+  web:
+    generate: true
+    image_path: branding/app_icon.png
+    background_color: "#F6E7C8"
+    theme_color: "#2B7A9B"
+  windows:
+    generate: true
+    image_path: branding/app_icon.png
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: branding/app_icon.png
+
+# Splash: `dart run flutter_native_splash:create`. Sand background, Yako's face.
+flutter_native_splash:
+  color: "#F6E7C8"
+  image: branding/splash.png
+  android_12:
+    color: "#F6E7C8"
+    image: branding/splash.png
+    icon_background_color: "#F6E7C8"
+  web: true
+  fullscreen: false
