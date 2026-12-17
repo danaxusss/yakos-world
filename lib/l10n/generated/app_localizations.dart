@@ -1080,6 +1080,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pause'**
   String get pauseButton;
+
+  /// Name of the wudu (ablution) activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Wudu steps'**
+  String get noorWuduTitle;
+
+  /// Spoken instruction of the wudu order activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s make wudu! Tap the step that comes next.'**
+  String get noorWuduInstruction;
+
+  /// Name of the salah positions activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Salah positions'**
+  String get noorSalahTitle;
+
+  /// Spoken instruction of the salah order activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s pray one rak\'ah! Tap the position that comes next.'**
+  String get noorSalahInstruction;
+
+  /// Gentle hint in 'put in order' activities after a card that is not next. Never says 'wrong'.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm, what comes next?'**
+  String get sequenceWhatNext;
+
+  /// Name of the daily du'a activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily du\'a'**
+  String get noorDuaTitle;
+
+  /// Spoken instruction of the daily du'a activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to Yako\'s du\'a. When do we say it? Tap the picture.'**
+  String get noorDuaInstruction;
+
+  /// Screen-reader label of the button that goes to the next round.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextButton;
+
+  /// Name of the good character activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind choices'**
+  String get noorKindTitle;
+
+  /// Spoken after the child chooses the kind action.
+  ///
+  /// In en, this message translates to:
+  /// **'That is kind! Masha\'Allah!'**
+  String get kindPraise;
+
+  /// Gentle hint after the other action. Never says 'wrong'.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm, how would they feel? Look again.'**
+  String get kindThinkAgain;
 }
 
 class _AppLocalizationsDelegate

@@ -163,5 +163,16 @@
   "noorRecitationPending": "La récitation enregistrée en lecture Warch arrive bientôt. En attendant, lisez avec votre enfant.",
   "backButton": "Retour",
   "playButton": "Écouter",
-  "pauseButton": "Pause"
+  "pauseButton": "Pause",
+  "noorWuduTitle": "Les étapes du woudou",
+  "noorWuduInstruction": "Faisons le woudou ! Touche l'étape suivante.",
+  "noorSalahTitle": "Les positions de la prière",
+  "noorSalahInstruction": "Prions une raka ! Touche la position suivante.",
+  "sequenceWhatNext": "Hmm, qu'est-ce qui vient après ?",
+  "noorDuaTitle": "Les douas du jour",
+  "noorDuaInstruction": "Écoute la doua de Yako. Quand la dit-on ? Touche l'image.",
+  "nextButton": "Suivant",
+  "noorKindTitle": "Les gestes gentils",
+  "kindPraise": "C'est gentil ! Machallah !",
+  "kindThinkAgain": "Hmm, qu'est-ce qu'il ressentirait ? Regarde encore."
 }

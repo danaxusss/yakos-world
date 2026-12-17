@@ -775,5 +775,49 @@
   "pauseButton": "Pause",
   "@pauseButton": {
     "description": "Screen-reader label of the pause button."
+  },
+  "noorWuduTitle": "Wudu steps",
+  "@noorWuduTitle": {
+    "description": "Name of the wudu (ablution) activity, spoken when its tile is tapped."
+  },
+  "noorWuduInstruction": "Let's make wudu! Tap the step that comes next.",
+  "@noorWuduInstruction": {
+    "description": "Spoken instruction of the wudu order activity."
+  },
+  "noorSalahTitle": "Salah positions",
+  "@noorSalahTitle": {
+    "description": "Name of the salah positions activity, spoken when its tile is tapped."
+  },
+  "noorSalahInstruction": "Let's pray one rak'ah! Tap the position that comes next.",
+  "@noorSalahInstruction": {
+    "description": "Spoken instruction of the salah order activity."
+  },
+  "sequenceWhatNext": "Hmm, what comes next?",
+  "@sequenceWhatNext": {
+    "description": "Gentle hint in 'put in order' activities after a card that is not next. Never says 'wrong'."
+  },
+  "noorDuaTitle": "Daily du'a",
+  "@noorDuaTitle": {
+    "description": "Name of the daily du'a activity, spoken when its tile is tapped."
+  },
+  "noorDuaInstruction": "Listen to Yako's du'a. When do we say it? Tap the picture.",
+  "@noorDuaInstruction": {
+    "description": "Spoken instruction of the daily du'a activity."
+  },
+  "nextButton": "Next",
+  "@nextButton": {
+    "description": "Screen-reader label of the button that goes to the next round."
+  },
+  "noorKindTitle": "Kind choices",
+  "@noorKindTitle": {
+    "description": "Name of the good character activity, spoken when its tile is tapped."
+  },
+  "kindPraise": "That is kind! Masha'Allah!",
+  "@kindPraise": {
+    "description": "Spoken after the child chooses the kind action."
+  },
+  "kindThinkAgain": "Hmm, how would they feel? Look again.",
+  "@kindThinkAgain": {
+    "description": "Gentle hint after the other action. Never says 'wrong'."
   }
 }

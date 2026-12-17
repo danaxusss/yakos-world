@@ -573,4 +573,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pauseButton => 'إيقاف مؤقت';
+
+  @override
+  String get noorWuduTitle => 'خطوات الوضوء';
+
+  @override
+  String get noorWuduInstruction => 'هيا نتوضأ! اضغط على الخطوة التالية.';
+
+  @override
+  String get noorSalahTitle => 'حركات الصلاة';
+
+  @override
+  String get noorSalahInstruction => 'هيا نصلي ركعة! اضغط على الحركة التالية.';
+
+  @override
+  String get sequenceWhatNext => 'هممم، ماذا يأتي بعد ذلك؟';
+
+  @override
+  String get noorDuaTitle => 'أدعية يومية';
+
+  @override
+  String get noorDuaInstruction =>
+      'استمع إلى دعاء ياكو. متى نقوله؟ اضغط على الصورة.';
+
+  @override
+  String get nextButton => 'التالي';
+
+  @override
+  String get noorKindTitle => 'اختيارات طيبة';
+
+  @override
+  String get kindPraise => 'هذا لطيف! ما شاء الله!';
+
+  @override
+  String get kindThinkAgain => 'هممم، بماذا سيشعر؟ انظر مرة أخرى.';
 }
