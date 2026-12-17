@@ -56,7 +56,7 @@ class SequencePack {
     return SequencePack(
       id: json['id'] as String,
       steps: steps,
-      reviewed: json['review'] != 'pending',
+      reviewed: !'${json['review'] ?? ''}'.startsWith('pending'),
     );
   }
 

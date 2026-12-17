@@ -1,0 +1,39 @@
+{
+  "id": "set_table",
+  "review": "pending native-speaker review",
+  "note": "Help set the table for the family meal. A helping routine for ages 2-8. Pending review by a teacher and native speakers.",
+  "steps": [
+    {
+      "id": "tablecloth",
+      "words": {
+        "en": "Spread the tablecloth",
+        "ar": "أَفْرُشُ غِطاءَ المائِدَة",
+        "fr": "J'étale la nappe"
+      }
+    },
+    {
+      "id": "plates",
+      "words": {
+        "en": "Put out the plates",
+        "ar": "أَضَعُ الصُّحون",
+        "fr": "Je pose les assiettes"
+      }
+    },
+    {
+      "id": "bread",
+      "words": {
+        "en": "Bring the bread",
+        "ar": "أُحْضِرُ الخُبْز",
+        "fr": "J'apporte le pain"
+      }
+    },
+    {
+      "id": "call_family",
+      "words": {
+        "en": "Call everyone to eat",
+        "ar": "أُنادي الجَميعَ لِلأَكْل",
+        "fr": "J'appelle tout le monde à table"
+      }
+    }
+  ]
+}

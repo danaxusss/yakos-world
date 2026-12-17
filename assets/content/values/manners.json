@@ -1,0 +1,139 @@
+{
+  "id": "manners",
+  "review": "pending native-speaker review",
+  "note": "Good manners for ages 3-6: listen to a short scene and pick the magic word. General values; Islamic content stays in Noor Garden. Pending review by a teacher and native speakers.",
+  "choices": [
+    {
+      "id": "please",
+      "words": { "en": "Please", "ar": "مِنْ فَضْلِك", "fr": "S'il te plaît" }
+    },
+    {
+      "id": "thank_you",
+      "words": { "en": "Thank you", "ar": "شُكْرًا", "fr": "Merci" }
+    },
+    {
+      "id": "sorry",
+      "words": { "en": "Sorry", "ar": "آسِف", "fr": "Pardon" }
+    },
+    {
+      "id": "hello",
+      "words": { "en": "Hello", "ar": "السَّلامُ عَلَيْكُم", "fr": "Bonjour" }
+    },
+    {
+      "id": "excuse_me",
+      "words": { "en": "Excuse me", "ar": "اِسْمَحْ لي", "fr": "Excuse-moi" }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "gift",
+      "icon": "present",
+      "reveal": "values_giving",
+      "answer": "thank_you",
+      "prompt": {
+        "en": "Your auntie gives you a gift. What do you say?",
+        "ar": "خالَتُكَ تُعْطيكَ هَدِيَّة. ماذا تَقول؟",
+        "fr": "Ta tata t'offre un cadeau. Que dis-tu ?"
+      }
+    },
+    {
+      "id": "bump",
+      "icon": "bump",
+      "reveal": "expression_thinking",
+      "answer": "sorry",
+      "prompt": {
+        "en": "Oops! You bump into your friend. What do you say?",
+        "ar": "أوه! اصْطَدَمْتَ بِصَديقِك. ماذا تَقول؟",
+        "fr": "Oups ! Tu bouscules ton ami. Que dis-tu ?"
+      }
+    },
+    {
+      "id": "toy",
+      "icon": "toy",
+      "reveal": "values_sharing",
+      "answer": "please",
+      "prompt": {
+        "en": "You want to play with your brother's car. What do you say?",
+        "ar": "تُريدُ أَنْ تَلْعَبَ بِسَيّارَةِ أَخيك. ماذا تَقول؟",
+        "fr": "Tu veux jouer avec la voiture de ton frère. Que dis-tu ?"
+      }
+    },
+    {
+      "id": "school",
+      "icon": "school",
+      "reveal": "pose_waving",
+      "answer": "hello",
+      "prompt": {
+        "en": "You meet your teacher in the morning. What do you say?",
+        "ar": "تَلْتَقي بِمُعَلِّمِكَ في الصَّباح. ماذا تَقول؟",
+        "fr": "Tu retrouves ta maîtresse le matin. Que dis-tu ?"
+      }
+    },
+    {
+      "id": "talking",
+      "icon": "talking",
+      "reveal": "expression_curious",
+      "answer": "excuse_me",
+      "prompt": {
+        "en": "Mama is talking, and you need to ask her something. What do you say first?",
+        "ar": "ماما تَتَكَلَّم، وتُريدُ أَنْ تَسْأَلَها. ماذا تَقولُ أَوَّلًا؟",
+        "fr": "Maman parle et tu as une question. Que dis-tu d'abord ?"
+      }
+    },
+    {
+      "id": "water",
+      "icon": "water",
+      "reveal": "expression_happy",
+      "answer": "please",
+      "prompt": {
+        "en": "You would like a glass of water. What do you say?",
+        "ar": "تُريدُ كَأْسَ ماء. ماذا تَقول؟",
+        "fr": "Tu voudrais un verre d'eau. Que dis-tu ?"
+      }
+    },
+    {
+      "id": "coat",
+      "icon": "coat",
+      "reveal": "pose_thumbs_up",
+      "answer": "thank_you",
+      "prompt": {
+        "en": "Grandpa helps you put on your coat. What do you say?",
+        "ar": "جَدُّكَ يُساعِدُكَ في لُبْسِ مِعْطَفِك. ماذا تَقول؟",
+        "fr": "Papi t'aide à mettre ton manteau. Que dis-tu ?"
+      }
+    },
+    {
+      "id": "spill",
+      "icon": "spill",
+      "reveal": "expression_sad",
+      "answer": "sorry",
+      "prompt": {
+        "en": "You spill juice on your sister's drawing. What do you say?",
+        "ar": "سَكَبْتَ العَصيرَ عَلى رَسْمَةِ أُخْتِك. ماذا تَقول؟",
+        "fr": "Tu renverses du jus sur le dessin de ta sœur. Que dis-tu ?"
+      }
+    },
+    {
+      "id": "neighbour",
+      "icon": "neighbour",
+      "reveal": "pose_waving",
+      "answer": "hello",
+      "prompt": {
+        "en": "You see your neighbour at the door. What do you say?",
+        "ar": "تَرى جارَكَ عِنْدَ الباب. ماذا تَقول؟",
+        "fr": "Tu vois ton voisin à la porte. Que dis-tu ?"
+      }
+    },
+    {
+      "id": "market",
+      "icon": "market",
+      "reveal": "pose_walking",
+      "answer": "excuse_me",
+      "prompt": {
+        "en": "People are standing in your way at the market. What do you say?",
+        "ar": "في السّوق، أُناسٌ واقِفونَ في طَريقِك. ماذا تَقول؟",
+        "fr": "Au marché, des gens te bloquent le passage. Que dis-tu ?"
+      }
+    }
+  ]
+}

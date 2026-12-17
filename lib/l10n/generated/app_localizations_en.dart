@@ -43,6 +43,46 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get valuesFeelingsTitle => 'How does Yako feel?';
+
+  @override
+  String get valuesFeelingsQuestion => 'Look at Yako. How does he feel?';
+
+  @override
+  String get valuesFeelingsPraise => 'Yes! You know how Yako feels.';
+
+  @override
+  String get valuesMannersTitle => 'Magic words';
+
+  @override
+  String get valuesMannersQuestion => 'What do you say?';
+
+  @override
+  String get valuesMannersPraise => 'Yes! What lovely manners!';
+
+  @override
+  String get valuesLookAgain => 'Hmm, let\'s look again.';
+
+  @override
+  String get valuesHelpingTitle => 'Helping hands';
+
+  @override
+  String get valuesHelpingToysInstruction =>
+      'Let\'s tidy up the toys! What comes first?';
+
+  @override
+  String get valuesHelpingTableInstruction =>
+      'Let\'s set the table for the family! What comes first?';
+
+  @override
+  String get valuesHelpingPlantInstruction =>
+      'Let\'s water the plant! What comes first?';
+
+  @override
+  String get valuesHelpingShareInstruction =>
+      'Let\'s share a snack with a friend! What comes first?';
+
+  @override
   String get babyAnimalsTitle => 'Baby animals';
 
   @override

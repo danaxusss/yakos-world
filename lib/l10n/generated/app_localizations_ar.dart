@@ -43,6 +43,47 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get valuesFeelingsTitle => 'بِماذا يَشْعُرُ ياكو؟';
+
+  @override
+  String get valuesFeelingsQuestion => 'انْظُرْ إلى ياكو. بِماذا يَشْعُر؟';
+
+  @override
+  String get valuesFeelingsPraise =>
+      'أَحْسَنْت! عَرَفْتَ بِماذا يَشْعُرُ ياكو.';
+
+  @override
+  String get valuesMannersTitle => 'الكَلِماتُ السِّحْرِيَّة';
+
+  @override
+  String get valuesMannersQuestion => 'ماذا تَقول؟';
+
+  @override
+  String get valuesMannersPraise => 'أَحْسَنْت! ما أَجْمَلَ أَدَبَك!';
+
+  @override
+  String get valuesLookAgain => 'همم، لِنَنْظُرْ مَرَّةً أُخْرى.';
+
+  @override
+  String get valuesHelpingTitle => 'أَيادٍ تُساعِد';
+
+  @override
+  String get valuesHelpingToysInstruction =>
+      'هَيّا نُرَتِّبُ الأَلْعاب! ماذا نَفْعَلُ أَوَّلًا؟';
+
+  @override
+  String get valuesHelpingTableInstruction =>
+      'هَيّا نُجَهِّزُ المائِدَةَ لِلْعائِلَة! ماذا نَفْعَلُ أَوَّلًا؟';
+
+  @override
+  String get valuesHelpingPlantInstruction =>
+      'هَيّا نَسْقي النَّبْتَة! ماذا نَفْعَلُ أَوَّلًا؟';
+
+  @override
+  String get valuesHelpingShareInstruction =>
+      'هَيّا نَتَقاسَمُ وَجْبَةً خَفيفَةً مَعَ صَديق! ماذا نَفْعَلُ أَوَّلًا؟';
+
+  @override
   String get babyAnimalsTitle => 'صِغارُ الحَيَوانات';
 
   @override

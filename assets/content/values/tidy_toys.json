@@ -1,0 +1,39 @@
+{
+  "id": "tidy_toys",
+  "review": "pending native-speaker review",
+  "note": "Tidy up the toys after playing. A helping routine for ages 2-8. Pending review by a teacher and native speakers.",
+  "steps": [
+    {
+      "id": "pick_up",
+      "words": {
+        "en": "Pick up the toys",
+        "ar": "أَجْمَعُ الأَلْعاب",
+        "fr": "Je ramasse les jouets"
+      }
+    },
+    {
+      "id": "in_box",
+      "words": {
+        "en": "Put them in the box",
+        "ar": "أَضَعُها في الصُّنْدوق",
+        "fr": "Je les mets dans la caisse"
+      }
+    },
+    {
+      "id": "close_lid",
+      "words": {
+        "en": "Close the lid",
+        "ar": "أُغْلِقُ الغِطاء",
+        "fr": "Je ferme le couvercle"
+      }
+    },
+    {
+      "id": "on_shelf",
+      "words": {
+        "en": "Put the box on the shelf",
+        "ar": "أَضَعُ الصُّنْدوقَ عَلى الرَّفّ",
+        "fr": "Je pose la caisse sur l'étagère"
+      }
+    }
+  ]
+}

@@ -54,6 +54,54 @@
       }
     }
   },
+  "valuesFeelingsTitle": "How does Yako feel?",
+  "@valuesFeelingsTitle": {
+    "description": "Title of the Values House activity where the child names Yako's feeling."
+  },
+  "valuesFeelingsQuestion": "Look at Yako. How does he feel?",
+  "@valuesFeelingsQuestion": {
+    "description": "Spoken question when Yako's face is shown and the child picks the feeling."
+  },
+  "valuesFeelingsPraise": "Yes! You know how Yako feels.",
+  "@valuesFeelingsPraise": {
+    "description": "Spoken after the child picks the right feeling."
+  },
+  "valuesMannersTitle": "Magic words",
+  "@valuesMannersTitle": {
+    "description": "Title of the Values House activity about polite words (please, thank you, sorry...)."
+  },
+  "valuesMannersQuestion": "What do you say?",
+  "@valuesMannersQuestion": {
+    "description": "Spoken question of the magic words activity when a scene has no story of its own."
+  },
+  "valuesMannersPraise": "Yes! What lovely manners!",
+  "@valuesMannersPraise": {
+    "description": "Spoken after the child picks the right polite word."
+  },
+  "valuesLookAgain": "Hmm, let's look again.",
+  "@valuesLookAgain": {
+    "description": "Gentle spoken hint after another answer in a Values House activity. Never a failure."
+  },
+  "valuesHelpingTitle": "Helping hands",
+  "@valuesHelpingTitle": {
+    "description": "Title of the Values House activity where the child puts the steps of a helpful routine in order."
+  },
+  "valuesHelpingToysInstruction": "Let's tidy up the toys! What comes first?",
+  "@valuesHelpingToysInstruction": {
+    "description": "Spoken instruction: put the steps of tidying the toys in order."
+  },
+  "valuesHelpingTableInstruction": "Let's set the table for the family! What comes first?",
+  "@valuesHelpingTableInstruction": {
+    "description": "Spoken instruction: put the steps of setting the table in order."
+  },
+  "valuesHelpingPlantInstruction": "Let's water the plant! What comes first?",
+  "@valuesHelpingPlantInstruction": {
+    "description": "Spoken instruction: put the steps of watering a plant in order."
+  },
+  "valuesHelpingShareInstruction": "Let's share a snack with a friend! What comes first?",
+  "@valuesHelpingShareInstruction": {
+    "description": "Spoken instruction: put the steps of sharing a snack in order."
+  },
   "babyAnimalsTitle": "Baby animals",
   "@babyAnimalsTitle": {
     "description": "Title of the Discovery Zoo game where a baby animal finds its mother or an animal finds its home."

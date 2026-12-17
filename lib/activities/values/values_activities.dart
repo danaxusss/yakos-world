@@ -1,0 +1,190 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/generated/app_localizations.dart';
+import '../../widgets/yako_image.dart';
+import '../../world/world.dart';
+import '../scene_choice/scene_choice_screen.dart';
+import '../sequence/sequence_screen.dart';
+import 'feeling_face.dart';
+
+// Activities of Values House (feelings, good manners, helping and sharing).
+// Kept here so world.dart only needs one line for the island.
+
+/// Values House's colour, also used by its activities.
+const Color valuesColor = Color(0xFFC8643B);
+
+/// Placeholder pictures of scenes, manners and helping steps until the
+/// illustrator's art arrives.
+const Map<String, IconData> valuesIcons = {
+  // Feelings stories.
+  'tower': Icons.widgets_rounded,
+  'present': Icons.card_giftcard_rounded,
+  'bedtime': Icons.bedtime_rounded,
+  'drawing': Icons.brush_rounded,
+  'park': Icons.park_rounded,
+  'balloon': Icons.celebration_rounded,
+  'puzzle': Icons.extension_rounded,
+  // Magic words.
+  'please': Icons.back_hand_rounded,
+  'thank_you': Icons.favorite_rounded,
+  'sorry': Icons.healing_rounded,
+  'hello': Icons.waving_hand_rounded,
+  'excuse_me': Icons.record_voice_over_rounded,
+  'bump': Icons.people_alt_rounded,
+  'toy': Icons.toys_rounded,
+  'school': Icons.school_rounded,
+  'talking': Icons.forum_rounded,
+  'water': Icons.local_drink_rounded,
+  'coat': Icons.checkroom_rounded,
+  'spill': Icons.water_drop_rounded,
+  'new_friend': Icons.child_care_rounded,
+  'market': Icons.storefront_rounded,
+  'neighbour': Icons.home_rounded,
+};
+
+/// Placeholder pictures of the helping routines' steps.
+const Map<String, IconData> helpingPictures = {
+  'pick_up': Icons.toys_rounded,
+  'in_box': Icons.move_to_inbox_rounded,
+  'close_lid': Icons.inventory_2_rounded,
+  'on_shelf': Icons.shelves,
+  'tablecloth': Icons.table_restaurant_rounded,
+  'plates': Icons.dinner_dining_rounded,
+  'bread': Icons.bakery_dining_rounded,
+  'call_family': Icons.groups_rounded,
+  'fill_can': Icons.water_drop_rounded,
+  'carry_can': Icons.directions_walk_rounded,
+  'pour': Icons.shower_rounded,
+  'bloom': Icons.local_florist_rounded,
+  'wash_hands': Icons.clean_hands_rounded,
+  'break_bread': Icons.pie_chart_rounded,
+  'give_piece': Icons.volunteer_activism_rounded,
+  'eat_together': Icons.diversity_3_rounded,
+};
+
+/// Draws a values picture: a feeling face, or an icon.
+Widget valuesPicture(String key, double size) {
+  final feeling = Feeling.byName(key);
+  if (feeling != null) return FeelingFace(feeling, size: size);
+  return Icon(
+    valuesIcons[key] ?? Icons.help_rounded,
+    size: size,
+    color: valuesColor,
+  );
+}
+
+final ActivityEntry yakoFeelings = ActivityEntry(
+  id: 'values_feelings',
+  titleKey: 'valuesFeelingsTitle',
+  title: (l10n) => l10n.valuesFeelingsTitle,
+  picture: YakoPose.happy.assetPath,
+  icon: Icons.emoji_emotions_rounded,
+  builder: (_) => SceneChoiceScreen(
+    assetPath: 'assets/content/values/feelings.json',
+    questionKey: 'valuesFeelingsQuestion',
+    question: (l10n) => l10n.valuesFeelingsQuestion,
+    praiseKey: 'valuesFeelingsPraise',
+    praise: (l10n) => l10n.valuesFeelingsPraise,
+    picture: valuesPicture,
+    color: valuesColor,
+  ),
+);
+
+final ActivityEntry magicWords = ActivityEntry(
+  id: 'values_manners',
+  titleKey: 'valuesMannersTitle',
+  title: (l10n) => l10n.valuesMannersTitle,
+  picture: 'assets/characters/yako/values_giving.png',
+  icon: Icons.auto_awesome_rounded,
+  builder: (_) => SceneChoiceScreen(
+    assetPath: 'assets/content/values/manners.json',
+    questionKey: 'valuesMannersQuestion',
+    question: (l10n) => l10n.valuesMannersQuestion,
+    praiseKey: 'valuesMannersPraise',
+    praise: (l10n) => l10n.valuesMannersPraise,
+    picture: valuesPicture,
+    color: valuesColor,
+  ),
+);
+
+/// A helping routine: its content pack and what Yako asks.
+class HelpingRoutine {
+  const HelpingRoutine(this.pack, this.instructionKey, this.instruction);
+
+  final String pack;
+  final String instructionKey;
+  final String Function(AppLocalizations l10n) instruction;
+
+  String get assetPath => 'assets/content/values/$pack.json';
+}
+
+final List<HelpingRoutine> helpingRoutines = [
+  HelpingRoutine(
+    'tidy_toys',
+    'valuesHelpingToysInstruction',
+    (l10n) => l10n.valuesHelpingToysInstruction,
+  ),
+  HelpingRoutine(
+    'set_table',
+    'valuesHelpingTableInstruction',
+    (l10n) => l10n.valuesHelpingTableInstruction,
+  ),
+  HelpingRoutine(
+    'water_plant',
+    'valuesHelpingPlantInstruction',
+    (l10n) => l10n.valuesHelpingPlantInstruction,
+  ),
+  HelpingRoutine(
+    'share_snack',
+    'valuesHelpingShareInstruction',
+    (l10n) => l10n.valuesHelpingShareInstruction,
+  ),
+];
+
+int _nextRoutine = 0;
+
+/// Each visit to Helping hands brings the next routine, so children meet
+/// them all.
+HelpingRoutine nextHelpingRoutine() =>
+    helpingRoutines[_nextRoutine++ % helpingRoutines.length];
+
+final ActivityEntry helpingHands = ActivityEntry(
+  id: 'values_helping',
+  titleKey: 'valuesHelpingTitle',
+  title: (l10n) => l10n.valuesHelpingTitle,
+  picture: 'assets/characters/yako/values_sharing.png',
+  icon: Icons.volunteer_activism_rounded,
+  builder: (_) => const HelpingHandsScreen(),
+);
+
+/// Helping hands: a helping routine to put in order on the shared sequence
+/// template. The routine is chosen once, when the screen opens.
+class HelpingHandsScreen extends StatefulWidget {
+  const HelpingHandsScreen({super.key, this.routine});
+
+  /// Fixed in tests; otherwise the next routine in turn.
+  final HelpingRoutine? routine;
+
+  @override
+  State<HelpingHandsScreen> createState() => _HelpingHandsScreenState();
+}
+
+class _HelpingHandsScreenState extends State<HelpingHandsScreen> {
+  late final HelpingRoutine _routine = widget.routine ?? nextHelpingRoutine();
+
+  @override
+  Widget build(BuildContext context) => SequenceScreen(
+    assetPath: _routine.assetPath,
+    instructionKey: _routine.instructionKey,
+    instruction: _routine.instruction,
+    pictures: const {},
+    icons: helpingPictures,
+    color: valuesColor,
+  );
+}
+
+final List<ActivityEntry> valuesActivities = [
+  yakoFeelings,
+  magicWords,
+  helpingHands,
+];

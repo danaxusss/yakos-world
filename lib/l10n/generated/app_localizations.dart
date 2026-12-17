@@ -151,6 +151,78 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Title of the Values House activity where the child names Yako's feeling.
+  ///
+  /// In en, this message translates to:
+  /// **'How does Yako feel?'**
+  String get valuesFeelingsTitle;
+
+  /// Spoken question when Yako's face is shown and the child picks the feeling.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at Yako. How does he feel?'**
+  String get valuesFeelingsQuestion;
+
+  /// Spoken after the child picks the right feeling.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes! You know how Yako feels.'**
+  String get valuesFeelingsPraise;
+
+  /// Title of the Values House activity about polite words (please, thank you, sorry...).
+  ///
+  /// In en, this message translates to:
+  /// **'Magic words'**
+  String get valuesMannersTitle;
+
+  /// Spoken question of the magic words activity when a scene has no story of its own.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you say?'**
+  String get valuesMannersQuestion;
+
+  /// Spoken after the child picks the right polite word.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes! What lovely manners!'**
+  String get valuesMannersPraise;
+
+  /// Gentle spoken hint after another answer in a Values House activity. Never a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm, let\'s look again.'**
+  String get valuesLookAgain;
+
+  /// Title of the Values House activity where the child puts the steps of a helpful routine in order.
+  ///
+  /// In en, this message translates to:
+  /// **'Helping hands'**
+  String get valuesHelpingTitle;
+
+  /// Spoken instruction: put the steps of tidying the toys in order.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s tidy up the toys! What comes first?'**
+  String get valuesHelpingToysInstruction;
+
+  /// Spoken instruction: put the steps of setting the table in order.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s set the table for the family! What comes first?'**
+  String get valuesHelpingTableInstruction;
+
+  /// Spoken instruction: put the steps of watering a plant in order.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s water the plant! What comes first?'**
+  String get valuesHelpingPlantInstruction;
+
+  /// Spoken instruction: put the steps of sharing a snack in order.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s share a snack with a friend! What comes first?'**
+  String get valuesHelpingShareInstruction;
+
   /// Title of the Discovery Zoo game where a baby animal finds its mother or an animal finds its home.
   ///
   /// In en, this message translates to:

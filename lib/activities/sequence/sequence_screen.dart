@@ -23,6 +23,7 @@ class SequenceScreen extends StatefulWidget {
     required this.instructionKey,
     required this.instruction,
     required this.pictures,
+    this.icons = const {},
     this.color = YakoColors.sea,
     this.pack,
     this.random,
@@ -36,6 +37,9 @@ class SequenceScreen extends StatefulWidget {
 
   /// Picture key of a step to its picture asset.
   final Map<String, String> pictures;
+
+  /// Picture key of a step to the icon shown until its picture exists.
+  final Map<String, IconData> icons;
   final Color color;
 
   /// Injected in tests; loaded from [assetPath] otherwise.
@@ -204,6 +208,7 @@ class _SequenceScreenState extends State<SequenceScreen> {
                             picture: i < session.placedCount
                                 ? widget.pictures[session.pack.steps[i].picture]
                                 : null,
+                            icon: widget.icons[session.pack.steps[i].picture],
                             filled: i < session.placedCount,
                             next: i == session.placedCount,
                             color: widget.color,
@@ -226,6 +231,8 @@ class _SequenceScreenState extends State<SequenceScreen> {
                                 key: ValueKey(session.pack.steps[i].id),
                                 picture: widget
                                     .pictures[session.pack.steps[i].picture],
+                                icon:
+                                    widget.icons[session.pack.steps[i].picture],
                                 label: session.pack.steps[i].word(_lang),
                                 color: widget.color,
                                 glow: _showHint && session.hint == i,
@@ -248,6 +255,7 @@ class _Place extends StatelessWidget {
   const _Place({
     required this.number,
     required this.picture,
+    this.icon,
     required this.filled,
     required this.next,
     required this.color,
@@ -255,6 +263,7 @@ class _Place extends StatelessWidget {
 
   final int number;
   final String? picture;
+  final IconData? icon;
   final bool filled;
   final bool next;
   final Color color;
@@ -275,7 +284,12 @@ class _Place extends StatelessWidget {
       ),
       child: Center(
         child: filled
-            ? PictureArt(picture, size: 60, fallbackColor: color)
+            ? PictureArt(
+                picture,
+                size: 60,
+                fallback: icon ?? Icons.help_rounded,
+                fallbackColor: color,
+              )
             : Text('$number', style: TextStyle(fontSize: 28, color: color)),
       ),
     );
@@ -288,6 +302,7 @@ class StepCard extends StatelessWidget {
   const StepCard({
     super.key,
     required this.picture,
+    this.icon,
     required this.label,
     required this.color,
     required this.glow,
@@ -296,6 +311,7 @@ class StepCard extends StatelessWidget {
   });
 
   final String? picture;
+  final IconData? icon;
   final String label;
   final Color color;
   final bool glow;
@@ -334,7 +350,12 @@ class StepCard extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  PictureArt(picture, size: 96, fallbackColor: color),
+                  PictureArt(
+                    picture,
+                    size: 96,
+                    fallback: icon ?? Icons.help_rounded,
+                    fallbackColor: color,
+                  ),
                   const SizedBox(height: 6),
                   ExcludeSemantics(
                     child: Text(

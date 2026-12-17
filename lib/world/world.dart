@@ -10,6 +10,7 @@ import '../activities/picture_choice/picture_choice_screen.dart';
 import '../activities/robot/robot_screen.dart';
 import '../activities/picture_choice/picture_game.dart';
 import '../activities/noor/noor_activities.dart';
+import '../activities/values/values_activities.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../characters/friends.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -409,7 +410,8 @@ final List<Island> worldIslands = [
     nameKey: 'islandValues',
     name: (l10n) => l10n.islandValues,
     icon: Icons.volunteer_activism_rounded,
-    color: const Color(0xFFC8643B),
+    color: valuesColor,
+    activities: valuesActivities,
   ),
   Island(
     id: 'noor',
