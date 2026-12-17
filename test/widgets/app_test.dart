@@ -9,6 +9,7 @@ import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/data/app_database.dart';
+import 'package:yakos_world/parent/parent_challenge_dialog.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/profiles/avatars.dart';
 import 'package:yakos_world/screens/profile_editor_screen.dart';
@@ -51,6 +52,15 @@ Future<(AppDatabase, RecordingVoice, AppSettings)> pumpApp(
   return (db, voice, settings);
 }
 
+/// Answers the parent gate's maths question correctly.
+Future<void> solveParentChallenge(WidgetTester tester) async {
+  final dialog = tester.widget<ParentChallengeDialog>(
+    find.byType(ParentChallengeDialog),
+  );
+  await tester.tap(find.text('${dialog.challenge.answer}'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   for (final (language, direction) in [
     ('en', TextDirection.ltr),
@@ -88,6 +98,8 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
     await gesture.up();
+    expect(find.byType(ParentAreaScreen), findsNothing);
+    await solveParentChallenge(tester);
     expect(find.byType(ParentAreaScreen), findsOneWidget);
 
     await tester.tap(find.text('العربية'));
@@ -96,6 +108,27 @@ void main() {
     expect(await db.readSetting(AppSettings.localeKey), 'ar');
     final context = tester.element(find.byType(ParentAreaScreen));
     expect(Directionality.of(context), TextDirection.rtl);
+  });
+
+  testWidgets('a wrong answer keeps the parent area closed', (tester) async {
+    await pumpApp(tester);
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byIcon(Icons.lock_outline)),
+    );
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    await gesture.up();
+    final dialog = tester.widget<ParentChallengeDialog>(
+      find.byType(ParentChallengeDialog),
+    );
+    expect(find.textContaining(' plus '), findsOneWidget);
+    final wrong = dialog.challenge.choices.firstWhere(
+      (c) => c != dialog.challenge.answer,
+    );
+    await tester.tap(find.text('$wrong'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ParentChallengeDialog), findsNothing);
+    expect(find.byType(ParentAreaScreen), findsNothing);
   });
 
   testWidgets('letter sounds speaks the instruction with big buttons', (

@@ -48,5 +48,8 @@
   "islandNoor": "Le jardin de Noor",
   "islandComingSoon": "Cette île pousse encore. Reviens bientôt !",
   "memoryTitle": "Le jeu de mémoire",
-  "memoryInstruction": "Trouve deux cartes pareilles."
+  "memoryInstruction": "Trouve deux cartes pareilles.",
+  "parentChallengeTitle": "Pour les adultes",
+  "parentChallengeQuestion": "Combien font {a} plus {b} ?",
+  "numberWord": "{n, select, 2{deux} 3{trois} 4{quatre} 5{cinq} 6{six} 7{sept} 8{huit} 9{neuf} other{{n}}}"
 }
