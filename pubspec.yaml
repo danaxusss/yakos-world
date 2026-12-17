@@ -79,11 +79,14 @@ flutter:
     - assets/content/music/
     - assets/content/tracing/
     - assets/content/robot/
+    - assets/content/zoo/
     - assets/audio/
+    - assets/audio/animals/
     - assets/audio/sfx/
     - assets/audio/music/
     # Flutter bundles only the files directly inside a listed folder, so
     # every audio subfolder needs its own line (checked by test/assets_test.dart).
+    - assets/audio/ar/animals/
     - assets/audio/ar/colors/
     - assets/audio/ar/counting/
     - assets/audio/ar/letter_match/
@@ -96,6 +99,7 @@ flutter:
     - assets/audio/ar/ui/
     - assets/audio/ar/adding/
     - assets/audio/ar/harakat/
+    - assets/audio/en/animals/
     - assets/audio/en/colors/
     - assets/audio/en/counting/
     - assets/audio/en/letter_match/
@@ -109,6 +113,7 @@ flutter:
     - assets/audio/en/adding/
     - assets/audio/en/blending/
     - assets/audio/en/sight_words/
+    - assets/audio/fr/animals/
     - assets/audio/fr/colors/
     - assets/audio/fr/counting/
     - assets/audio/fr/letter_match/

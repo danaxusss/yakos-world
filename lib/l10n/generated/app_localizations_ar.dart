@@ -225,6 +225,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drawingEraser => 'ممحاة';
 
   @override
+  String get zooTitle => 'أصوات الحيوانات';
+
+  @override
+  String zooInstruction(String sound) {
+    return 'مَن يقول $sound؟';
+  }
+
+  @override
   String get memoryTitle => 'لعبة الذاكرة';
 
   @override

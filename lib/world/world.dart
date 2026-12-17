@@ -342,6 +342,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandZoo,
     icon: Icons.pets_rounded,
     color: const Color(0xFF4E9A8A),
+    activities: zooActivities,
   ),
   Island(
     id: 'music',

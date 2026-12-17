@@ -5,6 +5,7 @@ import '../world/world.dart';
 import 'art/drawing_screen.dart';
 import 'music/echo_screen.dart';
 import 'music/music_pad_screen.dart';
+import 'zoo/animal_sounds_screen.dart';
 
 // Activities of the creative islands (Music Studio, Art Corner, Discovery
 // Zoo). Kept here so world.dart only needs one line per island.
@@ -39,3 +40,14 @@ final ActivityEntry freeDrawing = ActivityEntry(
 );
 
 final List<ActivityEntry> artActivities = [freeDrawing];
+
+final ActivityEntry animalSounds = ActivityEntry(
+  id: 'animal_sounds',
+  titleKey: 'zooTitle',
+  title: (l10n) => l10n.zooTitle,
+  picture: YakoPose.listening.assetPath,
+  icon: Icons.pets_rounded,
+  builder: (_) => const AnimalSoundsScreen(),
+);
+
+final List<ActivityEntry> zooActivities = [animalSounds];

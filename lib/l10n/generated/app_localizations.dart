@@ -499,6 +499,18 @@ abstract class AppLocalizations {
   /// **'Eraser'**
   String get drawingEraser;
 
+  /// Name of the animal sounds game on Discovery Zoo.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal sounds'**
+  String get zooTitle;
+
+  /// Spoken question; {sound} is the animal sound word, e.g. 'Moo'. Record only the fixed part; the animal sound plays after it.
+  ///
+  /// In en, this message translates to:
+  /// **'Who says {sound}?'**
+  String zooInstruction(String sound);
+
   /// Name of the memory game, spoken when its tile is tapped.
   ///
   /// In en, this message translates to:

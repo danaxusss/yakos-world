@@ -301,6 +301,19 @@
   "@drawingEraser": {
     "description": "Screen-reader label of the eraser."
   },
+  "zooTitle": "Animal sounds",
+  "@zooTitle": {
+    "description": "Name of the animal sounds game on Discovery Zoo."
+  },
+  "zooInstruction": "Who says {sound}?",
+  "@zooInstruction": {
+    "description": "Spoken question; {sound} is the animal sound word, e.g. 'Moo'. Record only the fixed part; the animal sound plays after it.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
   "memoryTitle": "Memory match",
   "@memoryTitle": {
     "description": "Name of the memory game, spoken when its tile is tapped."
