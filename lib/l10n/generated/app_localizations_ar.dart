@@ -181,6 +181,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get musicShaker => 'خشخيشة';
 
   @override
+  String get echoTitle => 'قلِّد اللحن';
+
+  @override
+  String get echoInstruction => 'استمع إلى ياكو، ثم اعزف النغمات نفسها.';
+
+  @override
+  String get echoYourTurn => 'دورك الآن!';
+
+  @override
+  String get echoListenAgain => 'استمع مرة أخرى.';
+
+  @override
   String get memoryTitle => 'لعبة الذاكرة';
 
   @override

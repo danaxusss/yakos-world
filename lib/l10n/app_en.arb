@@ -240,6 +240,22 @@
   "@musicShaker": {
     "description": "Screen-reader label of the shaker pad."
   },
+  "echoTitle": "Copy the tune",
+  "@echoTitle": {
+    "description": "Name of the copy-the-tune game on Music Studio."
+  },
+  "echoInstruction": "Listen to Yako, then play the same notes.",
+  "@echoInstruction": {
+    "description": "Spoken instruction of copy the tune."
+  },
+  "echoYourTurn": "Your turn!",
+  "@echoYourTurn": {
+    "description": "Spoken when Yako has finished playing the tune."
+  },
+  "echoListenAgain": "Listen again.",
+  "@echoListenAgain": {
+    "description": "Spoken before Yako plays the tune again; also the label of the listen button."
+  },
   "memoryTitle": "Memory match",
   "@memoryTitle": {
     "description": "Name of the memory game, spoken when its tile is tapped."

@@ -184,6 +184,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get musicShaker => 'Maracas';
 
   @override
+  String get echoTitle => 'Répète la mélodie';
+
+  @override
+  String get echoInstruction => 'Écoute Yako, puis joue les mêmes notes.';
+
+  @override
+  String get echoYourTurn => 'À toi !';
+
+  @override
+  String get echoListenAgain => 'Écoute encore.';
+
+  @override
   String get memoryTitle => 'Le jeu de mémoire';
 
   @override
