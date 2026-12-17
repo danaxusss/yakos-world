@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yakos_world/activities/music/sound_pad_pack.dart';
+import 'package:yakos_world/content/colors_pack.dart';
 import 'package:yakos_world/audio/synth.dart';
 
 void main() {

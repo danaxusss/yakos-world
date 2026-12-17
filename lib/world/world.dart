@@ -135,6 +135,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandArt,
     icon: Icons.palette_rounded,
     color: const Color(0xFFE08A2E),
+    activities: artActivities,
   ),
   Island(
     id: 'values',

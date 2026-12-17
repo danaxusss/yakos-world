@@ -196,6 +196,31 @@ class AppLocalizationsFr extends AppLocalizations {
   String get echoListenAgain => 'Écoute encore.';
 
   @override
+  String get drawingTitle => 'Dessine';
+
+  @override
+  String get drawingInstruction =>
+      'Choisis une couleur et dessine avec ton doigt !';
+
+  @override
+  String get drawingPaper => 'Feuille de dessin';
+
+  @override
+  String get drawingUndo => 'Annuler';
+
+  @override
+  String get drawingClear => 'Nettoyer la feuille';
+
+  @override
+  String get drawingThin => 'Pinceau fin';
+
+  @override
+  String get drawingThick => 'Gros pinceau';
+
+  @override
+  String get drawingEraser => 'Gomme';
+
+  @override
   String get memoryTitle => 'Le jeu de mémoire';
 
   @override

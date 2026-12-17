@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:yakos_world/activities/art/drawing.dart';
+import 'package:yakos_world/activities/art/drawing_screen.dart';
 import 'package:yakos_world/activities/music/echo_screen.dart';
 import 'package:yakos_world/activities/music/music_pad_screen.dart';
 import 'package:yakos_world/audio/tone_player.dart';
@@ -84,5 +87,40 @@ void main() {
     await tester.pump();
     expect(voice.said.last, 'Great job!');
     await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('drawing on Art Corner: colours speak, fingers draw', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await tester.tap(find.bySemanticsLabel('Art Corner'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Draw'));
+    await tester.pumpAndSettle();
+    expect(find.byType(DrawingScreen), findsOneWidget);
+    expect(voice.said.last, 'Pick a colour and draw with your finger!');
+
+    await tester.tap(find.bySemanticsLabel('blue'));
+    await tester.pump();
+    expect(voice.said.last, 'blue');
+
+    final paper = find.bySemanticsLabel('Drawing paper');
+    final painter = find.descendant(
+      of: paper,
+      matching: find.byType(CustomPaint),
+    );
+    await tester.drag(paper, const Offset(200, 100));
+    await tester.pump();
+    var drawing =
+        (tester.widget<CustomPaint>(painter).painter! as DrawingPainter)
+            .drawing;
+    expect(drawing.strokes.single.color, const Color(0xFF2F6FD0));
+
+    await tester.tap(find.bySemanticsLabel('Clean the paper'));
+    await tester.pump();
+    expect(drawing.isEmpty, isTrue);
+    await tester.tap(find.bySemanticsLabel('Undo'));
+    await tester.pump();
+    expect(drawing.strokes, hasLength(1));
   });
 }

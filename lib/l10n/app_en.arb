@@ -256,6 +256,38 @@
   "@echoListenAgain": {
     "description": "Spoken before Yako plays the tune again; also the label of the listen button."
   },
+  "drawingTitle": "Draw",
+  "@drawingTitle": {
+    "description": "Name of the free drawing board on Art Corner."
+  },
+  "drawingInstruction": "Pick a colour and draw with your finger!",
+  "@drawingInstruction": {
+    "description": "Spoken instruction of the drawing board."
+  },
+  "drawingPaper": "Drawing paper",
+  "@drawingPaper": {
+    "description": "Screen-reader label of the drawing area."
+  },
+  "drawingUndo": "Undo",
+  "@drawingUndo": {
+    "description": "Screen-reader label of the undo button."
+  },
+  "drawingClear": "Clean the paper",
+  "@drawingClear": {
+    "description": "Screen-reader label of the clear button. Clearing can be undone."
+  },
+  "drawingThin": "Thin brush",
+  "@drawingThin": {
+    "description": "Screen-reader label of the thin brush."
+  },
+  "drawingThick": "Thick brush",
+  "@drawingThick": {
+    "description": "Screen-reader label of the thick brush."
+  },
+  "drawingEraser": "Eraser",
+  "@drawingEraser": {
+    "description": "Screen-reader label of the eraser."
+  },
   "memoryTitle": "Memory match",
   "@memoryTitle": {
     "description": "Name of the memory game, spoken when its tile is tapped."

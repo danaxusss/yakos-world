@@ -193,6 +193,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get echoListenAgain => 'استمع مرة أخرى.';
 
   @override
+  String get drawingTitle => 'لنرسم';
+
+  @override
+  String get drawingInstruction => 'اختر لونًا وارسم بإصبعك!';
+
+  @override
+  String get drawingPaper => 'ورقة الرسم';
+
+  @override
+  String get drawingUndo => 'تراجع';
+
+  @override
+  String get drawingClear => 'نظّف الورقة';
+
+  @override
+  String get drawingThin => 'فرشاة رفيعة';
+
+  @override
+  String get drawingThick => 'فرشاة عريضة';
+
+  @override
+  String get drawingEraser => 'ممحاة';
+
+  @override
   String get memoryTitle => 'لعبة الذاكرة';
 
   @override

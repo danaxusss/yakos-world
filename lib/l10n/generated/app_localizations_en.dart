@@ -196,6 +196,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get echoListenAgain => 'Listen again.';
 
   @override
+  String get drawingTitle => 'Draw';
+
+  @override
+  String get drawingInstruction => 'Pick a colour and draw with your finger!';
+
+  @override
+  String get drawingPaper => 'Drawing paper';
+
+  @override
+  String get drawingUndo => 'Undo';
+
+  @override
+  String get drawingClear => 'Clean the paper';
+
+  @override
+  String get drawingThin => 'Thin brush';
+
+  @override
+  String get drawingThick => 'Thick brush';
+
+  @override
+  String get drawingEraser => 'Eraser';
+
+  @override
   String get memoryTitle => 'Memory match';
 
   @override
