@@ -43,33 +43,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get tracingLettersTitle => 'أكتب الحروف';
-
-  @override
-  String get blendingTitle => 'ادمج الأصوات';
-
-  @override
-  String blendingInstruction(String sound) {
-    return 'اسمع: $sound. ما هي الكلمة؟';
-  }
-
-  @override
-  String get sightWordsTitle => 'كلمات أتعرف عليها';
-
-  @override
-  String sightWordsInstruction(String sound) {
-    return 'أين الكلمة $sound؟';
-  }
-
-  @override
-  String get syllablesTitle => 'المقاطع';
-
-  @override
-  String syllablesInstruction(String sound) {
-    return 'أين المقطع $sound؟';
-  }
-
-  @override
   String get harakatTitle => 'الحركات';
 
   @override
@@ -97,12 +70,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageSetting => 'اللغة';
-
-  @override
-  String get soundEffectsSetting => 'المؤثرات الصوتية';
-
-  @override
-  String get musicSetting => 'موسيقى الخلفية';
 
   @override
   String get draftContentNote =>
@@ -232,6 +199,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get echoListenAgain => 'استمع مرة أخرى.';
+
+  @override
+  String get drawingTitle => 'لنرسم';
+
+  @override
+  String get drawingInstruction => 'اختر لونًا وارسم بإصبعك!';
+
+  @override
+  String get drawingPaper => 'ورقة الرسم';
+
+  @override
+  String get drawingUndo => 'تراجع';
+
+  @override
+  String get drawingClear => 'نظّف الورقة';
+
+  @override
+  String get drawingThin => 'فرشاة رفيعة';
+
+  @override
+  String get drawingThick => 'فرشاة عريضة';
+
+  @override
+  String get drawingEraser => 'ممحاة';
+
+  @override
+  String get zooTitle => 'أصوات الحيوانات';
+
+  @override
+  String zooInstruction(String sound) {
+    return 'مَن يقول $sound؟';
+  }
+
+  @override
+  String get colorsTitle => 'ابحث عن اللون';
+
+  @override
+  String whereIs(String thing) {
+    return 'أين $thing؟';
+  }
 
   @override
   String get memoryTitle => 'لعبة الذاكرة';
@@ -442,6 +449,77 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tracingInstruction => 'اتبع النقاط بإصبعك.';
 
   @override
+  String get robotDriveTitle => 'حرِّك بيب';
+
+  @override
+  String get robotDriveInstruction =>
+      'ساعد بيب ليصل إلى النجمة. اضغط على سهم ليتحرك.';
+
+  @override
+  String get robotPlanTitle => 'خطِّط طريق بيب';
+
+  @override
+  String get robotPlanInstruction => 'رتِّب الأسهم، ثم اضغط على تشغيل.';
+
+  @override
+  String get robotFixTitle => 'أصلح طريق بيب';
+
+  @override
+  String get robotFixInstruction =>
+      'هناك سهم خاطئ. اضغط عليه لتغييره، ثم اضغط على تشغيل.';
+
+  @override
+  String get robotPlayButton => 'تشغيل';
+
+  @override
+  String get robotTryAgain => 'اقتربت! لنحاول مرة أخرى.';
+
+  @override
+  String get robotUp => 'أعلى';
+
+  @override
+  String get robotDown => 'أسفل';
+
+  @override
+  String get robotLeft => 'يسار';
+
+  @override
+  String get robotRight => 'يمين';
+
+  @override
+  String get tracingLettersTitle => 'أكتب الحروف';
+
+  @override
+  String get blendingTitle => 'ادمج الأصوات';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'اسمع: $sound. ما هي الكلمة؟';
+  }
+
+  @override
+  String get sightWordsTitle => 'كلمات أتعرف عليها';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'أين الكلمة $sound؟';
+  }
+
+  @override
+  String get syllablesTitle => 'المقاطع';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'أين المقطع $sound؟';
+  }
+
+  @override
+  String get soundEffectsSetting => 'المؤثرات الصوتية';
+
+  @override
+  String get musicSetting => 'موسيقى الخلفية';
+
+  @override
   String get shapeHuntTitle => 'صَيْدُ الأَشْكال';
 
   @override
@@ -473,4 +551,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shapeHeart => 'قَلْب';
+
+  @override
+  String get noorSurahsTitle => 'سور قصيرة';
+
+  @override
+  String get noorSurahsInstruction => 'اختر سورة. استمع، ثم ردّد بعد القارئ.';
+
+  @override
+  String get noorSurahDone => 'ما شاء الله! استمعت إلى السورة كلها.';
+
+  @override
+  String get noorRecitationPending =>
+      'التلاوة المسجلة برواية ورش قادمة قريبًا. إلى ذلك الحين، اقرأ مع طفلك.';
+
+  @override
+  String get backButton => 'رجوع';
+
+  @override
+  String get playButton => 'تشغيل';
+
+  @override
+  String get pauseButton => 'إيقاف مؤقت';
 }

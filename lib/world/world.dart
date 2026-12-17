@@ -7,7 +7,9 @@ import '../activities/tracing/tracing_screen.dart';
 import '../activities/number_choice/number_beach_games.dart';
 import '../activities/number_choice/number_choice_screen.dart';
 import '../activities/picture_choice/picture_choice_screen.dart';
+import '../activities/robot/robot_screen.dart';
 import '../activities/picture_choice/picture_game.dart';
+import '../activities/noor/noor_activities.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/yako_image.dart';
@@ -189,6 +191,7 @@ final ActivityEntry traceLetters = ActivityEntry(
       packName: lang,
       skillPrefix: '$lang.trace',
       fontFamily: lang == 'ar' ? 'NotoNaskhArabic' : 'Andika',
+      rounds: 5,
     );
   },
 );
@@ -257,6 +260,33 @@ final ActivityEntry shapesHunt = ActivityEntry(
   builder: (_) => PictureChoiceScreen(game: shapeHuntGame),
 );
 
+final driveBip = ActivityEntry(
+  id: 'robot_drive',
+  titleKey: 'robotDriveTitle',
+  title: (l10n) => l10n.robotDriveTitle,
+  picture: YakoPose.pointing.assetPath,
+  icon: Icons.smart_toy_rounded,
+  builder: (_) => const RobotScreen(packName: 'drive'),
+);
+
+final planBipPath = ActivityEntry(
+  id: 'robot_plan',
+  titleKey: 'robotPlanTitle',
+  title: (l10n) => l10n.robotPlanTitle,
+  picture: YakoPose.thinking.assetPath,
+  icon: Icons.route_rounded,
+  builder: (_) => const RobotScreen(packName: 'plan'),
+);
+
+final fixBipPath = ActivityEntry(
+  id: 'robot_fix',
+  titleKey: 'robotFixTitle',
+  title: (l10n) => l10n.robotFixTitle,
+  picture: YakoPose.curious.assetPath,
+  icon: Icons.build_rounded,
+  builder: (_) => const RobotScreen(packName: 'fix'),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -305,6 +335,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandRobots,
     icon: Icons.smart_toy_rounded,
     color: const Color(0xFF6B5CA5),
+    activities: [driveBip, planBipPath, fixBipPath],
   ),
   Island(
     id: 'zoo',
@@ -312,6 +343,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandZoo,
     icon: Icons.pets_rounded,
     color: const Color(0xFF4E9A8A),
+    activities: zooActivities,
   ),
   Island(
     id: 'music',
@@ -327,6 +359,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandArt,
     icon: Icons.palette_rounded,
     color: const Color(0xFFE08A2E),
+    activities: artActivities,
   ),
   Island(
     id: 'values',
@@ -341,5 +374,6 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandNoor,
     icon: Icons.mosque_rounded,
     color: const Color(0xFF3E8E5E),
+    activities: noorActivities,
   ),
 ];

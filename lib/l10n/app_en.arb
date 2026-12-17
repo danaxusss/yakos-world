@@ -54,49 +54,6 @@
       }
     }
   },
-  "tracingLettersTitle": "Trace the letters",
-  "@tracingLettersTitle": {
-    "description": "Name of the letter tracing activity, spoken when its tile is tapped."
-  },
-  "blendingTitle": "Blend the sounds",
-  "@blendingTitle": {
-    "description": "Name of the English blending activity (sounds to a word), spoken when its tile is tapped."
-  },
-  "blendingInstruction": "Listen: {sound}. Which word is it?",
-  "@blendingInstruction": {
-    "description": "Spoken instruction. {sound} is a word said sound by sound, for example 'kuh, ah, tuh'.",
-    "placeholders": {
-      "sound": {
-        "type": "String"
-      }
-    }
-  },
-  "sightWordsTitle": "Tricky words",
-  "@sightWordsTitle": {
-    "description": "Name of the English sight words activity, spoken when its tile is tapped."
-  },
-  "sightWordsInstruction": "Find the word {sound}.",
-  "@sightWordsInstruction": {
-    "description": "Spoken instruction. {sound} is a word, for example 'the'.",
-    "placeholders": {
-      "sound": {
-        "type": "String"
-      }
-    }
-  },
-  "syllablesTitle": "Syllables",
-  "@syllablesTitle": {
-    "description": "Name of the French syllables activity, spoken when its tile is tapped."
-  },
-  "syllablesInstruction": "Find the syllable {sound}.",
-  "@syllablesInstruction": {
-    "description": "Spoken instruction. {sound} is a syllable, for example 'ma'.",
-    "placeholders": {
-      "sound": {
-        "type": "String"
-      }
-    }
-  },
   "harakatTitle": "Short vowels",
   "@harakatTitle": {
     "description": "Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped."
@@ -137,14 +94,6 @@
   "languageSetting": "Language",
   "@languageSetting": {
     "description": "Label of the language picker in the parent area."
-  },
-  "soundEffectsSetting": "Sound effects",
-  "@soundEffectsSetting": {
-    "description": "Switch for tap, right-answer and celebration sounds."
-  },
-  "musicSetting": "Background music",
-  "@musicSetting": {
-    "description": "Switch for the calm music on the world map."
   },
   "draftContentNote": "Letter sounds use a computer voice until the recorded voice is ready.",
   "@draftContentNote": {
@@ -319,6 +268,64 @@
   "echoListenAgain": "Listen again.",
   "@echoListenAgain": {
     "description": "Spoken before Yako plays the tune again; also the label of the listen button."
+  },
+  "drawingTitle": "Draw",
+  "@drawingTitle": {
+    "description": "Name of the free drawing board on Art Corner."
+  },
+  "drawingInstruction": "Pick a colour and draw with your finger!",
+  "@drawingInstruction": {
+    "description": "Spoken instruction of the drawing board."
+  },
+  "drawingPaper": "Drawing paper",
+  "@drawingPaper": {
+    "description": "Screen-reader label of the drawing area."
+  },
+  "drawingUndo": "Undo",
+  "@drawingUndo": {
+    "description": "Screen-reader label of the undo button."
+  },
+  "drawingClear": "Clean the paper",
+  "@drawingClear": {
+    "description": "Screen-reader label of the clear button. Clearing can be undone."
+  },
+  "drawingThin": "Thin brush",
+  "@drawingThin": {
+    "description": "Screen-reader label of the thin brush."
+  },
+  "drawingThick": "Thick brush",
+  "@drawingThick": {
+    "description": "Screen-reader label of the thick brush."
+  },
+  "drawingEraser": "Eraser",
+  "@drawingEraser": {
+    "description": "Screen-reader label of the eraser."
+  },
+  "zooTitle": "Animal sounds",
+  "@zooTitle": {
+    "description": "Name of the animal sounds game on Discovery Zoo."
+  },
+  "zooInstruction": "Who says {sound}?",
+  "@zooInstruction": {
+    "description": "Spoken question; {sound} is the animal sound word, e.g. 'Moo'. Record only the fixed part; the animal sound plays after it.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsTitle": "Find the colour",
+  "@colorsTitle": {
+    "description": "Name of the find-the-colour game on Art Corner."
+  },
+  "whereIs": "Where is {thing}?",
+  "@whereIs": {
+    "description": "Spoken question; {thing} is a colour or a shape with its article, e.g. 'the star'. Record only the fixed part.",
+    "placeholders": {
+      "thing": {
+        "type": "String"
+      }
+    }
   },
   "memoryTitle": "Memory match",
   "@memoryTitle": {
@@ -598,6 +605,105 @@
   "@tracingInstruction": {
     "description": "Spoken instruction of tracing games."
   },
+  "robotDriveTitle": "Drive Bip",
+  "@robotDriveTitle": {
+    "description": "Robot Workshop activity: move Bip one arrow at a time."
+  },
+  "robotDriveInstruction": "Help Bip reach the star. Tap an arrow to move.",
+  "@robotDriveInstruction": {
+    "description": "Spoken instruction for Drive Bip."
+  },
+  "robotPlanTitle": "Plan Bip's path",
+  "@robotPlanTitle": {
+    "description": "Robot Workshop activity: build a row of arrows, then run it."
+  },
+  "robotPlanInstruction": "Put the arrows in order, then press play.",
+  "@robotPlanInstruction": {
+    "description": "Spoken instruction for Plan Bip's path."
+  },
+  "robotFixTitle": "Fix Bip's path",
+  "@robotFixTitle": {
+    "description": "Robot Workshop activity: fix one wrong arrow in a given row."
+  },
+  "robotFixInstruction": "One arrow is wrong. Tap it to turn it, then press play.",
+  "@robotFixInstruction": {
+    "description": "Spoken instruction for Fix Bip's path."
+  },
+  "robotPlayButton": "Play",
+  "@robotPlayButton": {
+    "description": "Button that runs Bip's row of arrows."
+  },
+  "robotTryAgain": "Almost! Let's try again.",
+  "@robotTryAgain": {
+    "description": "Gentle hint when Bip does not reach the star."
+  },
+  "robotUp": "Up",
+  "@robotUp": {
+    "description": "Arrow card label for screen readers."
+  },
+  "robotDown": "Down",
+  "@robotDown": {
+    "description": "Arrow card label for screen readers."
+  },
+  "robotLeft": "Left",
+  "@robotLeft": {
+    "description": "Arrow card label for screen readers."
+  },
+  "robotRight": "Right",
+  "@robotRight": {
+    "description": "Arrow card label for screen readers."
+  },
+  "tracingLettersTitle": "Trace the letters",
+  "@tracingLettersTitle": {
+    "description": "Name of the letter tracing activity, spoken when its tile is tapped."
+  },
+  "blendingTitle": "Blend the sounds",
+  "@blendingTitle": {
+    "description": "Name of the English blending activity (sounds to a word), spoken when its tile is tapped."
+  },
+  "blendingInstruction": "Listen: {sound}. Which word is it?",
+  "@blendingInstruction": {
+    "description": "Spoken instruction. {sound} is a word said sound by sound, for example 'kuh, ah, tuh'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "sightWordsTitle": "Tricky words",
+  "@sightWordsTitle": {
+    "description": "Name of the English sight words activity, spoken when its tile is tapped."
+  },
+  "sightWordsInstruction": "Find the word {sound}.",
+  "@sightWordsInstruction": {
+    "description": "Spoken instruction. {sound} is a word, for example 'the'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "syllablesTitle": "Syllables",
+  "@syllablesTitle": {
+    "description": "Name of the French syllables activity, spoken when its tile is tapped."
+  },
+  "syllablesInstruction": "Find the syllable {sound}.",
+  "@syllablesInstruction": {
+    "description": "Spoken instruction. {sound} is a syllable, for example 'ma'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "soundEffectsSetting": "Sound effects",
+  "@soundEffectsSetting": {
+    "description": "Switch for tap, right-answer and celebration sounds."
+  },
+  "musicSetting": "Background music",
+  "@musicSetting": {
+    "description": "Switch for the calm music on the world map."
+  },
   "shapeHuntTitle": "Shapes hunt",
   "@shapeHuntTitle": {
     "description": "Name of the shapes game on Number Beach."
@@ -641,5 +747,33 @@
   "shapeHeart": "Heart",
   "@shapeHeart": {
     "description": "Shape name, spoken when a toddler taps a heart."
+  },
+  "noorSurahsTitle": "Short surahs",
+  "@noorSurahsTitle": {
+    "description": "Name of the short surahs activity in Noor Garden, spoken when its tile is tapped."
+  },
+  "noorSurahsInstruction": "Choose a surah. Listen, then say it after the reciter.",
+  "@noorSurahsInstruction": {
+    "description": "Spoken instruction of the short surahs activity."
+  },
+  "noorSurahDone": "Masha'Allah! You listened to the whole surah.",
+  "@noorSurahDone": {
+    "description": "Spoken when the child has listened to every ayah. Encouragement only, never a score."
+  },
+  "noorRecitationPending": "The recorded Warsh recitation is coming soon. Until then, read along with your child.",
+  "@noorRecitationPending": {
+    "description": "Note for parents while the qari's recitation is not recorded yet. Quran is never read by the computer voice."
+  },
+  "backButton": "Back",
+  "@backButton": {
+    "description": "Screen-reader label of the back button."
+  },
+  "playButton": "Play",
+  "@playButton": {
+    "description": "Screen-reader label of the play button."
+  },
+  "pauseButton": "Pause",
+  "@pauseButton": {
+    "description": "Screen-reader label of the pause button."
   }
 }

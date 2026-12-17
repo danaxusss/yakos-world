@@ -43,33 +43,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tracingLettersTitle => 'Trace the letters';
-
-  @override
-  String get blendingTitle => 'Blend the sounds';
-
-  @override
-  String blendingInstruction(String sound) {
-    return 'Listen: $sound. Which word is it?';
-  }
-
-  @override
-  String get sightWordsTitle => 'Tricky words';
-
-  @override
-  String sightWordsInstruction(String sound) {
-    return 'Find the word $sound.';
-  }
-
-  @override
-  String get syllablesTitle => 'Syllables';
-
-  @override
-  String syllablesInstruction(String sound) {
-    return 'Find the syllable $sound.';
-  }
-
-  @override
   String get harakatTitle => 'Short vowels';
 
   @override
@@ -97,12 +70,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSetting => 'Language';
-
-  @override
-  String get soundEffectsSetting => 'Sound effects';
-
-  @override
-  String get musicSetting => 'Background music';
 
   @override
   String get draftContentNote =>
@@ -235,6 +202,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get echoListenAgain => 'Listen again.';
+
+  @override
+  String get drawingTitle => 'Draw';
+
+  @override
+  String get drawingInstruction => 'Pick a colour and draw with your finger!';
+
+  @override
+  String get drawingPaper => 'Drawing paper';
+
+  @override
+  String get drawingUndo => 'Undo';
+
+  @override
+  String get drawingClear => 'Clean the paper';
+
+  @override
+  String get drawingThin => 'Thin brush';
+
+  @override
+  String get drawingThick => 'Thick brush';
+
+  @override
+  String get drawingEraser => 'Eraser';
+
+  @override
+  String get zooTitle => 'Animal sounds';
+
+  @override
+  String zooInstruction(String sound) {
+    return 'Who says $sound?';
+  }
+
+  @override
+  String get colorsTitle => 'Find the colour';
+
+  @override
+  String whereIs(String thing) {
+    return 'Where is $thing?';
+  }
 
   @override
   String get memoryTitle => 'Memory match';
@@ -446,6 +453,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tracingInstruction => 'Follow the dots with your finger.';
 
   @override
+  String get robotDriveTitle => 'Drive Bip';
+
+  @override
+  String get robotDriveInstruction =>
+      'Help Bip reach the star. Tap an arrow to move.';
+
+  @override
+  String get robotPlanTitle => 'Plan Bip\'s path';
+
+  @override
+  String get robotPlanInstruction =>
+      'Put the arrows in order, then press play.';
+
+  @override
+  String get robotFixTitle => 'Fix Bip\'s path';
+
+  @override
+  String get robotFixInstruction =>
+      'One arrow is wrong. Tap it to turn it, then press play.';
+
+  @override
+  String get robotPlayButton => 'Play';
+
+  @override
+  String get robotTryAgain => 'Almost! Let\'s try again.';
+
+  @override
+  String get robotUp => 'Up';
+
+  @override
+  String get robotDown => 'Down';
+
+  @override
+  String get robotLeft => 'Left';
+
+  @override
+  String get robotRight => 'Right';
+
+  @override
+  String get tracingLettersTitle => 'Trace the letters';
+
+  @override
+  String get blendingTitle => 'Blend the sounds';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'Listen: $sound. Which word is it?';
+  }
+
+  @override
+  String get sightWordsTitle => 'Tricky words';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'Find the word $sound.';
+  }
+
+  @override
+  String get syllablesTitle => 'Syllables';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'Find the syllable $sound.';
+  }
+
+  @override
+  String get soundEffectsSetting => 'Sound effects';
+
+  @override
+  String get musicSetting => 'Background music';
+
+  @override
   String get shapeHuntTitle => 'Shapes hunt';
 
   @override
@@ -477,4 +556,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shapeHeart => 'Heart';
+
+  @override
+  String get noorSurahsTitle => 'Short surahs';
+
+  @override
+  String get noorSurahsInstruction =>
+      'Choose a surah. Listen, then say it after the reciter.';
+
+  @override
+  String get noorSurahDone => 'Masha\'Allah! You listened to the whole surah.';
+
+  @override
+  String get noorRecitationPending =>
+      'The recorded Warsh recitation is coming soon. Until then, read along with your child.';
+
+  @override
+  String get backButton => 'Back';
+
+  @override
+  String get playButton => 'Play';
+
+  @override
+  String get pauseButton => 'Pause';
 }

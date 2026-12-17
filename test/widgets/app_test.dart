@@ -15,6 +15,7 @@ import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/data/app_database.dart';
+import 'package:yakos_world/l10n/generated/app_localizations.dart';
 import 'package:yakos_world/parent/dashboard_screen.dart';
 import 'package:yakos_world/parent/parent_challenge_dialog.dart';
 import 'package:yakos_world/parent/sleep_screen.dart';
@@ -222,6 +223,15 @@ void main() {
     expect(find.text('Letter sound (EN): s'), findsOneWidget);
   });
 
+  testWidgets('high contrast turns the background white', (tester) async {
+    final (_, _, settings) = await pumpApp(tester);
+    ThemeData theme() => Theme.of(tester.element(find.byType(HomeScreen)));
+    expect(theme().scaffoldBackgroundColor, isNot(Colors.white));
+    await settings.parent.setHighContrast(true);
+    await tester.pumpAndSettle();
+    expect(theme().scaffoldBackgroundColor, Colors.white);
+  });
+
   testWidgets('letter sounds speaks the instruction with big buttons', (
     tester,
   ) async {
@@ -315,8 +325,13 @@ void main() {
   testWidgets('a sleeping island says "coming soon" and stays on the map', (
     tester,
   ) async {
+    final sleeping = worldIslands.where((i) => !i.isOpen);
+    if (sleeping.isEmpty) return; // Every island has activities.
+    final en = lookupAppLocalizations(const Locale('en'));
     final (_, voice, _) = await pumpApp(tester);
-    await tester.tap(find.bySemanticsLabel('Robot Workshop'));
+    await tester.ensureVisible(find.bySemanticsLabel(sleeping.first.name(en)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel(sleeping.first.name(en)));
     await tester.pumpAndSettle();
     expect(voice.said.last, 'This island is still growing. Come back soon!');
     expect(find.byType(IslandScreen), findsNothing);

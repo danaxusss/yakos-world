@@ -43,33 +43,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get tracingLettersTitle => 'Trace les lettres';
-
-  @override
-  String get blendingTitle => 'Assemble les sons';
-
-  @override
-  String blendingInstruction(String sound) {
-    return 'Écoute : $sound. Quel est le mot ?';
-  }
-
-  @override
-  String get sightWordsTitle => 'Mots outils';
-
-  @override
-  String sightWordsInstruction(String sound) {
-    return 'Trouve le mot $sound.';
-  }
-
-  @override
-  String get syllablesTitle => 'Les syllabes';
-
-  @override
-  String syllablesInstruction(String sound) {
-    return 'Trouve la syllabe $sound.';
-  }
-
-  @override
   String get harakatTitle => 'Les voyelles courtes';
 
   @override
@@ -97,12 +70,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get languageSetting => 'Langue';
-
-  @override
-  String get soundEffectsSetting => 'Effets sonores';
-
-  @override
-  String get musicSetting => 'Musique de fond';
 
   @override
   String get draftContentNote =>
@@ -235,6 +202,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get echoListenAgain => 'Écoute encore.';
+
+  @override
+  String get drawingTitle => 'Dessine';
+
+  @override
+  String get drawingInstruction =>
+      'Choisis une couleur et dessine avec ton doigt !';
+
+  @override
+  String get drawingPaper => 'Feuille de dessin';
+
+  @override
+  String get drawingUndo => 'Annuler';
+
+  @override
+  String get drawingClear => 'Nettoyer la feuille';
+
+  @override
+  String get drawingThin => 'Pinceau fin';
+
+  @override
+  String get drawingThick => 'Gros pinceau';
+
+  @override
+  String get drawingEraser => 'Gomme';
+
+  @override
+  String get zooTitle => 'Les cris des animaux';
+
+  @override
+  String zooInstruction(String sound) {
+    return 'Qui fait $sound ?';
+  }
+
+  @override
+  String get colorsTitle => 'Trouve la couleur';
+
+  @override
+  String whereIs(String thing) {
+    return 'Où est $thing ?';
+  }
 
   @override
   String get memoryTitle => 'Le jeu de mémoire';
@@ -450,6 +458,78 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tracingInstruction => 'Suis les points avec ton doigt.';
 
   @override
+  String get robotDriveTitle => 'Conduis Bip';
+
+  @override
+  String get robotDriveInstruction =>
+      'Aide Bip à atteindre l\'étoile. Touche une flèche pour avancer.';
+
+  @override
+  String get robotPlanTitle => 'Prépare le chemin de Bip';
+
+  @override
+  String get robotPlanInstruction =>
+      'Mets les flèches dans l\'ordre, puis appuie sur jouer.';
+
+  @override
+  String get robotFixTitle => 'Répare le chemin de Bip';
+
+  @override
+  String get robotFixInstruction =>
+      'Une flèche est fausse. Touche-la pour la tourner, puis appuie sur jouer.';
+
+  @override
+  String get robotPlayButton => 'Jouer';
+
+  @override
+  String get robotTryAgain => 'Presque ! Essayons encore.';
+
+  @override
+  String get robotUp => 'Haut';
+
+  @override
+  String get robotDown => 'Bas';
+
+  @override
+  String get robotLeft => 'Gauche';
+
+  @override
+  String get robotRight => 'Droite';
+
+  @override
+  String get tracingLettersTitle => 'Trace les lettres';
+
+  @override
+  String get blendingTitle => 'Assemble les sons';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'Écoute : $sound. Quel est le mot ?';
+  }
+
+  @override
+  String get sightWordsTitle => 'Mots outils';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'Trouve le mot $sound.';
+  }
+
+  @override
+  String get syllablesTitle => 'Les syllabes';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'Trouve la syllabe $sound.';
+  }
+
+  @override
+  String get soundEffectsSetting => 'Effets sonores';
+
+  @override
+  String get musicSetting => 'Musique de fond';
+
+  @override
   String get shapeHuntTitle => 'La chasse aux formes';
 
   @override
@@ -481,4 +561,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shapeHeart => 'Cœur';
+
+  @override
+  String get noorSurahsTitle => 'Petites sourates';
+
+  @override
+  String get noorSurahsInstruction =>
+      'Choisis une sourate. Écoute, puis répète après le récitateur.';
+
+  @override
+  String get noorSurahDone => 'Machallah ! Tu as écouté toute la sourate.';
+
+  @override
+  String get noorRecitationPending =>
+      'La récitation enregistrée en lecture Warch arrive bientôt. En attendant, lisez avec votre enfant.';
+
+  @override
+  String get backButton => 'Retour';
+
+  @override
+  String get playButton => 'Écouter';
+
+  @override
+  String get pauseButton => 'Pause';
 }

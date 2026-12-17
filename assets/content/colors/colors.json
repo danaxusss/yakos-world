@@ -1,0 +1,16 @@
+{
+  "id": "colors",
+  "status": "draft",
+  "note": "Colour names need native-speaker review. \"the\" is the form used in a question such as \"Where is ...?\". Used by the drawing board and colour games.",
+  "items": [
+    {"id": "red", "hex": "#E03A3E", "words": {"en": "red", "ar": "أَحْمَر", "fr": "rouge"}, "the": {"en": "red", "ar": "الأَحْمَر", "fr": "le rouge"}},
+    {"id": "orange", "hex": "#F28C28", "words": {"en": "orange", "ar": "بُرْتُقَالِيّ", "fr": "orange"}, "the": {"en": "orange", "ar": "البُرْتُقَالِيّ", "fr": "l'orange"}},
+    {"id": "yellow", "hex": "#F7CE3E", "words": {"en": "yellow", "ar": "أَصْفَر", "fr": "jaune"}, "the": {"en": "yellow", "ar": "الأَصْفَر", "fr": "le jaune"}},
+    {"id": "green", "hex": "#4CA64C", "words": {"en": "green", "ar": "أَخْضَر", "fr": "vert"}, "the": {"en": "green", "ar": "الأَخْضَر", "fr": "le vert"}},
+    {"id": "blue", "hex": "#2F6FD0", "words": {"en": "blue", "ar": "أَزْرَق", "fr": "bleu"}, "the": {"en": "blue", "ar": "الأَزْرَق", "fr": "le bleu"}},
+    {"id": "purple", "hex": "#8A4FC4", "words": {"en": "purple", "ar": "بَنَفْسَجِيّ", "fr": "violet"}, "the": {"en": "purple", "ar": "البَنَفْسَجِيّ", "fr": "le violet"}},
+    {"id": "pink", "hex": "#F27AB0", "words": {"en": "pink", "ar": "وَرْدِيّ", "fr": "rose"}, "the": {"en": "pink", "ar": "الوَرْدِيّ", "fr": "le rose"}},
+    {"id": "brown", "hex": "#8B5A2B", "words": {"en": "brown", "ar": "بُنِّيّ", "fr": "marron"}, "the": {"en": "brown", "ar": "البُنِّيّ", "fr": "le marron"}},
+    {"id": "black", "hex": "#2B2B2B", "words": {"en": "black", "ar": "أَسْوَد", "fr": "noir"}, "the": {"en": "black", "ar": "الأَسْوَد", "fr": "le noir"}}
+  ]
+}
