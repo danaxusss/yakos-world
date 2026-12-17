@@ -9,4 +9,4 @@ Third-party files bundled in this repository:
 - assets/fonts/NotoNaskhArabic.ttf: Noto Naskh Arabic, Copyright The Noto Project Authors, SIL Open Font License 1.1 (assets/fonts/NotoNaskhArabic-OFL.txt).
 - web/sqlite3.wasm: SQLite (public domain) built by the sqlite3 Dart package (MIT).
 - web/drift_worker.js: from the drift package (MIT).
-- assets/audio/en/**/*.mp3 (draft voice clips): generated with ElevenLabs text-to-speech on a free plan; Voice by ElevenLabs, non-commercial use only, to be replaced (see assets/audio/README.md).
+- assets/audio/{en,ar,fr}/**/*.mp3 (draft voice clips): generated with ElevenLabs text-to-speech on a free plan; Voice by ElevenLabs, non-commercial use only, to be replaced (see assets/audio/README.md).
