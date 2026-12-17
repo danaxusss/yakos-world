@@ -84,5 +84,8 @@
   "playTimeSummary": "اليوم: {today} دقيقة · هذا الأسبوع: {week} دقيقة",
   "skillsMastered": "أتقنها ({count})",
   "skillsPractising": "قيد التعلّم ({count})",
-  "skillKind": "{kind, select, letter_sound{صوت الحرف} count{العدّ} other{مهارة}}"
+  "skillKind": "{kind, select, letter_sound{صوت الحرف} count{العدّ} other{مهارة}}",
+  "letterMatchTitle": "أشكال الحروف",
+  "letterMatchInstruction": "اسحب كل حرف إلى شكله في أول الكلمة.",
+  "letterMatchTapInstruction": "المس حرفًا ليذهب إلى بيته."
 }

@@ -606,6 +606,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}'**
   String skillKind(String kind);
+
+  /// Name of the letter matching game (English: capital to small letter).
+  ///
+  /// In en, this message translates to:
+  /// **'Big and small letters'**
+  String get letterMatchTitle;
+
+  /// Spoken instruction of the letter matching game.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each big letter to its small letter.'**
+  String get letterMatchInstruction;
+
+  /// Spoken instruction for ages 2-3, who tap instead of drag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a letter to send it home.'**
+  String get letterMatchTapInstruction;
 }
 
 class _AppLocalizationsDelegate

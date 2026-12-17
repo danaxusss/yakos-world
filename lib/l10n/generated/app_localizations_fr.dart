@@ -321,4 +321,15 @@ class AppLocalizationsFr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get letterMatchTitle => 'Majuscules et minuscules';
+
+  @override
+  String get letterMatchInstruction =>
+      'Glisse chaque majuscule sur sa minuscule.';
+
+  @override
+  String get letterMatchTapInstruction =>
+      'Touche une lettre pour la ramener chez elle.';
 }

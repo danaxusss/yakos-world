@@ -1,0 +1,372 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/app_services.dart';
+import '../../app/theme.dart';
+import '../../audio/voice.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../../widgets/big_round_button.dart';
+import '../../widgets/yako_image.dart';
+import 'drag_match.dart';
+
+/// Letter match: drag each letter onto its partner (capital to small letter
+/// in English and French; isolated to initial form in Arabic). Ages 2–3 tap
+/// instead of dragging, and the letter flies home by itself.
+class LetterMatchScreen extends StatefulWidget {
+  const LetterMatchScreen({super.key, this.random});
+
+  final Random? random;
+
+  @override
+  State<LetterMatchScreen> createState() => _LetterMatchScreenState();
+}
+
+class _LetterMatchScreenState extends State<LetterMatchScreen> {
+  MatchPack? _pack;
+  MatchSession? _session;
+  String? _language;
+  String _sessionId = '';
+  MatchPair? _selected;
+  String? _wobbling;
+  YakoPose _yako = YakoPose.curious;
+  Timer? _wobbleTimer;
+
+  AppServices get _services => AppServices.of(context);
+  bool get _tapOnly => _services.settings.ageBand.errorless;
+  int? get _profileId => _services.settings.activeProfile?.id;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final language = Localizations.localeOf(context).languageCode;
+    if (language == _language) return;
+    _language = language;
+    MatchPack.load('letter_match', language).then((pack) {
+      if (!mounted) return;
+      _pack = pack;
+      _start();
+    });
+  }
+
+  @override
+  void dispose() {
+    _wobbleTimer?.cancel();
+    super.dispose();
+  }
+
+  void _start() {
+    setState(() {
+      _sessionId = DateTime.now().microsecondsSinceEpoch.toString();
+      _session = MatchSession(
+        pairs: _pack!.pairs,
+        count: matchPairsFor(_services.settings.ageBand),
+        random: widget.random,
+      );
+      _selected = null;
+      _yako = YakoPose.curious;
+    });
+    _instruct();
+  }
+
+  void _say(String text, List<String> clips) =>
+      _services.voice.say(Utterance(text, clips: clips), language: _language!);
+
+  String _ui(String key) => 'assets/audio/$_language/ui/$key.mp3';
+
+  void _instruct() {
+    final l10n = AppLocalizations.of(context);
+    if (_tapOnly) {
+      _say(l10n.letterMatchTapInstruction, [_ui('letterMatchTapInstruction')]);
+    } else {
+      _say(l10n.letterMatchInstruction, [_ui('letterMatchInstruction')]);
+    }
+  }
+
+  void _drop(MatchPair source, MatchPair target) {
+    final session = _session!;
+    final l10n = AppLocalizations.of(context);
+    final clip = 'assets/audio/$_language/letter_match/${source.id}.mp3';
+    switch (session.drop(source, target)) {
+      case DropOutcome.matched:
+        unawaited(
+          _services.db.recordAttempt(
+            profileId: _profileId,
+            skillId: _pack!.skillId(source),
+            sessionId: _sessionId,
+            correct: session.firstTry(source),
+          ),
+        );
+        if (session.isFinished) {
+          _say('${source.say}! ${l10n.celebration}', [
+            clip,
+            _ui('celebration'),
+          ]);
+          _yako = YakoPose.jumping;
+        } else {
+          _say('${source.say}! ${l10n.praiseWellDone}', [
+            clip,
+            _ui('praiseWellDone'),
+          ]);
+          _yako = YakoPose.laughing;
+        }
+      case DropOutcome.notThisOne:
+        // The letter floats back; Yako names it so the child can try again.
+        _say(source.say, [clip]);
+        _yako = YakoPose.thinking;
+        _wobbling = target.id;
+        _wobbleTimer?.cancel();
+        _wobbleTimer = Timer(const Duration(milliseconds: 400), () {
+          if (mounted) setState(() => _wobbling = null);
+        });
+      case DropOutcome.ignored:
+        break;
+    }
+    setState(() => _selected = null);
+  }
+
+  void _tapSource(MatchPair source) {
+    if (_session!.matched.contains(source.id)) return;
+    if (_tapOnly) {
+      // Toddlers: the letter goes home by itself.
+      _drop(source, source);
+      return;
+    }
+    _say(source.say, ['assets/audio/$_language/letter_match/${source.id}.mp3']);
+    setState(() => _selected = _selected?.id == source.id ? null : source);
+  }
+
+  void _tapTarget(MatchPair target) {
+    final selected = _selected;
+    if (selected != null) _drop(selected, target);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final session = _session;
+    return Scaffold(
+      body: SafeArea(
+        child: session == null
+            // Content loads from the app bundle in a blink: no spinner.
+            ? const SizedBox.expand()
+            : Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        BigRoundButton(
+                          icon: Icons.home_rounded,
+                          label: l10n.homeButton,
+                          color: YakoColors.olive,
+                          onPressed: () {
+                            _services.voice.stop();
+                            Navigator.of(context).pop();
+                          },
+                        ),
+                        Expanded(
+                          child: Center(child: YakoImage(_yako, height: 120)),
+                        ),
+                        BigRoundButton(
+                          icon: session.isFinished
+                              ? Icons.replay_rounded
+                              : Icons.volume_up_rounded,
+                          label: session.isFinished
+                              ? l10n.playAgainButton
+                              : l10n.repeatButton,
+                          color: YakoColors.terracotta,
+                          onPressed: session.isFinished ? _start : _instruct,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, c) {
+                        final n = session.sources.length;
+                        final size = min(
+                          c.maxWidth / n - 24,
+                          c.maxHeight / 2 - 48,
+                        ).clamp(minTouchTarget + 24, 180.0);
+                        return Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                for (final s in session.sources)
+                                  _Source(
+                                    pair: s,
+                                    size: size,
+                                    done: session.matched.contains(s.id),
+                                    selected: _selected?.id == s.id,
+                                    draggable: !_tapOnly,
+                                    onTap: () => _tapSource(s),
+                                  ),
+                              ],
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                for (final t in session.targets)
+                                  _Target(
+                                    pair: t,
+                                    size: size,
+                                    done: session.matched.contains(t.id),
+                                    wobble: _wobbling == t.id,
+                                    onDrop: (s) => _drop(s, t),
+                                    onTap: () => _tapTarget(t),
+                                  ),
+                              ],
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+class _LetterCard extends StatelessWidget {
+  const _LetterCard({
+    required this.text,
+    required this.size,
+    required this.color,
+    this.textColor = Colors.white,
+    this.border,
+  });
+
+  final String text;
+  final double size;
+  final Color color;
+  final Color textColor;
+  final Color? border;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: border ?? Colors.white, width: 6),
+        boxShadow: const [BoxShadow(blurRadius: 6, color: Color(0x33000000))],
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: size * 0.5,
+          fontWeight: FontWeight.w700,
+          color: textColor,
+          height: 1.2,
+        ),
+      ),
+    );
+  }
+}
+
+class _Source extends StatelessWidget {
+  const _Source({
+    required this.pair,
+    required this.size,
+    required this.done,
+    required this.selected,
+    required this.draggable,
+    required this.onTap,
+  });
+
+  final MatchPair pair;
+  final double size;
+  final bool done;
+  final bool selected;
+  final bool draggable;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    if (done) return SizedBox.square(dimension: size);
+    final card = _LetterCard(
+      text: pair.from,
+      size: size,
+      color: YakoColors.sea,
+      border: selected ? const Color(0xFFD9A441) : null,
+    );
+    final tappable = Semantics(
+      button: true,
+      label: pair.from,
+      child: GestureDetector(onTap: onTap, child: card),
+    );
+    if (!draggable) return tappable;
+    return Draggable<MatchPair>(
+      data: pair,
+      feedback: Material(
+        color: Colors.transparent,
+        child: Transform.scale(scale: 1.1, child: card),
+      ),
+      childWhenDragging: Opacity(opacity: 0.3, child: card),
+      child: tappable,
+    );
+  }
+}
+
+class _Target extends StatelessWidget {
+  const _Target({
+    required this.pair,
+    required this.size,
+    required this.done,
+    required this.wobble,
+    required this.onDrop,
+    required this.onTap,
+  });
+
+  final MatchPair pair;
+  final double size;
+  final bool done;
+  final bool wobble;
+  final void Function(MatchPair source) onDrop;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return DragTarget<MatchPair>(
+      onWillAcceptWithDetails: (_) => !done,
+      onAcceptWithDetails: (details) => onDrop(details.data),
+      builder: (context, candidates, _) {
+        final hovering = candidates.isNotEmpty;
+        return Semantics(
+          button: true,
+          label: pair.to,
+          child: GestureDetector(
+            onTap: onTap,
+            child: AnimatedRotation(
+              turns: wobble ? 0.02 : 0,
+              duration: const Duration(milliseconds: 120),
+              child: AnimatedScale(
+                scale: hovering || done ? 1.08 : 1,
+                duration: const Duration(milliseconds: 150),
+                child: _LetterCard(
+                  text: pair.to,
+                  size: size,
+                  color: done
+                      ? const Color(0xFFD9A441)
+                      : (hovering ? const Color(0xFFFFF4DC) : Colors.white),
+                  textColor: done ? Colors.white : YakoColors.ink,
+                  border: done ? Colors.white : YakoColors.sea,
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

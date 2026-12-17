@@ -1,0 +1,17 @@
+{
+  "id": "letter_match",
+  "template": "drag_match",
+  "language": "ar",
+  "status": "draft",
+  "note": "Match the isolated letter to its initial form (letter forms by position). Draft content for review by a native Arabic teacher.",
+  "pairs": [
+    {"id": "ba", "from": "ب", "to": "بـ", "say": "بَاء"},
+    {"id": "ta", "from": "ت", "to": "تـ", "say": "تَاء"},
+    {"id": "jim", "from": "ج", "to": "جـ", "say": "جِيم"},
+    {"id": "sin", "from": "س", "to": "سـ", "say": "سِين"},
+    {"id": "mim", "from": "م", "to": "مـ", "say": "مِيم"},
+    {"id": "nun", "from": "ن", "to": "نـ", "say": "نُون"},
+    {"id": "ha", "from": "ح", "to": "حـ", "say": "حَاء"},
+    {"id": "lam", "from": "ل", "to": "لـ", "say": "لَام"}
+  ]
+}

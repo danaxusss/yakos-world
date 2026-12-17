@@ -413,5 +413,17 @@
         "type": "String"
       }
     }
+  },
+  "letterMatchTitle": "Big and small letters",
+  "@letterMatchTitle": {
+    "description": "Name of the letter matching game (English: capital to small letter)."
+  },
+  "letterMatchInstruction": "Drag each big letter to its small letter.",
+  "@letterMatchInstruction": {
+    "description": "Spoken instruction of the letter matching game."
+  },
+  "letterMatchTapInstruction": "Tap a letter to send it home.",
+  "@letterMatchTapInstruction": {
+    "description": "Spoken instruction for ages 2-3, who tap instead of drag."
   }
 }

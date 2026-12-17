@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yakos_world/activities/counting/counting_screen.dart';
 import 'package:yakos_world/activities/counting/fish_pond.dart';
+import 'package:yakos_world/activities/drag_match/letter_match_screen.dart';
 import 'package:yakos_world/activities/memory/memory_screen.dart';
 import 'package:yakos_world/activities/tap_choice/letter_sounds_screen.dart';
 import 'package:yakos_world/app/app_services.dart';
@@ -376,5 +377,59 @@ void main() {
     expect(voice.said.last, 'How many fish?');
     final fish = find.byType(Fish).evaluate().length;
     expect(fish, inInclusiveRange(1, 5));
+  });
+
+  Future<void> openLetterMatch(WidgetTester tester) async {
+    await tester.tap(find.bySemanticsLabel('Alphabet Meadow'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Big and small letters'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LetterMatchScreen), findsOneWidget);
+  }
+
+  testWidgets('letter match: toddlers tap and each letter goes home', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await openLetterMatch(tester);
+    expect(voice.said.last, 'Tap a letter to send it home.');
+    final capitals = RegExp(r'^[A-Z]$');
+    final letters = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data ?? '')
+        .where(capitals.hasMatch)
+        .toList();
+    expect(letters.length, 2);
+    for (final l in letters) {
+      await tester.tap(find.text(l));
+      await tester.pumpAndSettle();
+    }
+    expect(voice.said.last, endsWith('Hooray! You did it!'));
+  });
+
+  testWidgets('letter match: drag a capital onto its small letter', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await openLetterMatch(tester);
+    expect(voice.said.last, 'Drag each big letter to its small letter.');
+    final capital = tester
+        .widgetList<Text>(find.byType(Text))
+        .map((t) => t.data ?? '')
+        .firstWhere(RegExp(r'^[A-Z]$').hasMatch);
+    final small = capital.toLowerCase();
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text(capital)),
+    );
+    await tester.pump();
+    await gesture.moveTo(tester.getCenter(find.text(small)));
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(voice.said.last, '$small! Well done!');
+    expect(find.text(capital), findsNothing);
   });
 }
