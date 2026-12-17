@@ -24,24 +24,24 @@ const double minBalloonDiameter = 120;
 
 /// Flame scene of the "tap the right choice" template: floating balloons, each
 /// carrying one letter.
-class TapChoiceGame extends FlameGame {
+class TapChoiceGame<T extends ChoiceItem> extends FlameGame {
   TapChoiceGame({
     required this.onChoiceTapped,
     required this.fontFamily,
     required this.textDirection,
   });
 
-  final void Function(LetterItem item) onChoiceTapped;
+  final void Function(T item) onChoiceTapped;
   final String fontFamily;
   final TextDirection textDirection;
-  final Map<String, LetterBalloon> _balloons = {};
-  List<LetterItem> _pending = const [];
+  final Map<String, ChoiceBalloon> _balloons = {};
+  List<T> _pending = const [];
 
   @override
   Color backgroundColor() => const Color(0x00000000);
 
   /// Replaces the balloons with a new set of choices.
-  void showChoices(List<LetterItem> items) {
+  void showChoices(List<T> items) {
     _pending = items;
     if (hasLayout) _layout();
   }
@@ -70,13 +70,13 @@ class TapChoiceGame extends FlameGame {
     ).toDouble();
 
     for (var i = 0; i < count; i++) {
-      final balloon = LetterBalloon(
+      final balloon = ChoiceBalloon(
         item: items[i],
         color: balloonColors[i % balloonColors.length],
         diameter: diameter,
         fontFamily: fontFamily,
         textDirection: textDirection,
-        onTap: onChoiceTapped,
+        onTap: (item) => onChoiceTapped(item as T),
       )..position = Vector2(slot * (i + 0.5), size.y * 0.5);
       _balloons[items[i].id] = balloon;
       add(balloon);
@@ -84,7 +84,7 @@ class TapChoiceGame extends FlameGame {
   }
 
   /// Pops the balloon of [item] with a burst of confetti.
-  void celebrate(LetterItem item) {
+  void celebrate(T item) {
     final balloon = _balloons[item.id];
     if (balloon == null) return;
     balloon.pop();
@@ -92,7 +92,7 @@ class TapChoiceGame extends FlameGame {
   }
 
   /// Gentle "not this one" shake. No sound of failure, no red cross.
-  void wobble(LetterItem item) => _balloons[item.id]?.wobble();
+  void wobble(T item) => _balloons[item.id]?.wobble();
 
   ParticleSystemComponent _confetti(Vector2 at) {
     final random = Random();
@@ -117,8 +117,8 @@ class TapChoiceGame extends FlameGame {
   }
 }
 
-class LetterBalloon extends PositionComponent with TapCallbacks {
-  LetterBalloon({
+class ChoiceBalloon extends PositionComponent with TapCallbacks {
+  ChoiceBalloon({
     required this.item,
     required this.color,
     required double diameter,
@@ -127,11 +127,11 @@ class LetterBalloon extends PositionComponent with TapCallbacks {
     required this.onTap,
   }) : super(size: Vector2.all(diameter), anchor: Anchor.center);
 
-  final LetterItem item;
+  final ChoiceItem item;
   final Color color;
   final String fontFamily;
   final TextDirection textDirection;
-  final void Function(LetterItem item) onTap;
+  final void Function(ChoiceItem item) onTap;
   bool _popping = false;
 
   @override
