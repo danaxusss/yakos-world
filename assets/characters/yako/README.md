@@ -23,3 +23,22 @@ character sheet and the separate images cut from it.
 These images are content and are licensed under CC BY-SA 4.0, like all content in
 this repository (see `LICENSE-CONTENT.md`).
 Copyright 2026 Nouredine and the Yako's World contributors.
+
+## Motion (and the future Rive file)
+
+Until an animator delivers a Rive file, `lib/widgets/yako_image.dart` moves
+these PNGs in code: Yako reacts when his pose changes, breathes or sways while
+waiting, and hops when a child taps him. Motion turns off when the device asks
+for reduced motion.
+
+When the Rive file arrives, save it as `assets/characters/yako/yako.riv` with:
+
+- one artboard, `Yako`, feet at the bottom centre;
+- one state machine, `Yako`;
+- one trigger per value of `YakoMotion` (`lib/widgets/yako_motion.dart`):
+  `idle`, `celebrate`, `encourage`, `think`, `wave`, `giggle`;
+- one number input, `pose`, set to the index of `YakoPose` (the expression
+  to show).
+
+Screens only pick a `YakoPose` (and optionally a `YakoMotion`), so swapping
+the renderer changes no screen.

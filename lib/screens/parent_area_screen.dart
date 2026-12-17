@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/app_services.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../parent/parent_settings_section.dart';
 import '../profiles/age_band.dart';
 import '../profiles/age_band_labels.dart';
 import '../profiles/avatars.dart';
@@ -64,6 +65,8 @@ class ParentAreaScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const LanguagePicker(),
+            const SizedBox(height: 24),
+            const ParentSettingsSection(),
             const SizedBox(height: 24),
             Text(l10n.draftContentNote),
           ],

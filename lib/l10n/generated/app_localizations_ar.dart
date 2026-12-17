@@ -161,6 +161,38 @@ class AppLocalizationsAr extends AppLocalizations {
   String get islandComingSoon => 'هذه الجزيرة ما زالت تكبر. عُد قريبًا!';
 
   @override
+  String get musicPadTitle => 'لنعزف الموسيقى';
+
+  @override
+  String get musicPadInstruction => 'المس الألوان والطبل لتعزف الموسيقى!';
+
+  @override
+  String musicBarLabel(int number) {
+    return 'العمود $number';
+  }
+
+  @override
+  String get musicDrum => 'طبل';
+
+  @override
+  String get musicBell => 'جرس';
+
+  @override
+  String get musicShaker => 'خشخيشة';
+
+  @override
+  String get echoTitle => 'قلِّد اللحن';
+
+  @override
+  String get echoInstruction => 'استمع إلى ياكو، ثم اعزف النغمات نفسها.';
+
+  @override
+  String get echoYourTurn => 'دورك الآن!';
+
+  @override
+  String get echoListenAgain => 'استمع مرة أخرى.';
+
+  @override
   String get memoryTitle => 'لعبة الذاكرة';
 
   @override
@@ -209,6 +241,45 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get playSettings => 'إعدادات اللعب';
+
+  @override
+  String get dailyLimitSetting => 'وقت اللعب اليومي';
+
+  @override
+  String get dailyLimitNote => 'عندما ينتهي الوقت، يودّع ياكو ويذهب للنوم.';
+
+  @override
+  String get limitByAge => 'حسب العمر (20 أو 30 دقيقة)';
+
+  @override
+  String get noLimit => 'بدون حدّ';
+
+  @override
+  String minutes(int count) {
+    return '$count دقيقة';
+  }
+
+  @override
+  String get noorGardenSetting => 'حديقة النور';
+
+  @override
+  String get noorGardenNote => 'قصص إسلامية وأدعية وسور قصيرة.';
+
+  @override
+  String get soundSetting => 'الصوت والمؤثرات';
+
+  @override
+  String get highContrastSetting => 'تباين عالٍ';
+
+  @override
+  String get sleepGoodbye => 'ياكو نعسان. حان وقت اللعب في الخارج! أراك غدًا.';
+
+  @override
+  String get moreTimeHint =>
+      'للكبار: اضغط مطوّلًا 3 ثوانٍ لإعطاء 10 دقائق إضافية';
 
   @override
   String get letterMatchTitle => 'أشكال الحروف';

@@ -1,0 +1,88 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/services.dart';
+import 'package:yakos_world/activities/music/echo_screen.dart';
+import 'package:yakos_world/activities/music/music_pad_screen.dart';
+import 'package:yakos_world/audio/tone_player.dart';
+import 'package:yakos_world/profiles/age_band.dart';
+
+import 'app_test.dart' show pumpApp;
+
+void main() {
+  late RecordingTonePlayer tones;
+
+  setUp(() {
+    tones = RecordingTonePlayer();
+    createTonePlayer = () => tones;
+    // Cached loads from an earlier test never finish in a new test's clock.
+    rootBundle.clear();
+  });
+
+  testWidgets('music pad on Music Studio plays a note on every tap', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await tester.tap(find.bySemanticsLabel('Music Studio'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Make music'));
+    await tester.pumpAndSettle();
+    expect(find.byType(MusicPadScreen), findsOneWidget);
+    expect(voice.said.last, 'Tap the bars and the drum to make music!');
+
+    await tester.tap(find.bySemanticsLabel('Bar 1'));
+    await tester.tap(find.bySemanticsLabel('Bar 8'));
+    await tester.tap(find.bySemanticsLabel('Drum'));
+    await tester.pumpAndSettle();
+    expect(tones.played, ['marimba:C5', 'marimba:C6', 'drum:A2']);
+  });
+
+  testWidgets('the xylophone keeps low notes on the left in Arabic', (
+    tester,
+  ) async {
+    await pumpApp(tester, language: 'ar');
+    await tester.tap(find.bySemanticsLabel('استوديو الموسيقى'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('لنعزف الموسيقى'));
+    await tester.pumpAndSettle();
+    final first = tester.getCenter(find.bySemanticsLabel('العمود 1'));
+    final last = tester.getCenter(find.bySemanticsLabel('العمود 8'));
+    expect(first.dx, lessThan(last.dx));
+    expect(
+      tester.getSize(find.bySemanticsLabel('العمود 8')).width,
+      greaterThanOrEqualTo(72),
+    );
+  });
+
+  testWidgets('copy the tune: Yako plays, then the toddler copies it', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await tester.tap(find.bySemanticsLabel('Music Studio'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Copy the tune'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(EchoScreen), findsOneWidget);
+    expect(find.bySemanticsLabel('Bar 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('Bar 4'), findsNothing);
+
+    // Taps while Yako plays only make sound.
+    await tester.tap(find.bySemanticsLabel('Bar 1'));
+    await tester.pump(const Duration(seconds: 4));
+    expect(voice.said.last, 'Your turn!');
+    final yakoNotes = tones.played.length - 1;
+    expect(yakoNotes, 1, reason: 'toddler tunes start with one note');
+
+    final note = tones.played.last.split(':').last;
+    final bar = {'C5': 1, 'D5': 2, 'E5': 3}[note]!;
+    await tester.tap(find.bySemanticsLabel('Bar $bar'));
+    await tester.pump();
+    expect(voice.said.last, 'Great job!');
+    await tester.pump(const Duration(seconds: 5));
+  });
+}

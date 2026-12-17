@@ -1,0 +1,66 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../app/app_services.dart';
+import '../l10n/generated/app_localizations.dart';
+import 'parent_settings.dart';
+
+/// Play settings in the parent area: daily time, Noor Garden, sound and
+/// contrast.
+class ParentSettingsSection extends StatelessWidget {
+  const ParentSettingsSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final parent = AppServices.of(context).settings.parent;
+    return ListenableBuilder(
+      listenable: parent,
+      builder: (context, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.playSettings,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          ListTile(
+            leading: const Icon(Icons.timer_outlined),
+            title: Text(l10n.dailyLimitSetting),
+            subtitle: Text(l10n.dailyLimitNote),
+            trailing: DropdownButton<int>(
+              // -1 stands for "by age" in the menu.
+              value: parent.dailyLimitChoice ?? -1,
+              onChanged: (v) => parent.setDailyLimit(v == -1 ? null : v),
+              items: [
+                DropdownMenuItem(value: -1, child: Text(l10n.limitByAge)),
+                for (final m in ParentSettings.limitChoices)
+                  DropdownMenuItem(
+                    value: m,
+                    child: Text(m == 0 ? l10n.noLimit : l10n.minutes(m)),
+                  ),
+              ],
+            ),
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.mosque_outlined),
+            title: Text(l10n.noorGardenSetting),
+            subtitle: Text(l10n.noorGardenNote),
+            value: parent.noorGarden,
+            onChanged: parent.setNoorGarden,
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.volume_up_outlined),
+            title: Text(l10n.soundSetting),
+            value: parent.sound,
+            onChanged: parent.setSound,
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.contrast),
+            title: Text(l10n.highContrastSetting),
+            value: parent.highContrast,
+            onChanged: parent.setHighContrast,
+          ),
+        ],
+      ),
+    );
+  }
+}

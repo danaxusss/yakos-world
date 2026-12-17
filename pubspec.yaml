@@ -71,6 +71,7 @@ flutter:
     - assets/content/letter_sounds/
     - assets/content/memory/
     - assets/content/letter_match/
+    - assets/content/music/
     - assets/audio/
 
   fonts:
