@@ -130,14 +130,21 @@ class _PictureChoiceScreenState extends State<PictureChoiceScreen> {
       case TapOutcome.explored:
         // Toddlers: name what they tapped. Still a good tap.
         final picture = puzzle.choices[index];
-        final name = picture.count > 1
-            ? '${picture.count}'
-            : colorName(l10n, picture.color);
-        _say(name, [
-          picture.count > 1
-              ? 'assets/audio/$_lang/numbers/${picture.count}.mp3'
-              : _ui('color${_capitalized(picture.color.name)}'),
-        ]);
+        final (String name, String clip) = switch (_config) {
+          _ when picture.count > 1 => (
+            '${picture.count}',
+            'assets/audio/$_lang/numbers/${picture.count}.mp3',
+          ),
+          PictureGame(:final nameOf?, :final nameKey?) => (
+            nameOf(l10n, picture),
+            _ui(nameKey(picture)),
+          ),
+          _ => (
+            colorName(l10n, picture.color),
+            _ui('color${_capitalized(picture.color.name)}'),
+          ),
+        };
+        _say(name, [clip]);
         setState(() {
           _wobbles[index] = (_wobbles[index] ?? 0) + 1;
           _yako = YakoPose.happy;

@@ -440,4 +440,109 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tracingInstruction => 'Suis les points avec ton doigt.';
+
+  @override
+  String get robotDriveTitle => 'Conduis Bip';
+
+  @override
+  String get robotDriveInstruction =>
+      'Aide Bip à atteindre l\'étoile. Touche une flèche pour avancer.';
+
+  @override
+  String get robotPlanTitle => 'Prépare le chemin de Bip';
+
+  @override
+  String get robotPlanInstruction =>
+      'Mets les flèches dans l\'ordre, puis appuie sur jouer.';
+
+  @override
+  String get robotFixTitle => 'Répare le chemin de Bip';
+
+  @override
+  String get robotFixInstruction =>
+      'Une flèche est fausse. Touche-la pour la tourner, puis appuie sur jouer.';
+
+  @override
+  String get robotPlayButton => 'Jouer';
+
+  @override
+  String get robotTryAgain => 'Presque ! Essayons encore.';
+
+  @override
+  String get robotUp => 'Haut';
+
+  @override
+  String get robotDown => 'Bas';
+
+  @override
+  String get robotLeft => 'Gauche';
+
+  @override
+  String get robotRight => 'Droite';
+
+  @override
+  String get tracingLettersTitle => 'Trace les lettres';
+
+  @override
+  String get blendingTitle => 'Assemble les sons';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'Écoute : $sound. Quel est le mot ?';
+  }
+
+  @override
+  String get sightWordsTitle => 'Mots outils';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'Trouve le mot $sound.';
+  }
+
+  @override
+  String get syllablesTitle => 'Les syllabes';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'Trouve la syllabe $sound.';
+  }
+
+  @override
+  String get soundEffectsSetting => 'Effets sonores';
+
+  @override
+  String get musicSetting => 'Musique de fond';
+
+  @override
+  String get shapeHuntTitle => 'La chasse aux formes';
+
+  @override
+  String get findCircleInstruction => 'Trouve le cercle.';
+
+  @override
+  String get findSquareInstruction => 'Trouve le carré.';
+
+  @override
+  String get findTriangleInstruction => 'Trouve le triangle.';
+
+  @override
+  String get findStarInstruction => 'Trouve l\'étoile.';
+
+  @override
+  String get findHeartInstruction => 'Trouve le cœur.';
+
+  @override
+  String get shapeCircle => 'Cercle';
+
+  @override
+  String get shapeSquare => 'Carré';
+
+  @override
+  String get shapeTriangle => 'Triangle';
+
+  @override
+  String get shapeStar => 'Étoile';
+
+  @override
+  String get shapeHeart => 'Cœur';
 }

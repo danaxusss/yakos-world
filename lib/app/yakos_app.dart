@@ -1,16 +1,27 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../audio/background_music.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../parent/sleep_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/welcome_screen.dart';
 import 'app_services.dart';
 import 'theme.dart';
+import 'transitions.dart';
 
-class YakosApp extends StatelessWidget {
+class YakosApp extends StatefulWidget {
   const YakosApp({super.key, required this.settings});
 
   final AppSettings settings;
+
+  @override
+  State<YakosApp> createState() => _YakosAppState();
+}
+
+class _YakosAppState extends State<YakosApp> {
+  final WhooshObserver _whoosh = WhooshObserver();
+
+  AppSettings get settings => widget.settings;
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +31,7 @@ class YakosApp extends StatelessWidget {
         final locale = settings.locale;
         return MaterialApp(
           debugShowCheckedModeBanner: false,
+          navigatorObservers: [_whoosh],
           onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
           locale: locale,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -28,7 +40,7 @@ class YakosApp extends StatelessWidget {
           builder: (context, child) => PlayTimeGate(child: child!),
           home: settings.profiles.isEmpty
               ? const WelcomeScreen()
-              : const HomeScreen(),
+              : const BackgroundMusic(child: HomeScreen()),
         );
       },
     );

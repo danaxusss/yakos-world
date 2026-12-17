@@ -7,6 +7,7 @@ import '../activities/tracing/tracing_screen.dart';
 import '../activities/number_choice/number_beach_games.dart';
 import '../activities/number_choice/number_choice_screen.dart';
 import '../activities/picture_choice/picture_choice_screen.dart';
+import '../activities/robot/robot_screen.dart';
 import '../activities/picture_choice/picture_game.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -134,6 +135,66 @@ final ActivityEntry harakat = ActivityEntry(
   ),
 );
 
+final ActivityEntry blending = ActivityEntry(
+  id: 'blending',
+  titleKey: 'blendingTitle',
+  title: (l10n) => l10n.blendingTitle,
+  picture: YakoPose.clapping.assetPath,
+  icon: Icons.join_inner_rounded,
+  languages: const {'en'},
+  builder: (_) => LetterSoundsScreen(
+    activity: 'blending',
+    instruction: (l10n, sound) => l10n.blendingInstruction(sound),
+    instructionKey: 'blendingInstruction',
+  ),
+);
+
+final ActivityEntry sightWords = ActivityEntry(
+  id: 'sight_words',
+  titleKey: 'sightWordsTitle',
+  title: (l10n) => l10n.sightWordsTitle,
+  picture: YakoPose.proud.assetPath,
+  icon: Icons.visibility_rounded,
+  languages: const {'en'},
+  builder: (_) => LetterSoundsScreen(
+    activity: 'sight_words',
+    instruction: (l10n, sound) => l10n.sightWordsInstruction(sound),
+    instructionKey: 'sightWordsInstruction',
+  ),
+);
+
+final ActivityEntry syllables = ActivityEntry(
+  id: 'syllables',
+  titleKey: 'syllablesTitle',
+  title: (l10n) => l10n.syllablesTitle,
+  picture: YakoPose.clapping.assetPath,
+  icon: Icons.join_inner_rounded,
+  languages: const {'fr'},
+  builder: (_) => LetterSoundsScreen(
+    activity: 'syllables',
+    instruction: (l10n, sound) => l10n.syllablesInstruction(sound),
+    instructionKey: 'syllablesInstruction',
+  ),
+);
+
+/// Letter tracing in the app's language: `assets/content/tracing/<lang>.json`.
+final ActivityEntry traceLetters = ActivityEntry(
+  id: 'trace_letters',
+  titleKey: 'tracingLettersTitle',
+  title: (l10n) => l10n.tracingLettersTitle,
+  picture: YakoPose.drawing.assetPath,
+  icon: Icons.gesture_rounded,
+  builder: (context) {
+    final lang = Localizations.localeOf(context).languageCode;
+    return TracingScreen(
+      packName: lang,
+      skillPrefix: '$lang.trace',
+      fontFamily: lang == 'ar' ? 'NotoNaskhArabic' : 'Andika',
+      rounds: 5,
+    );
+  },
+);
+
 final ActivityEntry letterMatch = ActivityEntry(
   id: 'letter_match',
   titleKey: 'letterMatchTitle',
@@ -189,6 +250,42 @@ final ActivityEntry moreOrFewer = ActivityEntry(
   builder: (_) => PictureChoiceScreen(game: moreOrFewerGame),
 );
 
+final ActivityEntry shapesHunt = ActivityEntry(
+  id: 'shape_hunt',
+  titleKey: 'shapeHuntTitle',
+  title: (l10n) => l10n.shapeHuntTitle,
+  picture: YakoPose.waving.assetPath,
+  icon: Icons.category_rounded,
+  builder: (_) => PictureChoiceScreen(game: shapeHuntGame),
+);
+
+final driveBip = ActivityEntry(
+  id: 'robot_drive',
+  titleKey: 'robotDriveTitle',
+  title: (l10n) => l10n.robotDriveTitle,
+  picture: YakoPose.pointing.assetPath,
+  icon: Icons.smart_toy_rounded,
+  builder: (_) => const RobotScreen(packName: 'drive'),
+);
+
+final planBipPath = ActivityEntry(
+  id: 'robot_plan',
+  titleKey: 'robotPlanTitle',
+  title: (l10n) => l10n.robotPlanTitle,
+  picture: YakoPose.thinking.assetPath,
+  icon: Icons.route_rounded,
+  builder: (_) => const RobotScreen(packName: 'plan'),
+);
+
+final fixBipPath = ActivityEntry(
+  id: 'robot_fix',
+  titleKey: 'robotFixTitle',
+  title: (l10n) => l10n.robotFixTitle,
+  picture: YakoPose.curious.assetPath,
+  icon: Icons.build_rounded,
+  builder: (_) => const RobotScreen(packName: 'fix'),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -197,7 +294,15 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandLetters,
     icon: Icons.abc_rounded,
     color: const Color(0xFF2B7A9B),
-    activities: [letterSounds, letterMatch, harakat],
+    activities: [
+      letterSounds,
+      letterMatch,
+      traceLetters,
+      harakat,
+      blending,
+      sightWords,
+      syllables,
+    ],
   ),
   Island(
     id: 'numbers',
@@ -212,6 +317,7 @@ final List<Island> worldIslands = [
       whatComesNext,
       traceNumbers,
       moreOrFewer,
+      shapesHunt,
     ],
   ),
   Island(
@@ -228,6 +334,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandRobots,
     icon: Icons.smart_toy_rounded,
     color: const Color(0xFF6B5CA5),
+    activities: [driveBip, planBipPath, fixBipPath],
   ),
   Island(
     id: 'zoo',

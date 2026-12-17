@@ -104,4 +104,28 @@ void main() {
       expect(s.isDone, isTrue, reason: item.id);
     }
   });
+
+  group('pickTraceRound', () {
+    test('plays the whole pack without rounds', () {
+      expect(pickTraceRound(4), [0, 1, 2, 3]);
+    });
+    test('starts at the first unmastered item', () {
+      expect(pickTraceRound(26, rounds: 5, firstUnmastered: 7), [
+        7,
+        8,
+        9,
+        10,
+        11,
+      ]);
+    });
+    test('wraps to the start near the end of the pack', () {
+      expect(pickTraceRound(6, rounds: 3, firstUnmastered: 5), [5, 0, 1]);
+    });
+    test('reviews from the start when all are mastered', () {
+      expect(pickTraceRound(6, rounds: 2, firstUnmastered: -1), [0, 1]);
+    });
+    test('never repeats when rounds exceed the pack', () {
+      expect(pickTraceRound(3, rounds: 5, firstUnmastered: 1), [0, 1, 2]);
+    });
+  });
 }
