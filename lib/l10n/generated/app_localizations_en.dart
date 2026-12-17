@@ -164,6 +164,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'This island is still growing. Come back soon!';
 
   @override
+  String get musicPadTitle => 'Make music';
+
+  @override
+  String get musicPadInstruction => 'Tap the bars and the drum to make music!';
+
+  @override
+  String musicBarLabel(int number) {
+    return 'Bar $number';
+  }
+
+  @override
+  String get musicDrum => 'Drum';
+
+  @override
+  String get musicBell => 'Bell';
+
+  @override
+  String get musicShaker => 'Shaker';
+
+  @override
   String get memoryTitle => 'Memory match';
 
   @override
@@ -185,6 +205,71 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get parentChallengeTitle => 'For grown-ups';
+
+  @override
+  String parentChallengeQuestion(String a, String b) {
+    return 'What is $a plus $b?';
+  }
+
+  @override
+  String numberWord(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '2': 'two',
+      '3': 'three',
+      '4': 'four',
+      '5': 'five',
+      '6': 'six',
+      '7': 'seven',
+      '8': 'eight',
+      '9': 'nine',
+      'other': '$n',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get playSettings => 'Play settings';
+
+  @override
+  String get dailyLimitSetting => 'Daily play time';
+
+  @override
+  String get dailyLimitNote =>
+      'When time is up, Yako says goodbye and goes to sleep.';
+
+  @override
+  String get limitByAge => 'By age (20 or 30 min)';
+
+  @override
+  String get noLimit => 'No limit';
+
+  @override
+  String minutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get noorGardenSetting => 'Noor Garden';
+
+  @override
+  String get noorGardenNote => 'Islamic stories, du\'a and short surahs.';
+
+  @override
+  String get soundSetting => 'Voice and sounds';
+
+  @override
+  String get highContrastSetting => 'High contrast';
+
+  @override
+  String get sleepGoodbye =>
+      'Yako is sleepy. Time to play outside! See you tomorrow.';
+
+  @override
+  String get moreTimeHint =>
+      'Grown-ups: hold for 3 seconds to give 10 more minutes';
 
   @override
   String get harakatTitle => 'Short vowels';

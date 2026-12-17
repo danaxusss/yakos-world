@@ -1,0 +1,21 @@
+{
+  "id": "music_pad",
+  "template": "sound_pad",
+  "status": "draft",
+  "note": "Sounds are made in code (lib/audio/synth.dart) until recorded instruments arrive. Bars follow the C major scale, lowest on the left.",
+  "bars": [
+    {"id": "do", "note": "C5", "color": "#E5533D"},
+    {"id": "re", "note": "D5", "color": "#F08A24"},
+    {"id": "mi", "note": "E5", "color": "#F2C230"},
+    {"id": "fa", "note": "F5", "color": "#7DB547"},
+    {"id": "sol", "note": "G5", "color": "#3AA6A0"},
+    {"id": "la", "note": "A5", "color": "#3B7DD8"},
+    {"id": "si", "note": "B5", "color": "#7357C9"},
+    {"id": "do2", "note": "C6", "color": "#C94F9C"}
+  ],
+  "pads": [
+    {"id": "drum", "timbre": "drum", "note": "A2", "color": "#C8643B"},
+    {"id": "bell", "timbre": "bell", "note": "E6", "color": "#D9A441"},
+    {"id": "shaker", "timbre": "shaker", "note": "A4", "color": "#7A8B3C"}
+  ]
+}

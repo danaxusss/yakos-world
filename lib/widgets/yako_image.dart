@@ -1,47 +1,172 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+
+import 'yako_motion.dart';
+
+export 'yako_motion.dart';
 
 /// Yako's poses and expressions from `assets/characters/yako/`.
 ///
-/// Still images for now; a Rive file replaces them once the animator delivers
-/// one.
+/// Still images moved in code for now; a Rive file replaces them once the
+/// animator delivers one (the motions are the Rive triggers).
 enum YakoPose {
-  waving('pose_waving'),
-  jumping('pose_jumping'),
-  clapping('pose_clapping'),
-  pointing('pose_pointing'),
-  listening('learning_listening'),
-  counting('learning_counting'),
-  happy('expression_happy'),
-  thinking('expression_thinking'),
-  curious('expression_curious'),
-  laughing('expression_laughing'),
-  proud('expression_proud');
+  waving('pose_waving', reaction: YakoMotion.wave),
+  jumping('pose_jumping', reaction: YakoMotion.celebrate),
+  clapping('pose_clapping', reaction: YakoMotion.celebrate),
+  pointing('pose_pointing', reaction: YakoMotion.encourage),
+  listening('learning_listening', rest: YakoMotion.think),
+  counting('learning_counting', rest: YakoMotion.think),
+  happy('expression_happy', reaction: YakoMotion.encourage),
+  thinking('expression_thinking', rest: YakoMotion.think),
+  curious('expression_curious', rest: YakoMotion.think),
+  laughing('expression_laughing', reaction: YakoMotion.celebrate),
+  proud('expression_proud', reaction: YakoMotion.celebrate),
+  surprised('expression_surprised', reaction: YakoMotion.giggle),
+  thumbsUp('pose_thumbs_up', reaction: YakoMotion.encourage),
+  highFive('pose_high_five', reaction: YakoMotion.celebrate),
+  sleepy('expression_sleepy');
 
-  const YakoPose(this.file);
+  const YakoPose(this.file, {this.reaction, this.rest = YakoMotion.idle});
   final String file;
+
+  /// Played once when Yako switches to this pose, if set.
+  final YakoMotion? reaction;
+
+  /// Played every few seconds while Yako holds this pose.
+  final YakoMotion rest;
 
   String get assetPath => 'assets/characters/yako/$file.png';
 }
 
-class YakoImage extends StatelessWidget {
-  const YakoImage(this.pose, {super.key, this.height = 200});
+/// Yako, alive: he reacts when his pose changes, breathes or sways while
+/// waiting, and hops when tapped. Motion is off when the platform asks for
+/// reduced motion.
+class YakoImage extends StatefulWidget {
+  const YakoImage(
+    this.pose, {
+    super.key,
+    this.height = 200,
+    this.motion,
+    this.onTap,
+  });
 
   final YakoPose pose;
   final double height;
 
+  /// Plays this motion instead of the pose's own reaction when the pose (or
+  /// this value) changes.
+  final YakoMotion? motion;
+
+  /// Called when the child taps Yako (he giggles either way).
+  final VoidCallback? onTap;
+
+  /// Pause between two rest motions.
+  static const Duration restPause = Duration(milliseconds: 2600);
+
+  @override
+  State<YakoImage> createState() => _YakoImageState();
+}
+
+class _YakoImageState extends State<YakoImage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(vsync: this)
+    ..addStatusListener(_onStatus);
+  YakoMotion _current = YakoMotion.idle;
+  Timer? _restTimer;
+  bool _reduceMotion = false;
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (_reduceMotion) {
+      _restTimer?.cancel();
+      _controller.stop();
+      _controller.value = 0;
+    } else if (!_started) {
+      _started = true;
+      _play(widget.motion ?? widget.pose.reaction ?? widget.pose.rest);
+    }
+  }
+
+  @override
+  void didUpdateWidget(YakoImage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.pose != widget.pose || oldWidget.motion != widget.motion) {
+      final reaction = widget.motion ?? widget.pose.reaction;
+      if (reaction != null) _play(reaction);
+    }
+  }
+
+  void _play(YakoMotion motion) {
+    if (_reduceMotion || !mounted) return;
+    _restTimer?.cancel();
+    _current = motion;
+    _controller
+      ..duration = motion.duration
+      ..forward(from: 0);
+  }
+
+  void _onStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed) return;
+    _restTimer?.cancel();
+    _restTimer = Timer(YakoImage.restPause, () => _play(widget.pose.rest));
+  }
+
+  @override
+  void dispose() {
+    _restTimer?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return AnimatedSwitcher(
+    final mirror = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
+    final image = AnimatedSwitcher(
       duration: const Duration(milliseconds: 200),
       transitionBuilder: (child, animation) =>
           ScaleTransition(scale: animation, child: child),
       child: Image.asset(
-        pose.assetPath,
-        key: ValueKey(pose),
-        height: height,
+        widget.pose.assetPath,
+        key: ValueKey(widget.pose),
+        height: widget.height,
         fit: BoxFit.contain,
         excludeFromSemantics: true,
       ),
+    );
+    // A Listener, not a GestureDetector, so a screen's own tap handler around
+    // Yako still wins the gesture while Yako still giggles.
+    final animated = AnimatedBuilder(
+      animation: _controller,
+      child: image,
+      builder: (context, child) {
+        final frame = yakoFrame(_current, _controller.value);
+        return Transform.translate(
+          offset: Offset(0, -frame.lift * widget.height),
+          child: Transform(
+            alignment: Alignment.bottomCenter,
+            transform: Matrix4.identity()
+              ..rotateZ(frame.turn * mirror)
+              ..scaleByDouble(frame.scaleX, frame.scaleY, 1, 1),
+            child: child,
+          ),
+        );
+      },
+    );
+    final onTap = widget.onTap;
+    return Listener(
+      behavior: HitTestBehavior.opaque,
+      onPointerDown: (_) => _play(YakoMotion.giggle),
+      child: onTap == null
+          ? animated
+          : GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: animated,
+            ),
     );
   }
 }

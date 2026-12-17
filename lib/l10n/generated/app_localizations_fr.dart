@@ -163,6 +163,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get islandComingSoon => 'Cette île pousse encore. Reviens bientôt !';
 
   @override
+  String get musicPadTitle => 'Faisons de la musique';
+
+  @override
+  String get musicPadInstruction =>
+      'Touche les barres et le tambour pour faire de la musique !';
+
+  @override
+  String musicBarLabel(int number) {
+    return 'Barre $number';
+  }
+
+  @override
+  String get musicDrum => 'Tambour';
+
+  @override
+  String get musicBell => 'Cloche';
+
+  @override
+  String get musicShaker => 'Maracas';
+
+  @override
   String get memoryTitle => 'Le jeu de mémoire';
 
   @override
@@ -184,6 +205,72 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get parentChallengeTitle => 'Pour les adultes';
+
+  @override
+  String parentChallengeQuestion(String a, String b) {
+    return 'Combien font $a plus $b ?';
+  }
+
+  @override
+  String numberWord(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '2': 'deux',
+      '3': 'trois',
+      '4': 'quatre',
+      '5': 'cinq',
+      '6': 'six',
+      '7': 'sept',
+      '8': 'huit',
+      '9': 'neuf',
+      'other': '$n',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get playSettings => 'Réglages du jeu';
+
+  @override
+  String get dailyLimitSetting => 'Temps de jeu par jour';
+
+  @override
+  String get dailyLimitNote =>
+      'Quand le temps est écoulé, Yako dit au revoir et va dormir.';
+
+  @override
+  String get limitByAge => 'Selon l\'âge (20 ou 30 min)';
+
+  @override
+  String get noLimit => 'Sans limite';
+
+  @override
+  String minutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get noorGardenSetting => 'Le jardin de Noor';
+
+  @override
+  String get noorGardenNote =>
+      'Histoires islamiques, du\'a et sourates courtes.';
+
+  @override
+  String get soundSetting => 'Voix et sons';
+
+  @override
+  String get highContrastSetting => 'Contraste élevé';
+
+  @override
+  String get sleepGoodbye =>
+      'Yako a sommeil. C\'est l\'heure de jouer dehors ! À demain.';
+
+  @override
+  String get moreTimeHint =>
+      'Adultes : appuyez 3 secondes pour donner 10 minutes de plus';
 
   @override
   String get harakatTitle => 'Les voyelles courtes';
