@@ -1,0 +1,129 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../activities/tap_choice/letter_sounds_screen.dart';
+import '../l10n/generated/app_localizations.dart';
+import '../widgets/yako_image.dart';
+
+/// An activity that can be started from an island.
+class ActivityEntry {
+  const ActivityEntry({
+    required this.id,
+    required this.titleKey,
+    required this.title,
+    required this.picture,
+    required this.icon,
+    required this.builder,
+  });
+
+  final String id;
+
+  /// ARB key of the title; its voice clip is `ui/<titleKey>.mp3`.
+  final String titleKey;
+  final String Function(AppLocalizations l10n) title;
+
+  /// Asset path of the tile picture.
+  final String picture;
+  final IconData icon;
+  final WidgetBuilder builder;
+}
+
+/// One island of the world map: a learning domain from the plan.
+class Island {
+  const Island({
+    required this.id,
+    required this.nameKey,
+    required this.name,
+    required this.icon,
+    required this.color,
+    this.activities = const [],
+  });
+
+  final String id;
+
+  /// ARB key of the name; its voice clip is `ui/<nameKey>.mp3`.
+  final String nameKey;
+  final String Function(AppLocalizations l10n) name;
+  final IconData icon;
+  final Color color;
+  final List<ActivityEntry> activities;
+
+  /// Islands without activities yet are shown asleep and say "coming soon".
+  bool get isOpen => activities.isNotEmpty;
+}
+
+final ActivityEntry letterSounds = ActivityEntry(
+  id: 'letter_sounds',
+  titleKey: 'letterSoundsTitle',
+  title: (l10n) => l10n.letterSoundsTitle,
+  picture: YakoPose.listening.assetPath,
+  icon: Icons.music_note_rounded,
+  builder: (_) => const LetterSoundsScreen(),
+);
+
+/// The islands in map order (mirrored automatically in Arabic).
+final List<Island> worldIslands = [
+  Island(
+    id: 'letters',
+    nameKey: 'islandLetters',
+    name: (l10n) => l10n.islandLetters,
+    icon: Icons.abc_rounded,
+    color: const Color(0xFF2B7A9B),
+    activities: [letterSounds],
+  ),
+  Island(
+    id: 'numbers',
+    nameKey: 'islandNumbers',
+    name: (l10n) => l10n.islandNumbers,
+    icon: Icons.calculate_rounded,
+    color: const Color(0xFFD9A441),
+  ),
+  Island(
+    id: 'logic',
+    nameKey: 'islandLogic',
+    name: (l10n) => l10n.islandLogic,
+    icon: Icons.extension_rounded,
+    color: const Color(0xFF7A8B3C),
+  ),
+  Island(
+    id: 'robots',
+    nameKey: 'islandRobots',
+    name: (l10n) => l10n.islandRobots,
+    icon: Icons.smart_toy_rounded,
+    color: const Color(0xFF6B5CA5),
+  ),
+  Island(
+    id: 'zoo',
+    nameKey: 'islandZoo',
+    name: (l10n) => l10n.islandZoo,
+    icon: Icons.pets_rounded,
+    color: const Color(0xFF4E9A8A),
+  ),
+  Island(
+    id: 'music',
+    nameKey: 'islandMusic',
+    name: (l10n) => l10n.islandMusic,
+    icon: Icons.music_note_rounded,
+    color: const Color(0xFFC94F6D),
+  ),
+  Island(
+    id: 'art',
+    nameKey: 'islandArt',
+    name: (l10n) => l10n.islandArt,
+    icon: Icons.palette_rounded,
+    color: const Color(0xFFE08A2E),
+  ),
+  Island(
+    id: 'values',
+    nameKey: 'islandValues',
+    name: (l10n) => l10n.islandValues,
+    icon: Icons.volunteer_activism_rounded,
+    color: const Color(0xFFC8643B),
+  ),
+  Island(
+    id: 'noor',
+    nameKey: 'islandNoor',
+    name: (l10n) => l10n.islandNoor,
+    icon: Icons.mosque_rounded,
+    color: const Color(0xFF3E8E5E),
+  ),
+];

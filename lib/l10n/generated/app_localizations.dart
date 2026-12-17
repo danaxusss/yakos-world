@@ -318,6 +318,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ages 2–3 play in toddler mode: every tap is a good tap.'**
   String get toddlerModeNote;
+
+  /// Island name on the world map, spoken when tapped. The English literacy island.
+  ///
+  /// In en, this message translates to:
+  /// **'Alphabet Meadow'**
+  String get islandLetters;
+
+  /// Island name on the world map, spoken when tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Number Beach'**
+  String get islandNumbers;
+
+  /// Island name on the world map, spoken when tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Logic Forest'**
+  String get islandLogic;
+
+  /// Island name on the world map, spoken when tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Robot Workshop'**
+  String get islandRobots;
+
+  /// Island name on the world map, spoken when tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Discovery Zoo'**
+  String get islandZoo;
+
+  /// Island name on the world map, spoken when tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Music Studio'**
+  String get islandMusic;
+
+  /// Island name on the world map, spoken when tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Art Corner'**
+  String get islandArt;
+
+  /// Island name on the world map, spoken when tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Values House'**
+  String get islandValues;
+
+  /// Island name on the world map, spoken when tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Noor Garden'**
+  String get islandNoor;
+
+  /// Spoken when an island that is not ready yet is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'This island is still growing. Come back soon!'**
+  String get islandComingSoon;
 }
 
 class _AppLocalizationsDelegate

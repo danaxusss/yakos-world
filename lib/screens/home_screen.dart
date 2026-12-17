@@ -1,61 +1,45 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../app/app_services.dart';
-import '../app/theme.dart';
 import '../audio/voice.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../profiles/avatars.dart';
 import '../widgets/parent_gate.dart';
 import '../widgets/yako_image.dart';
+import '../world/island_screen.dart';
+import '../world/world.dart';
+import '../world/world_map.dart';
 import 'parent_area_screen.dart';
 
-/// Yako's home. No words for the child to read: a picture of Yako, who talks
-/// when tapped, and one big picture tile per activity.
+/// Yako's world: Yako, who talks when tapped, and the map of islands. No
+/// words for the child to read.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  String _lang(BuildContext context) =>
-      Localizations.localeOf(context).languageCode;
-
-  void _greet(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final lang = _lang(context);
+  void _say(BuildContext context, String text, String clipKey) {
+    final lang = Localizations.localeOf(context).languageCode;
     AppServices.of(context).voice.say(
-      Utterance(
-        l10n.homeGreeting,
-        clips: ['assets/audio/$lang/ui/homeGreeting.mp3'],
-      ),
+      Utterance(text, clips: ['assets/audio/$lang/ui/$clipKey.mp3']),
       language: lang,
     );
   }
 
-  void _openLetterSounds(BuildContext context) {
+  void _openIsland(BuildContext context, Island island) {
     final l10n = AppLocalizations.of(context);
-    final lang = _lang(context);
-    AppServices.of(context).voice.say(
-      Utterance(
-        l10n.letterSoundsTitle,
-        clips: ['assets/audio/$lang/ui/letterSoundsTitle.mp3'],
-      ),
-      language: lang,
+    if (!island.isOpen) {
+      _say(context, l10n.islandComingSoon, 'islandComingSoon');
+      return;
+    }
+    _say(context, island.name(l10n), island.nameKey);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => IslandScreen(island: island)),
     );
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => const LetterSoundsScreen()));
   }
 
   void _pickPlayer(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final lang = _lang(context);
-    final services = AppServices.of(context);
-    services.voice.say(
-      Utterance(
-        l10n.whoIsPlaying,
-        clips: ['assets/audio/$lang/ui/whoIsPlaying.mp3'],
-      ),
-      language: lang,
-    );
+    final settings = AppServices.of(context).settings;
+    _say(context, l10n.whoIsPlaying, 'whoIsPlaying');
     showDialog<void>(
       context: context,
       builder: (context) => Dialog(
@@ -66,13 +50,13 @@ class HomeScreen extends StatelessWidget {
             runSpacing: 24,
             alignment: WrapAlignment.center,
             children: [
-              for (final profile in services.settings.profiles)
+              for (final profile in settings.profiles)
                 Semantics(
                   button: true,
                   label: profile.name,
                   child: GestureDetector(
                     onTap: () {
-                      services.settings.selectProfile(profile.id);
+                      settings.selectProfile(profile.id);
                       Navigator.of(context).pop();
                     },
                     child: Column(
@@ -104,112 +88,57 @@ class HomeScreen extends StatelessWidget {
     final player = settings.activeProfile;
     return Scaffold(
       body: SafeArea(
-        child: Stack(
-          children: [
-            if (player != null && settings.profiles.length > 1)
-              PositionedDirectional(
-                top: 12,
-                start: 12,
-                child: Semantics(
-                  button: true,
-                  label: l10n.whoIsPlaying,
-                  child: GestureDetector(
-                    onTap: () => _pickPlayer(context),
-                    child: AvatarCircle(player.avatar, size: 80),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  if (player != null && settings.profiles.length > 1)
+                    Semantics(
+                      button: true,
+                      label: l10n.whoIsPlaying,
+                      child: GestureDetector(
+                        onTap: () => _pickPlayer(context),
+                        child: AvatarCircle(player.avatar, size: 80),
+                      ),
+                    ),
+                  const Spacer(),
+                  ParentGateButton(
+                    hint: l10n.parentGateHint,
+                    onUnlocked: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const ParentAreaScreen(),
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
-            PositionedDirectional(
-              top: 12,
-              end: 12,
-              child: ParentGateButton(
-                hint: l10n.parentGateHint,
-                onUnlocked: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const ParentAreaScreen(),
-                  ),
-                ),
-              ),
-            ),
-            Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(24),
-                child: Wrap(
-                  alignment: WrapAlignment.center,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 48,
-                  runSpacing: 24,
+              const SizedBox(height: 8),
+              Expanded(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Semantics(
                       button: true,
                       label: l10n.homeGreeting,
                       child: GestureDetector(
-                        onTap: () => _greet(context),
-                        child: const YakoImage(YakoPose.waving, height: 260),
+                        onTap: () =>
+                            _say(context, l10n.homeGreeting, 'homeGreeting'),
+                        child: const YakoImage(YakoPose.waving, height: 240),
                       ),
                     ),
-                    _ActivityTile(
-                      label: l10n.letterSoundsTitle,
-                      image: YakoPose.listening.assetPath,
-                      color: YakoColors.sea,
-                      onTap: () => _openLetterSounds(context),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: WorldMap(
+                        islands: worldIslands,
+                        onIslandTap: (island) => _openIsland(context, island),
+                      ),
                     ),
                   ],
                 ),
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ActivityTile extends StatelessWidget {
-  const _ActivityTile({
-    required this.label,
-    required this.image,
-    required this.color,
-    required this.onTap,
-  });
-
-  final String label;
-  final String image;
-  final Color color;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: label,
-      child: Material(
-        color: color,
-        borderRadius: BorderRadius.circular(32),
-        elevation: 4,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(32),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: SizedBox.square(
-              dimension: 200,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Image.asset(image, excludeFromSemantics: true),
-                  const PositionedDirectional(
-                    bottom: 0,
-                    end: 0,
-                    child: Icon(
-                      Icons.music_note_rounded,
-                      color: Colors.white,
-                      size: 48,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            ],
           ),
         ),
       ),
