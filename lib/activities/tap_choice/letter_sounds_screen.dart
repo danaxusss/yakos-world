@@ -63,6 +63,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
 
   Future<void> _load(String language) async {
     final pack = await LetterSoundsPack.load(language);
+    final letters = await _lettersToPlay(pack);
     final saved = int.tryParse(
       await _services.db.readSetting(_difficultyKey) ?? '',
     );
@@ -78,15 +79,35 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
         fontFamily: fontFamilyFor(Locale(language)),
         textDirection: Directionality.of(context),
       );
-      _startSession(AdaptiveDifficulty(level: level));
+      _startSession(letters, AdaptiveDifficulty(level: level));
     });
   }
 
-  void _startSession(AdaptiveDifficulty difficulty) {
+  /// The letter set the child is learning now: sets unlock in order as their
+  /// letters are mastered.
+  Future<List<LetterItem>> _lettersToPlay(LetterSoundsPack pack) async {
+    final mastered = <String>{};
+    for (final item in pack.items) {
+      final skill = pack.skillId(item);
+      if (await _services.db.isSkillMastered(skill, profileId: _profileId)) {
+        mastered.add(item.id);
+      }
+    }
+    final review = Random().nextInt(pack.setCount);
+    return pack.setItems(pack.currentSet(mastered, reviewIndex: review));
+  }
+
+  Future<void> _playAgain(AdaptiveDifficulty difficulty) async {
+    final letters = await _lettersToPlay(_pack!);
+    if (!mounted) return;
+    setState(() => _startSession(letters, difficulty));
+  }
+
+  void _startSession(List<LetterItem> letters, AdaptiveDifficulty difficulty) {
     final pack = _pack!;
     _sessionId = DateTime.now().microsecondsSinceEpoch.toString();
     _session = TapChoiceSession<LetterItem>(
-      items: pack.items,
+      items: letters,
       totalRounds: pack.rounds,
       difficulty: difficulty,
       errorless: _services.settings.ageBand.errorless,
@@ -242,9 +263,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
                               icon: Icons.replay_rounded,
                               label: l10n.playAgainButton,
                               size: 140,
-                              onPressed: () => setState(
-                                () => _startSession(session.difficulty),
-                              ),
+                              onPressed: () => _playAgain(session.difficulty),
                             ),
                           )
                         : GameWidget(game: _game!),
