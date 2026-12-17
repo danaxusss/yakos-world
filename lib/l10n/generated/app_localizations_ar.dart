@@ -572,4 +572,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sequenceWhatNext => 'هممم، ماذا يأتي بعد ذلك؟';
+
+  @override
+  String get noorDuaTitle => 'أدعية يومية';
+
+  @override
+  String get noorDuaInstruction =>
+      'استمع إلى دعاء ياكو. متى نقوله؟ اضغط على الصورة.';
+
+  @override
+  String get nextButton => 'التالي';
 }

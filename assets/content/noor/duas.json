@@ -1,0 +1,51 @@
+{
+  "id": "daily_duas",
+  "review": "pending",
+  "note": "Short daily du'a from the Sunnah, with tashkeel, for children. Text and sources must be checked by a qualified teacher before release.",
+  "items": [
+    {
+      "id": "eating",
+      "picture": "eating",
+      "arabic": "بِسْمِ اللَّهِ",
+      "source": "Abu Dawud 3767; at-Tirmidhi 1858",
+      "scene": {
+        "en": "Before eating, we say: Bismillah. In the name of Allah.",
+        "ar": "قَبْلَ الأَكْلِ نَقُولُ: بِسْمِ اللَّهِ.",
+        "fr": "Avant de manger, on dit : Bismillah. Au nom d'Allah."
+      }
+    },
+    {
+      "id": "sleeping",
+      "picture": "sleeping",
+      "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+      "source": "al-Bukhari 6324",
+      "scene": {
+        "en": "Before sleeping, we say: Bismika Allahumma amutu wa ahya. In Your name, O Allah, I sleep and wake.",
+        "ar": "قَبْلَ النَّوْمِ نَقُولُ: بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",
+        "fr": "Avant de dormir, on dit : Bismika Allahoumma amoutou wa ahya. En Ton nom, ô Allah, je dors et je me réveille."
+      }
+    },
+    {
+      "id": "waking",
+      "picture": "waking",
+      "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+      "source": "al-Bukhari 6324",
+      "scene": {
+        "en": "When we wake up, we thank Allah: Alhamdu lillahi alladhi ahyana.",
+        "ar": "عِنْدَ الِاسْتِيقَاظِ نَحْمَدُ اللَّهَ: الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا.",
+        "fr": "Au réveil, on remercie Allah : Alhamdou lillahi alladhi ahyana."
+      }
+    },
+    {
+      "id": "leaving_home",
+      "picture": "leaving_home",
+      "arabic": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+      "source": "Abu Dawud 5095; at-Tirmidhi 3426",
+      "scene": {
+        "en": "When we leave home, we say: Bismillah, tawakkaltu 'ala Allah. In the name of Allah, I trust in Allah.",
+        "ar": "عِنْدَ الْخُرُوجِ مِنَ الْبَيْتِ نَقُولُ: بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ.",
+        "fr": "Quand on sort de la maison, on dit : Bismillah, tawakkaltou 'ala Allah. Au nom d'Allah, je place ma confiance en Allah."
+      }
+    }
+  ]
+}

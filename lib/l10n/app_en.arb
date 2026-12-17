@@ -769,5 +769,17 @@
   "sequenceWhatNext": "Hmm, what comes next?",
   "@sequenceWhatNext": {
     "description": "Gentle hint in 'put in order' activities after a card that is not next. Never says 'wrong'."
+  },
+  "noorDuaTitle": "Daily du'a",
+  "@noorDuaTitle": {
+    "description": "Name of the daily du'a activity, spoken when its tile is tapped."
+  },
+  "noorDuaInstruction": "Listen to Yako's du'a. When do we say it? Tap the picture.",
+  "@noorDuaInstruction": {
+    "description": "Spoken instruction of the daily du'a activity."
+  },
+  "nextButton": "Next",
+  "@nextButton": {
+    "description": "Screen-reader label of the button that goes to the next round."
   }
 }

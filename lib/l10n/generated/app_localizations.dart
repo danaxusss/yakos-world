@@ -1086,6 +1086,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hmm, what comes next?'**
   String get sequenceWhatNext;
+
+  /// Name of the daily du'a activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily du\'a'**
+  String get noorDuaTitle;
+
+  /// Spoken instruction of the daily du'a activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to Yako\'s du\'a. When do we say it? Tap the picture.'**
+  String get noorDuaInstruction;
+
+  /// Screen-reader label of the button that goes to the next round.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextButton;
 }
 
 class _AppLocalizationsDelegate

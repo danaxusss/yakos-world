@@ -585,4 +585,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sequenceWhatNext => 'Hmm, qu\'est-ce qui vient après ?';
+
+  @override
+  String get noorDuaTitle => 'Les douas du jour';
+
+  @override
+  String get noorDuaInstruction =>
+      'Écoute la doua de Yako. Quand la dit-on ? Touche l\'image.';
+
+  @override
+  String get nextButton => 'Suivant';
 }

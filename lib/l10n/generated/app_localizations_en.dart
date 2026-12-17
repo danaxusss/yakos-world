@@ -580,4 +580,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sequenceWhatNext => 'Hmm, what comes next?';
+
+  @override
+  String get noorDuaTitle => 'Daily du\'a';
+
+  @override
+  String get noorDuaInstruction =>
+      'Listen to Yako\'s du\'a. When do we say it? Tap the picture.';
+
+  @override
+  String get nextButton => 'Next';
 }

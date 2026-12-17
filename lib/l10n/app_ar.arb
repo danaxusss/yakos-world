@@ -164,5 +164,8 @@
   "noorWuduInstruction": "هيا نتوضأ! اضغط على الخطوة التالية.",
   "noorSalahTitle": "حركات الصلاة",
   "noorSalahInstruction": "هيا نصلي ركعة! اضغط على الحركة التالية.",
-  "sequenceWhatNext": "هممم، ماذا يأتي بعد ذلك؟"
+  "sequenceWhatNext": "هممم، ماذا يأتي بعد ذلك؟",
+  "noorDuaTitle": "أدعية يومية",
+  "noorDuaInstruction": "استمع إلى دعاء ياكو. متى نقوله؟ اضغط على الصورة.",
+  "nextButton": "التالي"
 }

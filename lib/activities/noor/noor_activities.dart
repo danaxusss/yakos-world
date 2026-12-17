@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../world/world.dart';
 import '../sequence/sequence_screen.dart';
+import 'dua_screen.dart';
 import 'surah_screens.dart';
 
 /// Placeholder pictures for the wudu steps until the illustrator's art
@@ -67,5 +68,13 @@ final List<ActivityEntry> noorActivities = [
       pictures: salahPictures,
       color: noorGreen,
     ),
+  ),
+  ActivityEntry(
+    id: 'noor_dua',
+    titleKey: 'noorDuaTitle',
+    title: (l10n) => l10n.noorDuaTitle,
+    picture: 'assets/characters/yako/values_dua.png',
+    icon: Icons.wb_twilight_rounded,
+    builder: (_) => const DuaScreen(),
   ),
 ];
