@@ -342,5 +342,60 @@
   "moreTimeHint": "Grown-ups: hold for 3 seconds to give 10 more minutes",
   "@moreTimeHint": {
     "description": "Hint on the parent gate of the sleep screen."
+  },
+  "progressTitle": "Progress",
+  "@progressTitle": {
+    "description": "Title of the parent dashboard with each child's progress."
+  },
+  "progressNote": "Play time and skills for each child",
+  "@progressNote": {
+    "description": "Subtitle of the dashboard entry in the parent area."
+  },
+  "noChildrenYet": "No children yet.",
+  "@noChildrenYet": {
+    "description": "Shown on the dashboard when no child profile exists."
+  },
+  "progressPrivacyNote": "This progress is stored only on this device.",
+  "@progressPrivacyNote": {
+    "description": "Privacy note under the dashboard."
+  },
+  "playTimeSummary": "Today: {today} min · This week: {week} min",
+  "@playTimeSummary": {
+    "description": "Play time today and over the last 7 days, in minutes.",
+    "placeholders": {
+      "today": {
+        "type": "int"
+      },
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "skillsMastered": "Mastered ({count})",
+  "@skillsMastered": {
+    "description": "Heading of the mastered skills list, with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillsPractising": "Practising ({count})",
+  "@skillsPractising": {
+    "description": "Heading of the skills still being practised, with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillKind": "{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}",
+  "@skillKind": {
+    "description": "Name of a kind of skill on the dashboard.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
   }
 }

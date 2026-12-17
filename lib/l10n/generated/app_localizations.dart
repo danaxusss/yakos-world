@@ -534,6 +534,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grown-ups: hold for 3 seconds to give 10 more minutes'**
   String get moreTimeHint;
+
+  /// Title of the parent dashboard with each child's progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// Subtitle of the dashboard entry in the parent area.
+  ///
+  /// In en, this message translates to:
+  /// **'Play time and skills for each child'**
+  String get progressNote;
+
+  /// Shown on the dashboard when no child profile exists.
+  ///
+  /// In en, this message translates to:
+  /// **'No children yet.'**
+  String get noChildrenYet;
+
+  /// Privacy note under the dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'This progress is stored only on this device.'**
+  String get progressPrivacyNote;
+
+  /// Play time today and over the last 7 days, in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {today} min · This week: {week} min'**
+  String playTimeSummary(int today, int week);
+
+  /// Heading of the mastered skills list, with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered ({count})'**
+  String skillsMastered(int count);
+
+  /// Heading of the skills still being practised, with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Practising ({count})'**
+  String skillsPractising(int count);
+
+  /// Name of a kind of skill on the dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}'**
+  String skillKind(String kind);
 }
 
 class _AppLocalizationsDelegate
