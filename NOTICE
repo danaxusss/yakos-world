@@ -3,3 +3,9 @@ Copyright 2026 Nouredine and the Yako's World contributors
 
 This product includes software licensed under the Apache License, Version 2.0.
 Content (art, audio, text) is licensed under CC BY-SA 4.0 unless stated otherwise.
+
+Third-party files bundled in this repository:
+- assets/fonts/Andika-*.ttf: Andika, Copyright SIL International, SIL Open Font License 1.1 (assets/fonts/Andika-OFL.txt).
+- assets/fonts/NotoNaskhArabic.ttf: Noto Naskh Arabic, Copyright The Noto Project Authors, SIL Open Font License 1.1 (assets/fonts/NotoNaskhArabic-OFL.txt).
+- web/sqlite3.wasm: SQLite (public domain) built by the sqlite3 Dart package (MIT).
+- web/drift_worker.js: from the drift package (MIT).

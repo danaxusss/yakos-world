@@ -1,0 +1,16 @@
+{
+  "id": "letter_sounds",
+  "template": "tap_choice",
+  "language": "fr",
+  "status": "draft",
+  "note": "Draft content for the prototype. Sounds and words need review by a native French teacher before release.",
+  "rounds": 5,
+  "items": [
+    {"id": "a", "glyph": "a", "sound": "a", "word": "avion"},
+    {"id": "i", "glyph": "i", "sound": "i", "word": "île"},
+    {"id": "o", "glyph": "o", "sound": "o", "word": "orange"},
+    {"id": "l", "glyph": "l", "sound": "lle", "word": "lune"},
+    {"id": "m", "glyph": "m", "sound": "mme", "word": "maison"},
+    {"id": "r", "glyph": "r", "sound": "rre", "word": "robot"}
+  ]
+}

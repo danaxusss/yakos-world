@@ -1,0 +1,46 @@
+{
+  "@@locale": "en",
+  "appTitle": "Yako's World",
+  "@appTitle": {"description": "App name shown in the window title and app switcher."},
+  "homeGreeting": "Hello! I'm Yako. Let's play!",
+  "@homeGreeting": {"description": "Spoken by Yako when the home screen opens."},
+  "letterSoundsTitle": "Letter sounds",
+  "@letterSoundsTitle": {"description": "Name of the letter sounds activity, spoken when its tile is tapped."},
+  "letterSoundsInstruction": "Find the letter that says {sound}.",
+  "@letterSoundsInstruction": {
+    "description": "Spoken instruction. {sound} is the letter sound, for example 'sss'.",
+    "placeholders": {"sound": {"type": "String"}}
+  },
+  "tryAgainHint": "Listen again: {sound}.",
+  "@tryAgainHint": {
+    "description": "Gentle hint after a wrong tap. Never says 'wrong'.",
+    "placeholders": {"sound": {"type": "String"}}
+  },
+  "praiseGreat": "Great job!",
+  "@praiseGreat": {"description": "Praise after a correct answer."},
+  "praiseWellDone": "Well done!",
+  "@praiseWellDone": {"description": "Praise after a correct answer."},
+  "praiseYouFoundIt": "You found it!",
+  "@praiseYouFoundIt": {"description": "Praise after a correct answer."},
+  "letterSaysWord": "{letter} as in {word}",
+  "@letterSaysWord": {
+    "description": "Spoken after a correct answer, e.g. 's as in sun'.",
+    "placeholders": {"letter": {"type": "String"}, "word": {"type": "String"}}
+  },
+  "celebration": "Hooray! You did it!",
+  "@celebration": {"description": "Spoken on the end-of-activity celebration screen."},
+  "homeButton": "Home",
+  "@homeButton": {"description": "Screen-reader label of the home button."},
+  "repeatButton": "Say it again",
+  "@repeatButton": {"description": "Screen-reader label of the speaker button that repeats the instruction."},
+  "playAgainButton": "Play again",
+  "@playAgainButton": {"description": "Screen-reader label of the play again button."},
+  "parentGateHint": "Grown-ups: press and hold for 3 seconds",
+  "@parentGateHint": {"description": "Text next to the parent gate button. Children of this age cannot read, so text is fine here."},
+  "parentAreaTitle": "Parent area",
+  "@parentAreaTitle": {"description": "Title of the parent settings screen."},
+  "languageSetting": "Language",
+  "@languageSetting": {"description": "Label of the language picker in the parent area."},
+  "draftContentNote": "Letter sounds use a computer voice until the recorded voice is ready.",
+  "@draftContentNote": {"description": "Note for parents in the parent area while voice clips are not recorded yet."}
+}

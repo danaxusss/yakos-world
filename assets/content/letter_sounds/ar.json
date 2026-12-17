@@ -1,0 +1,16 @@
+{
+  "id": "letter_sounds",
+  "template": "tap_choice",
+  "language": "ar",
+  "status": "draft",
+  "note": "Draft content for the prototype: the first six letters with fatha. Letters, sounds and words need review by a native Arabic preschool teacher before release.",
+  "rounds": 5,
+  "items": [
+    {"id": "alif", "glyph": "أ", "sound": "أَ", "word": "أَرْنَب"},
+    {"id": "ba", "glyph": "ب", "sound": "بَ", "word": "بَطَّة"},
+    {"id": "ta", "glyph": "ت", "sound": "تَ", "word": "تُفَّاحَة"},
+    {"id": "tha", "glyph": "ث", "sound": "ثَ", "word": "ثَعْلَب"},
+    {"id": "jim", "glyph": "ج", "sound": "جَ", "word": "جَمَل"},
+    {"id": "ha", "glyph": "ح", "sound": "حَ", "word": "حِصَان"}
+  ]
+}
