@@ -1,0 +1,13 @@
+{
+  "id": "shapes",
+  "status": "draft",
+  "note": "Shape names need native-speaker review. \"the\" is the form used in a question such as \"Where is ...?\". Shapes are drawn in code.",
+  "items": [
+    {"id": "circle", "words": {"en": "circle", "ar": "دَائِرَة", "fr": "cercle"}, "the": {"en": "the circle", "ar": "الدَّائِرَة", "fr": "le cercle"}},
+    {"id": "square", "words": {"en": "square", "ar": "مُرَبَّع", "fr": "carré"}, "the": {"en": "the square", "ar": "المُرَبَّع", "fr": "le carré"}},
+    {"id": "triangle", "words": {"en": "triangle", "ar": "مُثَلَّث", "fr": "triangle"}, "the": {"en": "the triangle", "ar": "المُثَلَّث", "fr": "le triangle"}},
+    {"id": "star", "words": {"en": "star", "ar": "نَجْمَة", "fr": "étoile"}, "the": {"en": "the star", "ar": "النَّجْمَة", "fr": "l'étoile"}},
+    {"id": "heart", "words": {"en": "heart", "ar": "قَلْب", "fr": "cœur"}, "the": {"en": "the heart", "ar": "القَلْب", "fr": "le cœur"}},
+    {"id": "rectangle", "words": {"en": "rectangle", "ar": "مُسْتَطِيل", "fr": "rectangle"}, "the": {"en": "the rectangle", "ar": "المُسْتَطِيل", "fr": "le rectangle"}}
+  ]
+}

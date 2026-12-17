@@ -5,6 +5,7 @@ import 'package:yakos_world/activities/art/drawing.dart';
 import 'package:yakos_world/activities/art/drawing_screen.dart';
 import 'package:yakos_world/activities/music/echo_screen.dart';
 import 'package:yakos_world/activities/music/music_pad_screen.dart';
+import 'package:yakos_world/activities/shapes/color_shape_screen.dart';
 import 'package:yakos_world/activities/zoo/animal_sounds_screen.dart';
 import 'package:yakos_world/audio/tone_player.dart';
 import 'package:yakos_world/profiles/age_band.dart';
@@ -147,5 +148,25 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(AnimalSoundsScreen), findsOneWidget);
     expect(voice.said.last, startsWith('Qui fait '));
+  });
+
+  testWidgets('find the colour asks where a colour is, in Arabic', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(
+      tester,
+      language: 'ar',
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await open(tester, 'ركن الرسم', 'ابحث عن اللون');
+    expect(find.byType(ColorShapeScreen), findsOneWidget);
+    expect(voice.said.last, startsWith('أين '));
+    expect(
+      find.descendant(
+        of: find.byType(ColorShapeScreen),
+        matching: find.byType(CustomPaint),
+      ),
+      findsAtLeastNWidgets(2),
+    );
   });
 }

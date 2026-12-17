@@ -5,6 +5,7 @@ import '../world/world.dart';
 import 'art/drawing_screen.dart';
 import 'music/echo_screen.dart';
 import 'music/music_pad_screen.dart';
+import 'shapes/color_shape_screen.dart';
 import 'zoo/animal_sounds_screen.dart';
 
 // Activities of the creative islands (Music Studio, Art Corner, Discovery
@@ -39,7 +40,16 @@ final ActivityEntry freeDrawing = ActivityEntry(
   builder: (_) => const DrawingScreen(),
 );
 
-final List<ActivityEntry> artActivities = [freeDrawing];
+final ActivityEntry findTheColour = ActivityEntry(
+  id: 'colors',
+  titleKey: 'colorsTitle',
+  title: (l10n) => l10n.colorsTitle,
+  picture: YakoPose.pointing.assetPath,
+  icon: Icons.palette_rounded,
+  builder: (_) => const ColorShapeScreen(),
+);
+
+final List<ActivityEntry> artActivities = [freeDrawing, findTheColour];
 
 final ActivityEntry animalSounds = ActivityEntry(
   id: 'animal_sounds',

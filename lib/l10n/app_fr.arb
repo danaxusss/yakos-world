@@ -69,6 +69,8 @@
   "drawingEraser": "Gomme",
   "zooTitle": "Les cris des animaux",
   "zooInstruction": "Qui fait {sound} ?",
+  "colorsTitle": "Trouve la couleur",
+  "whereIs": "Où est {thing} ?",
   "memoryTitle": "Le jeu de mémoire",
   "memoryInstruction": "Trouve deux cartes pareilles.",
   "countingTitle": "Compte les poissons",

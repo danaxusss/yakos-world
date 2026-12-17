@@ -233,6 +233,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get colorsTitle => 'ابحث عن اللون';
+
+  @override
+  String whereIs(String thing) {
+    return 'أين $thing؟';
+  }
+
+  @override
   String get memoryTitle => 'لعبة الذاكرة';
 
   @override

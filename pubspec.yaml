@@ -81,6 +81,7 @@ flutter:
     - assets/content/robot/
     - assets/content/noor/
     - assets/content/zoo/
+    - assets/content/shapes/
     - assets/audio/
     - assets/audio/animals/
     - assets/audio/sfx/

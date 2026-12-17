@@ -314,6 +314,19 @@
       }
     }
   },
+  "colorsTitle": "Find the colour",
+  "@colorsTitle": {
+    "description": "Name of the find-the-colour game on Art Corner."
+  },
+  "whereIs": "Where is {thing}?",
+  "@whereIs": {
+    "description": "Spoken question; {thing} is a colour or a shape with its article, e.g. 'the star'. Record only the fixed part.",
+    "placeholders": {
+      "thing": {
+        "type": "String"
+      }
+    }
+  },
   "memoryTitle": "Memory match",
   "@memoryTitle": {
     "description": "Name of the memory game, spoken when its tile is tapped."
