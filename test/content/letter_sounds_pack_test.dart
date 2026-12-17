@@ -53,4 +53,94 @@ void main() {
       throwsFormatException,
     );
   });
+
+  for (final language in ['en', 'ar', 'fr']) {
+    test('$language pack covers the whole alphabet in sets', () async {
+      final pack = await LetterSoundsPack.load(language);
+      final expected = {'en': 26, 'ar': 28, 'fr': 27}[language]!;
+      expect(pack.items.length, expected);
+      expect(pack.setCount, greaterThan(1));
+      final inSets = [
+        for (var i = 0; i < pack.setCount; i++) ...pack.setItems(i),
+      ];
+      expect(inSets.length, pack.items.length);
+      expect(pack.review, 'pending native-speaker review');
+    });
+  }
+
+  group('letter sets', () {
+    Map<String, dynamic> json({Object? sets}) => {
+      'id': 'x',
+      'template': 'tap_choice',
+      'language': 'en',
+      'status': 'draft',
+      'rounds': 1,
+      'items': [
+        {'id': 'a', 'glyph': 'a', 'sound': 'ah', 'word': 'ant'},
+        {'id': 'b', 'glyph': 'b', 'sound': 'buh', 'word': 'ball'},
+        {'id': 'c', 'glyph': 'c', 'sound': 'kuh', 'word': 'cat'},
+        {'id': 'k', 'glyph': 'k', 'sound': 'kuh', 'word': 'kite'},
+      ],
+      'sets': ?sets,
+    };
+
+    test('a pack without sets plays every letter', () {
+      final pack = LetterSoundsPack.fromJson(json());
+      expect(pack.setCount, 1);
+      expect(pack.setItems(0).length, 4);
+      expect(pack.currentSet({}), 0);
+    });
+
+    test('sets unlock in order as letters are mastered', () {
+      final pack = LetterSoundsPack.fromJson(
+        json(
+          sets: [
+            ['a', 'c'],
+            ['b', 'k'],
+          ],
+        ),
+      );
+      expect(pack.setItems(1).map((i) => i.id), ['b', 'k']);
+      expect(pack.currentSet({}), 0);
+      expect(pack.currentSet({'a'}), 0);
+      expect(pack.currentSet({'a', 'c'}), 1);
+      expect(pack.currentSet({'a', 'b', 'c', 'k'}, reviewIndex: 3), 1);
+    });
+
+    test('rejects two letters with the same sound in one set', () {
+      expect(
+        () => LetterSoundsPack.fromJson(
+          json(
+            sets: [
+              ['a', 'b'],
+              ['c', 'k'],
+            ],
+          ),
+        ),
+        throwsFormatException,
+      );
+    });
+
+    test('rejects unknown, repeated or missing ids', () {
+      for (final sets in [
+        [
+          ['a', 'z'],
+          ['b', 'c', 'k'],
+        ],
+        [
+          ['a', 'c'],
+          ['a', 'b', 'k'],
+        ],
+        [
+          ['a', 'c'],
+        ],
+      ]) {
+        expect(
+          () => LetterSoundsPack.fromJson(json(sets: sets)),
+          throwsFormatException,
+          reason: '$sets',
+        );
+      }
+    });
+  });
 }

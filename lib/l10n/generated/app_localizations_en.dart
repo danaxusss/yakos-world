@@ -187,6 +187,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get parentChallengeTitle => 'For grown-ups';
+
+  @override
+  String parentChallengeQuestion(String a, String b) {
+    return 'What is $a plus $b?';
+  }
+
+  @override
+  String numberWord(String n) {
+    String _temp0 = intl.Intl.selectLogic(n, {
+      '2': 'two',
+      '3': 'three',
+      '4': 'four',
+      '5': 'five',
+      '6': 'six',
+      '7': 'seven',
+      '8': 'eight',
+      '9': 'nine',
+      'other': '$n',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get noorSurahsTitle => 'Short surahs';
 
   @override

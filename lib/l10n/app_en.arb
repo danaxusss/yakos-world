@@ -236,6 +236,31 @@
       }
     }
   },
+  "parentChallengeTitle": "For grown-ups",
+  "@parentChallengeTitle": {
+    "description": "Title of the parent gate maths question."
+  },
+  "parentChallengeQuestion": "What is {a} plus {b}?",
+  "@parentChallengeQuestion": {
+    "description": "Parent gate question. The numbers are written in words so a child cannot read them.",
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "numberWord": "{n, select, 2{two} 3{three} 4{four} 5{five} 6{six} 7{seven} 8{eight} 9{nine} other{{n}}}",
+  "@numberWord": {
+    "description": "A number from 2 to 9 written in words, used by the parent gate.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "noorSurahsTitle": "Short surahs",
   "@noorSurahsTitle": {
     "description": "Name of the short surahs activity in Noor Garden, spoken when its tile is tapped."

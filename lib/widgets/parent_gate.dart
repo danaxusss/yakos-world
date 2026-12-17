@@ -1,23 +1,29 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
 import '../app/theme.dart';
+import '../parent/parent_challenge_dialog.dart';
 
-/// Parent gate: press and hold for [holdDuration] to continue. Too long for a
-/// toddler's tap, easy for an adult. A maths question follows in a later step
-/// of the plan.
+/// Parent gate, in two steps from the plan: press and hold for
+/// [holdDuration], then answer an addition written in words. Too long and too
+/// wordy for a child, easy for an adult.
 class ParentGateButton extends StatefulWidget {
   const ParentGateButton({
     super.key,
     required this.hint,
     required this.onUnlocked,
     this.holdDuration = const Duration(seconds: 3),
+    this.random,
   });
 
   final String hint;
   final VoidCallback onUnlocked;
   final Duration holdDuration;
+
+  /// Picks the maths question; tests pass a seeded one.
+  final Random? random;
 
   @override
   State<ParentGateButton> createState() => _ParentGateButtonState();
@@ -33,8 +39,13 @@ class _ParentGateButtonState extends State<ParentGateButton>
   void _onStatus(AnimationStatus status) {
     if (status == AnimationStatus.completed) {
       _progress.reset();
-      widget.onUnlocked();
+      unawaited(_askChallenge());
     }
+  }
+
+  Future<void> _askChallenge() async {
+    final passed = await showParentChallenge(context, random: widget.random);
+    if (passed && mounted) widget.onUnlocked();
   }
 
   @override

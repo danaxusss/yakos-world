@@ -409,6 +409,24 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{One fish!} other{{count} fish!}}'**
   String fishCount(int count);
 
+  /// Title of the parent gate maths question.
+  ///
+  /// In en, this message translates to:
+  /// **'For grown-ups'**
+  String get parentChallengeTitle;
+
+  /// Parent gate question. The numbers are written in words so a child cannot read them.
+  ///
+  /// In en, this message translates to:
+  /// **'What is {a} plus {b}?'**
+  String parentChallengeQuestion(String a, String b);
+
+  /// A number from 2 to 9 written in words, used by the parent gate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, select, 2{two} 3{three} 4{four} 5{five} 6{six} 7{seven} 8{eight} 9{nine} other{{n}}}'**
+  String numberWord(String n);
+
   /// Name of the short surahs activity in Noor Garden, spoken when its tile is tapped.
   ///
   /// In en, this message translates to:
