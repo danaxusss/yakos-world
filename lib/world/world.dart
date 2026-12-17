@@ -189,6 +189,7 @@ final ActivityEntry traceLetters = ActivityEntry(
       packName: lang,
       skillPrefix: '$lang.trace',
       fontFamily: lang == 'ar' ? 'NotoNaskhArabic' : 'Andika',
+      rounds: 5,
     );
   },
 );
