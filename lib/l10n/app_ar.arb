@@ -105,5 +105,8 @@
   "colorRed": "أَحْمَر",
   "colorBlue": "أَزْرَق",
   "colorYellow": "أَصْفَر",
-  "colorGreen": "أَخْضَر"
+  "colorGreen": "أَخْضَر",
+  "moreOrFewerTitle": "أَكْثَر أَمْ أَقَلّ",
+  "compareMoreInstruction": "أَيْنَ نُجومُ البَحْرِ أَكْثَر؟",
+  "compareFewerInstruction": "أَيْنَ نُجومُ البَحْرِ أَقَلّ؟"
 }

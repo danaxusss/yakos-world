@@ -732,6 +732,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Green'**
   String get colorGreen;
+
+  /// Name of the comparing game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'More or fewer'**
+  String get moreOrFewerTitle;
+
+  /// Spoken question: pick the group with more starfish.
+  ///
+  /// In en, this message translates to:
+  /// **'Which has more starfish?'**
+  String get compareMoreInstruction;
+
+  /// Spoken question: pick the group with fewer starfish.
+  ///
+  /// In en, this message translates to:
+  /// **'Which has fewer starfish?'**
+  String get compareFewerInstruction;
 }
 
 class _AppLocalizationsDelegate

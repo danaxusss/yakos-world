@@ -513,5 +513,17 @@
   "colorGreen": "Green",
   "@colorGreen": {
     "description": "Colour name, spoken when a toddler taps a green picture."
+  },
+  "moreOrFewerTitle": "More or fewer",
+  "@moreOrFewerTitle": {
+    "description": "Name of the comparing game on Number Beach."
+  },
+  "compareMoreInstruction": "Which has more starfish?",
+  "@compareMoreInstruction": {
+    "description": "Spoken question: pick the group with more starfish."
+  },
+  "compareFewerInstruction": "Which has fewer starfish?",
+  "@compareFewerInstruction": {
+    "description": "Spoken question: pick the group with fewer starfish."
   }
 }

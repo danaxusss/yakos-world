@@ -388,4 +388,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get colorGreen => 'Green';
+
+  @override
+  String get moreOrFewerTitle => 'More or fewer';
+
+  @override
+  String get compareMoreInstruction => 'Which has more starfish?';
+
+  @override
+  String get compareFewerInstruction => 'Which has fewer starfish?';
 }

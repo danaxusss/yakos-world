@@ -390,4 +390,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get colorGreen => 'Vert';
+
+  @override
+  String get moreOrFewerTitle => 'Plus ou moins';
+
+  @override
+  String get compareMoreInstruction =>
+      'Où y a-t-il le plus d\'étoiles de mer ?';
+
+  @override
+  String get compareFewerInstruction =>
+      'Où y a-t-il le moins d\'étoiles de mer ?';
 }
