@@ -43,6 +43,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get stickerBookTitle => 'ملصقاتي';
+
+  @override
+  String get stickerBookIntro => 'هذه ملصقاتك! أكمل لعبة لتربح ملصقًا جديدًا.';
+
+  @override
   String get friendKiki => 'كيكي';
 
   @override

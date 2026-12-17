@@ -13,6 +13,7 @@ import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_game.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'animal_sounds_pack.dart';
+import '../../rewards/celebration.dart';
 
 /// Animal sounds on Discovery Zoo: Yako makes an animal's sound, the child
 /// pops the balloon with that animal. Built on the tap-choice template.
@@ -137,6 +138,7 @@ class _AnimalSoundsScreenState extends State<AnimalSoundsScreen> {
     if (session.isFinished) {
       final l10n = AppLocalizations.of(context);
       _say(Utterance(l10n.celebration, clips: [_ui('celebration')]));
+      unawaited(celebrateFinish(context));
       setState(() {
         _celebrating = true;
         _yako = YakoPose.jumping;

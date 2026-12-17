@@ -151,6 +151,18 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Button and title of the child's sticker book.
+  ///
+  /// In en, this message translates to:
+  /// **'My stickers'**
+  String get stickerBookTitle;
+
+  /// Spoken when the sticker book opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Here are your stickers! Finish a game to win a new one.'**
+  String get stickerBookIntro;
+
   /// Name of Kiki the parrot, Yako's friend on Letter Island.
   ///
   /// In en, this message translates to:

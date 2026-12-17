@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +13,7 @@ import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'dua_pack.dart';
 import 'surah_screens.dart' show noorGreen;
+import '../../rewards/celebration.dart';
 
 /// Scenes of Yako's day (tools/art/make_pictures.py).
 final Map<String, String> duaScenes = {
@@ -111,6 +113,7 @@ class _DuaScreenState extends State<DuaScreen> {
           language: _lang,
         );
         _yako = done ? YakoPose.jumping : YakoPose.happy;
+        if (done) unawaited(celebrateFinish(context));
         _explored = null;
       case TapOutcome.tryAgain:
         _yako = YakoPose.thinking;

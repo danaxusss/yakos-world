@@ -14,6 +14,7 @@ import '../tap_choice/tap_choice_session.dart';
 import 'picture.dart';
 import 'picture_choice_session.dart';
 import 'picture_game.dart';
+import '../../rewards/celebration.dart';
 
 /// Screen of the picture-choice template: an optional row of pictures with a
 /// gap, and big picture cards to choose from. See [PictureGame].
@@ -165,6 +166,7 @@ class _PictureChoiceScreenState extends State<PictureChoiceScreen> {
     if (session.isFinished) {
       final l10n = AppLocalizations.of(context);
       _say(l10n.celebration, [_ui('celebration')]);
+      unawaited(celebrateFinish(context));
       setState(() {
         _celebrating = true;
         _yako = YakoPose.jumping;

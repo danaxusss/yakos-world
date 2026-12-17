@@ -10,6 +10,9 @@ import '../world/island_screen.dart';
 import '../world/world.dart';
 import '../world/world_map.dart';
 import 'parent_area_screen.dart';
+import '../rewards/sticker_book_screen.dart';
+import '../app/theme.dart';
+import '../widgets/big_round_button.dart';
 
 /// Yako's world: Yako, who talks when tapped, and the map of islands. No
 /// words for the child to read.
@@ -103,6 +106,17 @@ class HomeScreen extends StatelessWidget {
                         child: AvatarCircle(player.avatar, size: 80),
                       ),
                     ),
+                  const SizedBox(width: 12),
+                  BigRoundButton(
+                    icon: Icons.auto_stories_rounded,
+                    label: l10n.stickerBookTitle,
+                    color: YakoColors.terracotta,
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const StickerBookScreen(),
+                      ),
+                    ),
+                  ),
                   const Spacer(),
                   ParentGateButton(
                     hint: l10n.parentGateHint,

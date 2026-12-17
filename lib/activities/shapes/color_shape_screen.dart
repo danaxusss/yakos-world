@@ -15,6 +15,7 @@ import '../tap_choice/tap_choice_session.dart' show TapOutcome;
 import 'color_shape_session.dart';
 import 'shape_painter.dart';
 import 'shapes_pack.dart';
+import '../../rewards/celebration.dart';
 
 /// Choices on the board per age band.
 int shapeChoicesFor(AgeBand band) => switch (band) {
@@ -128,6 +129,7 @@ class _ColorShapeScreenState extends State<ColorShapeScreen> {
               clips: [clip, _ui('celebration')],
             ),
           );
+          unawaited(celebrateFinish(context));
           return;
         }
         _say(

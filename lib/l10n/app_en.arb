@@ -54,6 +54,14 @@
       }
     }
   },
+  "stickerBookTitle": "My stickers",
+  "@stickerBookTitle": {
+    "description": "Button and title of the child's sticker book."
+  },
+  "stickerBookIntro": "Here are your stickers! Finish a game to win a new one.",
+  "@stickerBookIntro": {
+    "description": "Spoken when the sticker book opens."
+  },
   "friendKiki": "Kiki",
   "@friendKiki": {
     "description": "Name of Kiki the parrot, Yako's friend on Letter Island."

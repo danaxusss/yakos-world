@@ -12,6 +12,7 @@ import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
 import 'memory_pack.dart';
 import 'memory_session.dart';
+import '../../rewards/celebration.dart';
 
 /// Pictures for the memory cards (tools/art/make_pictures.py).
 final Map<String, String> memoryPictures = {
@@ -94,6 +95,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
       case FlipOutcome.match:
         if (session.isFinished) {
           _say('$word! ${l10n.celebration}', [wordClip, _ui('celebration')]);
+          unawaited(celebrateFinish(context));
           _yako = YakoPose.jumping;
         } else {
           _say('$word! ${l10n.praiseGreat}', [wordClip, _ui('praiseGreat')]);

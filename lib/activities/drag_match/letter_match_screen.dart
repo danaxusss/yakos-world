@@ -10,6 +10,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import 'drag_match.dart';
+import '../../rewards/celebration.dart';
 
 /// Letter match: drag each letter onto its partner (capital to small letter
 /// in English and French; isolated to initial form in Arabic). Ages 2–3 tap
@@ -103,6 +104,7 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
             clip,
             _ui('celebration'),
           ]);
+          unawaited(celebrateFinish(context));
           _yako = YakoPose.jumping;
         } else {
           _say('${source.say}! ${l10n.praiseWellDone}', [
