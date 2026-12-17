@@ -70,6 +70,9 @@ flutter:
 
   assets:
     - assets/characters/yako/
+    - assets/characters/fati/
+    - assets/characters/jasmine/
+    - assets/characters/jawhar/
     - assets/pictures/zoo/
     - assets/pictures/memory/
     - assets/pictures/noor/wudu/
