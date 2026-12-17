@@ -99,6 +99,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get languageSetting => 'Langue';
 
   @override
+  String get soundEffectsSetting => 'Effets sonores';
+
+  @override
+  String get musicSetting => 'Musique de fond';
+
+  @override
   String get draftContentNote =>
       'Les sons des lettres utilisent une voix de synthèse en attendant la voix enregistrée.';
 

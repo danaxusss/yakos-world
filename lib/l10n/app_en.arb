@@ -138,6 +138,14 @@
   "@languageSetting": {
     "description": "Label of the language picker in the parent area."
   },
+  "soundEffectsSetting": "Sound effects",
+  "@soundEffectsSetting": {
+    "description": "Switch for tap, right-answer and celebration sounds."
+  },
+  "musicSetting": "Background music",
+  "@musicSetting": {
+    "description": "Switch for the calm music on the world map."
+  },
   "draftContentNote": "Letter sounds use a computer voice until the recorded voice is ready.",
   "@draftContentNote": {
     "description": "Note for parents in the parent area while voice clips are not recorded yet."

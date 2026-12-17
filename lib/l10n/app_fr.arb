@@ -25,6 +25,8 @@
   "parentGateHint": "Pour les grands : appuie 3 secondes",
   "parentAreaTitle": "Espace parents",
   "languageSetting": "Langue",
+  "soundEffectsSetting": "Effets sonores",
+  "musicSetting": "Musique de fond",
   "draftContentNote": "Les sons des lettres utilisent une voix de synthèse en attendant la voix enregistrée.",
   "welcomeTitle": "Bienvenue dans le monde de Yako",
   "welcomeBody": "Choisissez une langue, puis ajoutez l'enfant qui va jouer.",

@@ -78,6 +78,8 @@ flutter:
     - assets/content/music/
     - assets/content/tracing/
     - assets/audio/
+    - assets/audio/sfx/
+    - assets/audio/music/
     # Flutter bundles only the files directly inside a listed folder, so
     # every audio subfolder needs its own line (checked by test/assets_test.dart).
     - assets/audio/ar/counting/

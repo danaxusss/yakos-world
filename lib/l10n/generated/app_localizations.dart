@@ -247,6 +247,18 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get languageSetting;
 
+  /// Switch for tap, right-answer and celebration sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get soundEffectsSetting;
+
+  /// Switch for the calm music on the world map.
+  ///
+  /// In en, this message translates to:
+  /// **'Background music'**
+  String get musicSetting;
+
   /// Note for parents in the parent area while voice clips are not recorded yet.
   ///
   /// In en, this message translates to:
