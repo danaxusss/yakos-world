@@ -12,6 +12,7 @@ import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/data/app_database.dart';
+import 'package:yakos_world/parent/dashboard_screen.dart';
 import 'package:yakos_world/parent/parent_challenge_dialog.dart';
 import 'package:yakos_world/parent/sleep_screen.dart';
 import 'package:yakos_world/profiles/age_band.dart';
@@ -183,6 +184,39 @@ void main() {
     await solveParentChallenge(tester);
     expect(find.byType(SleepScreen), findsNothing);
     expect((await db.playDay(id, today))!.extraSeconds, 600);
+  });
+
+  testWidgets('the dashboard shows each child\'s time and skills', (
+    tester,
+  ) async {
+    final (db, _, settings) = await pumpApp(
+      tester,
+      children: const [
+        ('Yaakoub', AgeBand.curiousMinds),
+        ('Sara', AgeBand.youngLearners),
+      ],
+    );
+    final id = settings.profiles.first.id;
+    await db.addPlaySeconds(id, AppDatabase.dayKey(DateTime.now()), 600);
+    for (final session in ['a', 'b', 'c']) {
+      await db.recordAttempt(
+        profileId: id,
+        skillId: 'en.letter_sound.s',
+        sessionId: session,
+        correct: true,
+      );
+    }
+    final navigator = tester.state<NavigatorState>(
+      find.byType(Navigator).first,
+    );
+    navigator.push(
+      MaterialPageRoute<void>(builder: (_) => const DashboardScreen()),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(ChildProgressCard), findsNWidgets(2));
+    expect(find.text('Today: 10 min · This week: 10 min'), findsOneWidget);
+    expect(find.text('Mastered (1)'), findsOneWidget);
+    expect(find.text('Letter sound (EN): s'), findsOneWidget);
   });
 
   testWidgets('letter sounds speaks the instruction with big buttons', (

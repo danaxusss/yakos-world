@@ -285,6 +285,44 @@ class AppLocalizationsFr extends AppLocalizations {
       'Adultes : appuyez 3 secondes pour donner 10 minutes de plus';
 
   @override
+  String get progressTitle => 'Progrès';
+
+  @override
+  String get progressNote => 'Temps de jeu et compétences de chaque enfant';
+
+  @override
+  String get noChildrenYet => 'Pas encore d\'enfant.';
+
+  @override
+  String get progressPrivacyNote =>
+      'Ces progrès sont enregistrés uniquement sur cet appareil.';
+
+  @override
+  String playTimeSummary(int today, int week) {
+    return 'Aujourd\'hui : $today min · Cette semaine : $week min';
+  }
+
+  @override
+  String skillsMastered(int count) {
+    return 'Acquis ($count)';
+  }
+
+  @override
+  String skillsPractising(int count) {
+    return 'En cours ($count)';
+  }
+
+  @override
+  String skillKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'letter_sound': 'Son de lettre',
+      'count': 'Compter',
+      'other': 'Compétence',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get letterMatchTitle => 'Majuscules et minuscules';
 
   @override
