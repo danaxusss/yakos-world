@@ -142,6 +142,9 @@ flutter:
     - assets/audio/fr/sequence/
     - assets/audio/fr/dua/
     - assets/audio/fr/kind/
+    - assets/audio/en/shapes/
+    - assets/audio/ar/shapes/
+    - assets/audio/fr/shapes/
 
   fonts:
     # Andika (SIL, OFL): made for early readers; clear a/g and l/I shapes.

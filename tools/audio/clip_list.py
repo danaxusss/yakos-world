@@ -98,6 +98,38 @@ def ui_clips(lang):
         yield audio(lang, "ui", key), text
 
 
+def ui_prompt_clips(lang):
+    """ARB messages whose placeholder is said by another clip: ui/<key>.mp3.
+
+    The app plays this clip, then the clip for the placeholder (a letter
+    sound, an animal sound, a colour...), so it is recorded without it.
+    """
+    arb = load(f"lib/l10n/app_{lang}.arb")
+    for key in PROMPT_KEYS:
+        message = arb[key]
+        # "Where is {thing}?" -> "Where is…"; "Listen: {sound}. Which…" ->
+        # "Listen. Which…".
+        if re.search(r"\{\w+\}\W*$", message):
+            text = re.sub(r"[\s:]*\{\w+\}\W*$", "", message) + "…"
+        else:
+            text = re.sub(r"[:\s]*\{\w+\}", "", message)
+        yield audio(lang, "ui", key), re.sub(r"\s+", " ", text).strip()
+
+
+# Messages with a placeholder that are played as "this clip + another clip".
+PROMPT_KEYS = [
+    "letterSoundsInstruction",
+    "tryAgainHint",
+    "harakatInstruction",
+    "zooInstruction",
+    "whereIs",
+    "findNumberInstruction",
+    "blendingInstruction",
+    "sightWordsInstruction",
+    "syllablesInstruction",
+]
+
+
 def number_clips(lang):
     """Numbers 0 to 20, said on their own: numbers/<n>.mp3."""
     for n in range(0, 21):
@@ -156,8 +188,51 @@ def memory_clips(lang):
             yield audio(lang, "memory", item["id"]), word
 
 
+def word_pack_clips(lang):
+    """Colours and shapes: <pack>/<id>.mp3 and <pack>/<id>_the.mp3."""
+    for name in ["colors", "shapes"]:
+        for item in load(f"assets/content/{name}/{name}.json")["items"]:
+            yield audio(lang, name, item["id"]), item["words"][lang]
+            yield audio(lang, name, f"{item['id']}_the"), item["the"][lang]
+
+
+def animal_clips(lang):
+    for item in load("assets/content/zoo/animal_sounds.json")["items"]:
+        yield audio(lang, "animals", item["id"]), item["words"][lang]
+
+
+def sequence_clips(lang):
+    """Wudu and salah steps: sequence/<pack id>_<step id>.mp3."""
+    for name in ["wudu", "salah"]:
+        pack = load(f"assets/content/noor/{name}.json")
+        for step in pack["steps"]:
+            yield audio(lang, "sequence", f"{pack['id']}_{step['id']}"), step["words"][lang]
+
+
+def kind_clips(lang):
+    for s in load("assets/content/noor/kind_choices.json")["scenarios"]:
+        yield audio(lang, "kind", s["id"]), s["prompt"][lang]
+        for side in ["kind", "other"]:
+            option = s[side]
+            yield audio(lang, "kind", f"{s['id']}_{option['picture']}"), option["words"][lang]
+
+
+def dua_clips(lang):
+    """Du'a scenes in each language, and the du'a itself (Arabic only)."""
+    for item in load("assets/content/noor/duas.json")["items"]:
+        if lang == "ar":
+            yield audio("ar", "dua", item["id"]), item["arabic"]
+        yield audio(lang, "dua", f"{item['id']}_scene"), item["scene"][lang]
+
+
 SOURCES = [
     ui_clips,
+    ui_prompt_clips,
+    word_pack_clips,
+    animal_clips,
+    sequence_clips,
+    kind_clips,
+    dua_clips,
     number_clips,
     counting_clips,
     adding_clips,
