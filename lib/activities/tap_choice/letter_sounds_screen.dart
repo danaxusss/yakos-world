@@ -29,8 +29,8 @@ class LetterSoundsScreen extends StatefulWidget {
 
 class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
   LetterSoundsPack? _pack;
-  TapChoiceSession? _session;
-  TapChoiceGame? _game;
+  TapChoiceSession<LetterItem>? _session;
+  TapChoiceGame<LetterItem>? _game;
   String? _language;
   String _sessionId = '';
   YakoPose _yako = YakoPose.curious;
@@ -73,7 +73,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
     );
     setState(() {
       _pack = pack;
-      _game = TapChoiceGame(
+      _game = TapChoiceGame<LetterItem>(
         onChoiceTapped: _onTap,
         fontFamily: fontFamilyFor(Locale(language)),
         textDirection: Directionality.of(context),
@@ -85,7 +85,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
   void _startSession(AdaptiveDifficulty difficulty) {
     final pack = _pack!;
     _sessionId = DateTime.now().microsecondsSinceEpoch.toString();
-    _session = TapChoiceSession(
+    _session = TapChoiceSession<LetterItem>(
       items: pack.items,
       totalRounds: pack.rounds,
       difficulty: difficulty,

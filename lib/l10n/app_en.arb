@@ -219,6 +219,23 @@
   "@memoryInstruction": {
     "description": "Spoken instruction of the memory game."
   },
+  "countingTitle": "Count the fish",
+  "@countingTitle": {
+    "description": "Name of the counting game on Number Beach."
+  },
+  "countingInstruction": "How many fish?",
+  "@countingInstruction": {
+    "description": "Spoken question of the counting game."
+  },
+  "fishCount": "{count, plural, =1{One fish!} other{{count} fish!}}",
+  "@fishCount": {
+    "description": "Spoken after the right number is picked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "parentChallengeTitle": "For grown-ups",
   "@parentChallengeTitle": {
     "description": "Title of the parent gate maths question."
