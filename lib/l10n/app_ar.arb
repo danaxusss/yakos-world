@@ -118,5 +118,16 @@
   "compareMoreInstruction": "أَيْنَ نُجومُ البَحْرِ أَكْثَر؟",
   "compareFewerInstruction": "أَيْنَ نُجومُ البَحْرِ أَقَلّ؟",
   "tracingNumbersTitle": "ارسم الأرقام",
-  "tracingInstruction": "اتبع النقاط بإصبعك."
+  "tracingInstruction": "اتبع النقاط بإصبعك.",
+  "shapeHuntTitle": "صَيْدُ الأَشْكال",
+  "findCircleInstruction": "أَيْنَ الدّائِرَة؟",
+  "findSquareInstruction": "أَيْنَ المُرَبَّع؟",
+  "findTriangleInstruction": "أَيْنَ المُثَلَّث؟",
+  "findStarInstruction": "أَيْنَ النَّجْمَة؟",
+  "findHeartInstruction": "أَيْنَ القَلْب؟",
+  "shapeCircle": "دائِرَة",
+  "shapeSquare": "مُرَبَّع",
+  "shapeTriangle": "مُثَلَّث",
+  "shapeStar": "نَجْمَة",
+  "shapeHeart": "قَلْب"
 }

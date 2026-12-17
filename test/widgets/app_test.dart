@@ -579,4 +579,41 @@ void main() {
     expect(voice.said.last, '1! Great job!');
     await tester.pump(const Duration(seconds: 2));
   });
+
+  testWidgets('shapes hunt on Number Beach asks for a shape', (tester) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await tester.tap(find.bySemanticsLabel('Number Beach'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.bySemanticsLabel('Shapes hunt'));
+    await tester.tap(find.bySemanticsLabel('Shapes hunt'));
+    await tester.pumpAndSettle();
+    expect(
+      voice.said.last,
+      matches(RegExp(r'^Find the (circle|square|triangle|star|heart)\.$')),
+    );
+    expect(find.byType(ChoiceCard), findsAtLeastNWidgets(2));
+  });
+
+  testWidgets('shapes hunt names the shape a toddler taps', (tester) async {
+    final (_, voice, _) = await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await tester.tap(find.bySemanticsLabel('Number Beach'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.bySemanticsLabel('Shapes hunt'));
+    await tester.tap(find.bySemanticsLabel('Shapes hunt'));
+    await tester.pumpAndSettle();
+    final asked = RegExp(r'Find the (\w+)\.').firstMatch(voice.said.last)!;
+    const names = ['Circle', 'Square', 'Triangle', 'Star', 'Heart'];
+    for (final card in find.byType(ChoiceCard).evaluate().toList()) {
+      await tester.tap(find.byWidget(card.widget));
+      await tester.pump();
+      final said = voice.said.last;
+      if (names.contains(said)) {
+        expect(said.toLowerCase(), isNot(asked.group(1)));
+      }
+    }
+    await tester.pump(const Duration(seconds: 3));
+  });
 }

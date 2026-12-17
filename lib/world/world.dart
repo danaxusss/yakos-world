@@ -231,6 +231,15 @@ final ActivityEntry moreOrFewer = ActivityEntry(
   builder: (_) => PictureChoiceScreen(game: moreOrFewerGame),
 );
 
+final ActivityEntry shapesHunt = ActivityEntry(
+  id: 'shape_hunt',
+  titleKey: 'shapeHuntTitle',
+  title: (l10n) => l10n.shapeHuntTitle,
+  picture: YakoPose.waving.assetPath,
+  icon: Icons.category_rounded,
+  builder: (_) => PictureChoiceScreen(game: shapeHuntGame),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -261,6 +270,7 @@ final List<Island> worldIslands = [
       whatComesNext,
       traceNumbers,
       moreOrFewer,
+      shapesHunt,
     ],
   ),
   Island(

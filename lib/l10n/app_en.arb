@@ -585,5 +585,49 @@
   "tracingInstruction": "Follow the dots with your finger.",
   "@tracingInstruction": {
     "description": "Spoken instruction of tracing games."
+  },
+  "shapeHuntTitle": "Shapes hunt",
+  "@shapeHuntTitle": {
+    "description": "Name of the shapes game on Number Beach."
+  },
+  "findCircleInstruction": "Find the circle.",
+  "@findCircleInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findSquareInstruction": "Find the square.",
+  "@findSquareInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findTriangleInstruction": "Find the triangle.",
+  "@findTriangleInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findStarInstruction": "Find the star.",
+  "@findStarInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findHeartInstruction": "Find the heart.",
+  "@findHeartInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "shapeCircle": "Circle",
+  "@shapeCircle": {
+    "description": "Shape name, spoken when a toddler taps a circle."
+  },
+  "shapeSquare": "Square",
+  "@shapeSquare": {
+    "description": "Shape name, spoken when a toddler taps a square."
+  },
+  "shapeTriangle": "Triangle",
+  "@shapeTriangle": {
+    "description": "Shape name, spoken when a toddler taps a triangle."
+  },
+  "shapeStar": "Star",
+  "@shapeStar": {
+    "description": "Shape name, spoken when a toddler taps a star."
+  },
+  "shapeHeart": "Heart",
+  "@shapeHeart": {
+    "description": "Shape name, spoken when a toddler taps a heart."
   }
 }
