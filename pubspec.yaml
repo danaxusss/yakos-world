@@ -70,6 +70,12 @@ flutter:
 
   assets:
     - assets/characters/yako/
+    - assets/pictures/zoo/
+    - assets/pictures/memory/
+    - assets/pictures/noor/wudu/
+    - assets/pictures/noor/salah/
+    - assets/pictures/noor/dua/
+    - assets/pictures/noor/kind/
     - assets/content/colors/
     - assets/content/letter_sounds/
     - assets/content/harakat/

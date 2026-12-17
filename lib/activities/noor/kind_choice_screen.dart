@@ -7,24 +7,18 @@ import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
 import 'kind_choice.dart';
 import 'surah_screens.dart' show noorGreen;
 
-/// Placeholder pictures of the actions until the illustrator's art arrives.
-const Map<String, IconData> kindPictures = {
-  'share': Icons.toys_rounded,
-  'keep': Icons.inventory_2_rounded,
-  'help': Icons.volunteer_activism_rounded,
-  'walk_away': Icons.directions_walk_rounded,
-  'carry': Icons.shopping_bag_rounded,
-  'play': Icons.sports_esports_rounded,
-  'give': Icons.lunch_dining_rounded,
-  'walk_past': Icons.directions_walk_rounded,
-  'thanks': Icons.favorite_rounded,
-  'grab': Icons.directions_run_rounded,
-  'wash': Icons.clean_hands_rounded,
-  'eat_dirty': Icons.restaurant_rounded,
+/// Pictures of the actions (tools/art/make_pictures.py).
+final Map<String, String> kindPictures = {
+  for (final name in [
+    'share', 'keep', 'help', 'walk_away', 'carry', 'play', 'give', //
+    'walk_past', 'thanks', 'grab', 'wash', 'eat_dirty',
+  ])
+    name: picturePath('noor/kind', name),
 };
 
 /// Good character: Yako tells a mini-story, the child chooses the kind
@@ -201,9 +195,7 @@ class _KindChoiceScreenState extends State<KindChoiceScreen> {
                           children: [
                             for (final option in session.options)
                               _OptionCard(
-                                icon:
-                                    kindPictures[option.picture] ??
-                                    Icons.help_rounded,
+                                picture: kindPictures[option.picture],
                                 label: option.word(_lang),
                                 highlighted:
                                     session.isSolved &&
@@ -250,14 +242,14 @@ class _KindChoiceScreenState extends State<KindChoiceScreen> {
 
 class _OptionCard extends StatelessWidget {
   const _OptionCard({
-    required this.icon,
+    required this.picture,
     required this.label,
     required this.highlighted,
     required this.wobble,
     required this.onTap,
   });
 
-  final IconData icon;
+  final String? picture;
   final String label;
   final bool highlighted;
   final bool wobble;
@@ -287,7 +279,7 @@ class _OptionCard extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(icon, size: 110, color: noorGreen),
+                  PictureArt(picture, size: 130, fallbackColor: noorGreen),
                   const SizedBox(height: 8),
                   ExcludeSemantics(
                     child: Text(

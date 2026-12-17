@@ -2,10 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
-import '../../content/letter_sounds_pack.dart' show ChoiceItem;
+import '../../content/letter_sounds_pack.dart' show PictureChoiceItem;
+import '../../widgets/picture_art.dart' show picturePath;
 
 /// One animal: its picture, its name and the word for its sound.
-class AnimalItem implements ChoiceItem {
+class AnimalItem implements PictureChoiceItem {
   const AnimalItem({
     required this.id,
     required this.picture,
@@ -37,13 +38,17 @@ class AnimalItem implements ChoiceItem {
   @override
   final String id;
 
-  /// An emoji for now; the illustrator's picture later.
+  /// Name of the picture in assets/pictures/zoo/.
   final String picture;
   final Map<String, String> words;
   final Map<String, String> sounds;
 
+  /// Animals are shown as pictures, never as text.
   @override
-  String get glyph => picture;
+  String get glyph => '';
+
+  @override
+  String get pictureAsset => picturePath('zoo', picture);
 
   String word(String language) => words[language] ?? words['en'] ?? id;
   String sound(String language) => sounds[language] ?? sounds['en'] ?? id;
