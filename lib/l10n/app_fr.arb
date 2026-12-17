@@ -1,0 +1,20 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Le monde de Yako",
+  "homeGreeting": "Bonjour ! Je suis Yako. On joue ?",
+  "letterSoundsTitle": "Les sons des lettres",
+  "letterSoundsInstruction": "Trouve la lettre qui fait {sound}.",
+  "tryAgainHint": "Écoute encore : {sound}.",
+  "praiseGreat": "Bravo !",
+  "praiseWellDone": "Super !",
+  "praiseYouFoundIt": "Tu l'as trouvée !",
+  "letterSaysWord": "{letter} comme dans {word}",
+  "celebration": "Hourra ! Tu as réussi !",
+  "homeButton": "Accueil",
+  "repeatButton": "Répète",
+  "playAgainButton": "Rejouer",
+  "parentGateHint": "Pour les grands : appuie 3 secondes",
+  "parentAreaTitle": "Espace parents",
+  "languageSetting": "Langue",
+  "draftContentNote": "Les sons des lettres utilisent une voix de synthèse en attendant la voix enregistrée."
+}

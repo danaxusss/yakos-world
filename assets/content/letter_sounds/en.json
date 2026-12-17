@@ -1,0 +1,16 @@
+{
+  "id": "letter_sounds",
+  "template": "tap_choice",
+  "language": "en",
+  "status": "draft",
+  "note": "Draft content for the prototype. Letter order follows common phonics teaching (s a t p i n). Sounds and words need review by a native English teacher before release.",
+  "rounds": 5,
+  "items": [
+    {"id": "s", "glyph": "s", "sound": "sss", "word": "sun"},
+    {"id": "a", "glyph": "a", "sound": "ah", "word": "ant"},
+    {"id": "t", "glyph": "t", "sound": "tuh", "word": "tent"},
+    {"id": "p", "glyph": "p", "sound": "puh", "word": "pen"},
+    {"id": "i", "glyph": "i", "sound": "ih", "word": "insect"},
+    {"id": "n", "glyph": "n", "sound": "nnn", "word": "nest"}
+  ]
+}

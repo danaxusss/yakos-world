@@ -22,7 +22,20 @@ Targets: Android, iOS, Windows, macOS, Linux, Web.
 
 ## Status
 
-Early setup. First activity: letter sounds (English and Arabic).
+Early prototype. First activity: letter sounds in English, Arabic and French,
+with draft content and the device's own voice until recorded voice is ready.
+
+## Run it
+
+1. Install [Flutter](https://docs.flutter.dev/get-started/install) (stable, 3.50 or later).
+2. `flutter pub get`
+3. `flutter run` (pick a device), or `flutter run -d chrome` for the web.
+
+Checks: `flutter analyze` and `flutter test`. After changing `lib/data/app_database.dart`,
+run `dart run build_runner build`.
+
+Code map: `lib/activities/` (game templates), `lib/content/` + `assets/content/` (content packs),
+`lib/learning/` (difficulty and mastery), `lib/data/` (local SQLite), `lib/l10n/` (EN/AR/FR strings).
 
 ## Contributing
 

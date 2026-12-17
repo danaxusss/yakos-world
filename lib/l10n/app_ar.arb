@@ -1,0 +1,20 @@
+{
+  "@@locale": "ar",
+  "appTitle": "عالم ياكو",
+  "homeGreeting": "مرحبًا! أنا ياكو. هيّا نلعب!",
+  "letterSoundsTitle": "أصوات الحروف",
+  "letterSoundsInstruction": "أين الحرف الذي يقول {sound}؟",
+  "tryAgainHint": "اسمع مرة أخرى: {sound}.",
+  "praiseGreat": "أحسنت!",
+  "praiseWellDone": "رائع!",
+  "praiseYouFoundIt": "وجدته!",
+  "letterSaysWord": "{letter} كما في {word}",
+  "celebration": "مرحى! لقد نجحت!",
+  "homeButton": "الرئيسية",
+  "repeatButton": "أعد القول",
+  "playAgainButton": "العب مرة أخرى",
+  "parentGateHint": "للكبار: اضغط مطولًا لمدة 3 ثوانٍ",
+  "parentAreaTitle": "ركن الوالدين",
+  "languageSetting": "اللغة",
+  "draftContentNote": "تُنطق الحروف بصوت الحاسوب إلى أن يجهز الصوت المسجّل."
+}
