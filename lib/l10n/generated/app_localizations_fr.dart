@@ -595,4 +595,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get nextButton => 'Suivant';
+
+  @override
+  String get noorKindTitle => 'Les gestes gentils';
+
+  @override
+  String get kindPraise => 'C\'est gentil ! Machallah !';
+
+  @override
+  String get kindThinkAgain =>
+      'Hmm, qu\'est-ce qu\'il ressentirait ? Regarde encore.';
 }

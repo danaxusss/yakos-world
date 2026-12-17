@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../world/world.dart';
 import '../sequence/sequence_screen.dart';
 import 'dua_screen.dart';
+import 'kind_choice_screen.dart';
 import 'surah_screens.dart';
 
 /// Placeholder pictures for the wudu steps until the illustrator's art
@@ -76,5 +77,13 @@ final List<ActivityEntry> noorActivities = [
     picture: 'assets/characters/yako/values_dua.png',
     icon: Icons.wb_twilight_rounded,
     builder: (_) => const DuaScreen(),
+  ),
+  ActivityEntry(
+    id: 'noor_kind',
+    titleKey: 'noorKindTitle',
+    title: (l10n) => l10n.noorKindTitle,
+    picture: 'assets/characters/yako/values_sharing.png',
+    icon: Icons.favorite_rounded,
+    builder: (_) => const KindChoiceScreen(),
   ),
 ];

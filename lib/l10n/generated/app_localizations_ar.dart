@@ -582,4 +582,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nextButton => 'التالي';
+
+  @override
+  String get noorKindTitle => 'اختيارات طيبة';
+
+  @override
+  String get kindPraise => 'هذا لطيف! ما شاء الله!';
+
+  @override
+  String get kindThinkAgain => 'هممم، بماذا سيشعر؟ انظر مرة أخرى.';
 }

@@ -590,4 +590,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextButton => 'Next';
+
+  @override
+  String get noorKindTitle => 'Kind choices';
+
+  @override
+  String get kindPraise => 'That is kind! Masha\'Allah!';
+
+  @override
+  String get kindThinkAgain => 'Hmm, how would they feel? Look again.';
 }

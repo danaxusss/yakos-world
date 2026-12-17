@@ -1104,6 +1104,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next'**
   String get nextButton;
+
+  /// Name of the good character activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind choices'**
+  String get noorKindTitle;
+
+  /// Spoken after the child chooses the kind action.
+  ///
+  /// In en, this message translates to:
+  /// **'That is kind! Masha\'Allah!'**
+  String get kindPraise;
+
+  /// Gentle hint after the other action. Never says 'wrong'.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm, how would they feel? Look again.'**
+  String get kindThinkAgain;
 }
 
 class _AppLocalizationsDelegate

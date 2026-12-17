@@ -781,5 +781,17 @@
   "nextButton": "Next",
   "@nextButton": {
     "description": "Screen-reader label of the button that goes to the next round."
+  },
+  "noorKindTitle": "Kind choices",
+  "@noorKindTitle": {
+    "description": "Name of the good character activity, spoken when its tile is tapped."
+  },
+  "kindPraise": "That is kind! Masha'Allah!",
+  "@kindPraise": {
+    "description": "Spoken after the child chooses the kind action."
+  },
+  "kindThinkAgain": "Hmm, how would they feel? Look again.",
+  "@kindThinkAgain": {
+    "description": "Gentle hint after the other action. Never says 'wrong'."
   }
 }

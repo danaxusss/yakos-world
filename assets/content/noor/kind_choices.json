@@ -1,0 +1,157 @@
+{
+  "id": "kind_choices",
+  "review": "pending",
+  "note": "Akhlaq mini-stories for ages 2-8. Pending review by a teacher.",
+  "scenarios": [
+    {
+      "id": "share_toy",
+      "yako": "values_sharing",
+      "prompt": {
+        "en": "Your friend has no toy to play with. What do you do?",
+        "ar": "صديقك ليس عنده لعبة. ماذا تفعل؟",
+        "fr": "Ton ami n'a pas de jouet. Que fais-tu ?"
+      },
+      "kind": {
+        "picture": "share",
+        "words": {
+          "en": "Share my toy",
+          "ar": "أشاركه لعبتي",
+          "fr": "Je partage mon jouet"
+        }
+      },
+      "other": {
+        "picture": "keep",
+        "words": {
+          "en": "Keep all the toys",
+          "ar": "أحتفظ بكل الألعاب",
+          "fr": "Je garde tous les jouets"
+        }
+      }
+    },
+    {
+      "id": "help_up",
+      "yako": "pose_high_five",
+      "prompt": {
+        "en": "A child falls down in the park. What do you do?",
+        "ar": "سقط طفل في الحديقة. ماذا تفعل؟",
+        "fr": "Un enfant tombe au parc. Que fais-tu ?"
+      },
+      "kind": {
+        "picture": "help",
+        "words": {
+          "en": "Help them get up",
+          "ar": "أساعده على النهوض",
+          "fr": "Je l'aide à se relever"
+        }
+      },
+      "other": {
+        "picture": "walk_away",
+        "words": {
+          "en": "Walk away",
+          "ar": "أمشي بعيدًا",
+          "fr": "Je m'en vais"
+        }
+      }
+    },
+    {
+      "id": "carry_bags",
+      "yako": "pose_thumbs_up",
+      "prompt": {
+        "en": "Mama is carrying heavy bags. What do you do?",
+        "ar": "ماما تحمل أكياسًا ثقيلة. ماذا تفعل؟",
+        "fr": "Maman porte des sacs lourds. Que fais-tu ?"
+      },
+      "kind": {
+        "picture": "carry",
+        "words": {
+          "en": "Help carry a bag",
+          "ar": "أساعدها في حمل كيس",
+          "fr": "J'aide à porter un sac"
+        }
+      },
+      "other": {
+        "picture": "play",
+        "words": {
+          "en": "Keep playing",
+          "ar": "أستمر في اللعب",
+          "fr": "Je continue à jouer"
+        }
+      }
+    },
+    {
+      "id": "give_food",
+      "yako": "values_giving",
+      "prompt": {
+        "en": "Someone is hungry. What do you do?",
+        "ar": "شخص جائع. ماذا تفعل؟",
+        "fr": "Quelqu'un a faim. Que fais-tu ?"
+      },
+      "kind": {
+        "picture": "give",
+        "words": {
+          "en": "Give some food",
+          "ar": "أعطيه بعض الطعام",
+          "fr": "Je donne à manger"
+        }
+      },
+      "other": {
+        "picture": "walk_past",
+        "words": {
+          "en": "Walk past",
+          "ar": "أمر بجانبه",
+          "fr": "Je passe mon chemin"
+        }
+      }
+    },
+    {
+      "id": "say_thanks",
+      "yako": "values_dua",
+      "prompt": {
+        "en": "Grandma gives you a present. What do you say?",
+        "ar": "جدتك تعطيك هدية. ماذا تقول؟",
+        "fr": "Mamie t'offre un cadeau. Que dis-tu ?"
+      },
+      "kind": {
+        "picture": "thanks",
+        "words": {
+          "en": "Thank you! Jazaki Allahu khayran",
+          "ar": "شكرًا! جزاكِ الله خيرًا",
+          "fr": "Merci ! Jazaki Allahou khayran"
+        }
+      },
+      "other": {
+        "picture": "grab",
+        "words": {
+          "en": "Grab it and run",
+          "ar": "آخذها وأجري",
+          "fr": "Je le prends et je cours"
+        }
+      }
+    },
+    {
+      "id": "wash_hands",
+      "yako": "values_washing_hands",
+      "prompt": {
+        "en": "Your hands are dirty and it is time to eat. What do you do?",
+        "ar": "يداك متسختان وحان وقت الأكل. ماذا تفعل؟",
+        "fr": "Tes mains sont sales et c'est l'heure de manger. Que fais-tu ?"
+      },
+      "kind": {
+        "picture": "wash",
+        "words": {
+          "en": "Wash my hands",
+          "ar": "أغسل يديّ",
+          "fr": "Je me lave les mains"
+        }
+      },
+      "other": {
+        "picture": "eat_dirty",
+        "words": {
+          "en": "Eat with dirty hands",
+          "ar": "آكل بيدين متسختين",
+          "fr": "Je mange avec les mains sales"
+        }
+      }
+    }
+  ]
+}

@@ -167,5 +167,8 @@
   "sequenceWhatNext": "Hmm, qu'est-ce qui vient après ?",
   "noorDuaTitle": "Les douas du jour",
   "noorDuaInstruction": "Écoute la doua de Yako. Quand la dit-on ? Touche l'image.",
-  "nextButton": "Suivant"
+  "nextButton": "Suivant",
+  "noorKindTitle": "Les gestes gentils",
+  "kindPraise": "C'est gentil ! Machallah !",
+  "kindThinkAgain": "Hmm, qu'est-ce qu'il ressentirait ? Regarde encore."
 }
