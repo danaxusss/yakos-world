@@ -51,5 +51,12 @@
   "memoryInstruction": "Trouve deux cartes pareilles.",
   "countingTitle": "Compte les poissons",
   "countingInstruction": "Combien de poissons ?",
-  "fishCount": "{count, plural, =1{Un poisson !} other{{count} poissons !}}"
+  "fishCount": "{count, plural, =1{Un poisson !} other{{count} poissons !}}",
+  "addingTitle": "Additionne les coquillages",
+  "addingInstruction": "Combien de coquillages en tout ?",
+  "sumAnswer": "{a} et {b}, ça fait {total} !",
+  "findNumberTitle": "Trouve le nombre",
+  "findNumberInstruction": "Trouve le nombre {number}.",
+  "nextNumberTitle": "Et après ?",
+  "nextNumberInstruction": "Quel nombre vient après ?"
 }

@@ -408,6 +408,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{One fish!} other{{count} fish!}}'**
   String fishCount(int count);
+
+  /// Name of the adding game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the shells'**
+  String get addingTitle;
+
+  /// Spoken question of the adding game.
+  ///
+  /// In en, this message translates to:
+  /// **'How many shells in all?'**
+  String get addingInstruction;
+
+  /// Spoken after the right sum is picked, e.g. 2 and 3 make 5.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} and {b} make {total}!'**
+  String sumAnswer(int a, int b, int total);
+
+  /// Name of the number recognition game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the number'**
+  String get findNumberTitle;
+
+  /// Spoken question of the find the number game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the number {number}.'**
+  String findNumberInstruction(int number);
+
+  /// Name of the number sequence game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'What comes next?'**
+  String get nextNumberTitle;
+
+  /// Spoken question of the number sequence game.
+  ///
+  /// In en, this message translates to:
+  /// **'Which number comes next?'**
+  String get nextNumberInstruction;
 }
 
 class _AppLocalizationsDelegate

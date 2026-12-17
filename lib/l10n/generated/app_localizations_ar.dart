@@ -185,4 +185,29 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get addingTitle => 'اِجْمَعِ الأَصْدَاف';
+
+  @override
+  String get addingInstruction => 'كَمْ صَدَفَةً في المَجْمُوع؟';
+
+  @override
+  String sumAnswer(int a, int b, int total) {
+    return '$a زائِد $b يُساوي $total!';
+  }
+
+  @override
+  String get findNumberTitle => 'اِبْحَثْ عَنِ العَدَد';
+
+  @override
+  String findNumberInstruction(int number) {
+    return 'أَيْنَ العَدَد $number؟';
+  }
+
+  @override
+  String get nextNumberTitle => 'ما العَدَدُ التّالي؟';
+
+  @override
+  String get nextNumberInstruction => 'ما العَدَدُ الَّذي يَأْتي بَعْدَ ذلِك؟';
 }
