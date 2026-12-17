@@ -54,49 +54,6 @@
       }
     }
   },
-  "tracingLettersTitle": "Trace the letters",
-  "@tracingLettersTitle": {
-    "description": "Name of the letter tracing activity, spoken when its tile is tapped."
-  },
-  "blendingTitle": "Blend the sounds",
-  "@blendingTitle": {
-    "description": "Name of the English blending activity (sounds to a word), spoken when its tile is tapped."
-  },
-  "blendingInstruction": "Listen: {sound}. Which word is it?",
-  "@blendingInstruction": {
-    "description": "Spoken instruction. {sound} is a word said sound by sound, for example 'kuh, ah, tuh'.",
-    "placeholders": {
-      "sound": {
-        "type": "String"
-      }
-    }
-  },
-  "sightWordsTitle": "Tricky words",
-  "@sightWordsTitle": {
-    "description": "Name of the English sight words activity, spoken when its tile is tapped."
-  },
-  "sightWordsInstruction": "Find the word {sound}.",
-  "@sightWordsInstruction": {
-    "description": "Spoken instruction. {sound} is a word, for example 'the'.",
-    "placeholders": {
-      "sound": {
-        "type": "String"
-      }
-    }
-  },
-  "syllablesTitle": "Syllables",
-  "@syllablesTitle": {
-    "description": "Name of the French syllables activity, spoken when its tile is tapped."
-  },
-  "syllablesInstruction": "Find the syllable {sound}.",
-  "@syllablesInstruction": {
-    "description": "Spoken instruction. {sound} is a syllable, for example 'ma'.",
-    "placeholders": {
-      "sound": {
-        "type": "String"
-      }
-    }
-  },
   "harakatTitle": "Short vowels",
   "@harakatTitle": {
     "description": "Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped."
@@ -137,14 +94,6 @@
   "languageSetting": "Language",
   "@languageSetting": {
     "description": "Label of the language picker in the parent area."
-  },
-  "soundEffectsSetting": "Sound effects",
-  "@soundEffectsSetting": {
-    "description": "Switch for tap, right-answer and celebration sounds."
-  },
-  "musicSetting": "Background music",
-  "@musicSetting": {
-    "description": "Switch for the calm music on the world map."
   },
   "draftContentNote": "Letter sounds use a computer voice until the recorded voice is ready.",
   "@draftContentNote": {
@@ -597,6 +546,105 @@
   "tracingInstruction": "Follow the dots with your finger.",
   "@tracingInstruction": {
     "description": "Spoken instruction of tracing games."
+  },
+  "robotDriveTitle": "Drive Bip",
+  "@robotDriveTitle": {
+    "description": "Robot Workshop activity: move Bip one arrow at a time."
+  },
+  "robotDriveInstruction": "Help Bip reach the star. Tap an arrow to move.",
+  "@robotDriveInstruction": {
+    "description": "Spoken instruction for Drive Bip."
+  },
+  "robotPlanTitle": "Plan Bip's path",
+  "@robotPlanTitle": {
+    "description": "Robot Workshop activity: build a row of arrows, then run it."
+  },
+  "robotPlanInstruction": "Put the arrows in order, then press play.",
+  "@robotPlanInstruction": {
+    "description": "Spoken instruction for Plan Bip's path."
+  },
+  "robotFixTitle": "Fix Bip's path",
+  "@robotFixTitle": {
+    "description": "Robot Workshop activity: fix one wrong arrow in a given row."
+  },
+  "robotFixInstruction": "One arrow is wrong. Tap it to turn it, then press play.",
+  "@robotFixInstruction": {
+    "description": "Spoken instruction for Fix Bip's path."
+  },
+  "robotPlayButton": "Play",
+  "@robotPlayButton": {
+    "description": "Button that runs Bip's row of arrows."
+  },
+  "robotTryAgain": "Almost! Let's try again.",
+  "@robotTryAgain": {
+    "description": "Gentle hint when Bip does not reach the star."
+  },
+  "robotUp": "Up",
+  "@robotUp": {
+    "description": "Arrow card label for screen readers."
+  },
+  "robotDown": "Down",
+  "@robotDown": {
+    "description": "Arrow card label for screen readers."
+  },
+  "robotLeft": "Left",
+  "@robotLeft": {
+    "description": "Arrow card label for screen readers."
+  },
+  "robotRight": "Right",
+  "@robotRight": {
+    "description": "Arrow card label for screen readers."
+  },
+  "tracingLettersTitle": "Trace the letters",
+  "@tracingLettersTitle": {
+    "description": "Name of the letter tracing activity, spoken when its tile is tapped."
+  },
+  "blendingTitle": "Blend the sounds",
+  "@blendingTitle": {
+    "description": "Name of the English blending activity (sounds to a word), spoken when its tile is tapped."
+  },
+  "blendingInstruction": "Listen: {sound}. Which word is it?",
+  "@blendingInstruction": {
+    "description": "Spoken instruction. {sound} is a word said sound by sound, for example 'kuh, ah, tuh'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "sightWordsTitle": "Tricky words",
+  "@sightWordsTitle": {
+    "description": "Name of the English sight words activity, spoken when its tile is tapped."
+  },
+  "sightWordsInstruction": "Find the word {sound}.",
+  "@sightWordsInstruction": {
+    "description": "Spoken instruction. {sound} is a word, for example 'the'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "syllablesTitle": "Syllables",
+  "@syllablesTitle": {
+    "description": "Name of the French syllables activity, spoken when its tile is tapped."
+  },
+  "syllablesInstruction": "Find the syllable {sound}.",
+  "@syllablesInstruction": {
+    "description": "Spoken instruction. {sound} is a syllable, for example 'ma'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "soundEffectsSetting": "Sound effects",
+  "@soundEffectsSetting": {
+    "description": "Switch for tap, right-answer and celebration sounds."
+  },
+  "musicSetting": "Background music",
+  "@musicSetting": {
+    "description": "Switch for the calm music on the world map."
   },
   "shapeHuntTitle": "Shapes hunt",
   "@shapeHuntTitle": {

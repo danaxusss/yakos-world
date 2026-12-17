@@ -43,33 +43,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tracingLettersTitle => 'Trace the letters';
-
-  @override
-  String get blendingTitle => 'Blend the sounds';
-
-  @override
-  String blendingInstruction(String sound) {
-    return 'Listen: $sound. Which word is it?';
-  }
-
-  @override
-  String get sightWordsTitle => 'Tricky words';
-
-  @override
-  String sightWordsInstruction(String sound) {
-    return 'Find the word $sound.';
-  }
-
-  @override
-  String get syllablesTitle => 'Syllables';
-
-  @override
-  String syllablesInstruction(String sound) {
-    return 'Find the syllable $sound.';
-  }
-
-  @override
   String get harakatTitle => 'Short vowels';
 
   @override
@@ -97,12 +70,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSetting => 'Language';
-
-  @override
-  String get soundEffectsSetting => 'Sound effects';
-
-  @override
-  String get musicSetting => 'Background music';
 
   @override
   String get draftContentNote =>
@@ -444,6 +411,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tracingInstruction => 'Follow the dots with your finger.';
+
+  @override
+  String get robotDriveTitle => 'Drive Bip';
+
+  @override
+  String get robotDriveInstruction =>
+      'Help Bip reach the star. Tap an arrow to move.';
+
+  @override
+  String get robotPlanTitle => 'Plan Bip\'s path';
+
+  @override
+  String get robotPlanInstruction =>
+      'Put the arrows in order, then press play.';
+
+  @override
+  String get robotFixTitle => 'Fix Bip\'s path';
+
+  @override
+  String get robotFixInstruction =>
+      'One arrow is wrong. Tap it to turn it, then press play.';
+
+  @override
+  String get robotPlayButton => 'Play';
+
+  @override
+  String get robotTryAgain => 'Almost! Let\'s try again.';
+
+  @override
+  String get robotUp => 'Up';
+
+  @override
+  String get robotDown => 'Down';
+
+  @override
+  String get robotLeft => 'Left';
+
+  @override
+  String get robotRight => 'Right';
+
+  @override
+  String get tracingLettersTitle => 'Trace the letters';
+
+  @override
+  String get blendingTitle => 'Blend the sounds';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'Listen: $sound. Which word is it?';
+  }
+
+  @override
+  String get sightWordsTitle => 'Tricky words';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'Find the word $sound.';
+  }
+
+  @override
+  String get syllablesTitle => 'Syllables';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'Find the syllable $sound.';
+  }
+
+  @override
+  String get soundEffectsSetting => 'Sound effects';
+
+  @override
+  String get musicSetting => 'Background music';
 
   @override
   String get shapeHuntTitle => 'Shapes hunt';
