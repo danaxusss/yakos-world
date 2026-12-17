@@ -151,6 +151,48 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Name of the letter tracing activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace the letters'**
+  String get tracingLettersTitle;
+
+  /// Name of the English blending activity (sounds to a word), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Blend the sounds'**
+  String get blendingTitle;
+
+  /// Spoken instruction. {sound} is a word said sound by sound, for example 'kuh, ah, tuh'.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen: {sound}. Which word is it?'**
+  String blendingInstruction(String sound);
+
+  /// Name of the English sight words activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Tricky words'**
+  String get sightWordsTitle;
+
+  /// Spoken instruction. {sound} is a word, for example 'the'.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the word {sound}.'**
+  String sightWordsInstruction(String sound);
+
+  /// Name of the French syllables activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllables'**
+  String get syllablesTitle;
+
+  /// Spoken instruction. {sound} is a syllable, for example 'ma'.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the syllable {sound}.'**
+  String syllablesInstruction(String sound);
+
   /// Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped.
   ///
   /// In en, this message translates to:
@@ -204,6 +246,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get languageSetting;
+
+  /// Switch for tap, right-answer and celebration sounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound effects'**
+  String get soundEffectsSetting;
+
+  /// Switch for the calm music on the world map.
+  ///
+  /// In en, this message translates to:
+  /// **'Background music'**
+  String get musicSetting;
 
   /// Note for parents in the parent area while voice clips are not recorded yet.
   ///
@@ -774,6 +828,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow the dots with your finger.'**
   String get tracingInstruction;
+
+  /// Name of the shapes game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Shapes hunt'**
+  String get shapeHuntTitle;
+
+  /// Spoken question of the shapes game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the circle.'**
+  String get findCircleInstruction;
+
+  /// Spoken question of the shapes game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the square.'**
+  String get findSquareInstruction;
+
+  /// Spoken question of the shapes game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the triangle.'**
+  String get findTriangleInstruction;
+
+  /// Spoken question of the shapes game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the star.'**
+  String get findStarInstruction;
+
+  /// Spoken question of the shapes game.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the heart.'**
+  String get findHeartInstruction;
+
+  /// Shape name, spoken when a toddler taps a circle.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle'**
+  String get shapeCircle;
+
+  /// Shape name, spoken when a toddler taps a square.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get shapeSquare;
+
+  /// Shape name, spoken when a toddler taps a triangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Triangle'**
+  String get shapeTriangle;
+
+  /// Shape name, spoken when a toddler taps a star.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get shapeStar;
+
+  /// Shape name, spoken when a toddler taps a heart.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart'**
+  String get shapeHeart;
 }
 
 class _AppLocalizationsDelegate

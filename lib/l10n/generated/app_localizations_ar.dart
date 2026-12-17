@@ -43,6 +43,33 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get tracingLettersTitle => 'أكتب الحروف';
+
+  @override
+  String get blendingTitle => 'ادمج الأصوات';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'اسمع: $sound. ما هي الكلمة؟';
+  }
+
+  @override
+  String get sightWordsTitle => 'كلمات أتعرف عليها';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'أين الكلمة $sound؟';
+  }
+
+  @override
+  String get syllablesTitle => 'المقاطع';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'أين المقطع $sound؟';
+  }
+
+  @override
   String get harakatTitle => 'الحركات';
 
   @override
@@ -70,6 +97,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageSetting => 'اللغة';
+
+  @override
+  String get soundEffectsSetting => 'المؤثرات الصوتية';
+
+  @override
+  String get musicSetting => 'موسيقى الخلفية';
 
   @override
   String get draftContentNote =>
@@ -407,4 +440,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tracingInstruction => 'اتبع النقاط بإصبعك.';
+
+  @override
+  String get shapeHuntTitle => 'صَيْدُ الأَشْكال';
+
+  @override
+  String get findCircleInstruction => 'أَيْنَ الدّائِرَة؟';
+
+  @override
+  String get findSquareInstruction => 'أَيْنَ المُرَبَّع؟';
+
+  @override
+  String get findTriangleInstruction => 'أَيْنَ المُثَلَّث؟';
+
+  @override
+  String get findStarInstruction => 'أَيْنَ النَّجْمَة؟';
+
+  @override
+  String get findHeartInstruction => 'أَيْنَ القَلْب؟';
+
+  @override
+  String get shapeCircle => 'دائِرَة';
+
+  @override
+  String get shapeSquare => 'مُرَبَّع';
+
+  @override
+  String get shapeTriangle => 'مُثَلَّث';
+
+  @override
+  String get shapeStar => 'نَجْمَة';
+
+  @override
+  String get shapeHeart => 'قَلْب';
 }

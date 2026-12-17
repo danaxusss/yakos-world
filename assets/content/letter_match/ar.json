@@ -3,15 +3,30 @@
   "template": "drag_match",
   "language": "ar",
   "status": "draft",
-  "note": "Match the isolated letter to its initial form (letter forms by position). Draft content for review by a native Arabic teacher.",
+  "review": "pending native-speaker review",
+  "note": "Match the isolated letter to its initial form (letter forms by position): the 22 letters that join to the next letter, in hija'i order (ا د ذ ر ز و never join forward, so they have no separate initial form). Letter names carry tashkeel. Draft content for review by a native Arabic teacher.",
   "pairs": [
     {"id": "ba", "from": "ب", "to": "بـ", "say": "بَاء"},
     {"id": "ta", "from": "ت", "to": "تـ", "say": "تَاء"},
+    {"id": "tha", "from": "ث", "to": "ثـ", "say": "ثَاء"},
     {"id": "jim", "from": "ج", "to": "جـ", "say": "جِيم"},
+    {"id": "ha", "from": "ح", "to": "حـ", "say": "حَاء"},
+    {"id": "kha", "from": "خ", "to": "خـ", "say": "خَاء"},
     {"id": "sin", "from": "س", "to": "سـ", "say": "سِين"},
+    {"id": "shin", "from": "ش", "to": "شـ", "say": "شِين"},
+    {"id": "sad", "from": "ص", "to": "صـ", "say": "صَاد"},
+    {"id": "dad", "from": "ض", "to": "ضـ", "say": "ضَاد"},
+    {"id": "ta_emph", "from": "ط", "to": "طـ", "say": "طَاء"},
+    {"id": "za_emph", "from": "ظ", "to": "ظـ", "say": "ظَاء"},
+    {"id": "ayn", "from": "ع", "to": "عـ", "say": "عَيْن"},
+    {"id": "ghayn", "from": "غ", "to": "غـ", "say": "غَيْن"},
+    {"id": "fa", "from": "ف", "to": "فـ", "say": "فَاء"},
+    {"id": "qaf", "from": "ق", "to": "قـ", "say": "قَاف"},
+    {"id": "kaf", "from": "ك", "to": "كـ", "say": "كَاف"},
+    {"id": "lam", "from": "ل", "to": "لـ", "say": "لَام"},
     {"id": "mim", "from": "م", "to": "مـ", "say": "مِيم"},
     {"id": "nun", "from": "ن", "to": "نـ", "say": "نُون"},
-    {"id": "ha", "from": "ح", "to": "حـ", "say": "حَاء"},
-    {"id": "lam", "from": "ل", "to": "لـ", "say": "لَام"}
+    {"id": "ha_soft", "from": "ه", "to": "هـ", "say": "هَاء"},
+    {"id": "ya", "from": "ي", "to": "يـ", "say": "يَاء"}
   ]
 }

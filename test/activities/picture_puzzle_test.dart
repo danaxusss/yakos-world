@@ -96,6 +96,22 @@ void main() {
     }
   });
 
+  test('shapes hunt: exactly one picture has the asked shape', () {
+    for (final level in [1, 2, 3]) {
+      for (var seed = 0; seed < 100; seed++) {
+        final p = shapeHuntPuzzle(level, Random(seed));
+        expect(p.choices.length, level + 1);
+        final target = p.choices[p.answer].shape;
+        expect(p.variant, target.name);
+        expect(p.skill, 'math.shape.${target.name}');
+        expect(p.choices.where((c) => c.shape == target), hasLength(1));
+        if (level == 1) {
+          expect(p.choices.map((c) => c.color).toSet(), hasLength(1));
+        }
+      }
+    }
+  });
+
   group('session', () {
     PictureChoiceSession session({bool errorless = false}) =>
         PictureChoiceSession(

@@ -43,6 +43,33 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tracingLettersTitle => 'Trace the letters';
+
+  @override
+  String get blendingTitle => 'Blend the sounds';
+
+  @override
+  String blendingInstruction(String sound) {
+    return 'Listen: $sound. Which word is it?';
+  }
+
+  @override
+  String get sightWordsTitle => 'Tricky words';
+
+  @override
+  String sightWordsInstruction(String sound) {
+    return 'Find the word $sound.';
+  }
+
+  @override
+  String get syllablesTitle => 'Syllables';
+
+  @override
+  String syllablesInstruction(String sound) {
+    return 'Find the syllable $sound.';
+  }
+
+  @override
   String get harakatTitle => 'Short vowels';
 
   @override
@@ -70,6 +97,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSetting => 'Language';
+
+  @override
+  String get soundEffectsSetting => 'Sound effects';
+
+  @override
+  String get musicSetting => 'Background music';
 
   @override
   String get draftContentNote =>
@@ -411,4 +444,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tracingInstruction => 'Follow the dots with your finger.';
+
+  @override
+  String get shapeHuntTitle => 'Shapes hunt';
+
+  @override
+  String get findCircleInstruction => 'Find the circle.';
+
+  @override
+  String get findSquareInstruction => 'Find the square.';
+
+  @override
+  String get findTriangleInstruction => 'Find the triangle.';
+
+  @override
+  String get findStarInstruction => 'Find the star.';
+
+  @override
+  String get findHeartInstruction => 'Find the heart.';
+
+  @override
+  String get shapeCircle => 'Circle';
+
+  @override
+  String get shapeSquare => 'Square';
+
+  @override
+  String get shapeTriangle => 'Triangle';
+
+  @override
+  String get shapeStar => 'Star';
+
+  @override
+  String get shapeHeart => 'Heart';
 }

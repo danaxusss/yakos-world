@@ -54,6 +54,49 @@
       }
     }
   },
+  "tracingLettersTitle": "Trace the letters",
+  "@tracingLettersTitle": {
+    "description": "Name of the letter tracing activity, spoken when its tile is tapped."
+  },
+  "blendingTitle": "Blend the sounds",
+  "@blendingTitle": {
+    "description": "Name of the English blending activity (sounds to a word), spoken when its tile is tapped."
+  },
+  "blendingInstruction": "Listen: {sound}. Which word is it?",
+  "@blendingInstruction": {
+    "description": "Spoken instruction. {sound} is a word said sound by sound, for example 'kuh, ah, tuh'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "sightWordsTitle": "Tricky words",
+  "@sightWordsTitle": {
+    "description": "Name of the English sight words activity, spoken when its tile is tapped."
+  },
+  "sightWordsInstruction": "Find the word {sound}.",
+  "@sightWordsInstruction": {
+    "description": "Spoken instruction. {sound} is a word, for example 'the'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "syllablesTitle": "Syllables",
+  "@syllablesTitle": {
+    "description": "Name of the French syllables activity, spoken when its tile is tapped."
+  },
+  "syllablesInstruction": "Find the syllable {sound}.",
+  "@syllablesInstruction": {
+    "description": "Spoken instruction. {sound} is a syllable, for example 'ma'.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
   "harakatTitle": "Short vowels",
   "@harakatTitle": {
     "description": "Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped."
@@ -94,6 +137,14 @@
   "languageSetting": "Language",
   "@languageSetting": {
     "description": "Label of the language picker in the parent area."
+  },
+  "soundEffectsSetting": "Sound effects",
+  "@soundEffectsSetting": {
+    "description": "Switch for tap, right-answer and celebration sounds."
+  },
+  "musicSetting": "Background music",
+  "@musicSetting": {
+    "description": "Switch for the calm music on the world map."
   },
   "draftContentNote": "Letter sounds use a computer voice until the recorded voice is ready.",
   "@draftContentNote": {
@@ -546,5 +597,49 @@
   "tracingInstruction": "Follow the dots with your finger.",
   "@tracingInstruction": {
     "description": "Spoken instruction of tracing games."
+  },
+  "shapeHuntTitle": "Shapes hunt",
+  "@shapeHuntTitle": {
+    "description": "Name of the shapes game on Number Beach."
+  },
+  "findCircleInstruction": "Find the circle.",
+  "@findCircleInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findSquareInstruction": "Find the square.",
+  "@findSquareInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findTriangleInstruction": "Find the triangle.",
+  "@findTriangleInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findStarInstruction": "Find the star.",
+  "@findStarInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "findHeartInstruction": "Find the heart.",
+  "@findHeartInstruction": {
+    "description": "Spoken question of the shapes game."
+  },
+  "shapeCircle": "Circle",
+  "@shapeCircle": {
+    "description": "Shape name, spoken when a toddler taps a circle."
+  },
+  "shapeSquare": "Square",
+  "@shapeSquare": {
+    "description": "Shape name, spoken when a toddler taps a square."
+  },
+  "shapeTriangle": "Triangle",
+  "@shapeTriangle": {
+    "description": "Shape name, spoken when a toddler taps a triangle."
+  },
+  "shapeStar": "Star",
+  "@shapeStar": {
+    "description": "Shape name, spoken when a toddler taps a star."
+  },
+  "shapeHeart": "Heart",
+  "@shapeHeart": {
+    "description": "Shape name, spoken when a toddler taps a heart."
   }
 }
