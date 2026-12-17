@@ -15,6 +15,7 @@ import '../counting/counting.dart';
 import '../tap_choice/tap_choice_game.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'number_game.dart';
+import '../../rewards/celebration.dart';
 
 /// Screen shared by every Number Beach number game: the round's picture on
 /// top, number balloons below. See [NumberGame].
@@ -149,6 +150,7 @@ class _NumberChoiceScreenState extends State<NumberChoiceScreen> {
     if (session.isFinished) {
       final l10n = AppLocalizations.of(context);
       _say(l10n.celebration, ['assets/audio/$_lang/ui/celebration.mp3']);
+      unawaited(celebrateFinish(context));
       setState(() {
         _celebrating = true;
         _yako = YakoPose.jumping;

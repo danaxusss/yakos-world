@@ -13,6 +13,7 @@ import '../../widgets/yako_image.dart';
 import 'echo_session.dart';
 import 'music_pad_screen.dart';
 import 'sound_pad_pack.dart';
+import '../../rewards/celebration.dart';
 
 /// Copy the tune (ages 2–8): Yako plays a few notes on the xylophone, the
 /// child plays them back. Toddlers see the next bar glow.
@@ -129,6 +130,7 @@ class _EchoScreenState extends State<EchoScreen> {
       case EchoOutcome.tuneDone:
         if (session.isFinished) {
           _say(l10n.celebration, 'celebration');
+          unawaited(celebrateFinish(context));
           setState(() => _yako = YakoPose.jumping);
         } else {
           _say(l10n.praiseGreat, 'praiseGreat');

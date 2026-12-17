@@ -9,6 +9,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import 'tracing.dart';
+import '../../rewards/celebration.dart';
 
 /// Reusable tracing screen: plays every item of a tracing pack in order.
 /// The child drags a glowing bead along each stroke with a finger.
@@ -133,6 +134,7 @@ class _TracingScreenState extends State<TracingScreen> {
       'assets/audio/$_lang/${widget.audioFolder}/${item.id}.mp3',
       _ui(last ? 'celebration' : 'praiseGreat'),
     ]);
+    if (last) unawaited(celebrateFinish(context));
     setState(() => _yako = last ? YakoPose.jumping : YakoPose.laughing);
     _next = Timer(const Duration(milliseconds: 1800), () {
       if (!mounted) return;

@@ -43,6 +43,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get stickerBookTitle => 'Mes autocollants';
+
+  @override
+  String get stickerBookIntro =>
+      'Voici tes autocollants ! Termine un jeu pour en gagner un nouveau.';
+
+  @override
   String get friendKiki => 'Kiki';
 
   @override

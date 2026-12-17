@@ -10,6 +10,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import 'robot_path.dart';
+import '../../rewards/celebration.dart';
 
 const Color _bipColor = Color(0xFF6B5CA5);
 
@@ -123,6 +124,7 @@ class _RobotScreenState extends State<RobotScreen> {
     _say(last ? l10n.celebration : l10n.praiseGreat, [
       _ui(last ? 'celebration' : 'praiseGreat'),
     ]);
+    if (last) unawaited(celebrateFinish(context));
     setState(() {
       _solved = true;
       _yako = last ? YakoPose.jumping : YakoPose.laughing;

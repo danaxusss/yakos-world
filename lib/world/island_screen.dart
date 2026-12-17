@@ -7,6 +7,7 @@ import '../app/theme.dart';
 import '../audio/voice.dart';
 import '../characters/friends.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../rewards/activity_scope.dart';
 import '../widgets/big_round_button.dart';
 import '../widgets/yako_image.dart';
 import 'world.dart';
@@ -67,8 +68,15 @@ class _IslandScreenState extends State<IslandScreen> {
       ),
       language: lang,
     );
-    Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: activity.builder));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => ActivityScope(
+          activityId: activity.id,
+          friend: island.friend,
+          child: Builder(builder: activity.builder),
+        ),
+      ),
+    );
   }
 
   @override

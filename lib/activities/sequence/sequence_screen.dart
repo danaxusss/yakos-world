@@ -12,6 +12,7 @@ import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
 import 'sequence_pack.dart';
 import 'sequence_session.dart';
+import '../../rewards/celebration.dart';
 
 /// "Put the steps in order": places along the top, shuffled cards below. The
 /// child taps the card that comes next. Reused for any [SequencePack].
@@ -120,6 +121,7 @@ class _SequenceScreenState extends State<SequenceScreen> {
         _showHint = false;
       case PlaceOutcome.finished:
         _say('$word. ${l10n.celebration}', [clip, _ui('celebration')]);
+        unawaited(celebrateFinish(context));
         _yako = YakoPose.jumping;
         _showHint = false;
       case PlaceOutcome.tryAgain:

@@ -14,6 +14,7 @@ import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import 'tap_choice_game.dart';
 import 'tap_choice_session.dart';
+import '../../rewards/celebration.dart';
 
 /// Spoken instruction for one round, built from the target's sound.
 typedef SoundInstruction = String Function(AppLocalizations l10n, String sound);
@@ -227,6 +228,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
     if (session.isFinished) {
       final l10n = AppLocalizations.of(context);
       _say(Utterance(l10n.celebration, clips: [_ui('celebration')]));
+      unawaited(celebrateFinish(context));
       setState(() {
         _celebrating = true;
         _yako = YakoPose.jumping;

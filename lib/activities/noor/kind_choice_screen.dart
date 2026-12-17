@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +12,7 @@ import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
 import 'kind_choice.dart';
 import 'surah_screens.dart' show noorGreen;
+import '../../rewards/celebration.dart';
 
 /// Pictures of the actions (tools/art/make_pictures.py).
 final Map<String, String> kindPictures = {
@@ -97,6 +99,7 @@ class _KindChoiceScreenState extends State<KindChoiceScreen> {
           _ui('kindPraise'),
           if (done) _ui('celebration'),
         ]);
+        if (done) unawaited(celebrateFinish(context));
         _yako = YakoPose.jumping;
       case KindOutcome.thinkAgain:
         _say('$word? ${l10n.kindThinkAgain}', [clip, _ui('kindThinkAgain')]);
