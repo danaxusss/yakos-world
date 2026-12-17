@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/app_localizations.dart';
+import '../characters/friends.dart';
+import 'map_life.dart';
 import 'world.dart';
 
 /// The sea with its islands, scrolling sideways. Islands sit high and low
@@ -54,6 +56,7 @@ class WorldMap extends StatelessWidget {
                         ),
                       ),
                     ),
+                    Positioned.fill(child: MapLife(size: Size(width, height))),
                     for (var i = 0; i < islands.length; i++)
                       PositionedDirectional(
                         start: islandSize * 0.2 + spacing * i,
@@ -186,6 +189,7 @@ class _IslandButtonState extends State<IslandButton>
               width: size,
               height: size * 1.2,
               child: Stack(
+                clipBehavior: Clip.none,
                 alignment: Alignment.topCenter,
                 children: [
                   Positioned(
@@ -220,6 +224,17 @@ class _IslandButtonState extends State<IslandButton>
                       widget.island.icon,
                       color: Colors.white,
                       size: size * 0.45,
+                    ),
+                  ),
+                  // The island's friend peeks out from the beach.
+                  PositionedDirectional(
+                    bottom: size * 0.02,
+                    end: -size * 0.08,
+                    child: ExcludeSemantics(
+                      child: FriendView(
+                        widget.island.friend,
+                        height: size * 0.42,
+                      ),
                     ),
                   ),
                   if (!open)
