@@ -211,6 +211,35 @@
   "@islandComingSoon": {
     "description": "Spoken when an island that is not ready yet is tapped."
   },
+  "musicPadTitle": "Make music",
+  "@musicPadTitle": {
+    "description": "Name of the free-play music pad on Music Studio."
+  },
+  "musicPadInstruction": "Tap the bars and the drum to make music!",
+  "@musicPadInstruction": {
+    "description": "Spoken instruction of the music pad."
+  },
+  "musicBarLabel": "Bar {number}",
+  "@musicBarLabel": {
+    "description": "Screen-reader label of one xylophone bar.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "musicDrum": "Drum",
+  "@musicDrum": {
+    "description": "Screen-reader label of the drum pad."
+  },
+  "musicBell": "Bell",
+  "@musicBell": {
+    "description": "Screen-reader label of the bell pad."
+  },
+  "musicShaker": "Shaker",
+  "@musicShaker": {
+    "description": "Screen-reader label of the shaker pad."
+  },
   "memoryTitle": "Memory match",
   "@memoryTitle": {
     "description": "Name of the memory game, spoken when its tile is tapped."
@@ -260,6 +289,59 @@
         "type": "String"
       }
     }
+  },
+  "playSettings": "Play settings",
+  "@playSettings": {
+    "description": "Heading of the play settings in the parent area."
+  },
+  "dailyLimitSetting": "Daily play time",
+  "@dailyLimitSetting": {
+    "description": "Label of the daily time limit setting."
+  },
+  "dailyLimitNote": "When time is up, Yako says goodbye and goes to sleep.",
+  "@dailyLimitNote": {
+    "description": "Explains the daily time limit to parents."
+  },
+  "limitByAge": "By age (20 or 30 min)",
+  "@limitByAge": {
+    "description": "Daily limit choice that follows the age band defaults: 20 minutes for ages 2–4, 30 for older."
+  },
+  "noLimit": "No limit",
+  "@noLimit": {
+    "description": "Daily limit choice with no limit."
+  },
+  "minutes": "{count} min",
+  "@minutes": {
+    "description": "A number of minutes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noorGardenSetting": "Noor Garden",
+  "@noorGardenSetting": {
+    "description": "Switch that shows or hides the Islamic content island."
+  },
+  "noorGardenNote": "Islamic stories, du'a and short surahs.",
+  "@noorGardenNote": {
+    "description": "Explains what the Noor Garden island holds."
+  },
+  "soundSetting": "Voice and sounds",
+  "@soundSetting": {
+    "description": "Switch that turns Yako's voice and sounds on or off."
+  },
+  "highContrastSetting": "High contrast",
+  "@highContrastSetting": {
+    "description": "Switch for stronger colours and outlines."
+  },
+  "sleepGoodbye": "Yako is sleepy. Time to play outside! See you tomorrow.",
+  "@sleepGoodbye": {
+    "description": "Spoken when the daily play time is over, while Yako goes to sleep."
+  },
+  "moreTimeHint": "Grown-ups: hold for 3 seconds to give 10 more minutes",
+  "@moreTimeHint": {
+    "description": "Hint on the parent gate of the sleep screen."
   },
   "addingTitle": "Add the shells",
   "@addingTitle": {
