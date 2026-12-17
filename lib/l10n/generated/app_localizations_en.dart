@@ -131,4 +131,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get toddlerModeNote =>
       'Ages 2–3 play in toddler mode: every tap is a good tap.';
+
+  @override
+  String get islandLetters => 'Alphabet Meadow';
+
+  @override
+  String get islandNumbers => 'Number Beach';
+
+  @override
+  String get islandLogic => 'Logic Forest';
+
+  @override
+  String get islandRobots => 'Robot Workshop';
+
+  @override
+  String get islandZoo => 'Discovery Zoo';
+
+  @override
+  String get islandMusic => 'Music Studio';
+
+  @override
+  String get islandArt => 'Art Corner';
+
+  @override
+  String get islandValues => 'Values House';
+
+  @override
+  String get islandNoor => 'Noor Garden';
+
+  @override
+  String get islandComingSoon =>
+      'This island is still growing. Come back soon!';
 }

@@ -15,6 +15,9 @@ import 'package:yakos_world/screens/welcome_screen.dart';
 import 'package:yakos_world/screens/home_screen.dart';
 import 'package:yakos_world/screens/parent_area_screen.dart';
 import 'package:yakos_world/widgets/big_round_button.dart';
+import 'package:yakos_world/world/island_screen.dart';
+import 'package:yakos_world/world/world.dart';
+import 'package:yakos_world/world/world_map.dart';
 
 Future<(AppDatabase, RecordingVoice, AppSettings)> pumpApp(
   WidgetTester tester, {
@@ -170,5 +173,50 @@ void main() {
   testWidgets('one child: no player switcher on home', (tester) async {
     await pumpApp(tester);
     expect(find.byType(AvatarCircle), findsNothing);
+  });
+
+  testWidgets('the map shows every island at a toddler-safe size', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    expect(find.byType(WorldMap), findsOneWidget);
+    final buttons = tester.widgetList<IslandButton>(find.byType(IslandButton));
+    expect(buttons.length, worldIslands.length);
+    for (final b in buttons) {
+      expect(b.size, greaterThanOrEqualTo(minTouchTarget));
+    }
+  });
+
+  testWidgets('a sleeping island says "coming soon" and stays on the map', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await tester.tap(find.bySemanticsLabel('Number Beach'));
+    await tester.pumpAndSettle();
+    expect(voice.said.last, 'This island is still growing. Come back soon!');
+    expect(find.byType(IslandScreen), findsNothing);
+  });
+
+  testWidgets('the letters island opens and starts letter sounds', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await tester.tap(find.bySemanticsLabel('Alphabet Meadow'));
+    await tester.pumpAndSettle();
+    expect(voice.said.last, 'Alphabet Meadow');
+    expect(find.byType(IslandScreen), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Letter sounds'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(LetterSoundsScreen), findsOneWidget);
+    expect(voice.said, contains('Letter sounds'));
+  });
+
+  testWidgets('the map runs right to left in Arabic', (tester) async {
+    await pumpApp(tester, language: 'ar');
+    final first = tester.getCenter(find.bySemanticsLabel('حديقة الحروف'));
+    final second = tester.getCenter(find.bySemanticsLabel('شاطئ الأرقام'));
+    expect(first.dx, greaterThan(second.dx));
   });
 }

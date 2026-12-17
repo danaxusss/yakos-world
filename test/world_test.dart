@@ -1,0 +1,27 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:yakos_world/world/world.dart';
+
+void main() {
+  test('island ids are unique and every name and title has an ARB key', () {
+    final arb = jsonDecode(
+      File('lib/l10n/app_en.arb').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final ids = worldIslands.map((i) => i.id).toList();
+    expect(ids.toSet().length, ids.length);
+    for (final island in worldIslands) {
+      expect(arb, contains(island.nameKey), reason: island.id);
+      for (final activity in island.activities) {
+        expect(arb, contains(activity.titleKey), reason: activity.id);
+      }
+    }
+  });
+
+  test('the letters island is open with letter sounds', () {
+    final letters = worldIslands.firstWhere((i) => i.id == 'letters');
+    expect(letters.isOpen, isTrue);
+    expect(letters.activities.map((a) => a.id), contains('letter_sounds'));
+  });
+}

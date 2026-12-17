@@ -131,4 +131,34 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get toddlerModeNote =>
       'De 2 à 3 ans, on joue en mode tout-petits : chaque appui est un bon appui.';
+
+  @override
+  String get islandLetters => 'Le coin des lettres';
+
+  @override
+  String get islandNumbers => 'La plage des nombres';
+
+  @override
+  String get islandLogic => 'La forêt de la logique';
+
+  @override
+  String get islandRobots => 'L\'atelier du robot';
+
+  @override
+  String get islandZoo => 'Le zoo des découvertes';
+
+  @override
+  String get islandMusic => 'Le studio de musique';
+
+  @override
+  String get islandArt => 'Le coin des artistes';
+
+  @override
+  String get islandValues => 'La maison des valeurs';
+
+  @override
+  String get islandNoor => 'Le jardin de Noor';
+
+  @override
+  String get islandComingSoon => 'Cette île pousse encore. Reviens bientôt !';
 }

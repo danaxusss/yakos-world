@@ -36,5 +36,15 @@
   "childrenSetting": "الأطفال",
   "maxChildrenNote": "يمكنك إضافة 6 أطفال على الأكثر.",
   "whoIsPlaying": "من سيلعب؟",
-  "toddlerModeNote": "يلعب أطفال 2–3 سنوات في وضع الصغار: كل لمسة لمسة جيدة."
+  "toddlerModeNote": "يلعب أطفال 2–3 سنوات في وضع الصغار: كل لمسة لمسة جيدة.",
+  "islandLetters": "حديقة الحروف",
+  "islandNumbers": "شاطئ الأرقام",
+  "islandLogic": "غابة الألغاز",
+  "islandRobots": "ورشة الروبوت",
+  "islandZoo": "حديقة الاكتشاف",
+  "islandMusic": "استوديو الموسيقى",
+  "islandArt": "ركن الرسم",
+  "islandValues": "بيت القيم",
+  "islandNoor": "حديقة النور",
+  "islandComingSoon": "هذه الجزيرة ما زالت تكبر. عُد قريبًا!"
 }

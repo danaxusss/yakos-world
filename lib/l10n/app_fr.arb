@@ -36,5 +36,15 @@
   "childrenSetting": "Enfants",
   "maxChildrenNote": "Vous pouvez ajouter jusqu'à 6 enfants.",
   "whoIsPlaying": "Qui joue ?",
-  "toddlerModeNote": "De 2 à 3 ans, on joue en mode tout-petits : chaque appui est un bon appui."
+  "toddlerModeNote": "De 2 à 3 ans, on joue en mode tout-petits : chaque appui est un bon appui.",
+  "islandLetters": "Le coin des lettres",
+  "islandNumbers": "La plage des nombres",
+  "islandLogic": "La forêt de la logique",
+  "islandRobots": "L'atelier du robot",
+  "islandZoo": "Le zoo des découvertes",
+  "islandMusic": "Le studio de musique",
+  "islandArt": "Le coin des artistes",
+  "islandValues": "La maison des valeurs",
+  "islandNoor": "Le jardin de Noor",
+  "islandComingSoon": "Cette île pousse encore. Reviens bientôt !"
 }

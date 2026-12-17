@@ -170,5 +170,45 @@
   "toddlerModeNote": "Ages 2–3 play in toddler mode: every tap is a good tap.",
   "@toddlerModeNote": {
     "description": "Note under the age picker."
+  },
+  "islandLetters": "Alphabet Meadow",
+  "@islandLetters": {
+    "description": "Island name on the world map, spoken when tapped. The English literacy island."
+  },
+  "islandNumbers": "Number Beach",
+  "@islandNumbers": {
+    "description": "Island name on the world map, spoken when tapped."
+  },
+  "islandLogic": "Logic Forest",
+  "@islandLogic": {
+    "description": "Island name on the world map, spoken when tapped."
+  },
+  "islandRobots": "Robot Workshop",
+  "@islandRobots": {
+    "description": "Island name on the world map, spoken when tapped."
+  },
+  "islandZoo": "Discovery Zoo",
+  "@islandZoo": {
+    "description": "Island name on the world map, spoken when tapped."
+  },
+  "islandMusic": "Music Studio",
+  "@islandMusic": {
+    "description": "Island name on the world map, spoken when tapped."
+  },
+  "islandArt": "Art Corner",
+  "@islandArt": {
+    "description": "Island name on the world map, spoken when tapped."
+  },
+  "islandValues": "Values House",
+  "@islandValues": {
+    "description": "Island name on the world map, spoken when tapped."
+  },
+  "islandNoor": "Noor Garden",
+  "@islandNoor": {
+    "description": "Island name on the world map, spoken when tapped."
+  },
+  "islandComingSoon": "This island is still growing. Come back soon!",
+  "@islandComingSoon": {
+    "description": "Spoken when an island that is not ready yet is tapped."
   }
 }

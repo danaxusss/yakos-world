@@ -129,4 +129,34 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get toddlerModeNote =>
       'يلعب أطفال 2–3 سنوات في وضع الصغار: كل لمسة لمسة جيدة.';
+
+  @override
+  String get islandLetters => 'حديقة الحروف';
+
+  @override
+  String get islandNumbers => 'شاطئ الأرقام';
+
+  @override
+  String get islandLogic => 'غابة الألغاز';
+
+  @override
+  String get islandRobots => 'ورشة الروبوت';
+
+  @override
+  String get islandZoo => 'حديقة الاكتشاف';
+
+  @override
+  String get islandMusic => 'استوديو الموسيقى';
+
+  @override
+  String get islandArt => 'ركن الرسم';
+
+  @override
+  String get islandValues => 'بيت القيم';
+
+  @override
+  String get islandNoor => 'حديقة النور';
+
+  @override
+  String get islandComingSoon => 'هذه الجزيرة ما زالت تكبر. عُد قريبًا!';
 }
