@@ -1,0 +1,17 @@
+{
+  "id": "letter_match",
+  "template": "drag_match",
+  "language": "fr",
+  "status": "draft",
+  "note": "Associe la majuscule à la minuscule. Draft content for review.",
+  "pairs": [
+    {"id": "a", "from": "A", "to": "a", "say": "a"},
+    {"id": "b", "from": "B", "to": "b", "say": "bé"},
+    {"id": "d", "from": "D", "to": "d", "say": "dé"},
+    {"id": "m", "from": "M", "to": "m", "say": "ème"},
+    {"id": "r", "from": "R", "to": "r", "say": "ère"},
+    {"id": "l", "from": "L", "to": "l", "say": "èle"},
+    {"id": "e", "from": "E", "to": "e", "say": "e"},
+    {"id": "g", "from": "G", "to": "g", "say": "gé"}
+  ]
+}

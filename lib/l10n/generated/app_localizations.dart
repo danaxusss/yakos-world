@@ -415,6 +415,30 @@ abstract class AppLocalizations {
   /// **'Shaker'**
   String get musicShaker;
 
+  /// Name of the copy-the-tune game on Music Studio.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the tune'**
+  String get echoTitle;
+
+  /// Spoken instruction of copy the tune.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to Yako, then play the same notes.'**
+  String get echoInstruction;
+
+  /// Spoken when Yako has finished playing the tune.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn!'**
+  String get echoYourTurn;
+
+  /// Spoken before Yako plays the tune again; also the label of the listen button.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen again.'**
+  String get echoListenAgain;
+
   /// Name of the memory game, spoken when its tile is tapped.
   ///
   /// In en, this message translates to:
@@ -534,6 +558,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grown-ups: hold for 3 seconds to give 10 more minutes'**
   String get moreTimeHint;
+
+  /// Title of the parent dashboard with each child's progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressTitle;
+
+  /// Subtitle of the dashboard entry in the parent area.
+  ///
+  /// In en, this message translates to:
+  /// **'Play time and skills for each child'**
+  String get progressNote;
+
+  /// Shown on the dashboard when no child profile exists.
+  ///
+  /// In en, this message translates to:
+  /// **'No children yet.'**
+  String get noChildrenYet;
+
+  /// Privacy note under the dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'This progress is stored only on this device.'**
+  String get progressPrivacyNote;
+
+  /// Play time today and over the last 7 days, in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {today} min · This week: {week} min'**
+  String playTimeSummary(int today, int week);
+
+  /// Heading of the mastered skills list, with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastered ({count})'**
+  String skillsMastered(int count);
+
+  /// Heading of the skills still being practised, with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Practising ({count})'**
+  String skillsPractising(int count);
+
+  /// Name of a kind of skill on the dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}'**
+  String skillKind(String kind);
+
+  /// Name of the letter matching game (English: capital to small letter).
+  ///
+  /// In en, this message translates to:
+  /// **'Big and small letters'**
+  String get letterMatchTitle;
+
+  /// Spoken instruction of the letter matching game.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each big letter to its small letter.'**
+  String get letterMatchInstruction;
+
+  /// Spoken instruction for ages 2-3, who tap instead of drag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a letter to send it home.'**
+  String get letterMatchTapInstruction;
 
   /// Name of the adding game on Number Beach.
   ///

@@ -184,6 +184,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get musicShaker => 'Maracas';
 
   @override
+  String get echoTitle => 'Répète la mélodie';
+
+  @override
+  String get echoInstruction => 'Écoute Yako, puis joue les mêmes notes.';
+
+  @override
+  String get echoYourTurn => 'À toi !';
+
+  @override
+  String get echoListenAgain => 'Écoute encore.';
+
+  @override
   String get memoryTitle => 'Le jeu de mémoire';
 
   @override
@@ -271,6 +283,55 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get moreTimeHint =>
       'Adultes : appuyez 3 secondes pour donner 10 minutes de plus';
+
+  @override
+  String get progressTitle => 'Progrès';
+
+  @override
+  String get progressNote => 'Temps de jeu et compétences de chaque enfant';
+
+  @override
+  String get noChildrenYet => 'Pas encore d\'enfant.';
+
+  @override
+  String get progressPrivacyNote =>
+      'Ces progrès sont enregistrés uniquement sur cet appareil.';
+
+  @override
+  String playTimeSummary(int today, int week) {
+    return 'Aujourd\'hui : $today min · Cette semaine : $week min';
+  }
+
+  @override
+  String skillsMastered(int count) {
+    return 'Acquis ($count)';
+  }
+
+  @override
+  String skillsPractising(int count) {
+    return 'En cours ($count)';
+  }
+
+  @override
+  String skillKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'letter_sound': 'Son de lettre',
+      'count': 'Compter',
+      'other': 'Compétence',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get letterMatchTitle => 'Majuscules et minuscules';
+
+  @override
+  String get letterMatchInstruction =>
+      'Glisse chaque majuscule sur sa minuscule.';
+
+  @override
+  String get letterMatchTapInstruction =>
+      'Touche une lettre pour la ramener chez elle.';
 
   @override
   String get addingTitle => 'Additionne les coquillages';

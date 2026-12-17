@@ -1,0 +1,17 @@
+{
+  "id": "letter_match",
+  "template": "drag_match",
+  "language": "en",
+  "status": "draft",
+  "note": "Match the big letter to the small letter. Draft content for review.",
+  "pairs": [
+    {"id": "a", "from": "A", "to": "a", "say": "a"},
+    {"id": "b", "from": "B", "to": "b", "say": "b"},
+    {"id": "d", "from": "D", "to": "d", "say": "d"},
+    {"id": "m", "from": "M", "to": "m", "say": "m"},
+    {"id": "s", "from": "S", "to": "s", "say": "s"},
+    {"id": "t", "from": "T", "to": "t", "say": "t"},
+    {"id": "e", "from": "E", "to": "e", "say": "e"},
+    {"id": "g", "from": "G", "to": "g", "say": "g"}
+  ]
+}

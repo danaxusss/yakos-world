@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../activities/drag_match/letter_match_screen.dart';
 import '../activities/creative_activities.dart';
 import '../activities/memory/memory_screen.dart';
 import '../activities/number_choice/number_beach_games.dart';
@@ -109,6 +110,15 @@ final ActivityEntry whatComesNext = ActivityEntry(
   builder: (_) => NumberChoiceScreen(game: nextNumberGame),
 );
 
+final ActivityEntry letterMatch = ActivityEntry(
+  id: 'letter_match',
+  titleKey: 'letterMatchTitle',
+  title: (l10n) => l10n.letterMatchTitle,
+  picture: YakoPose.reading.assetPath,
+  icon: Icons.compare_arrows_rounded,
+  builder: (_) => const LetterMatchScreen(),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -117,7 +127,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandLetters,
     icon: Icons.abc_rounded,
     color: const Color(0xFF2B7A9B),
-    activities: [letterSounds],
+    activities: [letterSounds, letterMatch],
   ),
   Island(
     id: 'numbers',
