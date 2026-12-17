@@ -168,4 +168,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoryInstruction => 'Find two cards that are the same.';
+
+  @override
+  String get countingTitle => 'Count the fish';
+
+  @override
+  String get countingInstruction => 'How many fish?';
+
+  @override
+  String fishCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fish!',
+      one: 'One fish!',
+    );
+    return '$_temp0';
+  }
 }

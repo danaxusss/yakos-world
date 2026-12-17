@@ -12,7 +12,7 @@ const items = [
   LetterItem(id: 'p', glyph: 'p', sound: 'puh', word: 'pen'),
 ];
 
-LetterItem wrongChoice(TapChoiceSession s) =>
+LetterItem wrongChoice(TapChoiceSession<LetterItem> s) =>
     s.current.choices.firstWhere((c) => c.id != s.current.target.id);
 
 void main() {

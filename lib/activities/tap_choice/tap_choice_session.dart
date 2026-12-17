@@ -4,12 +4,12 @@ import '../../content/letter_sounds_pack.dart';
 import '../../learning/adaptive_difficulty.dart';
 
 /// One round: a target letter and the letters the child chooses from.
-class TapChoiceRound {
+class TapChoiceRound<T extends ChoiceItem> {
   TapChoiceRound({required this.target, required this.choices})
     : assert(choices.contains(target));
 
-  final LetterItem target;
-  final List<LetterItem> choices;
+  final T target;
+  final List<T> choices;
   int wrongTaps = 0;
 
   /// The child's first tap was the right one.
@@ -32,9 +32,9 @@ enum TapOutcome {
 
 /// The game logic of the "tap the right choice" template, free of any UI so it
 /// can be tested and reused by other activities (numbers, shapes, ...).
-class TapChoiceSession {
+class TapChoiceSession<T extends ChoiceItem> {
   TapChoiceSession({
-    required List<LetterItem> items,
+    required List<T> items,
     required this.totalRounds,
     this._difficulty = const AdaptiveDifficulty(),
     this.errorless = false,
@@ -47,7 +47,7 @@ class TapChoiceSession {
     _current = _makeRound(previous: null);
   }
 
-  final List<LetterItem> _items;
+  final List<T> _items;
   final Random _random;
   final int totalRounds;
 
@@ -55,19 +55,19 @@ class TapChoiceSession {
   /// and names it; the difficulty stays at its lowest level.
   final bool errorless;
   AdaptiveDifficulty _difficulty;
-  late TapChoiceRound _current;
+  late TapChoiceRound<T> _current;
   int _roundIndex = 0;
   bool _solved = false;
-  final List<TapChoiceRound> _finished = [];
+  final List<TapChoiceRound<T>> _finished = [];
 
-  TapChoiceRound get current => _current;
+  TapChoiceRound<T> get current => _current;
   int get roundIndex => _roundIndex;
   AdaptiveDifficulty get difficulty => _difficulty;
   bool get isSolved => _solved;
   bool get isFinished => _finished.length >= totalRounds;
-  List<TapChoiceRound> get finishedRounds => List.unmodifiable(_finished);
+  List<TapChoiceRound<T>> get finishedRounds => List.unmodifiable(_finished);
 
-  TapOutcome tap(LetterItem choice) {
+  TapOutcome tap(T choice) {
     if (_solved || isFinished) return TapOutcome.ignored;
     if (choice.id == _current.target.id) {
       _solved = true;
@@ -90,7 +90,7 @@ class TapChoiceSession {
     _current = _makeRound(previous: _current.target);
   }
 
-  TapChoiceRound _makeRound({required LetterItem? previous}) {
+  TapChoiceRound<T> _makeRound({required T? previous}) {
     final pool = [..._items];
     // Avoid asking for the same letter twice in a row.
     final targets = pool.where((i) => i.id != previous?.id).toList();
@@ -99,6 +99,6 @@ class TapChoiceSession {
       ..shuffle(_random);
     final count = min(_difficulty.choices, _items.length);
     final choices = [target, ...others.take(count - 1)]..shuffle(_random);
-    return TapChoiceRound(target: target, choices: choices);
+    return TapChoiceRound<T>(target: target, choices: choices);
   }
 }

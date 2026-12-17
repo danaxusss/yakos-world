@@ -48,5 +48,8 @@
   "islandNoor": "Le jardin de Noor",
   "islandComingSoon": "Cette île pousse encore. Reviens bientôt !",
   "memoryTitle": "Le jeu de mémoire",
-  "memoryInstruction": "Trouve deux cartes pareilles."
+  "memoryInstruction": "Trouve deux cartes pareilles.",
+  "countingTitle": "Compte les poissons",
+  "countingInstruction": "Combien de poissons ?",
+  "fishCount": "{count, plural, =1{Un poisson !} other{{count} poissons !}}"
 }

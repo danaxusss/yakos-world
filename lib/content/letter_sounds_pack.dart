@@ -2,8 +2,15 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+/// Anything a child can pick in the tap-choice template: a letter, a number,
+/// a shape... [glyph] is what the balloon shows.
+abstract interface class ChoiceItem {
+  String get id;
+  String get glyph;
+}
+
 /// One letter in a letter sounds content pack.
-class LetterItem {
+class LetterItem implements ChoiceItem {
   const LetterItem({
     required this.id,
     required this.glyph,
@@ -21,9 +28,11 @@ class LetterItem {
   }
 
   /// Stable id, unique within the pack (used for skills and audio clips).
+  @override
   final String id;
 
   /// The letter as shown to the child.
+  @override
   final String glyph;
 
   /// How the letter sounds, written for text-to-speech.
