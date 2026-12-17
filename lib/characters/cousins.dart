@@ -1,5 +1,5 @@
 /// Yako's cousins. Their pictures are cut from character sheets laid out
-/// like Yako's (see assets/characters/COUSINS.md).
+/// like Yako's (see docs/characters/cousins.md).
 enum Cousin {
   fati([
     'values_kitten',
