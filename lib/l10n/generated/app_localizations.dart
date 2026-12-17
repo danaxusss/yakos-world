@@ -624,6 +624,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap a letter to send it home.'**
   String get letterMatchTapInstruction;
+
+  /// Name of the number tracing game.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace the numbers'**
+  String get tracingNumbersTitle;
+
+  /// Spoken instruction of tracing games.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the dots with your finger.'**
+  String get tracingInstruction;
 }
 
 class _AppLocalizationsDelegate

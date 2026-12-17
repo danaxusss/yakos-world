@@ -4,6 +4,7 @@ import '../activities/counting/counting_screen.dart';
 import '../activities/drag_match/letter_match_screen.dart';
 import '../activities/creative_activities.dart';
 import '../activities/memory/memory_screen.dart';
+import '../activities/tracing/tracing_screen.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/yako_image.dart';
@@ -91,6 +92,16 @@ final ActivityEntry letterMatch = ActivityEntry(
   builder: (_) => const LetterMatchScreen(),
 );
 
+final ActivityEntry traceNumbers = ActivityEntry(
+  id: 'trace_numbers',
+  titleKey: 'tracingNumbersTitle',
+  title: (l10n) => l10n.tracingNumbersTitle,
+  picture: YakoPose.drawing.assetPath,
+  icon: Icons.gesture_rounded,
+  builder: (_) =>
+      const TracingScreen(packName: 'numbers', skillPrefix: 'math.trace'),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -107,7 +118,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandNumbers,
     icon: Icons.calculate_rounded,
     color: const Color(0xFFD9A441),
-    activities: [countTheFish],
+    activities: [countTheFish, traceNumbers],
   ),
   Island(
     id: 'logic',

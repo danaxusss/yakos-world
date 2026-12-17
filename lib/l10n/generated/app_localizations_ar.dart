@@ -326,4 +326,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get letterMatchTapInstruction => 'المس حرفًا ليذهب إلى بيته.';
+
+  @override
+  String get tracingNumbersTitle => 'ارسم الأرقام';
+
+  @override
+  String get tracingInstruction => 'اتبع النقاط بإصبعك.';
 }

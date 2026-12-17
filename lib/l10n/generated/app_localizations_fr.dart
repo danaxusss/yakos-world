@@ -332,4 +332,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get letterMatchTapInstruction =>
       'Touche une lettre pour la ramener chez elle.';
+
+  @override
+  String get tracingNumbersTitle => 'Trace les chiffres';
+
+  @override
+  String get tracingInstruction => 'Suis les points avec ton doigt.';
 }

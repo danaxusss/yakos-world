@@ -425,5 +425,13 @@
   "letterMatchTapInstruction": "Tap a letter to send it home.",
   "@letterMatchTapInstruction": {
     "description": "Spoken instruction for ages 2-3, who tap instead of drag."
+  },
+  "tracingNumbersTitle": "Trace the numbers",
+  "@tracingNumbersTitle": {
+    "description": "Name of the number tracing game."
+  },
+  "tracingInstruction": "Follow the dots with your finger.",
+  "@tracingInstruction": {
+    "description": "Spoken instruction of tracing games."
   }
 }

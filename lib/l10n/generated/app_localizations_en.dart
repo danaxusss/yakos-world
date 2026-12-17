@@ -330,4 +330,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get letterMatchTapInstruction => 'Tap a letter to send it home.';
+
+  @override
+  String get tracingNumbersTitle => 'Trace the numbers';
+
+  @override
+  String get tracingInstruction => 'Follow the dots with your finger.';
 }

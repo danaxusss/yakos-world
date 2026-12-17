@@ -87,5 +87,7 @@
   "skillKind": "{kind, select, letter_sound{صوت الحرف} count{العدّ} other{مهارة}}",
   "letterMatchTitle": "أشكال الحروف",
   "letterMatchInstruction": "اسحب كل حرف إلى شكله في أول الكلمة.",
-  "letterMatchTapInstruction": "المس حرفًا ليذهب إلى بيته."
+  "letterMatchTapInstruction": "المس حرفًا ليذهب إلى بيته.",
+  "tracingNumbersTitle": "ارسم الأرقام",
+  "tracingInstruction": "اتبع النقاط بإصبعك."
 }
