@@ -229,4 +229,37 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get playSettings => 'Play settings';
+
+  @override
+  String get dailyLimitSetting => 'Daily play time';
+
+  @override
+  String get dailyLimitNote =>
+      'When time is up, Yako says goodbye and goes to sleep.';
+
+  @override
+  String get limitByAge => 'By age (20 or 30 min)';
+
+  @override
+  String get noLimit => 'No limit';
+
+  @override
+  String minutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get noorGardenSetting => 'Noor Garden';
+
+  @override
+  String get noorGardenNote => 'Islamic stories, du\'a and short surahs.';
+
+  @override
+  String get soundSetting => 'Voice and sounds';
+
+  @override
+  String get highContrastSetting => 'High contrast';
 }

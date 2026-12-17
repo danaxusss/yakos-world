@@ -60,5 +60,15 @@
   "fishCount": "{count, plural, =1{Un poisson !} other{{count} poissons !}}",
   "parentChallengeTitle": "Pour les adultes",
   "parentChallengeQuestion": "Combien font {a} plus {b} ?",
-  "numberWord": "{n, select, 2{deux} 3{trois} 4{quatre} 5{cinq} 6{six} 7{sept} 8{huit} 9{neuf} other{{n}}}"
+  "numberWord": "{n, select, 2{deux} 3{trois} 4{quatre} 5{cinq} 6{six} 7{sept} 8{huit} 9{neuf} other{{n}}}",
+  "playSettings": "Réglages du jeu",
+  "dailyLimitSetting": "Temps de jeu par jour",
+  "dailyLimitNote": "Quand le temps est écoulé, Yako dit au revoir et va dormir.",
+  "limitByAge": "Selon l'âge (20 ou 30 min)",
+  "noLimit": "Sans limite",
+  "minutes": "{count} min",
+  "noorGardenSetting": "Le jardin de Noor",
+  "noorGardenNote": "Histoires islamiques, du'a et sourates courtes.",
+  "soundSetting": "Voix et sons",
+  "highContrastSetting": "Contraste élevé"
 }
