@@ -19,7 +19,13 @@ class TracingScreen extends StatefulWidget {
     required this.skillPrefix,
     this.fontFamily = 'Andika',
     this.audioFolder = 'tracing',
+    this.rounds,
   });
+
+  /// Items per sitting. `null` plays the whole pack. When set, play starts at
+  /// the first item whose skill is not mastered yet, so long packs (a whole
+  /// alphabet) progress over several days.
+  final int? rounds;
 
   /// File name under `assets/content/tracing/`, without `.json`.
   final String packName;
@@ -35,6 +41,7 @@ class TracingScreen extends StatefulWidget {
 
 class _TracingScreenState extends State<TracingScreen> {
   TracePack? _pack;
+  List<int> _order = const [];
   int _index = 0;
   TraceSession? _session;
   String _sessionId = '';
@@ -51,7 +58,7 @@ class _TracingScreenState extends State<TracingScreen> {
     TracePack.load(widget.packName).then((pack) {
       if (!mounted) return;
       _pack = pack;
-      _restart();
+      unawaited(_restart());
     });
   }
 
@@ -66,7 +73,27 @@ class _TracingScreenState extends State<TracingScreen> {
 
   String _ui(String key) => 'assets/audio/$_lang/ui/$key.mp3';
 
-  void _restart() {
+  Future<int> _firstUnmastered() async {
+    final items = _pack!.items;
+    final profileId = _services.settings.activeProfile?.id;
+    for (var i = 0; i < items.length; i++) {
+      final mastered = await _services.db.isSkillMastered(
+        '${widget.skillPrefix}.${items[i].id}',
+        profileId: profileId,
+      );
+      if (!mastered) return i;
+    }
+    return -1;
+  }
+
+  Future<void> _restart() async {
+    final first = widget.rounds == null ? 0 : await _firstUnmastered();
+    if (!mounted) return;
+    _order = pickTraceRound(
+      _pack!.items.length,
+      rounds: widget.rounds,
+      firstUnmastered: first,
+    );
     _sessionId = DateTime.now().microsecondsSinceEpoch.toString();
     _index = 0;
     _finished = false;
@@ -78,7 +105,7 @@ class _TracingScreenState extends State<TracingScreen> {
   void _load() {
     setState(() {
       _session = TraceSession(
-        _pack!.items[_index],
+        _pack!.items[_order[_index]],
         tolerance: toleranceFor(_services.settings.ageBand),
       );
       _yako = YakoPose.curious;
@@ -101,7 +128,7 @@ class _TracingScreenState extends State<TracingScreen> {
         correct: true,
       ),
     );
-    final last = _index == _pack!.items.length - 1;
+    final last = _index == _order.length - 1;
     _say('${item.say}! ${last ? l10n.celebration : l10n.praiseGreat}', [
       'assets/audio/$_lang/${widget.audioFolder}/${item.id}.mp3',
       _ui(last ? 'celebration' : 'praiseGreat'),
@@ -154,7 +181,7 @@ class _TracingScreenState extends State<TracingScreen> {
                               : l10n.repeatButton,
                           color: YakoColors.terracotta,
                           onPressed: _finished
-                              ? _restart
+                              ? () => unawaited(_restart())
                               : () => _say(l10n.tracingInstruction, [
                                   _ui('tracingInstruction'),
                                 ]),

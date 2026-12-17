@@ -76,6 +76,19 @@ class TracePack {
   final List<TraceItem> items;
 }
 
+/// Indices of the items to play in one sitting: [rounds] items starting at
+/// [firstUnmastered], wrapping to the start of the pack. `null` rounds plays
+/// the whole pack in order. A negative [firstUnmastered] (all mastered)
+/// starts from the first item for review.
+List<int> pickTraceRound(int count, {int? rounds, int firstUnmastered = 0}) {
+  if (count <= 0) return const [];
+  if (rounds == null || rounds >= count) {
+    return [for (var i = 0; i < count; i++) i];
+  }
+  final start = firstUnmastered < 0 ? 0 : firstUnmastered % count;
+  return [for (var i = 0; i < max(rounds, 1); i++) (start + i) % count];
+}
+
 /// How close (fraction of the drawing box) a finger must stay to the path.
 /// Wide for small hands, tighter for older children.
 double toleranceFor(AgeBand band) => switch (band) {
