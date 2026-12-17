@@ -155,6 +155,15 @@ flutter:
     - assets/audio/en/shapes/
     - assets/audio/ar/shapes/
     - assets/audio/fr/shapes/
+    - assets/audio/ar/pillars/
+    - assets/audio/ar/ramadan_eid/
+    - assets/audio/ar/creation/
+    - assets/audio/en/pillars/
+    - assets/audio/en/ramadan_eid/
+    - assets/audio/en/creation/
+    - assets/audio/fr/pillars/
+    - assets/audio/fr/ramadan_eid/
+    - assets/audio/fr/creation/
 
   fonts:
     # Andika (SIL, OFL): made for early readers; clear a/g and l/I shapes.

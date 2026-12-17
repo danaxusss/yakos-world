@@ -43,6 +43,36 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get noorPillarsTitle => 'Les cinq piliers';
+
+  @override
+  String get noorPillarsInstruction =>
+      'Écoute Yako et touche le bon pilier de l\'islam.';
+
+  @override
+  String get noorRamadanTitle => 'Ramadan et l\'Aïd';
+
+  @override
+  String get noorRamadanInstruction =>
+      'C\'est le Ramadan ! Écoute Yako et touche la bonne image.';
+
+  @override
+  String get noorCreationTitle => 'La création d\'Allah';
+
+  @override
+  String get noorCreationInstruction =>
+      'Touche chaque cadeau pour découvrir ce qu\'Allah a créé !';
+
+  @override
+  String get noorCreationDone =>
+      'Tu les as tous trouvés ! Alhamdoulillah pour tous ces bienfaits !';
+
+  @override
+  String noorFoundCount(int found, int total) {
+    return '$found sur $total trouvés';
+  }
+
+  @override
   String get valuesFeelingsTitle => 'Comment se sent Yako ?';
 
   @override

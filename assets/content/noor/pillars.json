@@ -1,0 +1,101 @@
+{
+  "id": "pillars",
+  "mode": "quiz",
+  "rounds": 5,
+  "ages": "4-8",
+  "review": "pending",
+  "source": "The five pillars of Islam: Sahih al-Bukhari 8; Sahih Muslim 16 (hadith of Ibn 'Umar). The hadith text itself is not shown to children.",
+  "note": "Child-level descriptions of the five pillars. No ordinal numbers are used because narrations differ in the order of hajj and sawm. Pending review by a qualified teacher.",
+  "items": [
+    {
+      "id": "shahada",
+      "name": {
+        "en": "Shahada",
+        "ar": "الشهادتان",
+        "fr": "La chahada"
+      },
+      "question": {
+        "en": "Which pillar is saying: there is no god but Allah, and Muhammad is the Messenger of Allah?",
+        "ar": "ما الركن الذي نقول فيه: أشهد أن لا إله إلا الله، وأشهد أن محمدا رسول الله؟",
+        "fr": "Quel pilier consiste à dire : il n'y a de dieu qu'Allah, et Mohammed est le Messager d'Allah ?"
+      },
+      "fact": {
+        "en": "The shahada: we believe and say that there is no god but Allah, and that Muhammad, peace be upon him, is the Messenger of Allah.",
+        "ar": "الشهادتان: نؤمن ونقول: لا إله إلا الله، محمد رسول الله صلى الله عليه وسلم.",
+        "fr": "La chahada : nous croyons et nous disons qu'il n'y a de dieu qu'Allah, et que Mohammed, paix et bénédictions sur lui, est le Messager d'Allah."
+      }
+    },
+    {
+      "id": "salah",
+      "name": {
+        "en": "Salah",
+        "ar": "الصلاة",
+        "fr": "La prière"
+      },
+      "question": {
+        "en": "Which pillar is praying five times every day?",
+        "ar": "ما الركن الذي نصلي فيه خمس مرات كل يوم؟",
+        "fr": "Quel pilier consiste à prier cinq fois par jour ?"
+      },
+      "fact": {
+        "en": "Salah: we pray to Allah five times every day.",
+        "ar": "الصلاة: نصلي لله خمس صلوات كل يوم.",
+        "fr": "La prière : nous prions Allah cinq fois chaque jour."
+      }
+    },
+    {
+      "id": "zakat",
+      "name": {
+        "en": "Zakat",
+        "ar": "الزكاة",
+        "fr": "La zakat"
+      },
+      "question": {
+        "en": "Which pillar is giving part of our money to people in need?",
+        "ar": "ما الركن الذي نعطي فيه جزءا من مالنا للمحتاجين؟",
+        "fr": "Quel pilier consiste à donner une part de notre argent aux personnes dans le besoin ?"
+      },
+      "fact": {
+        "en": "Zakat: we give part of our money to help people in need.",
+        "ar": "الزكاة: نعطي جزءا من مالنا لنساعد المحتاجين.",
+        "fr": "La zakat : nous donnons une part de notre argent pour aider les personnes dans le besoin."
+      }
+    },
+    {
+      "id": "sawm",
+      "name": {
+        "en": "Fasting",
+        "ar": "الصوم",
+        "fr": "Le jeûne"
+      },
+      "question": {
+        "en": "Which pillar is fasting in Ramadan?",
+        "ar": "ما الركن الذي نصوم فيه شهر رمضان؟",
+        "fr": "Quel pilier consiste à jeûner pendant le Ramadan ?"
+      },
+      "fact": {
+        "en": "Fasting: in the month of Ramadan, grown-ups do not eat or drink from dawn until sunset.",
+        "ar": "الصوم: في شهر رمضان يمتنع الكبار عن الأكل والشرب من الفجر إلى غروب الشمس.",
+        "fr": "Le jeûne : pendant le mois de Ramadan, les grands ne mangent pas et ne boivent pas de l'aube jusqu'au coucher du soleil."
+      }
+    },
+    {
+      "id": "hajj",
+      "name": {
+        "en": "Hajj",
+        "ar": "الحج",
+        "fr": "Le hajj"
+      },
+      "question": {
+        "en": "Which pillar is the journey to the Kaaba in Makkah?",
+        "ar": "ما الركن الذي نسافر فيه إلى الكعبة في مكة المكرمة؟",
+        "fr": "Quel pilier est le voyage vers la Kaaba, à La Mecque ?"
+      },
+      "fact": {
+        "en": "Hajj: Muslims who are able travel to the Kaaba in Makkah, at least once in their life.",
+        "ar": "الحج: يسافر المسلم المستطيع إلى الكعبة في مكة المكرمة، مرة واحدة على الأقل في عمره.",
+        "fr": "Le hajj : les musulmans qui le peuvent vont à la Kaaba, à La Mecque, au moins une fois dans leur vie."
+      }
+    }
+  ]
+}

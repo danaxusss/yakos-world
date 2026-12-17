@@ -1,0 +1,166 @@
+{
+  "id": "ramadan_eid",
+  "mode": "quiz",
+  "rounds": 5,
+  "ages": "3-8",
+  "review": "pending",
+  "note": "Gentle recognition of Ramadan and Eid traditions familiar to families in Morocco. Pending review by a qualified teacher.",
+  "items": [
+    {
+      "id": "suhoor",
+      "picture": "suhoor",
+      "name": {
+        "en": "Suhoor",
+        "ar": "السحور",
+        "fr": "Le shour"
+      },
+      "question": {
+        "en": "Which picture shows suhoor, the meal before dawn?",
+        "ar": "أي صورة تبين السحور، الطعام قبل الفجر؟",
+        "fr": "Quelle image montre le shour, le repas avant l'aube ?"
+      },
+      "fact": {
+        "en": "Suhoor! Before dawn in Ramadan, the family eats a little meal together.",
+        "ar": "السحور! قبل الفجر في رمضان، تأكل الأسرة طعاما خفيفا معا.",
+        "fr": "Le shour ! Avant l'aube, pendant le Ramadan, la famille prend un petit repas ensemble."
+      }
+    },
+    {
+      "id": "iftar",
+      "picture": "iftar",
+      "name": {
+        "en": "Iftar",
+        "ar": "الفطور",
+        "fr": "La rupture du jeûne"
+      },
+      "question": {
+        "en": "Which picture shows iftar, when we break the fast with dates and milk?",
+        "ar": "أي صورة تبين الفطور، حين نفطر على التمر والحليب؟",
+        "fr": "Quelle image montre l'iftar, quand on rompt le jeûne avec des dattes et du lait ?"
+      },
+      "fact": {
+        "en": "Iftar! At sunset we say Bismillah and break the fast with dates and milk.",
+        "ar": "الفطور! عند غروب الشمس نقول: بسم الله، ونفطر على التمر والحليب.",
+        "fr": "L'iftar ! Au coucher du soleil, on dit Bismillah et on rompt le jeûne avec des dattes et du lait."
+      }
+    },
+    {
+      "id": "lantern",
+      "picture": "lantern",
+      "yako": "values_ramadan_lantern",
+      "name": {
+        "en": "Ramadan lantern",
+        "ar": "فانوس رمضان",
+        "fr": "La lanterne du Ramadan"
+      },
+      "question": {
+        "en": "Where is the Ramadan lantern?",
+        "ar": "أين فانوس رمضان؟",
+        "fr": "Où est la lanterne du Ramadan ?"
+      },
+      "fact": {
+        "en": "The lantern glows to welcome the month of Ramadan.",
+        "ar": "الفانوس يضيء ليرحب بشهر رمضان.",
+        "fr": "La lanterne brille pour accueillir le mois de Ramadan."
+      }
+    },
+    {
+      "id": "giving",
+      "picture": "giving",
+      "yako": "values_giving",
+      "name": {
+        "en": "Zakat al-fitr",
+        "ar": "زكاة الفطر",
+        "fr": "La zakat al-fitr"
+      },
+      "question": {
+        "en": "Which picture shows giving zakat al-fitr before the Eid prayer?",
+        "ar": "أي صورة تبين إخراج زكاة الفطر قبل صلاة العيد؟",
+        "fr": "Quelle image montre le don de la zakat al-fitr avant la prière de l'Aïd ?"
+      },
+      "fact": {
+        "en": "Zakat al-fitr: before the Eid prayer, we give food to families in need, so everyone can enjoy Eid.",
+        "ar": "زكاة الفطر: قبل صلاة العيد نعطي الطعام للأسر المحتاجة، ليفرح الجميع بالعيد.",
+        "fr": "La zakat al-fitr : avant la prière de l'Aïd, on donne de la nourriture aux familles dans le besoin, pour que tout le monde profite de l'Aïd."
+      }
+    },
+    {
+      "id": "djellaba",
+      "picture": "djellaba",
+      "yako": "values_djellaba",
+      "name": {
+        "en": "Eid clothes",
+        "ar": "ملابس العيد",
+        "fr": "Les habits de l'Aïd"
+      },
+      "question": {
+        "en": "Which picture shows our nice clothes for the Eid prayer?",
+        "ar": "أي صورة تبين ملابسنا الجميلة لصلاة العيد؟",
+        "fr": "Quelle image montre nos beaux habits pour la prière de l'Aïd ?"
+      },
+      "fact": {
+        "en": "On Eid morning we put on clean, beautiful clothes, like a djellaba, and go to the Eid prayer.",
+        "ar": "صباح العيد نلبس ثيابا نظيفة جميلة، مثل الجلابة، ونذهب إلى صلاة العيد.",
+        "fr": "Le matin de l'Aïd, on met de beaux habits propres, comme une djellaba, et on va à la prière de l'Aïd."
+      }
+    },
+    {
+      "id": "dua",
+      "picture": "dua",
+      "yako": "values_dua",
+      "name": {
+        "en": "Du'a",
+        "ar": "الدعاء",
+        "fr": "La doua"
+      },
+      "question": {
+        "en": "Which picture shows making du'a in Ramadan?",
+        "ar": "أي صورة تبين الدعاء في رمضان؟",
+        "fr": "Quelle image montre la doua pendant le Ramadan ?"
+      },
+      "fact": {
+        "en": "In Ramadan we make lots of du'a: we ask Allah for good things for us and for everyone.",
+        "ar": "في رمضان نكثر من الدعاء: نسأل الله الخير لنا وللناس جميعا.",
+        "fr": "Pendant le Ramadan, on fait beaucoup de douas : on demande à Allah du bien pour nous et pour tout le monde."
+      }
+    },
+    {
+      "id": "family",
+      "picture": "family",
+      "name": {
+        "en": "Visiting family",
+        "ar": "زيارة العائلة",
+        "fr": "Rendre visite à la famille"
+      },
+      "question": {
+        "en": "Which picture shows visiting family on Eid?",
+        "ar": "أي صورة تبين زيارة العائلة يوم العيد؟",
+        "fr": "Quelle image montre la visite à la famille le jour de l'Aïd ?"
+      },
+      "fact": {
+        "en": "On Eid we visit our grandparents and family and say: Eid mubarak!",
+        "ar": "يوم العيد نزور الأجداد والأقارب ونقول: عيد مبارك!",
+        "fr": "Le jour de l'Aïd, on rend visite aux grands-parents et à la famille, et on dit : Aïd moubarak !"
+      }
+    },
+    {
+      "id": "sweets",
+      "picture": "sweets",
+      "name": {
+        "en": "Sharing sweets",
+        "ar": "تقاسم الحلويات",
+        "fr": "Partager les gâteaux"
+      },
+      "question": {
+        "en": "Which picture shows sharing Eid sweets?",
+        "ar": "أي صورة تبين تقاسم حلويات العيد؟",
+        "fr": "Quelle image montre le partage des gâteaux de l'Aïd ?"
+      },
+      "fact": {
+        "en": "On Eid we share sweets, like kaab el ghazal and ghriba, with family and neighbours.",
+        "ar": "في العيد نتقاسم الحلويات، مثل كعب الغزال والغريبة، مع العائلة والجيران.",
+        "fr": "Pour l'Aïd, on partage des gâteaux, comme les cornes de gazelle et les ghriba, avec la famille et les voisins."
+      }
+    }
+  ]
+}

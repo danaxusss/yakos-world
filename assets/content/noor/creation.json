@@ -1,0 +1,113 @@
+{
+  "id": "creation",
+  "mode": "discover",
+  "ages": "2-5",
+  "review": "pending",
+  "note": "Tap to discover Allah's blessings. No wrong answers. Pending review by a qualified teacher.",
+  "items": [
+    {
+      "id": "sun",
+      "name": {
+        "en": "Sun",
+        "ar": "الشمس",
+        "fr": "Le soleil"
+      },
+      "fact": {
+        "en": "Allah created the sun. It gives us light and warmth.",
+        "ar": "خلق الله الشمس، تعطينا النور والدفء.",
+        "fr": "Allah a créé le soleil. Il nous donne la lumière et la chaleur."
+      }
+    },
+    {
+      "id": "moon",
+      "name": {
+        "en": "Moon",
+        "ar": "القمر",
+        "fr": "La lune"
+      },
+      "fact": {
+        "en": "Allah created the moon. It shines softly at night.",
+        "ar": "خلق الله القمر، يضيء بهدوء في الليل.",
+        "fr": "Allah a créé la lune. Elle brille doucement la nuit."
+      }
+    },
+    {
+      "id": "stars",
+      "name": {
+        "en": "Stars",
+        "ar": "النجوم",
+        "fr": "Les étoiles"
+      },
+      "fact": {
+        "en": "Allah created the stars. They twinkle in the sky.",
+        "ar": "خلق الله النجوم، تتلألأ في السماء.",
+        "fr": "Allah a créé les étoiles. Elles scintillent dans le ciel."
+      }
+    },
+    {
+      "id": "rain",
+      "name": {
+        "en": "Rain",
+        "ar": "المطر",
+        "fr": "La pluie"
+      },
+      "fact": {
+        "en": "Allah sends the rain. It helps the plants grow.",
+        "ar": "الله ينزل المطر، فينمو الزرع.",
+        "fr": "Allah fait tomber la pluie. Elle aide les plantes à pousser."
+      }
+    },
+    {
+      "id": "trees",
+      "name": {
+        "en": "Trees",
+        "ar": "الأشجار",
+        "fr": "Les arbres"
+      },
+      "fact": {
+        "en": "Allah created the trees. They give us fruit and shade.",
+        "ar": "خلق الله الأشجار، تعطينا الثمار والظل.",
+        "fr": "Allah a créé les arbres. Ils nous donnent des fruits et de l'ombre."
+      }
+    },
+    {
+      "id": "flowers",
+      "name": {
+        "en": "Flowers",
+        "ar": "الأزهار",
+        "fr": "Les fleurs"
+      },
+      "fact": {
+        "en": "Allah created the flowers, in so many colours.",
+        "ar": "خلق الله الأزهار بألوان كثيرة.",
+        "fr": "Allah a créé les fleurs, de toutes les couleurs."
+      }
+    },
+    {
+      "id": "animals",
+      "name": {
+        "en": "Animals",
+        "ar": "الحيوانات",
+        "fr": "Les animaux"
+      },
+      "fact": {
+        "en": "Allah created the animals, big and small.",
+        "ar": "خلق الله الحيوانات، الكبيرة والصغيرة.",
+        "fr": "Allah a créé les animaux, les grands et les petits."
+      }
+    },
+    {
+      "id": "water",
+      "name": {
+        "en": "Water",
+        "ar": "الماء",
+        "fr": "L'eau"
+      },
+      "fact": {
+        "en": "Allah created water. We drink it, and it waters the plants.",
+        "ar": "خلق الله الماء، نشربه ونسقي به الزرع.",
+        "fr": "Allah a créé l'eau. Nous la buvons, et elle arrose les plantes."
+      }
+    }
+  ]
+}
