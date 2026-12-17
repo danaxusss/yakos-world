@@ -79,6 +79,7 @@ flutter:
     - assets/content/music/
     - assets/content/tracing/
     - assets/content/robot/
+    - assets/content/noor/
     - assets/audio/
     - assets/audio/sfx/
     - assets/audio/music/
@@ -134,3 +135,8 @@ flutter:
     - family: NotoNaskhArabic
       fonts:
         - asset: assets/fonts/NotoNaskhArabic.ttf
+    # KFGQPC Uthmanic Warsh: Quran text only, unmodified, under its own
+    # licence (assets/fonts/KFGQPC-Warsh-LICENSE.txt).
+    - family: KFGQPCWarsh
+      fonts:
+        - asset: assets/fonts/KFGQPC-Warsh-Uthmanic.ttf

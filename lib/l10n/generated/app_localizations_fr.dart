@@ -545,4 +545,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shapeHeart => 'Cœur';
+
+  @override
+  String get noorSurahsTitle => 'Petites sourates';
+
+  @override
+  String get noorSurahsInstruction =>
+      'Choisis une sourate. Écoute, puis répète après le récitateur.';
+
+  @override
+  String get noorSurahDone => 'Machallah ! Tu as écouté toute la sourate.';
+
+  @override
+  String get noorRecitationPending =>
+      'La récitation enregistrée en lecture Warch arrive bientôt. En attendant, lisez avec votre enfant.';
+
+  @override
+  String get backButton => 'Retour';
+
+  @override
+  String get playButton => 'Écouter';
+
+  @override
+  String get pauseButton => 'Pause';
 }

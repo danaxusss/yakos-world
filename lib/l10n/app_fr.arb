@@ -152,5 +152,12 @@
   "shapeSquare": "Carré",
   "shapeTriangle": "Triangle",
   "shapeStar": "Étoile",
-  "shapeHeart": "Cœur"
+  "shapeHeart": "Cœur",
+  "noorSurahsTitle": "Petites sourates",
+  "noorSurahsInstruction": "Choisis une sourate. Écoute, puis répète après le récitateur.",
+  "noorSurahDone": "Machallah ! Tu as écouté toute la sourate.",
+  "noorRecitationPending": "La récitation enregistrée en lecture Warch arrive bientôt. En attendant, lisez avec votre enfant.",
+  "backButton": "Retour",
+  "playButton": "Écouter",
+  "pauseButton": "Pause"
 }
