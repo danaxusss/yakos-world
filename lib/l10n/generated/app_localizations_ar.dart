@@ -35,7 +35,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get praiseWellDone => 'رائع!';
 
   @override
-  String get praiseYouFoundIt => 'وجدته!';
+  String get praiseYouFoundIt => 'وَجَدْتَهُ!';
 
   @override
   String letterSaysWord(String letter, String word) {
@@ -539,7 +539,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get robotRight => 'يمين';
 
   @override
-  String get tracingLettersTitle => 'أكتب الحروف';
+  String get tracingLettersTitle => 'اكتب الحروف';
 
   @override
   String get blendingTitle => 'ادمج الأصوات';
