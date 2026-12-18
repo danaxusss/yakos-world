@@ -43,6 +43,57 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get spotDiffTitle => 'اِبْحَثْ عَنِ الْفَرْقِ';
+
+  @override
+  String get spotDiffInstruction =>
+      'الصّورَتانِ مُتَشابِهَتانِ تَقْريبًا. اُنْقُرْ عَلى ما هُوَ مُخْتَلِفٌ!';
+
+  @override
+  String get spotDiffFound => 'أَحْسَنْتَ، وَجَدْتَهُ!';
+
+  @override
+  String get spotDiffAllFound => 'وَجَدْتَ كُلَّ الْفُروقِ!';
+
+  @override
+  String get spotDiffFirstGrid => 'الصّورَةُ الْأولى';
+
+  @override
+  String get spotDiffSecondGrid => 'الصّورَةُ الثّانِيَةُ';
+
+  @override
+  String get spotDiffCell => 'اُنْظُرْ هُنا';
+
+  @override
+  String get codeTitle => 'رَمْزُ الْأَلْوانِ';
+
+  @override
+  String get codeInstruction =>
+      'خَبَّأَ ياكو رَمْزًا سِرِّيًّا مِنَ الْأَلْوانِ. اِخْتَرْ لَوْنًا لِكُلِّ مَكانٍ، ثُمَّ اُنْقُرْ عَلى عَلامَةِ الصَّحِّ. النَّجْمَةُ تَعْني: لَوْنٌ صَحيحٌ في مَكانِهِ. الدّائِرَةُ تَعْني: لَوْنٌ صَحيحٌ في مَكانٍ آخَرَ.';
+
+  @override
+  String get codeKeepGoing =>
+      'اُنْظُرْ إِلى النُّجومِ وَالدَّوائِرِ، وَحاوِلْ مَرَّةً أُخْرى!';
+
+  @override
+  String get codeHint => 'إِلَيْكَ مُساعَدَةً! لَوْنٌ واحِدٌ صارَ في مَكانِهِ.';
+
+  @override
+  String get codeSolved => 'حَلَلْتَ الرَّمْزَ!';
+
+  @override
+  String get codeCheck => 'تَحَقَّقْ مِنْ رَمْزي';
+
+  @override
+  String get codeEmptySlot => 'مَكانٌ فارِغٌ';
+
+  @override
+  String get codeStar => 'لَوْنٌ صَحيحٌ في مَكانِهِ';
+
+  @override
+  String get codeCircle => 'لَوْنٌ صَحيحٌ في مَكانٍ آخَرَ';
+
+  @override
   String get connectDotsTitle => 'صِلِ النِّقاط';
 
   @override

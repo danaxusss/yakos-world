@@ -43,6 +43,56 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get spotDiffTitle => 'Spot the difference';
+
+  @override
+  String get spotDiffInstruction =>
+      'The two pictures are almost the same. Tap what is different!';
+
+  @override
+  String get spotDiffFound => 'Well spotted!';
+
+  @override
+  String get spotDiffAllFound => 'You found every difference!';
+
+  @override
+  String get spotDiffFirstGrid => 'First picture';
+
+  @override
+  String get spotDiffSecondGrid => 'Second picture';
+
+  @override
+  String get spotDiffCell => 'Look here';
+
+  @override
+  String get codeTitle => 'Colour code';
+
+  @override
+  String get codeInstruction =>
+      'Yako hid a secret colour code. Pick a colour for each place, then press the tick. A star means right colour, right place. A circle means right colour, wrong place.';
+
+  @override
+  String get codeKeepGoing => 'Look at the stars and circles, and try again!';
+
+  @override
+  String get codeHint => 'Here is a clue! One colour is already in its place.';
+
+  @override
+  String get codeSolved => 'You cracked the code!';
+
+  @override
+  String get codeCheck => 'Check my code';
+
+  @override
+  String get codeEmptySlot => 'Empty place';
+
+  @override
+  String get codeStar => 'Right colour, right place';
+
+  @override
+  String get codeCircle => 'Right colour, wrong place';
+
+  @override
   String get connectDotsTitle => 'Connect the dots';
 
   @override
