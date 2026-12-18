@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/app_localizations.dart';
-import '../widgets/yako_image.dart';
 import 'parent_area_screen.dart';
 import 'profile_editor_screen.dart';
+
+/// Welcome illustration (from Nouredine's art, see art/sheets/welcome.png).
+const String welcomePicture = 'assets/pictures/scenes/welcome.jpg';
 
 /// First launch, for a parent: pick the language and add the first child.
 class WelcomeScreen extends StatelessWidget {
@@ -17,12 +19,23 @@ class WelcomeScreen extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 520),
+            constraints: const BoxConstraints(maxWidth: 640),
             child: ListView(
               padding: const EdgeInsets.all(24),
               shrinkWrap: true,
               children: [
-                const Center(child: YakoImage(YakoPose.waving, height: 180)),
+                // Yako and his cousins waving in front of the islands.
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: Image.asset(
+                      welcomePicture,
+                      fit: BoxFit.cover,
+                      excludeFromSemantics: true,
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 16),
                 Text(
                   l10n.welcomeTitle,
