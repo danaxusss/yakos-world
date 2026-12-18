@@ -14,6 +14,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/prop_picture.dart';
+import '../../widgets/round_progress.dart';
 import 'loud_quiet.dart';
 
 const Color _musicColor = Color(0xFFC94F6D);
@@ -248,18 +249,12 @@ class _LoudQuietScreenState extends State<LoudQuietScreen> {
             if (session != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    for (var i = 0; i < session.totalRounds; i++)
-                      Icon(
-                        i < session.finishedRounds
-                            ? Icons.music_note_rounded
-                            : Icons.music_note_outlined,
-                        size: 36,
-                        color: _musicColor,
-                      ),
-                  ],
+                child: RoundProgress(
+                  total: session.totalRounds,
+                  done: session.finishedRounds,
+                  icon: Icons.music_note_rounded,
+                  size: 36,
+                  color: _musicColor,
                 ),
               ),
           ],

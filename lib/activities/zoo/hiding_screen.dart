@@ -14,6 +14,7 @@ import '../../widgets/picture_art.dart';
 import '../../widgets/prop_picture.dart';
 import '../../widgets/screen_fit.dart';
 import '../../widgets/yako_image.dart';
+import '../../widgets/round_progress.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'animal_sounds_pack.dart';
 import 'hiding.dart';
@@ -308,18 +309,12 @@ class _HidingScreenState extends State<HidingScreen> {
                   ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        for (var i = 0; i < session.totalRounds; i++)
-                          Icon(
-                            i < session.finishedRounds.length
-                                ? Icons.pets_rounded
-                                : Icons.pets_outlined,
-                            size: 36,
-                            color: _zooColor,
-                          ),
-                      ],
+                    child: RoundProgress(
+                      total: session.totalRounds,
+                      done: session.finishedRounds.length,
+                      icon: Icons.pets_rounded,
+                      size: 36,
+                      color: _zooColor,
                     ),
                   ),
                 ],

@@ -31,7 +31,7 @@ class SortItScreen extends StatefulWidget {
 class _SortItScreenState extends State<SortItScreen> {
   SortSession? _session;
   String _sessionId = '';
-  YakoPose _yako = YakoPose.curious;
+  YakoPose _yako = YakoPose.listening;
   bool _celebrating = false;
   SortItem? _selected;
   final Map<int, int> _wobbles = {};
@@ -69,7 +69,7 @@ class _SortItScreenState extends State<SortItScreen> {
     _celebrating = false;
     _selected = null;
     _wobbles.clear();
-    _yako = YakoPose.curious;
+    _yako = YakoPose.listening;
     // Speak once the first frame is up, so the locale is ready.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _ask();
@@ -178,7 +178,7 @@ class _SortItScreenState extends State<SortItScreen> {
         setState(() {
           _selected = null;
           _wobbles[item.id] = (_wobbles[item.id] ?? 0) + 1;
-          _yako = YakoPose.curious;
+          _yako = YakoPose.listening;
         });
       case SortOutcome.ignored:
         break;
@@ -201,7 +201,7 @@ class _SortItScreenState extends State<SortItScreen> {
     session.next();
     setState(() {
       _wobbles.clear();
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
     });
     _ask();
   }

@@ -10,7 +10,8 @@ import '../world/world.dart';
 import 'sticker_book.dart';
 import 'stickers.dart';
 
-/// The child's sticker book: one row per island, led by its friend. Earned
+/// The child's sticker book: one row per island, under the island's name
+/// and led by its friend. Earned
 /// stickers are in colour with their stars; the others wait in grey.
 class StickerBookScreen extends StatefulWidget {
   const StickerBookScreen({super.key, this.islands});
@@ -145,32 +146,56 @@ class _IslandPage extends StatelessWidget {
         borderRadius: BorderRadius.circular(28),
         border: Border.all(color: island.color, width: 3),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // The island's name, so a parent (and later the child) can tell
+          // the rows apart even where two islands share a friend.
           Semantics(
-            label: island.name(l10n),
-            child: FriendView(island.friend, height: 110),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                for (final activity in island.activities)
-                  if (activity.isFor(language))
-                    Semantics(
-                      label: activity.title(l10n),
-                      child: StickerBadge(
-                        activity: activity,
-                        color: island.color,
-                        size: 96,
-                        locked: !book.has(activity.id),
-                        stars: book.stars(activity.id),
-                      ),
-                    ),
-              ],
+            header: true,
+            child: Container(
+              margin: const EdgeInsetsDirectional.only(bottom: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              decoration: BoxDecoration(
+                color: island.color,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                island.name(l10n),
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                  shadows: [Shadow(color: Color(0x66000000), blurRadius: 3)],
+                ),
+              ),
             ),
+          ),
+          Row(
+            children: [
+              ExcludeSemantics(child: FriendView(island.friend, height: 110)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: [
+                    for (final activity in island.activities)
+                      if (activity.isFor(language))
+                        Semantics(
+                          label: activity.title(l10n),
+                          child: StickerBadge(
+                            activity: activity,
+                            color: island.color,
+                            size: 96,
+                            locked: !book.has(activity.id),
+                            stars: book.stars(activity.id),
+                          ),
+                        ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),
