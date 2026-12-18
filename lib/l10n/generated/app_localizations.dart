@@ -151,6 +151,102 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Logic Forest game title.
+  ///
+  /// In en, this message translates to:
+  /// **'Spot the difference'**
+  String get spotDiffTitle;
+
+  /// Spot the difference: spoken instruction.
+  ///
+  /// In en, this message translates to:
+  /// **'The two pictures are almost the same. Tap what is different!'**
+  String get spotDiffInstruction;
+
+  /// Spot the difference: one difference found.
+  ///
+  /// In en, this message translates to:
+  /// **'Well spotted!'**
+  String get spotDiffFound;
+
+  /// Spot the difference: all differences of a round found.
+  ///
+  /// In en, this message translates to:
+  /// **'You found every difference!'**
+  String get spotDiffAllFound;
+
+  /// Spot the difference: screen-reader label of the first grid.
+  ///
+  /// In en, this message translates to:
+  /// **'First picture'**
+  String get spotDiffFirstGrid;
+
+  /// Spot the difference: screen-reader label of the second grid.
+  ///
+  /// In en, this message translates to:
+  /// **'Second picture'**
+  String get spotDiffSecondGrid;
+
+  /// Spot the difference: screen-reader label of a grid cell.
+  ///
+  /// In en, this message translates to:
+  /// **'Look here'**
+  String get spotDiffCell;
+
+  /// Logic Forest game title (a gentle Mastermind).
+  ///
+  /// In en, this message translates to:
+  /// **'Colour code'**
+  String get codeTitle;
+
+  /// Colour code: spoken instruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Yako hid a secret colour code. Pick a colour for each place, then press the tick. A star means right colour, right place. A circle means right colour, wrong place.'**
+  String get codeInstruction;
+
+  /// Colour code: after a guess that is not the code yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the stars and circles, and try again!'**
+  String get codeKeepGoing;
+
+  /// Colour code: a hint after five tries.
+  ///
+  /// In en, this message translates to:
+  /// **'Here is a clue! One colour is already in its place.'**
+  String get codeHint;
+
+  /// Colour code: the code is found.
+  ///
+  /// In en, this message translates to:
+  /// **'You cracked the code!'**
+  String get codeSolved;
+
+  /// Colour code: label of the tick button.
+  ///
+  /// In en, this message translates to:
+  /// **'Check my code'**
+  String get codeCheck;
+
+  /// Colour code: screen-reader label of an empty slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty place'**
+  String get codeEmptySlot;
+
+  /// Colour code: what a star means.
+  ///
+  /// In en, this message translates to:
+  /// **'Right colour, right place'**
+  String get codeStar;
+
+  /// Colour code: what a circle means.
+  ///
+  /// In en, this message translates to:
+  /// **'Right colour, wrong place'**
+  String get codeCircle;
+
   /// Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ).
   ///
   /// In en, this message translates to:

@@ -43,6 +43,57 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get spotDiffTitle => 'Jeu des différences';
+
+  @override
+  String get spotDiffInstruction =>
+      'Les deux images se ressemblent presque. Touche ce qui est différent !';
+
+  @override
+  String get spotDiffFound => 'Bien vu !';
+
+  @override
+  String get spotDiffAllFound => 'Tu as trouvé toutes les différences !';
+
+  @override
+  String get spotDiffFirstGrid => 'Première image';
+
+  @override
+  String get spotDiffSecondGrid => 'Deuxième image';
+
+  @override
+  String get spotDiffCell => 'Regarde ici';
+
+  @override
+  String get codeTitle => 'Code couleur';
+
+  @override
+  String get codeInstruction =>
+      'Yako a caché un code secret de couleurs. Choisis une couleur pour chaque place, puis touche la coche. Une étoile : bonne couleur, bonne place. Un rond : bonne couleur, mauvaise place.';
+
+  @override
+  String get codeKeepGoing =>
+      'Regarde les étoiles et les ronds, et essaie encore !';
+
+  @override
+  String get codeHint => 'Voici un indice ! Une couleur est déjà à sa place.';
+
+  @override
+  String get codeSolved => 'Tu as trouvé le code !';
+
+  @override
+  String get codeCheck => 'Vérifier mon code';
+
+  @override
+  String get codeEmptySlot => 'Place vide';
+
+  @override
+  String get codeStar => 'Bonne couleur, bonne place';
+
+  @override
+  String get codeCircle => 'Bonne couleur, mauvaise place';
+
+  @override
   String get letterMatchMedialInstruction =>
       'Glisse chaque lettre sur sa forme au milieu du mot.';
 

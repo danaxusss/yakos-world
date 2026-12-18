@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../characters/cousins.dart';
 import '../profiles/age_band.dart';
 import '../world/world.dart';
+import 'code_breaker/code_breaker_screen.dart';
 import 'copy_pattern/copy_pattern.dart';
 import 'copy_pattern/copy_pattern_screen.dart';
 import 'fair_share/fair_share_screen.dart';
@@ -13,6 +14,7 @@ import 'number_choice/number_train.dart';
 import 'picture_pick/picture_pick_games.dart';
 import 'picture_pick/picture_pick_screen.dart';
 import 'positions/positions_screen.dart';
+import 'spot_difference/spot_difference_screen.dart';
 import 'tictactoe/tictactoe_screen.dart';
 
 // More games for Letter Garden, Number Beach and Logic Forest. Kept here so
@@ -137,6 +139,30 @@ final ActivityEntry playWithYako = ActivityEntry(
   builder: (_) => const TicTacToeScreen(),
 );
 
+/// Two pictures, a few differences: tap them to circle them. Rounds are
+/// generated, so they never run out (classic puzzle, written from scratch).
+final ActivityEntry spotTheDifference = ActivityEntry(
+  id: 'spot_difference',
+  titleKey: 'spotDiffTitle',
+  title: (l10n) => l10n.spotDiffTitle,
+  picture: Cousin.jasmine.asset('expression_surprised'),
+  icon: Icons.compare_rounded,
+  minBand: AgeBand.youngLearners,
+  builder: (_) => const SpotDifferenceScreen(),
+);
+
+/// Crack Yako's colour code with stars and rings (a gentle Mastermind,
+/// written from scratch). Each colour has its own shape.
+final ActivityEntry colourCode = ActivityEntry(
+  id: 'code_breaker',
+  titleKey: 'codeTitle',
+  title: (l10n) => l10n.codeTitle,
+  picture: Cousin.jawhar.asset('expression_thinking'),
+  icon: Icons.lock_open_rounded,
+  minBand: AgeBand.brightStars,
+  builder: (_) => const CodeBreakerScreen(),
+);
+
 final List<ActivityEntry> moreLetterGames = [letterBalloons, firstSound];
 final List<ActivityEntry> moreNumberGames = [feedJamal, numberTrain, fairShare];
 final List<ActivityEntry> moreLogicGames = [
@@ -146,4 +172,6 @@ final List<ActivityEntry> moreLogicGames = [
   trainFromMemory,
   whereIsIt,
   playWithYako,
+  spotTheDifference,
+  colourCode,
 ];
