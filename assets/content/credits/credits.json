@@ -242,6 +242,34 @@
         "assets/pictures/books/goat_dog_cow/",
         "assets/content/books/goat_dog_cow.json"
       ]
+    },
+    {
+      "work": "Nursery rhymes and comptines (English Mother Goose rhymes, French traditional comptines, Arabic traditional children's chants)",
+      "author": "Traditional, public domain",
+      "licence": "Public domain",
+      "source": "Mother Goose collections printed before 1929; French and Arabic oral tradition",
+      "files": [
+        "assets/content/rhymes/en.json",
+        "assets/content/rhymes/fr.json"
+      ]
+    },
+    {
+      "work": "Arabic rhymes: Tala'a al-Badru 'Alayna and folk chants; \"The Fox and the Rooster\" by Ahmad Shawqi (1868-1932)",
+      "author": "Traditional, public domain; Ahmad Shawqi (public domain)",
+      "licence": "Public domain",
+      "source": "Arabic oral tradition; al-Shawqiyyat",
+      "files": [
+        "assets/content/rhymes/ar.json"
+      ]
+    },
+    {
+      "work": "Dolch sight words (pre-primer and primer lists)",
+      "author": "Edward William Dolch (1936, 1948), public domain word lists",
+      "licence": "Public domain",
+      "source": "Dolch, \"A Basic Sight Vocabulary\", Elementary School Journal (1936)",
+      "files": [
+        "assets/content/sight_words/en.json"
+      ]
     }
   ]
 }

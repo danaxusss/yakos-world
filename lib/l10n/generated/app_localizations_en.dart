@@ -43,6 +43,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get rhymesTitle => 'Rhymes';
+
+  @override
+  String get rhymesPick => 'Pick a rhyme, and we\'ll read it together!';
+
+  @override
+  String get rhymesTapLine => 'Lovely! Tap a line to hear it again.';
+
+  @override
   String get booksTitle => 'Picture books';
 
   @override

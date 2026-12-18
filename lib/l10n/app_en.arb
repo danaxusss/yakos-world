@@ -43,6 +43,18 @@
     "description": "Praise after a correct answer."
   },
   "letterSaysWord": "{letter} as in {word}",
+  "rhymesTitle": "Rhymes",
+  "@rhymesTitle": {
+    "description": "Music Studio: read-along nursery rhymes (tile title)."
+  },
+  "rhymesPick": "Pick a rhyme, and we'll read it together!",
+  "@rhymesPick": {
+    "description": "Rhymes: spoken when the rhyme cards are shown."
+  },
+  "rhymesTapLine": "Lovely! Tap a line to hear it again.",
+  "@rhymesTapLine": {
+    "description": "Rhymes: spoken after the last line of a rhyme."
+  },
   "@letterSaysWord": {
     "description": "Spoken after a correct answer, e.g. 's as in sun'.",
     "placeholders": {

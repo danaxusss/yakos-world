@@ -1,0 +1,95 @@
+{
+  "id": "rhymes",
+  "template": "read_along",
+  "language": "ar",
+  "status": "draft",
+  "review": "pending native-speaker review",
+  "note": "أناشيد وأهازيج أطفال تقليدية من التراث العربي (مجهولة المؤلف أو لشاعر توفي قبل أكثر من سبعين سنة)، في الملك العام. Every Arabic text, its tashkeel and its source must be checked by a native-speaking teacher before release; the dialect chants (Moroccan, Egyptian, Gulf) are written with approximate tashkeel and have common variants.",
+  "credit": "Traditional, public domain",
+  "rhymes": [
+    {
+      "id": "tala_al_badru",
+      "title": "طَلَعَ البَدْرُ عَلَيْنَا",
+      "picture": "assets/pictures/memory/moon.png",
+      "source": "نشيد تقليدي يُنسب إلى أهل المدينة المنورة (القرن الأول الهجري). Traditional, public domain. NEEDS REVIEW (Islamic content).",
+      "lines": [
+        "طَلَعَ البَدْرُ عَلَيْنَا",
+        "مِنْ ثَنِيَّاتِ الوَدَاعْ",
+        "وَجَبَ الشُّكْرُ عَلَيْنَا",
+        "مَا دَعَا لِلّٰهِ دَاعْ",
+        "أَيُّهَا المَبْعُوثُ فِينَا",
+        "جِئْتَ بِالأَمْرِ المُطَاعْ",
+        "جِئْتَ شَرَّفْتَ المَدِينَهْ",
+        "مَرْحَبًا يَا خَيْرَ دَاعْ"
+      ]
+    },
+    {
+      "id": "nini_ya_momo",
+      "title": "نِينِّي يَا مُومُو",
+      "picture": "assets/pictures/values/feel_bedtime.png",
+      "source": "تهويدة مغربية تقليدية (الدارجة). Traditional Moroccan lullaby, public domain. NEEDS REVIEW (Darija spelling and tashkeel).",
+      "lines": [
+        "نِينِّي يَا مُومُو",
+        "حَتَّى يْطِيبْ عْشَانَا",
+        "وِيلَا مَا طَابْ عْشَانَا",
+        "يْطِيبْ عْشَا جِيرَانَّا"
+      ]
+    },
+    {
+      "id": "a_shta",
+      "title": "آ الشْتَا تَا تَا",
+      "picture": "assets/pictures/noor/v2/creation_rain.png",
+      "source": "أهزوجة مغربية تقليدية يرددها الأطفال لطلب المطر (الدارجة). Traditional Moroccan rain chant, public domain. NEEDS REVIEW (Darija spelling, tashkeel, variants).",
+      "lines": [
+        "آ الشْتَا تَا تَا",
+        "صُبِّي صُبِّي يَا الشْتَا",
+        "آ وْلِيدَاتْ الحَرَّاثَة",
+        "آ المْعَلَّمْ بُوزْكْرِي",
+        "طَيَّبْ لِي خُبْزِي بَكْرِي"
+      ]
+    },
+    {
+      "id": "ya_shams",
+      "title": "يَا شَمْسْ يَا شَمُّوسَة",
+      "picture": "assets/pictures/memory/sun.png",
+      "source": "أهزوجة شعبية مصرية يقولها الطفل حين تسقط سنّه. Traditional Egyptian chant, public domain. NEEDS REVIEW (dialect tashkeel).",
+      "lines": [
+        "يَا شَمْسْ يَا شَمُّوسَة",
+        "خُدِي سِنَّة الجَامُوسَة",
+        "وْهَاتِي سِنَّة العَرُوسَة"
+      ]
+    },
+    {
+      "id": "tuqq_ya_matar",
+      "title": "طُقّ يَا مَطَرْ طُقّ",
+      "picture": "assets/pictures/art_stamps/cloud.png",
+      "source": "أهزوجة شعبية خليجية للمطر. Traditional Gulf rain chant, public domain. NEEDS REVIEW (dialect tashkeel, variants).",
+      "lines": [
+        "طُقّ يَا مَطَرْ طُقّ",
+        "بَيْتْنَا جْدِيدْ",
+        "مِرْزَامْنَا حْدِيدْ"
+      ]
+    },
+    {
+      "id": "fox_and_rooster",
+      "title": "الثَّعْلَبُ وَالدِّيكُ",
+      "picture": "assets/pictures/zoo/rooster.png",
+      "source": "أحمد شوقي (1868–1932)، الشوقيات. Ahmad Shawqi died in 1932: public domain (life + 70 years, including in Morocco). NEEDS REVIEW (tashkeel against a printed edition of al-Shawqiyyat).",
+      "lines": [
+        "بَرَزَ الثَّعْلَبُ يَوْمًا فِي ثِيَابِ الوَاعِظِينَا",
+        "فَمَشَى فِي الأَرْضِ يَهْذِي وَيَسُبُّ المَاكِرِينَا",
+        "وَيَقُولُ الحَمْدُ لِلّٰهِ إِلٰهِ العَالَمِينَا",
+        "يَا عِبَادَ اللّٰهِ تُوبُوا فَهْوَ كَهْفُ التَّائِبِينَا",
+        "وَازْهَدُوا فِي الطَّيْرِ إِنَّ العَيْشَ عَيْشُ الزَّاهِدِينَا",
+        "وَاطْلُبُوا الدِّيكَ يُؤَذِّنْ لِصَلَاةِ الصُّبْحِ فِينَا",
+        "فَأَتَى الدِّيكَ رَسُولٌ مِنْ إِمَامِ النَّاسِكِينَا",
+        "عَرَضَ الأَمْرَ عَلَيْهِ وَهْوَ يَرْجُو أَنْ يَلِينَا",
+        "فَأَجَابَ الدِّيكُ عُذْرًا يَا أَضَلَّ المُهْتَدِينَا",
+        "بَلِّغِ الثَّعْلَبَ عَنِّي عَنْ جُدُودِي الصَّالِحِينَا",
+        "عَنْ ذَوِي التِّيجَانِ مِمَّنْ دَخَلَ البَطْنَ اللَّعِينَا",
+        "أَنَّهُمْ قَالُوا وَخَيْرُ القَوْلِ قَوْلُ العَارِفِينَا",
+        "مُخْطِئٌ مَنْ ظَنَّ يَوْمًا أَنَّ لِلثَّعْلَبِ دِينَا"
+      ]
+    }
+  ]
+}
