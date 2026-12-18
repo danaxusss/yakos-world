@@ -1206,4 +1206,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'Put the date back';
+
+  @override
+  String get balanceTitle => 'Balance the scale';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'Make the scale level! The basket weighs $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'Too heavy! Take one off.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'That makes $count!';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'Weight $count';
+  }
 }
