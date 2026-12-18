@@ -11,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../profiles/age_band.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/emoji_picture.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart' show TapOutcome;
 import 'baby_animals.dart';
@@ -459,7 +460,7 @@ class AnimalArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fallback = FittedBox(child: Text(emoji));
+    final fallback = EmojiPicture(emoji);
     final path = asset;
     if (path == null) return fallback;
     return Image.asset(
