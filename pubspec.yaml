@@ -69,6 +69,8 @@ flutter:
   uses-material-design: true
 
   assets:
+    # The privacy policy, shown offline in the parent area.
+    - docs/privacy/
     - assets/characters/yako/
     - assets/characters/fati/
     - assets/characters/jasmine/

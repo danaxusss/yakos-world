@@ -1251,4 +1251,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String balanceWeight(int count) {
     return 'Poids $count';
   }
+
+  @override
+  String get privacyTitle => 'Politique de confidentialité';
 }

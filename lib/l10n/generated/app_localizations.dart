@@ -2256,6 +2256,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weight {count}'**
   String balanceWeight(int count);
+
+  /// Parent area: title of the page that shows the app's privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyTitle;
 }
 
 class _AppLocalizationsDelegate
