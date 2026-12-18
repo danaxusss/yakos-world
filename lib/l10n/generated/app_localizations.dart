@@ -151,6 +151,18 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ).
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each letter to its shape in the middle of a word.'**
+  String get letterMatchMedialInstruction;
+
+  /// Letter match, Arabic boards of final letter forms (e.g. ب to ـب).
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each letter to its shape at the end of a word.'**
+  String get letterMatchFinalInstruction;
+
   /// Noor Garden activity: the five pillars of Islam.
   ///
   /// In en, this message translates to:

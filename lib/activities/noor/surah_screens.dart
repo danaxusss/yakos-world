@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,7 +8,10 @@ import '../../app/app_services.dart';
 import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../rewards/activity_scope.dart';
+import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/screen_fit.dart';
 import '../../widgets/yako_image.dart';
 import 'recitation_session.dart';
 import 'surah_pack.dart';
@@ -102,10 +106,25 @@ class _SurahsScreenState extends State<SurahsScreen> {
 
   Future<void> _open(Surah surah) async {
     final pack = _pack!;
+    // The recitation is a new route, so carry the activity over: finishing
+    // a surah earns this activity's sticker.
+    final scope = ActivityScope.maybeOf(context);
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) =>
-            RecitationScreen(pack: pack, surah: surah, hasClip: widget.hasClip),
+        builder: (_) {
+          final screen = RecitationScreen(
+            pack: pack,
+            surah: surah,
+            hasClip: widget.hasClip,
+          );
+          return scope == null
+              ? screen
+              : ActivityScope(
+                  activityId: scope.activityId,
+                  friend: scope.friend,
+                  child: screen,
+                );
+        },
       ),
     );
     if (mounted) await _loadProgress();
@@ -134,9 +153,12 @@ class _SurahsScreenState extends State<SurahsScreen> {
                       Navigator.of(context).pop();
                     },
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Center(
-                      child: YakoImage(YakoPose.listening, height: 150),
+                      child: YakoImage(
+                        YakoPose.listening,
+                        height: isShortScreen(context) ? 88 : 150,
+                      ),
                     ),
                   ),
                   BigRoundButton(
@@ -151,26 +173,40 @@ class _SurahsScreenState extends State<SurahsScreen> {
             Expanded(
               child: pack == null
                   ? const Center(child: CircularProgressIndicator())
-                  : Center(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(24),
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          spacing: 24,
-                          runSpacing: 24,
-                          children: [
-                            for (final surah in pack.surahs)
-                              SurahTile(
-                                surah: surah,
-                                showTransliteration: _lang != 'ar',
-                                stars: SurahProgress.stars(
-                                  _listens[surah.number] ?? 0,
-                                ),
-                                onTap: () => _open(surah),
-                              ),
-                          ],
-                        ),
-                      ),
+                  : LayoutBuilder(
+                      builder: (context, box) {
+                        // Narrower tiles on a phone held sideways, so every
+                        // surah fits in one row and none is cut off.
+                        const gap = 24.0;
+                        final n = pack.surahs.length;
+                        final fit =
+                            (box.maxWidth - 2 * gap - (n - 1) * gap) / n - 1;
+                        final width = fit < SurahTile.minWidth
+                            ? SurahTile.maxWidth
+                            : min(fit, SurahTile.maxWidth);
+                        return Center(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.all(gap),
+                            child: Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: gap,
+                              runSpacing: gap,
+                              children: [
+                                for (final surah in pack.surahs)
+                                  SurahTile(
+                                    surah: surah,
+                                    width: width,
+                                    showTransliteration: _lang != 'ar',
+                                    stars: SurahProgress.stars(
+                                      _listens[surah.number] ?? 0,
+                                    ),
+                                    onTap: () => _open(surah),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
                     ),
             ),
           ],
@@ -187,8 +223,15 @@ class SurahTile extends StatelessWidget {
     required this.showTransliteration,
     required this.stars,
     required this.onTap,
+    this.width = maxWidth,
   });
 
+  static const double maxWidth = 220;
+
+  /// Narrowest tile; the surah's name still fits.
+  static const double minWidth = 160;
+
+  final double width;
   final Surah surah;
   final bool showTransliteration;
   final int stars;
@@ -207,7 +250,7 @@ class SurahTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(28),
           onTap: onTap,
           child: Container(
-            width: 220,
+            width: width,
             constraints: const BoxConstraints(minHeight: 170),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
@@ -343,6 +386,7 @@ class _RecitationScreenState extends State<RecitationScreen> {
       ),
       language: _lang,
     );
+    unawaited(celebrateFinish(context));
     final db = _services.db;
     final key = SurahProgress.key(
       _services.settings.activeProfile?.id,

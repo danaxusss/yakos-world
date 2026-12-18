@@ -23,6 +23,9 @@ class IslandScreen extends StatefulWidget {
   /// Pause before the friend's hello, so the island's name is heard first.
   static const Duration helloDelay = Duration(milliseconds: 1400);
 
+  /// Below this height (a phone held sideways) the tiles go in one row.
+  static const double compactHeight = 420;
+
   @override
   State<IslandScreen> createState() => _IslandScreenState();
 }
@@ -80,13 +83,101 @@ class _IslandScreenState extends State<IslandScreen> {
     );
   }
 
+  /// Yako points at the tiles, also in right-to-left, with the island's
+  /// friend beside him.
+  Widget _characters(double yakoHeight, double friendHeight) => Row(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.end,
+    children: [
+      FriendView(island.friend, height: friendHeight, onTap: _sayHello),
+      Transform.flip(
+        flipX: Directionality.of(context) == TextDirection.rtl,
+        child: YakoImage(YakoPose.pointing, height: yakoHeight),
+      ),
+    ],
+  );
+
+  Widget _tile(
+    BuildContext context,
+    List<ActivityEntry> activities,
+    int i, {
+    double size = ActivityTile.maxSize,
+  }) {
+    final activity = activities[i];
+    return PopIn(
+      delay: PopIn.stagger(i, activities.length),
+      child: ActivityTile(
+        label: activity.title(AppLocalizations.of(context)),
+        picture: activity.picture,
+        icon: activity.icon,
+        color: island.color,
+        size: size,
+        onTap: () => _open(context, activity),
+      ),
+    );
+  }
+
+  /// Tablets: the characters and the tiles wrap and scroll down.
+  Widget _roomy(BuildContext context, List<ActivityEntry> activities) => Center(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 32,
+        runSpacing: 24,
+        children: [
+          _characters(220, 150),
+          for (var i = 0; i < activities.length; i++)
+            _tile(context, activities, i),
+        ],
+      ),
+    ),
+  );
+
+  /// Short screens (a phone held sideways): the characters stand at the
+  /// start and the tiles fill one row that scrolls sideways. The next tile
+  /// peeks in at the edge, which shows there is more.
+  Widget _compact(
+    BuildContext context,
+    List<ActivityEntry> activities,
+    double height,
+  ) {
+    const pad = 12.0;
+    final tile = (height - 2 * pad).clamp(
+      ActivityTile.minSize,
+      ActivityTile.maxSize,
+    );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: pad, bottom: pad),
+          child: _characters(height * 0.7, height * 0.42),
+        ),
+        Expanded(
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.all(pad),
+            itemCount: activities.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 20),
+            itemBuilder: (context, i) =>
+                Center(child: _tile(context, activities, i, size: tile)),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final language = Localizations.localeOf(context).languageCode;
+    // Only the games that suit the child's age band and language.
+    final band = AppServices.maybeOf(context)?.settings.ageBand;
     final activities = [
       for (final a in island.activities)
-        if (a.isFor(language)) a,
+        if (band == null ? a.isFor(language) : a.isAvailable(language, band)) a,
     ];
     return Scaffold(
       backgroundColor: Color.lerp(YakoColors.sand, island.color, 0.15),
@@ -111,50 +202,11 @@ class _IslandScreenState extends State<IslandScreen> {
               ),
             ),
             Expanded(
-              child: Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(24),
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 32,
-                    runSpacing: 24,
-                    children: [
-                      // Yako points at the tiles, also in right-to-left, with
-                      // the island's friend beside him.
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          FriendView(
-                            island.friend,
-                            height: 150,
-                            onTap: _sayHello,
-                          ),
-                          Transform.flip(
-                            flipX:
-                                Directionality.of(context) == TextDirection.rtl,
-                            child: const YakoImage(
-                              YakoPose.pointing,
-                              height: 220,
-                            ),
-                          ),
-                        ],
-                      ),
-                      for (final (i, activity) in activities.indexed)
-                        PopIn(
-                          delay: PopIn.stagger(i, activities.length),
-                          child: ActivityTile(
-                            label: activity.title(l10n),
-                            picture: activity.picture,
-                            icon: activity.icon,
-                            color: island.color,
-                            onTap: () => _open(context, activity),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+              child: LayoutBuilder(
+                builder: (context, constraints) =>
+                    constraints.maxHeight < IslandScreen.compactHeight
+                    ? _compact(context, activities, constraints.maxHeight)
+                    : _roomy(context, activities),
               ),
             ),
           ],
@@ -172,8 +224,15 @@ class ActivityTile extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.onTap,
+    this.size = maxSize,
   });
 
+  static const double maxSize = 200;
+
+  /// Smallest tile on a short screen, still well above the touch target.
+  static const double minSize = 140;
+
+  final double size;
   final String label;
   final String picture;
   final IconData icon;
@@ -195,7 +254,7 @@ class ActivityTile extends StatelessWidget {
           child: InkWell(
             onTap: onTap,
             child: SizedBox.square(
-              dimension: 200,
+              dimension: size,
               child: Stack(
                 children: [
                   Positioned.fill(
@@ -210,7 +269,7 @@ class ActivityTile extends StatelessWidget {
                   PositionedDirectional(
                     top: 10,
                     start: 10,
-                    child: Icon(icon, color: Colors.white, size: 44),
+                    child: Icon(icon, color: Colors.white, size: size * 0.22),
                   ),
                 ],
               ),

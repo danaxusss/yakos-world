@@ -1,3 +1,5 @@
+import 'dart:ui' show Rect;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yakos_world/activities/tracing/tracing.dart';
 import 'package:yakos_world/profiles/age_band.dart';
@@ -126,6 +128,46 @@ void main() {
     });
     test('never repeats when rounds exceed the pack', () {
       expect(pickTraceRound(3, rounds: 5, firstUnmastered: 1), [0, 1, 2]);
+    });
+  });
+
+  group('glyph guide', () {
+    const item = TraceItem(
+      id: 'l',
+      glyph: 'l',
+      say: 'l',
+      strokes: [
+        [Offset(0.5, 0.2), Offset(0.5, 0.8)],
+        [Offset(0.4, 0.8), Offset(0.6, 0.8)],
+      ],
+    );
+
+    test('strokeBounds wraps every point', () {
+      expect(strokeBounds(item), const Rect.fromLTRB(0.4, 0.2, 0.6, 0.8));
+    });
+
+    test('a tall glyph is scaled to the strokes height and centred', () {
+      const ink = Rect.fromLTWH(10, 20, 40, 100);
+      const target = Rect.fromLTRB(100, 50, 200, 350);
+      final fit = fitGlyphToStrokes(ink, target);
+      expect(fit.scale, closeTo(3, 1e-9));
+      Offset place(Offset p) => p * fit.scale + fit.offset;
+      expect(place(ink.topCenter).dy, closeTo(target.top, 1e-9));
+      expect(place(ink.bottomCenter).dy, closeTo(target.bottom, 1e-9));
+      expect(place(ink.center).dx, closeTo(target.center.dx, 1e-9));
+    });
+
+    test('a wide, flat stroke set fits by width', () {
+      const ink = Rect.fromLTWH(0, 0, 50, 10);
+      const target = Rect.fromLTRB(0, 100, 200, 110);
+      final fit = fitGlyphToStrokes(ink, target);
+      expect(fit.scale, closeTo(4, 1e-9));
+    });
+
+    test('an empty glyph leaves the canvas alone', () {
+      final fit = fitGlyphToStrokes(Rect.zero, const Rect.fromLTRB(0, 0, 1, 1));
+      expect(fit.scale, 1);
+      expect(fit.offset, Offset.zero);
     });
   });
 }

@@ -63,6 +63,35 @@ void main() {
     expect(tones.played, ['marimba:C5', 'marimba:C6', 'drum:A2']);
   });
 
+  testWidgets('make music: the drum is drawn and the pads fit a phone', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await open(tester, 'Music Studio', 'Make music');
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('pad-drum')),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Image &&
+              (w.image as AssetImage).assetName == padPictures['drum'],
+        ),
+      ),
+      findsOneWidget,
+    );
+    tester.view.physicalSize = const Size(844, 390);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    for (final id in ['drum', 'bell', 'shaker']) {
+      final pad = tester.getRect(find.byKey(ValueKey('pad-$id')));
+      expect(pad.bottom, lessThanOrEqualTo(390), reason: '$id fits');
+      expect(pad.height, greaterThanOrEqualTo(88));
+    }
+  });
+
   testWidgets('the xylophone keeps low notes on the left in Arabic', (
     tester,
   ) async {

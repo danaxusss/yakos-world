@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
 import '../../widgets/big_round_button.dart';
+import '../../content/numerals.dart';
 
 const List<Color> _shellColors = [
   Color(0xFFE07A5F),
@@ -46,9 +47,14 @@ class ShellGroup extends StatelessWidget {
     required this.count,
     this.colorOffset = 0,
     this.rollAway = 0,
+    this.sizeLike,
   }) : assert(rollAway >= 0 && rollAway <= count);
 
   final int count;
+
+  /// Draw shells as big as in a group of this many, so two groups side by
+  /// side share one shell size. Defaults to [count].
+  final int? sizeLike;
   final int colorOffset;
   final int rollAway;
 
@@ -56,39 +62,64 @@ class ShellGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final columns = count <= 3 ? count : (count <= 6 ? 3 : 4);
-        final rows = (count / max(columns, 1)).ceil();
-        final size =
-            min(
-              c.maxWidth / max(columns, 1),
-              c.maxHeight / max(rows, 1),
-            ).clamp(24.0, 180.0) *
-            0.85;
+        final rows = shellRows(count);
+        final grid = shellRows(max(count, sizeLike ?? count));
+        final columns = grid.fold(0, max);
+        const gap = 0.15;
+        final size = min(
+          c.maxWidth / max(columns + gap * (columns - 1), 1),
+          c.maxHeight / max(grid.length + gap * (grid.length - 1), 1),
+        ).clamp(0.0, 180.0);
+        var i = 0;
+        Widget shell() {
+          final index = i++;
+          return _maybeRolling(
+            rolls: index >= count - rollAway,
+            size: size,
+            child: SizedBox.square(
+              dimension: size,
+              child: Shell(
+                color:
+                    _shellColors[(index + colorOffset) % _shellColors.length],
+              ),
+            ),
+          );
+        }
+
         return Center(
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            spacing: size * 0.15,
-            runSpacing: size * 0.1,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              for (var i = 0; i < count; i++)
-                _maybeRolling(
-                  rolls: i >= count - rollAway,
-                  size: size,
-                  child: SizedBox(
-                    width: size,
-                    height: size,
-                    child: Shell(
-                      color:
-                          _shellColors[(i + colorOffset) % _shellColors.length],
-                    ),
-                  ),
+              for (final (r, inRow) in rows.indexed) ...[
+                if (r > 0) SizedBox(height: size * gap),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var k = 0; k < inRow; k++) ...[
+                      if (k > 0) SizedBox(width: size * gap),
+                      shell(),
+                    ],
+                  ],
                 ),
+              ],
             ],
           ),
         );
       },
     );
   }
+}
+
+/// How many shells go in each row of a group of [count]: balanced rows of
+/// at most five, the longer rows first, never a lone shell under a full row
+/// (5 is 3 + 2, 4 is 2 + 2, 9 is 5 + 4).
+List<int> shellRows(int count) {
+  if (count <= 0) return const [];
+  if (count <= 3) return [count];
+  final rowCount = count == 4 ? 2 : (count / 5).ceil().clamp(2, count);
+  final base = count ~/ rowCount;
+  final extra = count % rowCount;
+  return [for (var r = 0; r < rowCount; r++) base + (r < extra ? 1 : 0)];
 }
 
 Widget _maybeRolling({
@@ -158,9 +189,17 @@ class ShellSum extends StatelessWidget {
         // left to right as in school.
         child: Row(
           children: [
-            Expanded(child: ShellGroup(count: a)),
-            const Icon(Icons.add_rounded, size: 72, color: YakoColors.ink),
-            Expanded(child: ShellGroup(count: b, colorOffset: 2)),
+            // One shell size for both groups: size is no hint.
+            Expanded(
+              child: ShellGroup(count: a, sizeLike: max(a, b)),
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12),
+              child: Icon(Icons.add_rounded, size: 72, color: YakoColors.ink),
+            ),
+            Expanded(
+              child: ShellGroup(count: b, colorOffset: 2, sizeLike: max(a, b)),
+            ),
           ],
         ),
       ),
@@ -181,12 +220,22 @@ class NumberTrack extends StatelessWidget {
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              for (final n in numbers) Expanded(child: _Card(label: '$n')),
-              const Expanded(child: _Card(label: '?', missing: true)),
-            ],
+          padding: const EdgeInsets.all(8),
+          // Cards keep their 4:5 shape and grow as tall as the panel allows,
+          // so the digits stay big on a phone held sideways.
+          child: LayoutBuilder(
+            builder: (context, c) {
+              final cards = numbers.length + 1;
+              final width = min(c.maxWidth / cards, c.maxHeight * 0.8);
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (final n in numbers)
+                    _Card(label: formatNumber(n), width: width),
+                  _Card(label: '?', missing: true, width: width),
+                ],
+              );
+            },
           ),
         ),
       ),
@@ -195,32 +244,38 @@ class NumberTrack extends StatelessWidget {
 }
 
 class _Card extends StatelessWidget {
-  const _Card({required this.label, this.missing = false});
+  const _Card({required this.label, required this.width, this.missing = false});
 
   final String label;
+  final double width;
   final bool missing;
 
   @override
   Widget build(BuildContext context) {
+    final gap = width * 0.06;
     return Padding(
-      padding: const EdgeInsets.all(8),
-      child: AspectRatio(
-        aspectRatio: 0.8,
+      padding: EdgeInsets.all(gap),
+      child: SizedBox(
+        width: width - 2 * gap,
+        height: (width - 2 * gap) / 0.8,
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: missing ? const Color(0x33FFFFFF) : Colors.white,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(width * 0.18),
             border: Border.all(
               color: missing ? YakoColors.terracotta : YakoColors.sea,
-              width: 4,
+              width: max(2, width * 0.03),
             ),
           ),
-          child: FittedBox(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
+          child: Padding(
+            padding: EdgeInsets.all(width * 0.12),
+            // One font size for every card; only long numbers shrink.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
               child: Text(
                 label,
                 style: TextStyle(
+                  fontSize: width * 0.55,
                   fontFamily: 'Andika',
                   fontWeight: FontWeight.w700,
                   color: missing ? YakoColors.terracotta : YakoColors.ink,

@@ -13,7 +13,13 @@ const Color storyColor = Color(0xFF9B5DA5);
 
 /// One story on the island: its pack id, title key, card cousin and icon.
 class StoryInfo {
-  const StoryInfo(this.id, this.titleKey, this.cousin, this.icon);
+  const StoryInfo(
+    this.id,
+    this.titleKey,
+    this.cousin,
+    this.icon, {
+    this.picture,
+  });
 
   /// Pack in `assets/content/stories/<id>.json`.
   final String id;
@@ -24,6 +30,9 @@ class StoryInfo {
 
   /// Sticker icon.
   final IconData icon;
+
+  /// Card picture, when the story has its own; the cousin's face otherwise.
+  final String? picture;
 }
 
 const List<StoryInfo> storyInfos = [
@@ -50,6 +59,7 @@ const List<StoryInfo> storyInfos = [
     'storyRamadanTitle',
     Cousin.jasmine,
     Icons.nightlight_round,
+    picture: 'assets/characters/jasmine/values_ramadan_lantern.png',
   ),
 ];
 
@@ -59,7 +69,7 @@ final List<ActivityEntry> storyActivities = [
       id: 'story_${info.id}',
       titleKey: info.titleKey,
       title: (l10n) => storyText(l10n, info.titleKey),
-      picture: info.cousin.avatar,
+      picture: info.picture ?? info.cousin.avatar,
       icon: info.icon,
       builder: (_) => StoryScreen(storyId: info.id, color: storyColor),
     ),

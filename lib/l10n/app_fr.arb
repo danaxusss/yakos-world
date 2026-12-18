@@ -9,6 +9,8 @@
   "praiseWellDone": "Super !",
   "praiseYouFoundIt": "Tu l'as trouvée !",
   "letterSaysWord": "{letter} comme dans {word}",
+  "letterMatchMedialInstruction": "Glisse chaque lettre sur sa forme au milieu du mot.",
+  "letterMatchFinalInstruction": "Glisse chaque lettre sur sa forme à la fin du mot.",
   "noorPillarsTitle": "Les cinq piliers",
   "noorPillarsInstruction": "Écoute Yako et touche le bon pilier de l'islam.",
   "noorRamadanTitle": "Ramadan et l'Aïd",

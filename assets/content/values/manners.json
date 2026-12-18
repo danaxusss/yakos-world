@@ -28,7 +28,8 @@
     {
       "id": "gift",
       "icon": "present",
-      "reveal": "values_giving",
+      "character": "fati",
+      "reveal": "values_thank_you",
       "answer": "thank_you",
       "prompt": {
         "en": "Your auntie gives you a gift. What do you say?",

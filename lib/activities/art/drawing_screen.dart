@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_services.dart';
@@ -70,6 +72,16 @@ class _DrawingScreenState extends State<DrawingScreen> {
     _revision++;
   });
 
+  /// Width of the palette for [chips] tools in a column [height] high: two
+  /// columns when they fit, more on a short screen so black and the eraser
+  /// stay in view.
+  static double _paletteWidth(int chips, double height) {
+    const gap = 12.0;
+    final rows = max(1, ((height - 24 + gap) / (minTouchTarget + gap)).floor());
+    final columns = max(2, (chips / rows).ceil());
+    return columns * minTouchTarget + (columns - 1) * gap + 1;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -133,50 +145,52 @@ class _DrawingScreenState extends State<DrawingScreen> {
               ),
             ),
             // Palette and brushes.
-            SingleChildScrollView(
-              padding: const EdgeInsets.all(12),
-              child: SizedBox(
-                width: 2 * minTouchTarget + 24,
-                child: Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: [
-                    _ToolChip(
-                      label: l10n.drawingThin,
-                      selected: !_eraser && _width == thinBrush,
-                      onTap: () => setState(() {
-                        _width = thinBrush;
-                        _eraser = false;
-                      }),
-                      child: _Dot(size: thinBrush, color: _color!.color),
-                    ),
-                    _ToolChip(
-                      label: l10n.drawingThick,
-                      selected: !_eraser && _width == thickBrush,
-                      onTap: () => setState(() {
-                        _width = thickBrush;
-                        _eraser = false;
-                      }),
-                      child: _Dot(size: thickBrush, color: _color!.color),
-                    ),
-                    for (final item in colors.items)
+            LayoutBuilder(
+              builder: (context, box) => SingleChildScrollView(
+                padding: const EdgeInsets.all(12),
+                child: SizedBox(
+                  width: _paletteWidth(colors.items.length + 3, box.maxHeight),
+                  child: Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
                       _ToolChip(
-                        label: item.word(_lang),
-                        selected: !_eraser && _color == item,
-                        color: item.color,
-                        onTap: () => _pick(item),
+                        label: l10n.drawingThin,
+                        selected: !_eraser && _width == thinBrush,
+                        onTap: () => setState(() {
+                          _width = thinBrush;
+                          _eraser = false;
+                        }),
+                        child: _Dot(size: thinBrush, color: _color!.color),
                       ),
-                    _ToolChip(
-                      label: l10n.drawingEraser,
-                      selected: _eraser,
-                      onTap: () => setState(() => _eraser = true),
-                      child: const Icon(
-                        Icons.auto_fix_normal_rounded,
-                        size: 40,
-                        color: YakoColors.ink,
+                      _ToolChip(
+                        label: l10n.drawingThick,
+                        selected: !_eraser && _width == thickBrush,
+                        onTap: () => setState(() {
+                          _width = thickBrush;
+                          _eraser = false;
+                        }),
+                        child: _Dot(size: thickBrush, color: _color!.color),
                       ),
-                    ),
-                  ],
+                      for (final item in colors.items)
+                        _ToolChip(
+                          label: item.word(_lang),
+                          selected: !_eraser && _color == item,
+                          color: item.color,
+                          onTap: () => _pick(item),
+                        ),
+                      _ToolChip(
+                        label: l10n.drawingEraser,
+                        selected: _eraser,
+                        onTap: () => setState(() => _eraser = true),
+                        child: const Icon(
+                          Icons.auto_fix_normal_rounded,
+                          size: 40,
+                          color: YakoColors.ink,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

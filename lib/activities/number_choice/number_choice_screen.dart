@@ -166,70 +166,114 @@ class _NumberChoiceScreenState extends State<NumberChoiceScreen> {
     _ask();
   }
 
+  /// Below this height (a phone on its side) the buttons and Yako move to
+  /// the sides, so the scene and the balloons keep the screen's height.
+  static const double shortScreen = 520;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final session = _session;
-    return Scaffold(
-      body: SafeArea(
-        child: session == null
-            ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 120)),
-                        ),
-                        if (!_celebrating)
-                          BigRoundButton(
-                            icon: Icons.volume_up_rounded,
-                            label: l10n.repeatButton,
-                            color: YakoColors.terracotta,
-                            onPressed: _ask,
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (_celebrating)
-                    Expanded(
-                      child: Center(
-                        child: BigRoundButton(
-                          icon: Icons.replay_rounded,
-                          label: l10n.playAgainButton,
-                          size: 140,
-                          onPressed: () => _start(session.difficulty),
-                        ),
-                      ),
-                    )
-                  else ...[
-                    Expanded(
-                      flex: 3,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
-                        child: KeyedSubtree(
-                          key: ValueKey(session.roundIndex),
-                          child: _config.scene(context, _round, _ask),
-                        ),
-                      ),
-                    ),
-                    Expanded(flex: 3, child: TapChoiceView(game: _game)),
-                  ],
-                ],
-              ),
-      ),
+    final short = MediaQuery.sizeOf(context).height < shortScreen;
+    final home = BigRoundButton(
+      icon: Icons.home_rounded,
+      label: l10n.homeButton,
+      color: YakoColors.olive,
+      onPressed: () {
+        _services.voice.stop();
+        Navigator.of(context).pop();
+      },
     );
+    final repeat = _celebrating
+        ? const SizedBox(width: 88)
+        : BigRoundButton(
+            icon: Icons.volume_up_rounded,
+            label: l10n.repeatButton,
+            color: YakoColors.terracotta,
+            onPressed: _ask,
+          );
+    Widget play(TapChoiceSession<NumberItem> session) => Column(
+      children: [
+        Expanded(
+          flex: short ? 5 : 3,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: short ? 8 : 24),
+            child: KeyedSubtree(
+              key: ValueKey(session.roundIndex),
+              child: _config.scene(context, _round, _ask),
+            ),
+          ),
+        ),
+        Expanded(
+          flex: short ? 4 : 3,
+          child: TapChoiceView(game: _game),
+        ),
+      ],
+    );
+    final Widget body;
+    if (session == null) {
+      body = const Center(child: CircularProgressIndicator());
+    } else if (_celebrating) {
+      body = Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                home,
+                Expanded(
+                  child: Center(
+                    child: YakoImage(_yako, height: short ? 90 : 120),
+                  ),
+                ),
+                repeat,
+              ],
+            ),
+          ),
+          Expanded(
+            child: Center(
+              child: BigRoundButton(
+                icon: Icons.replay_rounded,
+                label: l10n.playAgainButton,
+                size: short ? 112 : 140,
+                onPressed: () => _start(session.difficulty),
+              ),
+            ),
+          ),
+        ],
+      );
+    } else if (short) {
+      body = Row(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              children: [home, const Spacer(), YakoImage(_yako, height: 96)],
+            ),
+          ),
+          Expanded(child: play(session)),
+          Padding(padding: const EdgeInsets.all(8), child: repeat),
+        ],
+      );
+    } else {
+      body = Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                home,
+                Expanded(child: Center(child: YakoImage(_yako, height: 120))),
+                repeat,
+              ],
+            ),
+          ),
+          Expanded(child: play(session)),
+        ],
+      );
+    }
+    return Scaffold(body: SafeArea(child: body));
   }
 }

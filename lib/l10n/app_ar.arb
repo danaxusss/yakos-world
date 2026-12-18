@@ -9,6 +9,8 @@
   "praiseWellDone": "رائع!",
   "praiseYouFoundIt": "وَجَدْتَهُ!",
   "letterSaysWord": "{letter} كما في {word}",
+  "letterMatchMedialInstruction": "اسحب كل حرف إلى شكله في وسط الكلمة.",
+  "letterMatchFinalInstruction": "اسحب كل حرف إلى شكله في آخر الكلمة.",
   "noorPillarsTitle": "أركان الإسلام الخمسة",
   "noorPillarsInstruction": "استمع إلى ياكو واضغط على ركن الإسلام المناسب.",
   "noorRamadanTitle": "رمضان والعيد",

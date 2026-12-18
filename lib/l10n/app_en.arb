@@ -54,6 +54,14 @@
       }
     }
   },
+  "letterMatchMedialInstruction": "Drag each letter to its shape in the middle of a word.",
+  "@letterMatchMedialInstruction": {
+    "description": "Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ)."
+  },
+  "letterMatchFinalInstruction": "Drag each letter to its shape at the end of a word.",
+  "@letterMatchFinalInstruction": {
+    "description": "Letter match, Arabic boards of final letter forms (e.g. ب to ـب)."
+  },
   "noorPillarsTitle": "Five pillars",
   "@noorPillarsTitle": {
     "description": "Noor Garden activity: the five pillars of Islam."

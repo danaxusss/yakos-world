@@ -43,6 +43,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get letterMatchMedialInstruction =>
+      'Drag each letter to its shape in the middle of a word.';
+
+  @override
+  String get letterMatchFinalInstruction =>
+      'Drag each letter to its shape at the end of a word.';
+
+  @override
   String get noorPillarsTitle => 'Five pillars';
 
   @override

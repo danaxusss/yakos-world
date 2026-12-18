@@ -16,6 +16,7 @@ import '../activities/values/values_activities.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../characters/friends.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../profiles/age_band.dart';
 import '../widgets/yako_image.dart';
 
 /// An activity that can be started from an island.
@@ -28,9 +29,25 @@ class ActivityEntry {
     required this.icon,
     required this.builder,
     this.languages,
+    this.minBand = AgeBand.littleExplorers,
+    this.maxBand = AgeBand.brightStars,
   });
 
   final String id;
+
+  /// Youngest and oldest age bands that see this activity on the island.
+  /// Most games suit every band and only change their difficulty. Games
+  /// that need tracing, reading, money or planning start at 3–4, and the
+  /// clock at 4–6.
+  final AgeBand minBand;
+  final AgeBand maxBand;
+
+  bool suits(AgeBand band) =>
+      band.index >= minBand.index && band.index <= maxBand.index;
+
+  /// Whether a child in [band] playing in [language] sees this activity.
+  bool isAvailable(String language, AgeBand band) =>
+      isFor(language) && suits(band);
 
   /// UI languages that show this activity, e.g. `{'ar'}` for harakat.
   /// `null` (the default) shows it in every language.
@@ -141,6 +158,7 @@ final ActivityEntry takeAwayShells = ActivityEntry(
 
 final ActivityEntry whatTimeIsIt = ActivityEntry(
   id: 'clock',
+  minBand: AgeBand.youngLearners,
   titleKey: 'clockTitle',
   title: (l10n) => l10n.clockTitle,
   picture: YakoPose.surprised.assetPath,
@@ -150,6 +168,7 @@ final ActivityEntry whatTimeIsIt = ActivityEntry(
 
 final ActivityEntry dirhamShop = ActivityEntry(
   id: 'dirham_shop',
+  minBand: AgeBand.curiousMinds,
   titleKey: 'dirhamTitle',
   title: (l10n) => l10n.dirhamTitle,
   picture: YakoPose.thumbsUp.assetPath,
@@ -159,6 +178,7 @@ final ActivityEntry dirhamShop = ActivityEntry(
 
 final ActivityEntry harakat = ActivityEntry(
   id: 'harakat',
+  minBand: AgeBand.curiousMinds,
   titleKey: 'harakatTitle',
   title: (l10n) => l10n.harakatTitle,
   picture: YakoPose.curious.assetPath,
@@ -173,6 +193,7 @@ final ActivityEntry harakat = ActivityEntry(
 
 final ActivityEntry blending = ActivityEntry(
   id: 'blending',
+  minBand: AgeBand.curiousMinds,
   titleKey: 'blendingTitle',
   title: (l10n) => l10n.blendingTitle,
   picture: YakoPose.clapping.assetPath,
@@ -187,6 +208,7 @@ final ActivityEntry blending = ActivityEntry(
 
 final ActivityEntry sightWords = ActivityEntry(
   id: 'sight_words',
+  minBand: AgeBand.curiousMinds,
   titleKey: 'sightWordsTitle',
   title: (l10n) => l10n.sightWordsTitle,
   picture: YakoPose.proud.assetPath,
@@ -201,6 +223,7 @@ final ActivityEntry sightWords = ActivityEntry(
 
 final ActivityEntry syllables = ActivityEntry(
   id: 'syllables',
+  minBand: AgeBand.curiousMinds,
   titleKey: 'syllablesTitle',
   title: (l10n) => l10n.syllablesTitle,
   picture: YakoPose.clapping.assetPath,
@@ -216,6 +239,7 @@ final ActivityEntry syllables = ActivityEntry(
 /// Letter tracing in the app's language: `assets/content/tracing/<lang>.json`.
 final ActivityEntry traceLetters = ActivityEntry(
   id: 'trace_letters',
+  minBand: AgeBand.curiousMinds,
   titleKey: 'tracingLettersTitle',
   title: (l10n) => l10n.tracingLettersTitle,
   picture: YakoPose.drawing.assetPath,
@@ -242,6 +266,7 @@ final ActivityEntry letterMatch = ActivityEntry(
 
 final ActivityEntry traceNumbers = ActivityEntry(
   id: 'trace_numbers',
+  minBand: AgeBand.curiousMinds,
   titleKey: 'tracingNumbersTitle',
   title: (l10n) => l10n.tracingNumbersTitle,
   picture: YakoPose.drawing.assetPath,
@@ -306,6 +331,7 @@ final driveBip = ActivityEntry(
 
 final planBipPath = ActivityEntry(
   id: 'robot_plan',
+  minBand: AgeBand.curiousMinds,
   titleKey: 'robotPlanTitle',
   title: (l10n) => l10n.robotPlanTitle,
   picture: YakoPose.thinking.assetPath,
@@ -315,6 +341,7 @@ final planBipPath = ActivityEntry(
 
 final fixBipPath = ActivityEntry(
   id: 'robot_fix',
+  minBand: AgeBand.curiousMinds,
   titleKey: 'robotFixTitle',
   title: (l10n) => l10n.robotFixTitle,
   picture: YakoPose.curious.assetPath,

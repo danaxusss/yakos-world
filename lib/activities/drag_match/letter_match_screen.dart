@@ -30,6 +30,10 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
   MatchSession? _session;
   String? _language;
   String _sessionId = '';
+
+  /// Boards played so far: Arabic takes the letter forms in turn.
+  int _boards = 0;
+  String? _form;
   MatchPair? _selected;
 
   /// Goes up on each wrong drop, per target, to wobble it.
@@ -56,9 +60,13 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
   void _start() {
     setState(() {
       _sessionId = DateTime.now().microsecondsSinceEpoch.toString();
+      final forms = _pack!.forms;
+      _form = forms.isEmpty ? null : forms[_boards % forms.length];
+      _boards++;
       _session = MatchSession(
         pairs: _pack!.pairs,
         count: matchPairsFor(_services.settings.ageBand),
+        form: _form,
         random: widget.random,
       );
       _selected = null;
@@ -78,14 +86,25 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
     if (_tapOnly) {
       _say(l10n.letterMatchTapInstruction, [_ui('letterMatchTapInstruction')]);
     } else {
-      _say(l10n.letterMatchInstruction, [_ui('letterMatchInstruction')]);
+      final (text, key) = switch (_form) {
+        'medial' => (
+          l10n.letterMatchMedialInstruction,
+          'letterMatchMedialInstruction',
+        ),
+        'final' => (
+          l10n.letterMatchFinalInstruction,
+          'letterMatchFinalInstruction',
+        ),
+        _ => (l10n.letterMatchInstruction, 'letterMatchInstruction'),
+      };
+      _say(text, [_ui(key)]);
     }
   }
 
   void _drop(MatchPair source, MatchPair target) {
     final session = _session!;
     final l10n = AppLocalizations.of(context);
-    final clip = 'assets/audio/$_language/letter_match/${source.id}.mp3';
+    final clip = 'assets/audio/$_language/letter_match/${source.clip}.mp3';
     switch (session.drop(source, target)) {
       case DropOutcome.matched:
         unawaited(
@@ -128,7 +147,9 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
       _drop(source, source);
       return;
     }
-    _say(source.say, ['assets/audio/$_language/letter_match/${source.id}.mp3']);
+    _say(source.say, [
+      'assets/audio/$_language/letter_match/${source.clip}.mp3',
+    ]);
     setState(() => _selected = _selected?.id == source.id ? null : source);
   }
 
