@@ -8,6 +8,7 @@ import 'art/stamp_screen.dart';
 import 'music/echo_screen.dart';
 import 'music/loud_quiet_screen.dart';
 import 'music/music_pad_screen.dart';
+import 'music/song_box_screen.dart';
 import 'rhymes/rhymes_screen.dart';
 import 'scratch/scratch_screen.dart';
 import 'shapes/color_shape_screen.dart';
@@ -58,8 +59,18 @@ final ActivityEntry rhymes = ActivityEntry(
   builder: (_) => const RhymesScreen(),
 );
 
+final ActivityEntry songBox = ActivityEntry(
+  id: 'song_box',
+  titleKey: 'songBoxTitle',
+  title: (l10n) => l10n.songBoxTitle,
+  picture: YakoPose.listening.assetPath,
+  icon: Icons.queue_music_rounded,
+  builder: (_) => const SongBoxScreen(),
+);
+
 final List<ActivityEntry> musicActivities = [
   musicPad,
+  songBox,
   copyTheTune,
   loudAndQuiet,
   rhymes,

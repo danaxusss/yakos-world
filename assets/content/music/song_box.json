@@ -1,0 +1,96 @@
+{
+  "id": "song_box",
+  "template": "song_box",
+  "status": "draft",
+  "note": "Openly licensed recordings; authors and licences are in assets/content/credits/credits.json. 'language' is the sung language; leave it out for a tune without words. Pictures are emoji placeholders until illustrated covers exist.",
+  "songs": [
+    {
+      "id": "alphabet_tune",
+      "picture": "🔤",
+      "color": "#E5533D",
+      "clip": "assets/audio/songs/alphabet_tune.mp3",
+      "title": {
+        "en": "Alphabet song",
+        "ar": "لَحْنُ الْحُرُوفِ",
+        "fr": "La chanson de l'alphabet"
+      }
+    },
+    {
+      "id": "twinkle_tune",
+      "picture": "⭐",
+      "color": "#3AA6A0",
+      "clip": "assets/audio/songs/twinkle_tune.mp3",
+      "title": {
+        "en": "Twinkle, twinkle, little star",
+        "ar": "لَحْنُ النَّجْمَةِ الصَّغِيرَةِ",
+        "fr": "Ah ! vous dirai-je, maman"
+      }
+    },
+    {
+      "id": "frere_jacques_tune",
+      "picture": "🔔",
+      "color": "#F08A24",
+      "clip": "assets/audio/songs/frere_jacques_tune.mp3",
+      "title": {
+        "en": "Are you sleeping, Brother John?",
+        "ar": "لَحْنُ الْجَرَسِ",
+        "fr": "Frère Jacques"
+      }
+    },
+    {
+      "id": "row_boat_tune",
+      "picture": "🚣",
+      "color": "#3B7DD8",
+      "clip": "assets/audio/songs/row_boat_tune.mp3",
+      "title": {
+        "en": "Row, row, row your boat",
+        "ar": "لَحْنُ الْقَارِبِ",
+        "fr": "Rame, rame, petit bateau"
+      }
+    },
+    {
+      "id": "mary_lamb_tune",
+      "picture": "🐑",
+      "color": "#7DB547",
+      "clip": "assets/audio/songs/mary_lamb_tune.mp3",
+      "title": {
+        "en": "Mary had a little lamb",
+        "ar": "لَحْنُ الْخَرُوفِ الصَّغِيرِ",
+        "fr": "Le petit agneau"
+      }
+    },
+    {
+      "id": "childrens_march",
+      "picture": "🥁",
+      "color": "#C8643B",
+      "clip": "assets/audio/songs/childrens_march.mp3",
+      "title": {
+        "en": "Children's march",
+        "ar": "مَسِيرَةُ الْأَطْفَالِ",
+        "fr": "La marche des enfants"
+      }
+    },
+    {
+      "id": "nomads",
+      "picture": "🐪",
+      "color": "#D9A441",
+      "clip": "assets/audio/songs/nomads.mp3",
+      "title": {
+        "en": "Desert caravan",
+        "ar": "قَافِلَةُ الصَّحْرَاءِ",
+        "fr": "La caravane du désert"
+      }
+    },
+    {
+      "id": "lullaby",
+      "picture": "🌙",
+      "color": "#7357C9",
+      "clip": "assets/audio/songs/lullaby.mp3",
+      "title": {
+        "en": "Sleepy lullaby",
+        "ar": "تَهْوِيدَةُ النَّوْمِ",
+        "fr": "Berceuse du soir"
+      }
+    }
+  ]
+}

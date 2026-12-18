@@ -369,5 +369,7 @@
   "balanceTooHeavy": "ثَقيلٌ جِدًّا! أَنْزِلْ واحِدًا.",
   "balanceThatMakes": "هٰذا يُساوي {count}!",
   "balanceWeight": "وَزْنُ {count}",
-  "privacyTitle": "سياسة الخصوصية"
+  "privacyTitle": "سياسة الخصوصية",
+  "songBoxTitle": "صُنْدُوقُ الْأَغَانِي",
+  "songBoxInstruction": "اُنْقُرْ عَلَى صُورَةٍ لِتَسْمَعَ أُغْنِيَةً! اُنْقُرْ مَرَّةً أُخْرَى لِلتَّوَقُّفِ."
 }

@@ -2316,6 +2316,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy policy'**
   String get privacyTitle;
+
+  /// Name of the song box on Music Studio: tap a card to hear a song.
+  ///
+  /// In en, this message translates to:
+  /// **'Song box'**
+  String get songBoxTitle;
+
+  /// Spoken instruction of the song box.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a picture to hear a song! Tap it again to stop.'**
+  String get songBoxInstruction;
 }
 
 class _AppLocalizationsDelegate

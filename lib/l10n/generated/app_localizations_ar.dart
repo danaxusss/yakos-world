@@ -1298,4 +1298,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyTitle => 'سياسة الخصوصية';
+
+  @override
+  String get songBoxTitle => 'صُنْدُوقُ الْأَغَانِي';
+
+  @override
+  String get songBoxInstruction =>
+      'اُنْقُرْ عَلَى صُورَةٍ لِتَسْمَعَ أُغْنِيَةً! اُنْقُرْ مَرَّةً أُخْرَى لِلتَّوَقُّفِ.';
 }

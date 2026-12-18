@@ -8,10 +8,18 @@ void main() {
 
   test('every third-party sound file is credited', () {
     // These folders hold only CC0 recordings from other people.
-    for (final folder in ['assets/audio/sfx', 'assets/audio/animals']) {
+    // songs/ and music/ hold openly licensed work by other people, except
+    // our own synthesised loop.
+    const ownWork = {'assets/audio/music/island_breeze.mp3'};
+    for (final folder in [
+      'assets/audio/sfx',
+      'assets/audio/animals',
+      'assets/audio/songs',
+      'assets/audio/music',
+    ]) {
       for (final file in Directory(folder).listSync().whereType<File>()) {
         final path = file.path.replaceAll(r'\', '/');
-        if (path.endsWith('.gitkeep')) continue;
+        if (path.endsWith('.gitkeep') || ownWork.contains(path)) continue;
         expect(credits.any((c) => c.covers(path)), isTrue, reason: path);
       }
     }

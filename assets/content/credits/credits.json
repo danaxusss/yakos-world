@@ -1,5 +1,5 @@
 {
-  "note": "Third-party work bundled in the app, shown on the parent area's Credits page. Each entry's files are path prefixes; test/credits_test.dart checks that every file in assets/audio/sfx/ and assets/audio/animals/ is covered. Links are shown as plain text (no external links in the app).",
+  "note": "Third-party work bundled in the app, shown on the parent area's Credits page. Each entry's files are path prefixes; test/credits_test.dart checks that every file in assets/audio/sfx/ and assets/audio/animals/ is covered. Links are shown as plain text (no external links in the app). Entries with a 'download' URL are fetched and converted by tools/audio/import_open_audio.py ('changes' says what it does).",
   "entries": [
     {
       "work": "Interface Sounds, Short music jingles, Casino audio",
@@ -269,6 +269,106 @@
       "source": "Dolch, \"A Basic Sight Vocabulary\", Elementary School Journal (1936)",
       "files": [
         "assets/content/sight_words/en.json"
+      ]
+    },
+    {
+      "work": "Good Morning",
+      "author": "Cakeflaps @ You're Perfect Studio",
+      "licence": "CC0 1.0",
+      "source": "https://opengameart.org/content/good-morning",
+      "download": "https://opengameart.org/sites/default/files/Cakeflaps%20-%20Good%20Morning_0.ogg",
+      "changes": "converted to MP3, volume levelled",
+      "files": [
+        "assets/audio/music/good_morning.mp3"
+      ]
+    },
+    {
+      "work": "Gentle Lullaby Loop",
+      "author": "Frances Calceta",
+      "licence": "CC BY 3.0",
+      "source": "https://opengameart.org/content/gentle-lullaby-loop",
+      "download": "https://opengameart.org/sites/default/files/lullaby_1.ogg",
+      "changes": "converted to MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/lullaby.mp3"
+      ]
+    },
+    {
+      "work": "Children's March Theme",
+      "author": "Cleyton Kauffman (soundcloud.com/cleytonkauffman)",
+      "licence": "CC0 1.0",
+      "source": "https://opengameart.org/content/childrens-march-theme",
+      "download": "https://opengameart.org/sites/default/files/childrens_march_theme.zip#Children's March Theme.ogg",
+      "changes": "converted to MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/childrens_march.mp3"
+      ]
+    },
+    {
+      "work": "Nomads",
+      "author": "elerya",
+      "licence": "CC BY 3.0",
+      "source": "https://opengameart.org/content/nomads",
+      "download": "https://opengameart.org/sites/default/files/nomads.mp3",
+      "changes": "re-encoded, volume levelled",
+      "files": [
+        "assets/audio/songs/nomads.mp3"
+      ]
+    },
+    {
+      "work": "Alphabet song (tune)",
+      "author": "CambridgeBayWeather",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alphabet_song.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/3/30/Alphabet_song.ogg",
+      "changes": "converted to MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/alphabet_tune.mp3"
+      ]
+    },
+    {
+      "work": "Mary Had a Little Lamb (tune)",
+      "author": "Celestianpower",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Mary_Had_a_Little_Lamb.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/5/50/Mary_Had_a_Little_Lamb.ogg",
+      "changes": "converted to MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/mary_lamb_tune.mp3"
+      ]
+    },
+    {
+      "work": "Row, Row, Row Your Boat (tune)",
+      "author": "CambridgeBayWeather",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Row,_Row,_Row_Your_Boat.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/6/61/Row%2C_Row%2C_Row_Your_Boat.ogg",
+      "changes": "converted to MP3, played twice, volume levelled",
+      "repeat": 2,
+      "files": [
+        "assets/audio/songs/row_boat_tune.mp3"
+      ]
+    },
+    {
+      "work": "Frère Jacques (tune)",
+      "author": "CambridgeBayWeather",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fr%C3%A8re_Jacques.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Fr%C3%A8re_Jacques.ogg",
+      "changes": "converted to MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/frere_jacques_tune.mp3"
+      ]
+    },
+    {
+      "work": "Twinkle Twinkle Little Star (tune)",
+      "author": "CambridgeBayWeather",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Twinkle_Twinkle_Little_Star_plain.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Twinkle_Twinkle_Little_Star_plain.ogg",
+      "changes": "converted to MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/twinkle_tune.mp3"
       ]
     }
   ]

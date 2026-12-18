@@ -1709,5 +1709,13 @@
   "privacyTitle": "Privacy policy",
   "@privacyTitle": {
     "description": "Parent area: title of the page that shows the app's privacy policy."
+  },
+  "songBoxTitle": "Song box",
+  "@songBoxTitle": {
+    "description": "Name of the song box on Music Studio: tap a card to hear a song."
+  },
+  "songBoxInstruction": "Tap a picture to hear a song! Tap it again to stop.",
+  "@songBoxInstruction": {
+    "description": "Spoken instruction of the song box."
   }
 }
