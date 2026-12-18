@@ -151,6 +151,24 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Noor Garden activity title: Asmaa Allah al-Husna (a few names, discover mode).
+  ///
+  /// In en, this message translates to:
+  /// **'The beautiful names of Allah'**
+  String get noorNamesTitle;
+
+  /// Spoken instruction of the beautiful names discover game.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap each gift to discover a beautiful name of Allah!'**
+  String get noorNamesInstruction;
+
+  /// Said when every name in the beautiful names game is discovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! You found every beautiful name.'**
+  String get noorNamesDone;
+
   /// Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools.
   ///
   /// In en, this message translates to:

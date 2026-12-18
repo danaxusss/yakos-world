@@ -54,6 +54,18 @@
       }
     }
   },
+  "noorNamesTitle": "The beautiful names of Allah",
+  "@noorNamesTitle": {
+    "description": "Noor Garden activity title: Asmaa Allah al-Husna (a few names, discover mode)."
+  },
+  "noorNamesInstruction": "Tap each gift to discover a beautiful name of Allah!",
+  "@noorNamesInstruction": {
+    "description": "Spoken instruction of the beautiful names discover game."
+  },
+  "noorNamesDone": "Well done! You found every beautiful name.",
+  "@noorNamesDone": {
+    "description": "Said when every name in the beautiful names game is discovered."
+  },
   "tifinaghTitle": "Tifinagh letters",
   "@tifinaghTitle": {
     "description": "Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools."

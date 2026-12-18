@@ -104,6 +104,22 @@ final List<ActivityEntry> noorActivities = [
       instruction: (l10n) => l10n.noorRamadanInstruction,
     ),
   ),
+  // Twelve of the beautiful names of Allah: tap each gift to discover a
+  // name and hear what it means. No wrong answers.
+  ActivityEntry(
+    id: 'noor_names',
+    titleKey: 'noorNamesTitle',
+    title: (l10n) => l10n.noorNamesTitle,
+    picture: 'assets/characters/yako/expression_happy.png',
+    icon: Icons.auto_awesome_rounded,
+    builder: (_) => NoorQuizScreen(
+      assetPath: 'assets/content/noor/names_of_allah.json',
+      instructionKey: 'noorNamesInstruction',
+      instruction: (l10n) => l10n.noorNamesInstruction,
+      doneKey: 'noorNamesDone',
+      done: (l10n) => l10n.noorNamesDone,
+    ),
+  ),
   ActivityEntry(
     id: 'noor_pillars',
     titleKey: 'noorPillarsTitle',

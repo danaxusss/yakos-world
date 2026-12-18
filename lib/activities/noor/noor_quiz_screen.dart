@@ -47,6 +47,8 @@ const Map<String, IconData> noorQuizPictures = {
   'flowers': Icons.local_florist_rounded,
   'animals': Icons.pets_rounded,
   'water': Icons.waves_rounded,
+  // The beautiful names of Allah: the name itself is shown in Arabic.
+  'beautiful_name': Icons.auto_awesome_rounded,
 };
 
 /// Illustrated pictures by picture key (`assets/pictures/noor/v2/`); keys
@@ -520,6 +522,24 @@ class _PictureCard extends StatelessWidget {
             fallback: Icons.card_giftcard_rounded,
             fallbackColor: YakoColors.terracotta,
           )
+        : item.display != null
+        ? SizedBox(
+            key: const ValueKey('display'),
+            width: size - 24,
+            height: art,
+            child: FittedBox(
+              child: Text(
+                item.display!,
+                textDirection: TextDirection.rtl,
+                style: const TextStyle(
+                  fontFamily: 'NotoNaskhArabic',
+                  fontSize: 48,
+                  height: 1.6,
+                  color: noorGreen,
+                ),
+              ),
+            ),
+          )
         : yako != null
         ? Image.asset(
             yako,
@@ -563,7 +583,8 @@ class _PictureCard extends StatelessWidget {
                           ScaleTransition(scale: animation, child: child),
                       child: picture,
                     ),
-                    if (withLabel) ...[
+                    // An Arabic name already shown big is not written twice.
+                    if (withLabel && (hidden || label != item.display)) ...[
                       const SizedBox(height: 8),
                       ExcludeSemantics(
                         child: Text(

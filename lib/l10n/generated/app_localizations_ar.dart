@@ -43,6 +43,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get noorNamesTitle => 'أسماء الله الحسنى';
+
+  @override
+  String get noorNamesInstruction =>
+      'اضغط على كل هدية لتكتشف اسما من أسماء الله الحسنى!';
+
+  @override
+  String get noorNamesDone => 'أحسنت! اكتشفت كل الأسماء.';
+
+  @override
   String get tifinaghTitle => 'حروف تيفيناغ';
 
   @override
