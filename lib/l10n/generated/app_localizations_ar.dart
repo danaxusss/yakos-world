@@ -1285,4 +1285,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String balanceWeight(int count) {
     return 'وَزْنُ $count';
   }
+
+  @override
+  String get privacyTitle => 'سياسة الخصوصية';
 }

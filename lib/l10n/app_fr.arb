@@ -365,5 +365,6 @@
   "balanceInstruction": "Équilibre la balance ! Le panier pèse {count}.",
   "balanceTooHeavy": "Trop lourd ! Enlève un poids.",
   "balanceThatMakes": "Ça fait {count} !",
-  "balanceWeight": "Poids {count}"
+  "balanceWeight": "Poids {count}",
+  "privacyTitle": "Politique de confidentialité"
 }

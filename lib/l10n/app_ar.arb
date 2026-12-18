@@ -365,5 +365,6 @@
   "balanceInstruction": "اِجْعَلِ المِيزانَ مُسْتَوِيًا! السَّلَّةُ تَزِنُ {count}.",
   "balanceTooHeavy": "ثَقيلٌ جِدًّا! أَنْزِلْ واحِدًا.",
   "balanceThatMakes": "هٰذا يُساوي {count}!",
-  "balanceWeight": "وَزْنُ {count}"
+  "balanceWeight": "وَزْنُ {count}",
+  "privacyTitle": "سياسة الخصوصية"
 }

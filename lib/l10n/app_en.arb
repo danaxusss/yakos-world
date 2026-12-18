@@ -1693,5 +1693,9 @@
         "type": "int"
       }
     }
+  },
+  "privacyTitle": "Privacy policy",
+  "@privacyTitle": {
+    "description": "Parent area: title of the page that shows the app's privacy policy."
   }
 }
