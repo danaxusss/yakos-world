@@ -1,6 +1,6 @@
 # Yako's World privacy policy
 
-_Draft, last updated 17 December 2026. To be checked by a lawyer before the first store release._
+_Version 1.0, effective 18 December 2026._
 
 Yako's World is a free, open-source learning app for children aged 2 to 8. It has no ads, no tracking and no accounts. This page says, in plain words, what the app keeps and where.
 
@@ -37,6 +37,18 @@ Children cannot reach links, purchases, chat or settings. Those sit behind a par
 
 A later version may offer an optional account so a parent can back up progress or use several devices. It will be off unless a parent turns it on, and this policy will be updated first.
 
+## Children's privacy
+
+Yako's World is made for children. Because the app collects no personal information from anyone, it collects none from children under 13 (COPPA, United States) or under 16 (GDPR, European Union), and no parental consent is needed for data collection. The same is true under Morocco's law 09-08 on personal data: nothing is processed outside the device.
+
+## Your rights
+
+You can see, change or delete everything the app keeps from the parent area, or by uninstalling the app. We cannot see, export or delete your data for you, because we never receive it.
+
+## Changes to this policy
+
+If this policy changes, the new version will be published here with a new date before the app changes. Changes that would send any data off the device will always need a parent to turn them on.
+
 ## Contact
 
-Questions: open an issue at https://github.com/danaxusss/yakos-world.
+Yako's World is an independent open-source project. Questions about privacy: use the developer email shown on the app's store page, or open an issue at https://github.com/danaxusss/yakos-world.
