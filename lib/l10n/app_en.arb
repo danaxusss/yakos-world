@@ -1498,5 +1498,41 @@
   "copyTrainLookAgain": "Look again",
   "@copyTrainLookAgain": {
     "description": "Button that shows the train again."
+  },
+  "placesTitle": "Where is it?",
+  "@placesTitle": {
+    "description": "Title of the on/under/in/next-to game on Logic Forest."
+  },
+  "placesAskOn": "Which one is on the crate?",
+  "@placesAskOn": {
+    "description": "Question: tap the scene with the animal on the crate."
+  },
+  "placesAskUnder": "Which one is under the crate?",
+  "@placesAskUnder": {
+    "description": "Question: tap the scene with the animal under the crate."
+  },
+  "placesAskIn": "Which one is in the crate?",
+  "@placesAskIn": {
+    "description": "Question: tap the scene with the animal in the crate."
+  },
+  "placesAskNextTo": "Which one is next to the crate?",
+  "@placesAskNextTo": {
+    "description": "Question: tap the scene with the animal next to the crate."
+  },
+  "placesOn": "On the crate!",
+  "@placesOn": {
+    "description": "Names the place in a scene."
+  },
+  "placesUnder": "Under the crate!",
+  "@placesUnder": {
+    "description": "Names the place in a scene."
+  },
+  "placesIn": "In the crate!",
+  "@placesIn": {
+    "description": "Names the place in a scene."
+  },
+  "placesNextTo": "Next to the crate!",
+  "@placesNextTo": {
+    "description": "Names the place in a scene."
   }
 }

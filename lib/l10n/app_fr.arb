@@ -327,5 +327,14 @@
   "copyTrainTitle": "Le train de mémoire",
   "copyTrainLook": "Regarde le train ! Retiens ses couleurs.",
   "copyTrainInstruction": "Maintenant, construis le même train !",
-  "copyTrainLookAgain": "Regarde encore"
+  "copyTrainLookAgain": "Regarde encore",
+  "placesTitle": "Où est-il ?",
+  "placesAskOn": "Lequel est sur la caisse ?",
+  "placesAskUnder": "Lequel est sous la caisse ?",
+  "placesAskIn": "Lequel est dans la caisse ?",
+  "placesAskNextTo": "Lequel est à côté de la caisse ?",
+  "placesOn": "Sur la caisse !",
+  "placesUnder": "Sous la caisse !",
+  "placesIn": "Dans la caisse !",
+  "placesNextTo": "À côté de la caisse !"
 }

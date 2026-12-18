@@ -1126,4 +1126,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get copyTrainLookAgain => 'Look again';
+
+  @override
+  String get placesTitle => 'Where is it?';
+
+  @override
+  String get placesAskOn => 'Which one is on the crate?';
+
+  @override
+  String get placesAskUnder => 'Which one is under the crate?';
+
+  @override
+  String get placesAskIn => 'Which one is in the crate?';
+
+  @override
+  String get placesAskNextTo => 'Which one is next to the crate?';
+
+  @override
+  String get placesOn => 'On the crate!';
+
+  @override
+  String get placesUnder => 'Under the crate!';
+
+  @override
+  String get placesIn => 'In the crate!';
+
+  @override
+  String get placesNextTo => 'Next to the crate!';
 }

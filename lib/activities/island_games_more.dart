@@ -11,6 +11,7 @@ import 'number_choice/number_choice_screen.dart';
 import 'number_choice/number_train.dart';
 import 'picture_pick/picture_pick_games.dart';
 import 'picture_pick/picture_pick_screen.dart';
+import 'positions/positions_screen.dart';
 
 // More games for Letter Garden, Number Beach and Logic Forest. Kept here so
 // world.dart only needs one line per island.
@@ -99,6 +100,17 @@ final ActivityEntry trainFromMemory = ActivityEntry(
   builder: (_) => const CopyPatternScreen(mode: PatternMode.train),
 );
 
+/// On, under, in, next to: tap the scene that shows the place word (idea
+/// from GCompris "Positions", rebuilt from scratch).
+final ActivityEntry whereIsIt = ActivityEntry(
+  id: 'places',
+  titleKey: 'placesTitle',
+  title: (l10n) => l10n.placesTitle,
+  picture: Cousin.jasmine.asset('pose_pointing'),
+  icon: Icons.place_rounded,
+  builder: (_) => const PlacesScreen(),
+);
+
 final List<ActivityEntry> moreLetterGames = [letterBalloons, firstSound];
 final List<ActivityEntry> moreNumberGames = [feedJamal, numberTrain];
 final List<ActivityEntry> moreLogicGames = [
@@ -106,4 +118,5 @@ final List<ActivityEntry> moreLogicGames = [
   whatsMissing,
   copyThePattern,
   trainFromMemory,
+  whereIsIt,
 ];

@@ -1143,4 +1143,31 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get copyTrainLookAgain => 'Regarde encore';
+
+  @override
+  String get placesTitle => 'Où est-il ?';
+
+  @override
+  String get placesAskOn => 'Lequel est sur la caisse ?';
+
+  @override
+  String get placesAskUnder => 'Lequel est sous la caisse ?';
+
+  @override
+  String get placesAskIn => 'Lequel est dans la caisse ?';
+
+  @override
+  String get placesAskNextTo => 'Lequel est à côté de la caisse ?';
+
+  @override
+  String get placesOn => 'Sur la caisse !';
+
+  @override
+  String get placesUnder => 'Sous la caisse !';
+
+  @override
+  String get placesIn => 'Dans la caisse !';
+
+  @override
+  String get placesNextTo => 'À côté de la caisse !';
 }
