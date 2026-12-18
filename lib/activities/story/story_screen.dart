@@ -53,6 +53,10 @@ class _StoryScreenState extends State<StoryScreen> {
   String? _wobble;
   Timer? _wobbleTimer;
 
+  /// The page last shown, to slide the next one in from the right side.
+  int _shownPage = 0;
+  bool _turnedForward = true;
+
   AppServices get _services => AppServices.of(context);
   String get _lang => Localizations.localeOf(context).languageCode;
 
@@ -63,14 +67,25 @@ class _StoryScreenState extends State<StoryScreen> {
     if (story != null) {
       _story = story;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _start();
+        if (!mounted) return;
+        _precache(story);
+        _start();
       });
     } else {
       Story.load(widget.storyId).then((s) {
         if (!mounted) return;
         _story = s;
+        _precache(s);
         _start();
       });
+    }
+  }
+
+  /// Decodes every picture of the story up front, so a page turn never shows
+  /// an empty scene while its characters load.
+  void _precache(Story story) {
+    for (final asset in story.assets) {
+      unawaited(precacheImage(AssetImage(asset), context, onError: (_, _) {}));
     }
   }
 
@@ -279,14 +294,37 @@ class _StoryScreenState extends State<StoryScreen> {
   Widget _pageView(StorySession session) {
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final page = session.page;
+    if (session.index != _shownPage) {
+      _turnedForward = session.index > _shownPage;
+      _shownPage = session.index;
+    }
+    final current = ValueKey('page${session.index}');
+    // Pages slide like a book in the reading direction: forward comes in
+    // from the right in English and French, from the left in Arabic.
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final from = pageSlideFrom(forward: _turnedForward, rtl: rtl);
     return ClipRRect(
       borderRadius: BorderRadius.circular(32),
       child: AnimatedSwitcher(
         duration: reduceMotion
             ? Duration.zero
-            : const Duration(milliseconds: 300),
+            : const Duration(milliseconds: 450),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        transitionBuilder: (child, animation) {
+          // The outgoing page runs the animation backwards, so it leaves
+          // towards the opposite side.
+          final incoming = child.key == current;
+          return SlideTransition(
+            position: Tween<Offset>(
+              begin: Offset(incoming ? from : -from, 0),
+              end: Offset.zero,
+            ).animate(animation),
+            child: child,
+          );
+        },
         child: Stack(
-          key: ValueKey('page${session.index}'),
+          key: current,
           children: [
             Positioned.fill(child: StoryBackground(page.scene)),
             Positioned.fill(
@@ -602,3 +640,9 @@ class _StoryScreenState extends State<StoryScreen> {
     );
   }
 }
+
+/// Where a new story page slides in from, as a fraction of the page width:
+/// 1 is from the right, -1 from the left. Turning forward follows the
+/// reading direction; turning back comes from the other side.
+double pageSlideFrom({required bool forward, required bool rtl}) =>
+    forward != rtl ? 1 : -1;
