@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../characters/cousins.dart';
 import '../profiles/age_band.dart';
 import '../world/world.dart';
+import 'balance/balance_screen.dart';
 import 'copy_pattern/copy_pattern.dart';
 import 'copy_pattern/copy_pattern_screen.dart';
 import 'drag_match/letter_match_screen.dart';
@@ -138,6 +139,18 @@ final ActivityEntry playWithYako = ActivityEntry(
   builder: (_) => const TicTacToeScreen(),
 );
 
+/// Put weights on a scale until it is level with the basket (idea from
+/// GCompris "Balance the scales", rebuilt from scratch).
+final ActivityEntry balanceTheScale = ActivityEntry(
+  id: 'balance',
+  titleKey: 'balanceTitle',
+  title: (l10n) => l10n.balanceTitle,
+  picture: Cousin.jasmine.asset('learning_counting'),
+  icon: Icons.scale_rounded,
+  minBand: AgeBand.youngLearners,
+  builder: (_) => const BalanceScreen(),
+);
+
 /// Tifinagh, the Amazigh alphabet taught in Moroccan schools (IRCAM):
 /// drag each letter to the letter of the app's language that sounds the same.
 /// Shown with Noto Sans Tifinagh (OFL).
@@ -160,7 +173,12 @@ final List<ActivityEntry> moreLetterGames = [
   firstSound,
   tifinaghLetters,
 ];
-final List<ActivityEntry> moreNumberGames = [feedJamal, numberTrain, fairShare];
+final List<ActivityEntry> moreNumberGames = [
+  feedJamal,
+  numberTrain,
+  fairShare,
+  balanceTheScale,
+];
 final List<ActivityEntry> moreLogicGames = [
   findTheShadow,
   whatsMissing,

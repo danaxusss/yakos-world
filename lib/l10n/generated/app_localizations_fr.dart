@@ -43,21 +43,40 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get noorNamesTitle => 'Les beaux noms d\'Allah';
+  String get rhymesTitle => 'Comptines';
 
   @override
-  String get noorNamesInstruction =>
-      'Touche chaque cadeau pour découvrir un beau nom d\'Allah !';
+  String get rhymesPick => 'Choisis une comptine, on la lit ensemble !';
 
   @override
-  String get noorNamesDone => 'Bravo ! Tu as découvert tous les noms.';
+  String get rhymesTapLine =>
+      'Bravo ! Touche une ligne pour l\'entendre encore.';
 
   @override
-  String get tifinaghTitle => 'Les lettres tifinagh';
+  String get booksTitle => 'Livres d\'images';
 
   @override
-  String get tifinaghInstruction =>
-      'Glisse chaque lettre tifinagh sur la lettre qui se dit pareil.';
+  String get booksPick => 'Choisis un livre !';
+
+  @override
+  String bookWrittenBy(String names) {
+    return 'Texte : $names';
+  }
+
+  @override
+  String bookIllustratedBy(String names) {
+    return 'Illustrations : $names';
+  }
+
+  @override
+  String bookTranslatedBy(String names) {
+    return 'Traduction : $names';
+  }
+
+  @override
+  String bookLicence(String publisher, String licence) {
+    return '$publisher. Licence : $licence';
+  }
 
   @override
   String get letterMatchMedialInstruction =>
@@ -1247,4 +1266,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'Remets la datte';
+
+  @override
+  String get balanceTitle => 'Équilibre la balance';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'Équilibre la balance ! Le panier pèse $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'Trop lourd ! Enlève un poids.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'Ça fait $count !';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'Poids $count';
+  }
+
+  @override
+  String get privacyTitle => 'Politique de confidentialité';
 }

@@ -151,35 +151,59 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
-  /// Noor Garden activity title: Asmaa Allah al-Husna (a few names, discover mode).
+  /// Music Studio: read-along nursery rhymes (tile title).
   ///
   /// In en, this message translates to:
-  /// **'The beautiful names of Allah'**
-  String get noorNamesTitle;
+  /// **'Rhymes'**
+  String get rhymesTitle;
 
-  /// Spoken instruction of the beautiful names discover game.
+  /// Rhymes: spoken when the rhyme cards are shown.
   ///
   /// In en, this message translates to:
-  /// **'Tap each gift to discover a beautiful name of Allah!'**
-  String get noorNamesInstruction;
+  /// **'Pick a rhyme, and we\'ll read it together!'**
+  String get rhymesPick;
 
-  /// Said when every name in the beautiful names game is discovered.
+  /// Rhymes: spoken after the last line of a rhyme.
   ///
   /// In en, this message translates to:
-  /// **'Well done! You found every beautiful name.'**
-  String get noorNamesDone;
+  /// **'Lovely! Tap a line to hear it again.'**
+  String get rhymesTapLine;
 
-  /// Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools.
+  /// Story Tree activity: a shelf of openly licensed picture books.
   ///
   /// In en, this message translates to:
-  /// **'Tifinagh letters'**
-  String get tifinaghTitle;
+  /// **'Picture books'**
+  String get booksTitle;
 
-  /// Spoken instruction of the Tifinagh letter match (ages 3+).
+  /// Spoken on the picture-book shelf.
   ///
   /// In en, this message translates to:
-  /// **'Drag each Tifinagh letter to the letter that sounds the same.'**
-  String get tifinaghInstruction;
+  /// **'Pick a book!'**
+  String get booksPick;
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by {names}'**
+  String bookWrittenBy(String names);
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures by {names}'**
+  String bookIllustratedBy(String names);
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated by {names}'**
+  String bookTranslatedBy(String names);
+
+  /// Publisher and licence on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'{publisher}. Licence: {licence}'**
+  String bookLicence(String publisher, String licence);
 
   /// Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ).
   ///
@@ -2256,6 +2280,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Put the date back'**
   String get fairShareTakeBack;
+
+  /// Title of the balance scale game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance the scale'**
+  String get balanceTitle;
+
+  /// Spoken instruction of the balance game; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the scale level! The basket weighs {count}.'**
+  String balanceInstruction(int count);
+
+  /// Jamal's hint when the weights are heavier than the basket. Never a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Too heavy! Take one off.'**
+  String get balanceTooHeavy;
+
+  /// Praise when the scale is level with three or more weights; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'That makes {count}!'**
+  String balanceThatMakes(int count);
+
+  /// Accessibility label of a numbered weight block.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {count}'**
+  String balanceWeight(int count);
+
+  /// Parent area: title of the page that shows the app's privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyTitle;
 }
 
 class _AppLocalizationsDelegate
