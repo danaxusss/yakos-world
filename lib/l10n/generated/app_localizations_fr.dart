@@ -1120,6 +1120,31 @@ class AppLocalizationsFr extends AppLocalizations {
       'Frotte les couleurs pour trouver l\'animal caché !';
 
   @override
+  String get copyPatternTitle => 'Copie le motif';
+
+  @override
+  String get copyPatternInstruction =>
+      'Fais le même dessin ! Choisis une couleur, puis touche une case.';
+
+  @override
+  String get copyPatternModel => 'Le modèle';
+
+  @override
+  String get copyPatternAlmost => 'Presque ! Essaie encore les cases vides.';
+
+  @override
+  String get copyTrainTitle => 'Le train de mémoire';
+
+  @override
+  String get copyTrainLook => 'Regarde le train ! Retiens ses couleurs.';
+
+  @override
+  String get copyTrainInstruction => 'Maintenant, construis le même train !';
+
+  @override
+  String get copyTrainLookAgain => 'Regarde encore';
+
+  @override
   String get creditsTitle => 'Remerciements';
 
   @override

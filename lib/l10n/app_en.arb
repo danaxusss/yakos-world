@@ -1467,6 +1467,38 @@
   "@scratchInstruction": {
     "description": "Spoken instruction of scratch to reveal."
   },
+  "copyPatternTitle": "Copy the pattern",
+  "@copyPatternTitle": {
+    "description": "Title of the copy-the-mosaic game on Logic Forest."
+  },
+  "copyPatternInstruction": "Make the same picture! Pick a colour, then tap a square.",
+  "@copyPatternInstruction": {
+    "description": "Spoken instruction of copy the pattern."
+  },
+  "copyPatternModel": "The picture to copy",
+  "@copyPatternModel": {
+    "description": "Accessibility label of the model pattern or train."
+  },
+  "copyPatternAlmost": "Almost! Try the empty ones again.",
+  "@copyPatternAlmost": {
+    "description": "Said when a copied pattern has cells that differ; those cells are emptied."
+  },
+  "copyTrainTitle": "Train from memory",
+  "@copyTrainTitle": {
+    "description": "Title of the rebuild-the-train memory game on Logic Forest."
+  },
+  "copyTrainLook": "Look at the train! Remember its colours.",
+  "@copyTrainLook": {
+    "description": "Said while the train to remember is shown."
+  },
+  "copyTrainInstruction": "Now build the same train!",
+  "@copyTrainInstruction": {
+    "description": "Spoken instruction once the train has gone."
+  },
+  "copyTrainLookAgain": "Look again",
+  "@copyTrainLookAgain": {
+    "description": "Button that shows the train again."
+  },
   "creditsTitle": "Credits",
   "creditsNote": "Yako's World is free and open. It uses these free sounds, fonts and texts. Thank you to everyone who shared them.",
   "@creditsTitle": {

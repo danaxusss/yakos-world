@@ -1128,6 +1128,32 @@ class AppLocalizationsAr extends AppLocalizations {
       'اِمْسَحِ الأَلْوانَ لِتَجِدَ الحَيَوانَ المُخْتَبِئَ!';
 
   @override
+  String get copyPatternTitle => 'اُنْسُخِ الرَّسْمَ';
+
+  @override
+  String get copyPatternInstruction =>
+      'اِصْنَعْ نَفْسَ الرَّسْمِ! اِخْتَرْ لَوْنًا، ثُمَّ اُنْقُرْ عَلى مُرَبَّعٍ.';
+
+  @override
+  String get copyPatternModel => 'الرَّسْمُ الَّذي نَنْسَخُهُ';
+
+  @override
+  String get copyPatternAlmost =>
+      'اِقْتَرَبْتَ! حاوِلْ مَرَّةً أُخْرى في الأَماكِنِ الفارِغَةِ.';
+
+  @override
+  String get copyTrainTitle => 'قِطارُ الذّاكِرَةِ';
+
+  @override
+  String get copyTrainLook => 'اُنْظُرْ إِلى القِطارِ! تَذَكَّرْ أَلْوانَهُ.';
+
+  @override
+  String get copyTrainInstruction => 'الآنَ اِبْنِ نَفْسَ القِطارِ!';
+
+  @override
+  String get copyTrainLookAgain => 'اُنْظُرْ مَرَّةً أُخْرى';
+
+  @override
   String get creditsTitle => 'شكر وتقدير';
 
   @override

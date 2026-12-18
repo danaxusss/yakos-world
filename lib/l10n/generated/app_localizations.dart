@@ -2017,6 +2017,54 @@ abstract class AppLocalizations {
   /// **'Rub the colours away to find the hidden animal!'**
   String get scratchInstruction;
 
+  /// Title of the copy-the-mosaic game on Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the pattern'**
+  String get copyPatternTitle;
+
+  /// Spoken instruction of copy the pattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the same picture! Pick a colour, then tap a square.'**
+  String get copyPatternInstruction;
+
+  /// Accessibility label of the model pattern or train.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture to copy'**
+  String get copyPatternModel;
+
+  /// Said when a copied pattern has cells that differ; those cells are emptied.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost! Try the empty ones again.'**
+  String get copyPatternAlmost;
+
+  /// Title of the rebuild-the-train memory game on Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Train from memory'**
+  String get copyTrainTitle;
+
+  /// Said while the train to remember is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the train! Remember its colours.'**
+  String get copyTrainLook;
+
+  /// Spoken instruction once the train has gone.
+  ///
+  /// In en, this message translates to:
+  /// **'Now build the same train!'**
+  String get copyTrainInstruction;
+
+  /// Button that shows the train again.
+  ///
+  /// In en, this message translates to:
+  /// **'Look again'**
+  String get copyTrainLookAgain;
+
   /// Parent area: title of the page that credits third-party sounds, fonts and texts.
   ///
   /// In en, this message translates to:
