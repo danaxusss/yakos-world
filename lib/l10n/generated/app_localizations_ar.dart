@@ -43,6 +43,32 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get booksTitle => 'كُتُبٌ مُصَوَّرَةٌ';
+
+  @override
+  String get booksPick => 'اِخْتَرْ كِتَابًا!';
+
+  @override
+  String bookWrittenBy(String names) {
+    return 'تَأْلِيفُ: $names';
+  }
+
+  @override
+  String bookIllustratedBy(String names) {
+    return 'رُسُومُ: $names';
+  }
+
+  @override
+  String bookTranslatedBy(String names) {
+    return 'تَرْجَمَةُ: $names';
+  }
+
+  @override
+  String bookLicence(String publisher, String licence) {
+    return '$publisher. الرُّخْصَةُ: $licence';
+  }
+
+  @override
   String get letterMatchMedialInstruction =>
       'اسحب كل حرف إلى شكله في وسط الكلمة.';
 

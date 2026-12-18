@@ -151,6 +151,42 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Story Tree activity: a shelf of openly licensed picture books.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture books'**
+  String get booksTitle;
+
+  /// Spoken on the picture-book shelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a book!'**
+  String get booksPick;
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by {names}'**
+  String bookWrittenBy(String names);
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures by {names}'**
+  String bookIllustratedBy(String names);
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated by {names}'**
+  String bookTranslatedBy(String names);
+
+  /// Publisher and licence on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'{publisher}. Licence: {licence}'**
+  String bookLicence(String publisher, String licence);
+
   /// Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ).
   ///
   /// In en, this message translates to:
