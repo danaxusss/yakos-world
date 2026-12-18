@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../widgets/prop_picture.dart';
+
 /// Colours used in logic puzzles: few and clearly different.
 enum PictureColor {
   red(Color(0xFFD64541)),
@@ -24,6 +26,7 @@ class Picture {
     required this.color,
     this.scale = 1,
     this.count = 1,
+    this.art,
     int? slots,
   }) : slots = slots ?? count,
        assert(scale > 0 && scale <= 1),
@@ -40,6 +43,10 @@ class Picture {
   /// compared share one item size (one star is not drawn bigger than four).
   final int slots;
 
+  /// An illustration drawn instead of the shape (a starfish for a star),
+  /// with the shape as its fallback.
+  final String? art;
+
   @override
   bool operator ==(Object other) =>
       other is Picture &&
@@ -47,10 +54,11 @@ class Picture {
       other.color == color &&
       other.scale == scale &&
       other.count == count &&
-      other.slots == slots;
+      other.slots == slots &&
+      other.art == art;
 
   @override
-  int get hashCode => Object.hash(shape, color, scale, count, slots);
+  int get hashCode => Object.hash(shape, color, scale, count, slots, art);
 
   @override
   String toString() => 'Picture(${shape.name}, ${color.name}, $scale, x$count)';
@@ -105,10 +113,12 @@ class _Shape extends StatelessWidget {
   final Picture picture;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    painter: _ShapePainter(picture.shape, picture.color.color),
-    child: const SizedBox.expand(),
-  );
+  Widget build(BuildContext context) {
+    final painter = _ShapePainter(picture.shape, picture.color.color);
+    final art = picture.art;
+    if (art != null) return PropPicture(asset: art, fallback: painter);
+    return CustomPaint(painter: painter, child: const SizedBox.expand());
+  }
 }
 
 class _ShapePainter extends CustomPainter {

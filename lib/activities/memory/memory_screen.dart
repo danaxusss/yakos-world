@@ -9,6 +9,7 @@ import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/picture_art.dart';
+import '../../widgets/prop_picture.dart';
 import '../../widgets/yako_image.dart';
 import 'memory_pack.dart';
 import 'memory_session.dart';
@@ -277,10 +278,25 @@ class MemoryCardView extends StatelessWidget {
                         size: c.biggest.shortestSide * 0.88,
                       ),
                     )
-                  : Icon(
-                      Icons.star_rounded,
-                      size: c.maxWidth * 0.6,
-                      color: const Color(0x66FFFFFF),
+                  // The illustrated card back fills the card; the old star
+                  // on blue shows if the picture is missing.
+                  : ClipRRect(
+                      borderRadius: BorderRadius.circular(18),
+                      child: Image.asset(
+                        propPath('card_back'),
+                        width: double.infinity,
+                        height: double.infinity,
+                        fit: BoxFit.fill,
+                        filterQuality: FilterQuality.medium,
+                        excludeFromSemantics: true,
+                        errorBuilder: (_, _, _) => Center(
+                          child: Icon(
+                            Icons.star_rounded,
+                            size: c.maxWidth * 0.6,
+                            color: const Color(0x66FFFFFF),
+                          ),
+                        ),
+                      ),
                     ),
             ),
           ),

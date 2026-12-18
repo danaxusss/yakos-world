@@ -10,15 +10,17 @@ entry of sheets.json names the output folder and the pictures row by row,
 left to right. Figures on white become transparent stickers; coloured
 panels keep their background and lose only the white around their
 rounded corners. Row titles in dark teal are removed. Names in "flip" are
-mirrored (for example a pose drawn facing the wrong way). Optional
+mirrored, and names starting with "-" are skipped (for example a pose drawn facing the wrong way). Optional
 "row_edges" (pixel rows) cuts each band separately when figures touch
-across rows; "big_frac" sets how small a separate figure may be; "row_out" gives
+across rows; "max_px" shrinks each picture to fit that size (and runs pngquant if installed); "big_frac" sets how small a separate figure may be; "row_out" gives
 each row its own output folder.
 Needs Pillow, numpy and scipy.
 """
 
 import json
 import os
+import shutil
+import subprocess
 import sys
 
 import numpy as np
@@ -96,7 +98,7 @@ def rows_of(big, expected):
     return [sorted(r["items"], key=lambda b: b["bb"][0]) for r in rows]
 
 
-def save(im, lab, item, path, flip):
+def save(im, lab, item, path, flip, max_px=None):
     h, w = im.shape[:2]
     pad = 6
     x0, y0, x1, y1 = item["bb"]
@@ -116,11 +118,20 @@ def save(im, lab, item, path, flip):
     out = Image.fromarray(rgba, "RGBA")
     if flip:
         out = ImageOps.mirror(out)
+    if max_px and max(out.size) > max_px:
+        out.thumbnail((max_px, max_px), Image.LANCZOS)
     out.save(path, optimize=True)
+    if max_px and shutil.which("pngquant"):
+        # Shrink the file about 3x with a 256-colour palette and smooth alpha.
+        subprocess.run(["pngquant", "256", "--speed", "1", "--force", "--ext", ".png", path],
+                       check=False)
 
 
 def cut(name, spec):
     src = os.path.join("art", "sheets", f"{name}.png")
+    if not os.path.exists(src):
+        # Big 4K sheets are kept as high-quality JPEGs to keep the repo small.
+        src = os.path.join("art", "sheets", f"{name}.jpg")
     im = np.array(Image.open(src).convert("RGB")).astype(int)
     os.makedirs(spec["out"], exist_ok=True)
     frac = spec.get("big_frac", 0.06)
@@ -140,7 +151,10 @@ def cut(name, spec):
     for (sub, lab, items, names), out in zip(bands, outs):
         os.makedirs(out, exist_ok=True)
         for item, pic in zip(items, names):
-            save(sub, lab, item, os.path.join(out, f"{pic}.png"), pic in spec.get("flip", []))
+            if pic.startswith("-"):
+                continue  # a panel on the sheet that the app does not use
+            save(sub, lab, item, os.path.join(out, f"{pic}.png"),
+                 pic in spec.get("flip", []), spec.get("max_px"))
     print(f"{name}: {sum(len(r) for r in spec['rows'])} pictures -> {spec['out']}")
 
 

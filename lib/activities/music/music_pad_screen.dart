@@ -11,7 +11,7 @@ import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import 'sound_pad_pack.dart';
 
-/// Icons for the round pads until the illustrator's instruments arrive.
+/// Icons for the round pads if their pictures are missing.
 const Map<String, IconData> padIcons = {
   'drum': Icons.album_rounded,
   'bell': Icons.notifications_rounded,
@@ -21,6 +21,9 @@ const Map<String, IconData> padIcons = {
 /// Illustrated instruments, used on the pads that have one.
 const Map<String, String> padPictures = {
   'drum': 'assets/pictures/props/drum_big.png',
+  'bell': 'assets/pictures/props/bell.png',
+  // Qraqeb: Moroccan iron castanets.
+  'shaker': 'assets/pictures/props/qraqeb.png',
 };
 
 /// Music pad (ages 2–8): free play on a xylophone, a drum, a bell and a

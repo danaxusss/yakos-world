@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import '../../widgets/prop_picture.dart';
 import 'picture.dart';
 
 /// One round of a picture puzzle: an optional row of pictures with a gap
@@ -185,8 +186,14 @@ PicturePuzzle comparePuzzle(int level, Random random) {
   final more = level == 1 || random.nextBool();
   final groups = [
     // Both groups share one star size, so size gives no hint.
-    Picture(shape: PictureShape.star, color: color, count: a, slots: max(a, b)),
-    Picture(shape: PictureShape.star, color: color, count: b, slots: max(a, b)),
+    for (final n in [a, b])
+      Picture(
+        shape: PictureShape.star,
+        color: color,
+        count: n,
+        slots: max(a, b),
+        art: propPath('starfish'),
+      ),
   ];
   final right = (a > b) == more ? groups[0] : groups[1];
   final variant = more ? 'more' : 'fewer';

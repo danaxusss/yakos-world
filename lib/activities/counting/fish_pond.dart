@@ -2,13 +2,27 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../widgets/prop_picture.dart';
+
+/// Fish colours; each has its illustrated fish in [fishPictures].
 const List<Color> fishPalette = [
   Color(0xFFE08A2E),
-  Color(0xFFC94F6D),
-  Color(0xFFD9A441),
+  Color(0xFF3F8FC4),
+  Color(0xFF5E9E3A),
   Color(0xFF6B5CA5),
-  Color(0xFFC8643B),
 ];
+
+/// The fish picture in `assets/pictures/props/` for each [fishPalette]
+/// colour, in the same order.
+const List<String> fishPictures = [
+  'fish_orange',
+  'fish_blue',
+  'fish_green',
+  'fish_purple',
+];
+
+/// Height of a fish picture for its width.
+const double fishAspect = 0.885;
 
 /// The colour of each of [count] fish for a round with [seed]. Picked once
 /// per round so the fish keep their colours while they swim.
@@ -76,7 +90,10 @@ class _FishPondState extends State<FishPond>
             final rows = (n / columns).ceil();
             final cellW = c.maxWidth / max(columns, 1);
             final cellH = c.maxHeight / max(rows, 1);
-            final fishW = min(cellW * 0.7, cellH * 1.2).clamp(40.0, 160.0);
+            final fishW = min(
+              cellW * 0.7,
+              cellH * 0.75 / fishAspect,
+            ).clamp(40.0, 160.0);
             return AnimatedBuilder(
               animation: _swim,
               builder: (context, _) => Stack(
@@ -89,7 +106,7 @@ class _FishPondState extends State<FishPond>
                           sin(_swim.value * pi + i) * 6,
                       top:
                           cellH * (i ~/ columns) +
-                          (cellH - fishW * 0.6) / 2 +
+                          (cellH - fishW * fishAspect) / 2 +
                           cos(_swim.value * pi + i * 2) * 4,
                       child: Fish(
                         width: fishW,
@@ -123,9 +140,13 @@ class Fish extends StatelessWidget {
   Widget build(BuildContext context) {
     return Transform.flip(
       flipX: facingLeft,
-      child: CustomPaint(
-        size: Size(width, width * 0.6),
-        painter: _FishPainter(color),
+      child: SizedBox(
+        width: width,
+        height: width * fishAspect,
+        child: PropPicture(
+          asset: propPath(fishPictures[max(0, fishPalette.indexOf(color))]),
+          fallback: _FishPainter(color),
+        ),
       ),
     );
   }
@@ -138,8 +159,10 @@ class _FishPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // Drawn 0.6 as tall as wide, centred in the picture's box.
     final w = size.width;
-    final h = size.height;
+    final h = w * 0.6;
+    canvas.translate(0, (size.height - h) / 2);
     final body = Paint()..color = color;
     // Tail on the left, head on the right.
     final tail = Path()
