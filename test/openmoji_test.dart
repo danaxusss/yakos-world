@@ -60,6 +60,18 @@ void main() {
 
   test('only OpenMoji pictures in use are bundled', () {
     final used = usedEmoji().map(openMojiPath).toSet();
+    // Content packs may also name an OpenMoji picture by its path.
+    final pathPattern = RegExp(
+      '${RegExp.escape(openMojiFolder)}[0-9a-f-]+\\.png',
+    );
+    for (final folder in ['lib', 'assets/content']) {
+      for (final file in Directory(folder).listSync(recursive: true)) {
+        if (file is! File || !file.path.endsWith('.json')) continue;
+        used.addAll(
+          pathPattern.allMatches(file.readAsStringSync()).map((m) => m[0]!),
+        );
+      }
+    }
     final bundled = Directory(openMojiFolder)
         .listSync()
         .map((f) => f.path.replaceAll(r'\', '/'))
