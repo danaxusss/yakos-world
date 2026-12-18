@@ -1542,5 +1542,33 @@
   },
   "@creditsNote": {
     "description": "Parent area: thank-you line at the top of the credits page."
+  },
+  "tictactoeTitle": "Play with Yako",
+  "@tictactoeTitle": {
+    "description": "Title of the tic-tac-toe game against Yako on Logic Forest."
+  },
+  "tictactoeInstruction": "You are the star, Yako is the moon. Put three stars in a row!",
+  "@tictactoeInstruction": {
+    "description": "Spoken instruction of the tic-tac-toe game: the child plays stars, Yako plays moons."
+  },
+  "tictactoeYouWin": "Three stars in a row! You win!",
+  "@tictactoeYouWin": {
+    "description": "Said when the child makes three in a row in tic-tac-toe."
+  },
+  "tictactoeGoodGame": "Good game! Again?",
+  "@tictactoeGoodGame": {
+    "description": "Friendly line after a draw or a Yako win in tic-tac-toe; a new board follows. Never a failure message."
+  },
+  "tictactoeStar": "Star",
+  "@tictactoeStar": {
+    "description": "Screen-reader label of a square with the child's star."
+  },
+  "tictactoeMoon": "Moon",
+  "@tictactoeMoon": {
+    "description": "Screen-reader label of a square with Yako's moon."
+  },
+  "tictactoeEmpty": "Empty square",
+  "@tictactoeEmpty": {
+    "description": "Screen-reader label of an empty square on the tic-tac-toe board."
   }
 }

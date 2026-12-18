@@ -1177,4 +1177,26 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get creditsNote =>
       'Le monde de Yako est libre et gratuit. Il utilise ces sons, polices et textes libres. Merci à toutes les personnes qui les ont partagés.';
+
+  @override
+  String get tictactoeTitle => 'Joue avec Yako';
+
+  @override
+  String get tictactoeInstruction =>
+      'Tu es l\'étoile, Yako est la lune. Aligne trois étoiles !';
+
+  @override
+  String get tictactoeYouWin => 'Trois étoiles alignées ! Tu as gagné !';
+
+  @override
+  String get tictactoeGoodGame => 'Belle partie ! On rejoue ?';
+
+  @override
+  String get tictactoeStar => 'Étoile';
+
+  @override
+  String get tictactoeMoon => 'Lune';
+
+  @override
+  String get tictactoeEmpty => 'Case vide';
 }

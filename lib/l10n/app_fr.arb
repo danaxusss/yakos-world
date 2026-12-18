@@ -338,5 +338,12 @@
   "placesIn": "Dans la caisse !",
   "placesNextTo": "À côté de la caisse !",
   "creditsTitle": "Remerciements",
-  "creditsNote": "Le monde de Yako est libre et gratuit. Il utilise ces sons, polices et textes libres. Merci à toutes les personnes qui les ont partagés."
+  "creditsNote": "Le monde de Yako est libre et gratuit. Il utilise ces sons, polices et textes libres. Merci à toutes les personnes qui les ont partagés.",
+  "tictactoeTitle": "Joue avec Yako",
+  "tictactoeInstruction": "Tu es l'étoile, Yako est la lune. Aligne trois étoiles !",
+  "tictactoeYouWin": "Trois étoiles alignées ! Tu as gagné !",
+  "tictactoeGoodGame": "Belle partie ! On rejoue ?",
+  "tictactoeStar": "Étoile",
+  "tictactoeMoon": "Lune",
+  "tictactoeEmpty": "Case vide"
 }
