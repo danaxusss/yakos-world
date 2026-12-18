@@ -8,6 +8,7 @@ import 'art/stamp_screen.dart';
 import 'music/echo_screen.dart';
 import 'music/loud_quiet_screen.dart';
 import 'music/music_pad_screen.dart';
+import 'scratch/scratch_screen.dart';
 import 'shapes/color_shape_screen.dart';
 import 'sort/picture_sort_screen.dart';
 import 'sort/sort_it_screen.dart';
@@ -134,11 +135,23 @@ final ActivityEntry whosHiding = ActivityEntry(
   builder: (_) => const HidingScreen(),
 );
 
+/// Rub coloured tiles away to find the hidden animal (idea from GCompris's
+/// "touch the screen" activities, rebuilt from scratch).
+final ActivityEntry scratchAndFind = ActivityEntry(
+  id: 'zoo_scratch',
+  titleKey: 'scratchTitle',
+  title: (l10n) => l10n.scratchTitle,
+  picture: YakoPose.curious.assetPath,
+  icon: Icons.auto_fix_high_rounded,
+  builder: (_) => const ScratchScreen(),
+);
+
 final List<ActivityEntry> zooActivities = [
   animalSounds,
   babyAnimals,
   whereDoILive,
   whosHiding,
+  scratchAndFind,
 ];
 
 /// Logic Forest: sort things into two baskets by colour or by shape.

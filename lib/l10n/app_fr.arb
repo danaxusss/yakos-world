@@ -317,5 +317,7 @@
   "gamesBRobotCollectInstruction": "Ramasse toutes les étoiles, puis appuie sur jouer.",
   "gamesBDeedsTitle": "Les bonnes actions",
   "gamesBDeedsQuestion": "Quelle bonne action vois-tu ?",
-  "gamesBDeedsPraise": "Oui ! C'est une bonne action !"
+  "gamesBDeedsPraise": "Oui ! C'est une bonne action !",
+  "scratchTitle": "Gratte et trouve",
+  "scratchInstruction": "Frotte les couleurs pour trouver l'animal caché !"
 }

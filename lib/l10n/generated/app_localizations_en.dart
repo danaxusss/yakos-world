@@ -1094,4 +1094,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamesBDeedsPraise => 'Yes! That\'s a good deed!';
+
+  @override
+  String get scratchTitle => 'Scratch and find';
+
+  @override
+  String get scratchInstruction =>
+      'Rub the colours away to find the hidden animal!';
 }
