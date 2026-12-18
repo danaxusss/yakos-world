@@ -16,20 +16,35 @@ class WorldMap extends StatelessWidget {
     super.key,
     required this.islands,
     required this.onIslandTap,
-    this.islandSize = 150,
+    this.islandSize,
   });
+
+  /// Largest island, used when the sea is tall enough.
+  static const double maxIslandSize = 150;
+
+  /// Smallest island: its circle stays well above the 72 px touch target.
+  static const double minIslandSize = 96;
+
+  /// Island size for a sea [height] high: two staggered rows of islands
+  /// (each 1.2 × size tall) must fit without overlapping.
+  static double islandSizeFor(double height) =>
+      (height / 2.4).clamp(minIslandSize, maxIslandSize).toDouble();
 
   final List<Island> islands;
   final void Function(Island island) onIslandTap;
-  final double islandSize;
+
+  /// Fixed island size; by default it follows the height of the sea.
+  final double? islandSize;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final spacing = islandSize * 1.1;
-    final width = spacing * islands.length + islandSize * 0.4;
     return LayoutBuilder(
       builder: (context, constraints) {
+        final islandSize =
+            this.islandSize ?? islandSizeFor(constraints.maxHeight);
+        final spacing = islandSize * 1.1;
+        final width = spacing * islands.length + islandSize * 0.4;
         final height = max(constraints.maxHeight, islandSize * 2.4);
         return ClipRRect(
           borderRadius: BorderRadius.circular(32),
@@ -62,7 +77,7 @@ class WorldMap extends StatelessWidget {
                     for (var i = 0; i < islands.length; i++)
                       PositionedDirectional(
                         start: islandSize * 0.2 + spacing * i,
-                        top: _islandTop(i, height),
+                        top: _islandTop(i, height, islandSize),
                         child: IslandButton(
                           island: islands[i],
                           label: islands[i].name(l10n),
@@ -77,13 +92,13 @@ class WorldMap extends StatelessWidget {
                         start:
                             islandSize * 0.2 + spacing * i - islandSize * 0.06,
                         top:
-                            _islandTop(i, height) +
+                            _islandTop(i, height, islandSize) +
                             islandSize * 1.2 -
-                            _cousinHeight * 1.25 -
+                            _cousinHeight(islandSize) * 1.25 -
                             2,
                         child: WanderingCousin(
                           cousin,
-                          height: _cousinHeight,
+                          height: _cousinHeight(islandSize),
                           range: islandSize * 0.22,
                         ),
                       ),
@@ -97,7 +112,7 @@ class WorldMap extends StatelessWidget {
     );
   }
 
-  double get _cousinHeight => max(76, islandSize * 0.52);
+  double _cousinHeight(double islandSize) => max(76, islandSize * 0.52);
 
   /// Which island each cousin visits: every other island from the second,
   /// so they spread over the map without crowding the friends.
@@ -106,7 +121,7 @@ class WorldMap extends StatelessWidget {
       if (1 + c * 2 < islands.length) (Cousin.values[c], 1 + c * 2),
   ];
 
-  double _islandTop(int i, double height) {
+  double _islandTop(int i, double height, double islandSize) {
     final free = height - islandSize * 1.2;
     return i.isEven ? free * 0.15 : free * 0.85;
   }

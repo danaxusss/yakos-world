@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app/app_services.dart';
@@ -135,33 +137,50 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Expanded(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Semantics(
-                      button: true,
-                      label: l10n.homeGreeting,
-                      child: GestureDetector(
-                        onTap: () =>
-                            _say(context, l10n.homeGreeting, 'homeGreeting'),
-                        child: const YakoImage(YakoPose.waving, height: 240),
-                      ),
-                    ),
-                    // His cousins take turns peeking in beside him.
-                    const PeekingCousins(height: 130),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: WorldMap(
-                        islands: [
-                          for (final island in worldIslands)
-                            if (island.id != 'noor' ||
-                                settings.parent.noorGarden)
-                              island,
-                        ],
-                        onIslandTap: (island) => _openIsland(context, island),
-                      ),
-                    ),
-                  ],
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    // Yako and the cousin grow with the screen, so on a phone
+                    // the map keeps most of the width.
+                    final h = constraints.maxHeight;
+                    final w = constraints.maxWidth;
+                    final yakoHeight = min(240.0, min(h * 0.62, w * 0.45));
+                    final cousinHeight = min(130.0, min(h * 0.36, w * 0.25));
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Semantics(
+                          button: true,
+                          label: l10n.homeGreeting,
+                          child: GestureDetector(
+                            onTap: () => _say(
+                              context,
+                              l10n.homeGreeting,
+                              'homeGreeting',
+                            ),
+                            child: YakoImage(
+                              YakoPose.waving,
+                              height: yakoHeight,
+                            ),
+                          ),
+                        ),
+                        // His cousins take turns peeking in beside him.
+                        PeekingCousins(height: cousinHeight),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: WorldMap(
+                            islands: [
+                              for (final island in worldIslands)
+                                if (island.id != 'noor' ||
+                                    settings.parent.noorGarden)
+                                  island,
+                            ],
+                            onIslandTap: (island) =>
+                                _openIsland(context, island),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ],
