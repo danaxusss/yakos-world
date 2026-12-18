@@ -1,0 +1,77 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../characters/cousins.dart';
+import '../world/world.dart';
+import 'feed_camel/feed_camel_screen.dart';
+import 'letter_balloons/letter_balloons_screen.dart';
+import 'number_choice/number_choice_screen.dart';
+import 'number_choice/number_train.dart';
+import 'picture_pick/picture_pick_games.dart';
+import 'picture_pick/picture_pick_screen.dart';
+
+// More games for Letter Garden, Number Beach and Logic Forest. Kept here so
+// world.dart only needs one line per island.
+
+/// Balloons float up; pop every one with the letter Kiki says.
+final ActivityEntry letterBalloons = ActivityEntry(
+  id: 'letter_balloons',
+  titleKey: 'gamesALetterBalloonsTitle',
+  title: (l10n) => l10n.gamesALetterBalloonsTitle,
+  picture: Cousin.jasmine.asset('pose_jumping'),
+  icon: Icons.bubble_chart_rounded,
+  builder: (_) => const LetterBalloonsScreen(),
+);
+
+/// A letter is said; pick the picture that starts with it.
+final ActivityEntry firstSound = ActivityEntry(
+  id: 'first_sound',
+  titleKey: 'gamesAFirstSoundTitle',
+  title: (l10n) => l10n.gamesAFirstSoundTitle,
+  picture: Cousin.fati.asset('learning_listening'),
+  icon: Icons.record_voice_over_rounded,
+  builder: (_) => PicturePickScreen(game: firstSoundGame),
+);
+
+/// Give Jamal the number of dates he asks for.
+final ActivityEntry feedJamal = ActivityEntry(
+  id: 'feed_camel',
+  titleKey: 'gamesAFeedCamelTitle',
+  title: (l10n) => l10n.gamesAFeedCamelTitle,
+  picture: Cousin.jawhar.asset('learning_counting'),
+  icon: Icons.restaurant_rounded,
+  builder: (_) => const FeedCamelScreen(),
+);
+
+/// Which number is missing from the train?
+final ActivityEntry numberTrain = ActivityEntry(
+  id: 'number_train',
+  titleKey: 'gamesANumberTrainTitle',
+  title: (l10n) => l10n.gamesANumberTrainTitle,
+  picture: Cousin.fati.asset('pose_pointing'),
+  icon: Icons.train_rounded,
+  builder: (_) => NumberChoiceScreen(game: numberTrainGame),
+);
+
+/// Match a picture to its shadow.
+final ActivityEntry findTheShadow = ActivityEntry(
+  id: 'find_shadow',
+  titleKey: 'gamesAShadowTitle',
+  title: (l10n) => l10n.gamesAShadowTitle,
+  picture: Cousin.jawhar.asset('expression_curious'),
+  icon: Icons.contrast_rounded,
+  builder: (_) => PicturePickScreen(game: shadowGame),
+);
+
+/// Remember the pictures; one goes away. Which one?
+final ActivityEntry whatsMissing = ActivityEntry(
+  id: 'whats_missing',
+  titleKey: 'gamesAMissingTitle',
+  title: (l10n) => l10n.gamesAMissingTitle,
+  picture: Cousin.jasmine.asset('expression_thinking'),
+  icon: Icons.visibility_off_rounded,
+  builder: (_) => PicturePickScreen(game: missingGame),
+);
+
+final List<ActivityEntry> moreLetterGames = [letterBalloons, firstSound];
+final List<ActivityEntry> moreNumberGames = [feedJamal, numberTrain];
+final List<ActivityEntry> moreLogicGames = [findTheShadow, whatsMissing];

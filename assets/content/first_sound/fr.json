@@ -1,0 +1,20 @@
+{
+  "id": "first_sound",
+  "template": "picture_pick",
+  "language": "fr",
+  "status": "draft",
+  "review": "pending native-speaker review",
+  "note": "Draft content. Pictures grouped by the letter of their first sound; letters come from letter_sounds/fr.json, pictures and word clips from the memory and zoo packs. chat and chien (ch) and hibou (silent h) are left out, so every round has one right answer.",
+  "letters": {
+    "s": ["sun"],
+    "e_acute": ["star"],
+    "c": ["heart", "duck", "rooster"],
+    "f": ["flower"],
+    "v": ["car", "cow"],
+    "b": ["boat"],
+    "g": ["cake", "frog"],
+    "a": ["bee", "tree"],
+    "l": ["moon", "lion"],
+    "m": ["sheep"]
+  }
+}

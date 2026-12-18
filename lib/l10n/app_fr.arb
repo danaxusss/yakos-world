@@ -284,5 +284,20 @@
   "storyRamadan3": "Le soleil se couche. C'est l'iftar !",
   "storyRamadan4": "Jasmine a des biscuits. Que faire ?",
   "storyRamadan5": "Jawhar aide à porter le repas.",
-  "storyRamadan6": "Ensemble, ils font une dou'a. Ramadan Karim !"
+  "storyRamadan6": "Ensemble, ils font une dou'a. Ramadan Karim !",
+  "gamesALetterBalloonsTitle": "Les ballons des lettres",
+  "gamesABalloonsInstruction": "Éclate les ballons qui disent : {sound}",
+  "gamesAFirstSoundTitle": "Le premier son",
+  "gamesAFirstSoundInstruction": "Qu'est-ce qui commence par {sound} ?",
+  "gamesAFeedCamelTitle": "Nourris Jamal",
+  "gamesAFeedCamelInstruction": "Jamal veut des dattes ! Donne-lui {count}.",
+  "gamesAFeedCamelYum": "Miam ! Merci !",
+  "gamesAFeedCamelMore": "Encore, s'il te plaît !",
+  "gamesAFeedCamelLess": "Oh, c'est trop !",
+  "gamesAGiveButton": "Donner",
+  "gamesANumberTrainTitle": "Le train des nombres",
+  "gamesANumberTrainInstruction": "Quel nombre manque ?",
+  "gamesAShadowTitle": "Trouve l'ombre",
+  "gamesAMissingTitle": "Qu'est-ce qui manque ?",
+  "gamesAMissingLook": "Regarde bien !"
 }

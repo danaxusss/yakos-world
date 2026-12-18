@@ -1002,4 +1002,55 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get storyRamadan6 => 'Ensemble, ils font une dou\'a. Ramadan Karim !';
+
+  @override
+  String get gamesALetterBalloonsTitle => 'Les ballons des lettres';
+
+  @override
+  String gamesABalloonsInstruction(String sound) {
+    return 'Éclate les ballons qui disent : $sound';
+  }
+
+  @override
+  String get gamesAFirstSoundTitle => 'Le premier son';
+
+  @override
+  String gamesAFirstSoundInstruction(String sound) {
+    return 'Qu\'est-ce qui commence par $sound ?';
+  }
+
+  @override
+  String get gamesAFeedCamelTitle => 'Nourris Jamal';
+
+  @override
+  String gamesAFeedCamelInstruction(int count) {
+    return 'Jamal veut des dattes ! Donne-lui $count.';
+  }
+
+  @override
+  String get gamesAFeedCamelYum => 'Miam ! Merci !';
+
+  @override
+  String get gamesAFeedCamelMore => 'Encore, s\'il te plaît !';
+
+  @override
+  String get gamesAFeedCamelLess => 'Oh, c\'est trop !';
+
+  @override
+  String get gamesAGiveButton => 'Donner';
+
+  @override
+  String get gamesANumberTrainTitle => 'Le train des nombres';
+
+  @override
+  String get gamesANumberTrainInstruction => 'Quel nombre manque ?';
+
+  @override
+  String get gamesAShadowTitle => 'Trouve l\'ombre';
+
+  @override
+  String get gamesAMissingTitle => 'Qu\'est-ce qui manque ?';
+
+  @override
+  String get gamesAMissingLook => 'Regarde bien !';
 }
