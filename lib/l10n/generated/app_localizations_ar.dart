@@ -1154,6 +1154,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get copyTrainLookAgain => 'اُنْظُرْ مَرَّةً أُخْرى';
 
   @override
+  String get placesTitle => 'أَيْنَ هُوَ؟';
+
+  @override
+  String get placesAskOn => 'أَيُّها فَوْقَ الصُّنْدوقِ؟';
+
+  @override
+  String get placesAskUnder => 'أَيُّها تَحْتَ الصُّنْدوقِ؟';
+
+  @override
+  String get placesAskIn => 'أَيُّها داخِلَ الصُّنْدوقِ؟';
+
+  @override
+  String get placesAskNextTo => 'أَيُّها بِجانِبِ الصُّنْدوقِ؟';
+
+  @override
+  String get placesOn => 'فَوْقَ الصُّنْدوقِ!';
+
+  @override
+  String get placesUnder => 'تَحْتَ الصُّنْدوقِ!';
+
+  @override
+  String get placesIn => 'داخِلَ الصُّنْدوقِ!';
+
+  @override
+  String get placesNextTo => 'بِجانِبِ الصُّنْدوقِ!';
+
+  @override
   String get creditsTitle => 'شكر وتقدير';
 
   @override
