@@ -2118,6 +2118,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next to the crate!'**
   String get placesNextTo;
+
+  /// Parent area: title of the page that credits third-party sounds, fonts and texts.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get creditsTitle;
+
+  /// Parent area: thank-you line at the top of the credits page.
+  ///
+  /// In en, this message translates to:
+  /// **'Yako\'s World is free and open. It uses these free sounds, fonts and texts. Thank you to everyone who shared them.'**
+  String get creditsNote;
 }
 
 class _AppLocalizationsDelegate

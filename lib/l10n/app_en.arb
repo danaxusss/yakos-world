@@ -1534,5 +1534,13 @@
   "placesNextTo": "Next to the crate!",
   "@placesNextTo": {
     "description": "Names the place in a scene."
+  },
+  "creditsTitle": "Credits",
+  "creditsNote": "Yako's World is free and open. It uses these free sounds, fonts and texts. Thank you to everyone who shared them.",
+  "@creditsTitle": {
+    "description": "Parent area: title of the page that credits third-party sounds, fonts and texts."
+  },
+  "@creditsNote": {
+    "description": "Parent area: thank-you line at the top of the credits page."
   }
 }

@@ -38,11 +38,17 @@ before any release. Parent-area lines are not recorded yet (device voice is used
 
 # Sound effects and music
 
-`sfx/` and `music/` are made by `tools/audio/make_sounds.py` from plain sine
-waves and noise (no samples), so they are original and CC BY-SA 4.0. Re-run the
-script to change them. `music/island_breeze.mp3` is a placeholder loop until the
-composer's songs arrive; it plays quietly on the world map only. Parents can
-turn effects and music off in the parent area.
+`sfx/` (taps, right answer, try again, celebrate, star, giggle, whoosh, card
+flip) and `animals/` (real animal sounds for the zoo game) are CC0 recordings by
+Kenney and BigSoundBank, fetched and trimmed by `tools/audio/import_sounds.py`.
+Every file there must be listed in `assets/content/credits/credits.json`
+(`test/credits_test.dart` checks), which the parent area's Credits page shows.
+`tools/audio/make_sounds.py --sfx` can still write the older synthesised effects.
+
+`music/island_breeze.mp3` is made by `tools/audio/make_sounds.py` from plain sine
+waves (CC BY-SA 4.0), a placeholder loop until the composer's songs arrive; it
+plays quietly on the world map only. Parents can turn effects and music off in
+the parent area.
 
 ## Adding a new audio folder
 

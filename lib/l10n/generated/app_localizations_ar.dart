@@ -1179,4 +1179,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get placesNextTo => 'بِجانِبِ الصُّنْدوقِ!';
+
+  @override
+  String get creditsTitle => 'شكر وتقدير';
+
+  @override
+  String get creditsNote =>
+      'عالم ياكو مجاني ومفتوح المصدر. يستخدم هذه الأصوات والخطوط والنصوص المجانية. شكرًا لكل من شاركها.';
 }

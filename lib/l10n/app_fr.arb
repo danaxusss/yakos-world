@@ -336,5 +336,7 @@
   "placesOn": "Sur la caisse !",
   "placesUnder": "Sous la caisse !",
   "placesIn": "Dans la caisse !",
-  "placesNextTo": "À côté de la caisse !"
+  "placesNextTo": "À côté de la caisse !",
+  "creditsTitle": "Remerciements",
+  "creditsNote": "Le monde de Yako est libre et gratuit. Il utilise ces sons, polices et textes libres. Merci à toutes les personnes qui les ont partagés."
 }
