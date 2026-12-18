@@ -151,6 +151,18 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tifinagh letters'**
+  String get tifinaghTitle;
+
+  /// Spoken instruction of the Tifinagh letter match (ages 3+).
+  ///
+  /// In en, this message translates to:
+  /// **'Drag each Tifinagh letter to the letter that sounds the same.'**
+  String get tifinaghInstruction;
+
   /// Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ).
   ///
   /// In en, this message translates to:

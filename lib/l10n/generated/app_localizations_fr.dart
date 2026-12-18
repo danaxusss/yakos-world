@@ -43,6 +43,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tifinaghTitle => 'Les lettres tifinagh';
+
+  @override
+  String get tifinaghInstruction =>
+      'Glisse chaque lettre tifinagh sur la lettre qui se dit pareil.';
+
+  @override
   String get letterMatchMedialInstruction =>
       'Glisse chaque lettre sur sa forme au milieu du mot.';
 

@@ -54,6 +54,14 @@
       }
     }
   },
+  "tifinaghTitle": "Tifinagh letters",
+  "@tifinaghTitle": {
+    "description": "Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools."
+  },
+  "tifinaghInstruction": "Drag each Tifinagh letter to the letter that sounds the same.",
+  "@tifinaghInstruction": {
+    "description": "Spoken instruction of the Tifinagh letter match (ages 3+)."
+  },
   "letterMatchMedialInstruction": "Drag each letter to its shape in the middle of a word.",
   "@letterMatchMedialInstruction": {
     "description": "Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ)."

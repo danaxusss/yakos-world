@@ -9,6 +9,8 @@
   "praiseWellDone": "رائع!",
   "praiseYouFoundIt": "وَجَدْتَهُ!",
   "letterSaysWord": "{letter} كما في {word}",
+  "tifinaghTitle": "حروف تيفيناغ",
+  "tifinaghInstruction": "اسحب كل حرف من حروف تيفيناغ إلى الحرف الذي يُنطق مثله.",
   "letterMatchMedialInstruction": "اسحب كل حرف إلى شكله في وسط الكلمة.",
   "letterMatchFinalInstruction": "اسحب كل حرف إلى شكله في آخر الكلمة.",
   "noorPillarsTitle": "أركان الإسلام الخمسة",

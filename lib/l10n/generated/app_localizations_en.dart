@@ -43,6 +43,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tifinaghTitle => 'Tifinagh letters';
+
+  @override
+  String get tifinaghInstruction =>
+      'Drag each Tifinagh letter to the letter that sounds the same.';
+
+  @override
   String get letterMatchMedialInstruction =>
       'Drag each letter to its shape in the middle of a word.';
 

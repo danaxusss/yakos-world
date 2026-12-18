@@ -43,6 +43,13 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get tifinaghTitle => 'حروف تيفيناغ';
+
+  @override
+  String get tifinaghInstruction =>
+      'اسحب كل حرف من حروف تيفيناغ إلى الحرف الذي يُنطق مثله.';
+
+  @override
   String get letterMatchMedialInstruction =>
       'اسحب كل حرف إلى شكله في وسط الكلمة.';
 

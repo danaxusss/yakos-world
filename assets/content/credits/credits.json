@@ -45,6 +45,24 @@
       ]
     },
     {
+      "work": "Noto Sans Tifinagh font",
+      "author": "The Noto Project Authors",
+      "licence": "SIL Open Font License 1.1",
+      "source": "https://github.com/notofonts/tifinagh",
+      "files": [
+        "assets/fonts/NotoSansTifinagh"
+      ]
+    },
+    {
+      "work": "Tifinagh alphabet: the 33 letters, their names and their Latin transcription (IRCAM standard)",
+      "author": "Institut Royal de la Culture Amazighe (IRCAM), Morocco; pack written for Yako's World",
+      "licence": "Alphabet standard (facts, not copyrighted); pack CC BY-SA 4.0",
+      "source": "https://www.ircam.ma and Unicode Tifinagh block U+2D30-U+2D7F",
+      "files": [
+        "assets/content/tifinagh/"
+      ]
+    },
+    {
       "work": "KFGQPC Warsh Uthmanic font and Quran text (Warsh 'an Nafi')",
       "author": "King Fahd Glorious Quran Printing Complex",
       "licence": "Free to use and share unmodified, not for sale",

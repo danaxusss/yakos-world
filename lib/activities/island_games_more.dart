@@ -5,6 +5,7 @@ import '../profiles/age_band.dart';
 import '../world/world.dart';
 import 'copy_pattern/copy_pattern.dart';
 import 'copy_pattern/copy_pattern_screen.dart';
+import 'drag_match/letter_match_screen.dart';
 import 'fair_share/fair_share_screen.dart';
 import 'feed_camel/feed_camel_screen.dart';
 import 'letter_balloons/letter_balloons_screen.dart';
@@ -137,7 +138,28 @@ final ActivityEntry playWithYako = ActivityEntry(
   builder: (_) => const TicTacToeScreen(),
 );
 
-final List<ActivityEntry> moreLetterGames = [letterBalloons, firstSound];
+/// Tifinagh, the Amazigh alphabet taught in Moroccan schools (IRCAM):
+/// drag each letter to the letter of the app's language that sounds the same.
+/// Shown with Noto Sans Tifinagh (OFL).
+final ActivityEntry tifinaghLetters = ActivityEntry(
+  id: 'tifinagh',
+  titleKey: 'tifinaghTitle',
+  title: (l10n) => l10n.tifinaghTitle,
+  picture: Cousin.jasmine.asset('learning_reading'),
+  icon: Icons.translate_rounded,
+  minBand: AgeBand.curiousMinds,
+  builder: (_) => LetterMatchScreen(
+    folder: 'tifinagh',
+    instructionKey: 'tifinaghInstruction',
+    instruction: (l10n) => l10n.tifinaghInstruction,
+  ),
+);
+
+final List<ActivityEntry> moreLetterGames = [
+  letterBalloons,
+  firstSound,
+  tifinaghLetters,
+];
 final List<ActivityEntry> moreNumberGames = [feedJamal, numberTrain, fairShare];
 final List<ActivityEntry> moreLogicGames = [
   findTheShadow,
