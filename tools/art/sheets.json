@@ -374,5 +374,20 @@
         "home_sky"
       ]
     ]
+  },
+  "sheet_props_v3": {
+    "out": "assets/pictures/props",
+    "rows": [
+      [
+        "drum_big",
+        "drum_small",
+        "bush"
+      ],
+      [
+        "camel_bowl",
+        "train_engine",
+        "train_carriage"
+      ]
+    ]
   }
 }

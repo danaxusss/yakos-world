@@ -13,6 +13,7 @@ import '../../characters/friends.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/prop_picture.dart';
 import 'loud_quiet.dart';
 
 const Color _musicColor = Color(0xFFC94F6D);
@@ -351,8 +352,9 @@ class Drum extends StatelessWidget {
           },
           child: SizedBox.square(
             dimension: size,
-            child: CustomPaint(
-              painter: _DrumPainter(loud: loud),
+            child: PropPicture(
+              asset: propPath(loud ? 'drum_big' : 'drum_small'),
+              fallback: _DrumPainter(loud: loud),
               child: Align(
                 alignment: const Alignment(0, -0.35),
                 child: Icon(
