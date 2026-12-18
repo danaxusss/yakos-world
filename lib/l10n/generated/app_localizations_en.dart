@@ -1101,4 +1101,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scratchInstruction =>
       'Rub the colours away to find the hidden animal!';
+
+  @override
+  String get copyPatternTitle => 'Copy the pattern';
+
+  @override
+  String get copyPatternInstruction =>
+      'Make the same picture! Pick a colour, then tap a square.';
+
+  @override
+  String get copyPatternModel => 'The picture to copy';
+
+  @override
+  String get copyPatternAlmost => 'Almost! Try the empty ones again.';
+
+  @override
+  String get copyTrainTitle => 'Train from memory';
+
+  @override
+  String get copyTrainLook => 'Look at the train! Remember its colours.';
+
+  @override
+  String get copyTrainInstruction => 'Now build the same train!';
+
+  @override
+  String get copyTrainLookAgain => 'Look again';
 }
