@@ -168,6 +168,7 @@ flutter:
     - assets/audio/fr/numbers/
     - assets/audio/fr/tracing/
     - assets/audio/fr/adding/
+    - assets/audio/songs/
     - assets/audio/fr/robot/
     - assets/audio/fr/syllables/
     - assets/audio/fr/ui/

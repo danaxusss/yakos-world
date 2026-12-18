@@ -5,6 +5,7 @@ import 'package:yakos_world/activities/art/drawing.dart';
 import 'package:yakos_world/activities/art/drawing_screen.dart';
 import 'package:yakos_world/activities/music/echo_screen.dart';
 import 'package:yakos_world/activities/music/music_pad_screen.dart';
+import 'package:yakos_world/activities/music/song_box_screen.dart';
 import 'package:yakos_world/activities/shapes/color_shape_screen.dart';
 import 'package:yakos_world/activities/zoo/animal_sounds_screen.dart';
 import 'package:yakos_world/audio/tone_player.dart';
@@ -197,5 +198,22 @@ void main() {
       ),
       findsAtLeastNWidgets(2),
     );
+  });
+
+  testWidgets('song box plays the song that is tapped', (tester) async {
+    final (_, voice, _) = await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await open(tester, 'Music Studio', 'Song box');
+    expect(find.byType(SongBoxScreen), findsOneWidget);
+    expect(
+      voice.said.last,
+      'Tap a picture to hear a song! Tap it again to stop.',
+    );
+
+    await tester.tap(find.byKey(const ValueKey('song_alphabet_tune')));
+    await tester.pumpAndSettle();
+    expect(voice.said.last, 'Alphabet song');
   });
 }

@@ -1430,4 +1430,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyTitle => 'Privacy policy';
+
+  @override
+  String get songBoxTitle => 'Song box';
+
+  @override
+  String get songBoxInstruction =>
+      'Tap a picture to hear a song! Tap it again to stop.';
 }

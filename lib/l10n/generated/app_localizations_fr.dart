@@ -1449,4 +1449,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyTitle => 'Politique de confidentialité';
+
+  @override
+  String get songBoxTitle => 'Boîte à chansons';
+
+  @override
+  String get songBoxInstruction =>
+      'Touche une image pour écouter une chanson ! Touche-la encore pour arrêter.';
 }
