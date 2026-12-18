@@ -112,7 +112,13 @@ def icu(message, args):
 
 
 def ui_clips(lang):
-    """Every ARB message without placeholders: ui/<key>.mp3."""
+    """Every ARB message without placeholders: ui/<key>.mp3.
+
+    Includes the picture stories (lib/activities/story/): each page's
+    narrated line, the titles and the story feedback are ARB messages
+    (story* keys), played as ui/<key>.mp3. Counting in stories plays
+    numbers/<n>.mp3.
+    """
     arb = load(f"lib/l10n/app_{lang}.arb")
     for key, text in arb.items():
         if key.startswith("@") or "{" in text:

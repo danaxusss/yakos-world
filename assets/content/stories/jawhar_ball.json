@@ -1,0 +1,141 @@
+{
+  "id": "jawhar_ball",
+  "titleKey": "storyJawharBallTitle",
+  "cousin": "jawhar",
+  "review": "pending native-speaker review",
+  "pages": [
+    {
+      "id": "p1",
+      "scene": "park",
+      "line": "storyJawharBall1",
+      "characters": [
+        {
+          "who": "jawhar",
+          "picture": "values_football",
+          "tap": "pose_jumping"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "scene": "park",
+      "line": "storyJawharBall2",
+      "characters": [
+        {
+          "who": "jawhar",
+          "picture": "values_sharing_ball",
+          "tap": "expression_happy"
+        },
+        {
+          "who": "fati",
+          "picture": "pose_pointing",
+          "tap": "pose_jumping"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "scene": "park",
+      "line": "storyJawharBall3",
+      "characters": [
+        {
+          "who": "jawhar",
+          "picture": "expression_thinking",
+          "tap": "expression_curious"
+        },
+        {
+          "who": "fati",
+          "picture": "expression_curious",
+          "tap": "pose_waving"
+        }
+      ],
+      "interaction": {
+        "type": "choose",
+        "options": [
+          {
+            "id": "give_turn",
+            "picture": "characters/jawhar/values_sharing_ball",
+            "label": "storyOptionGiveTurn",
+            "kind": true,
+            "then": {
+              "jawhar": "values_sharing_ball",
+              "fati": "expression_happy"
+            }
+          },
+          {
+            "id": "keep_playing",
+            "picture": "pictures/noor/kind/play",
+            "label": "storyOptionKeepPlaying"
+          },
+          {
+            "id": "walk_away",
+            "picture": "pictures/noor/kind/walk_away",
+            "label": "storyOptionWalkAway"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "scene": "park",
+      "line": "storyJawharBall4",
+      "characters": [
+        {
+          "who": "fati",
+          "picture": "pose_running",
+          "tap": "pose_jumping"
+        },
+        {
+          "who": "jawhar",
+          "picture": "pose_clapping",
+          "tap": "pose_thumbs_up"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "scene": "park",
+      "line": "storyJawharBall5",
+      "characters": [
+        {
+          "who": "jawhar",
+          "picture": "learning_counting",
+          "tap": "expression_laughing"
+        },
+        {
+          "who": "fati",
+          "picture": "expression_happy",
+          "tap": "pose_clapping"
+        }
+      ],
+      "interaction": {
+        "type": "count",
+        "objects": [
+          "obj:ball",
+          "obj:ball",
+          "obj:ball",
+          "obj:ball",
+          "obj:ball"
+        ],
+        "little": 3
+      }
+    },
+    {
+      "id": "p6",
+      "scene": "park",
+      "line": "storyJawharBall6",
+      "characters": [
+        {
+          "who": "fati",
+          "picture": "pose_high_five",
+          "tap": "pose_jumping"
+        },
+        {
+          "who": "jawhar",
+          "picture": "pose_high_five",
+          "tap": "pose_jumping"
+        }
+      ]
+    }
+  ]
+}
