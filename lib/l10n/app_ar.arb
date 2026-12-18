@@ -327,5 +327,14 @@
   "copyTrainTitle": "قِطارُ الذّاكِرَةِ",
   "copyTrainLook": "اُنْظُرْ إِلى القِطارِ! تَذَكَّرْ أَلْوانَهُ.",
   "copyTrainInstruction": "الآنَ اِبْنِ نَفْسَ القِطارِ!",
-  "copyTrainLookAgain": "اُنْظُرْ مَرَّةً أُخْرى"
+  "copyTrainLookAgain": "اُنْظُرْ مَرَّةً أُخْرى",
+  "placesTitle": "أَيْنَ هُوَ؟",
+  "placesAskOn": "أَيُّها فَوْقَ الصُّنْدوقِ؟",
+  "placesAskUnder": "أَيُّها تَحْتَ الصُّنْدوقِ؟",
+  "placesAskIn": "أَيُّها داخِلَ الصُّنْدوقِ؟",
+  "placesAskNextTo": "أَيُّها بِجانِبِ الصُّنْدوقِ؟",
+  "placesOn": "فَوْقَ الصُّنْدوقِ!",
+  "placesUnder": "تَحْتَ الصُّنْدوقِ!",
+  "placesIn": "داخِلَ الصُّنْدوقِ!",
+  "placesNextTo": "بِجانِبِ الصُّنْدوقِ!"
 }

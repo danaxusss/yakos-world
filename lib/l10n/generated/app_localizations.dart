@@ -2064,6 +2064,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Look again'**
   String get copyTrainLookAgain;
+
+  /// Title of the on/under/in/next-to game on Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is it?'**
+  String get placesTitle;
+
+  /// Question: tap the scene with the animal on the crate.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is on the crate?'**
+  String get placesAskOn;
+
+  /// Question: tap the scene with the animal under the crate.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is under the crate?'**
+  String get placesAskUnder;
+
+  /// Question: tap the scene with the animal in the crate.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is in the crate?'**
+  String get placesAskIn;
+
+  /// Question: tap the scene with the animal next to the crate.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is next to the crate?'**
+  String get placesAskNextTo;
+
+  /// Names the place in a scene.
+  ///
+  /// In en, this message translates to:
+  /// **'On the crate!'**
+  String get placesOn;
+
+  /// Names the place in a scene.
+  ///
+  /// In en, this message translates to:
+  /// **'Under the crate!'**
+  String get placesUnder;
+
+  /// Names the place in a scene.
+  ///
+  /// In en, this message translates to:
+  /// **'In the crate!'**
+  String get placesIn;
+
+  /// Names the place in a scene.
+  ///
+  /// In en, this message translates to:
+  /// **'Next to the crate!'**
+  String get placesNextTo;
 }
 
 class _AppLocalizationsDelegate
