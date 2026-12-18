@@ -2130,6 +2130,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yako\'s World is free and open. It uses these free sounds, fonts and texts. Thank you to everyone who shared them.'**
   String get creditsNote;
+
+  /// Title of the tic-tac-toe game against Yako on Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Play with Yako'**
+  String get tictactoeTitle;
+
+  /// Spoken instruction of the tic-tac-toe game: the child plays stars, Yako plays moons.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the star, Yako is the moon. Put three stars in a row!'**
+  String get tictactoeInstruction;
+
+  /// Said when the child makes three in a row in tic-tac-toe.
+  ///
+  /// In en, this message translates to:
+  /// **'Three stars in a row! You win!'**
+  String get tictactoeYouWin;
+
+  /// Friendly line after a draw or a Yako win in tic-tac-toe; a new board follows. Never a failure message.
+  ///
+  /// In en, this message translates to:
+  /// **'Good game! Again?'**
+  String get tictactoeGoodGame;
+
+  /// Screen-reader label of a square with the child's star.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get tictactoeStar;
+
+  /// Screen-reader label of a square with Yako's moon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get tictactoeMoon;
+
+  /// Screen-reader label of an empty square on the tic-tac-toe board.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty square'**
+  String get tictactoeEmpty;
 }
 
 class _AppLocalizationsDelegate

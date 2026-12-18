@@ -12,6 +12,7 @@ import 'number_choice/number_train.dart';
 import 'picture_pick/picture_pick_games.dart';
 import 'picture_pick/picture_pick_screen.dart';
 import 'positions/positions_screen.dart';
+import 'tictactoe/tictactoe_screen.dart';
 
 // More games for Letter Garden, Number Beach and Logic Forest. Kept here so
 // world.dart only needs one line per island.
@@ -111,6 +112,18 @@ final ActivityEntry whereIsIt = ActivityEntry(
   builder: (_) => const PlacesScreen(),
 );
 
+/// Tic-tac-toe against Yako: stars against moons (idea from GCompris
+/// "Tic tac toe", rebuilt from scratch).
+final ActivityEntry playWithYako = ActivityEntry(
+  id: 'tictactoe',
+  titleKey: 'tictactoeTitle',
+  title: (l10n) => l10n.tictactoeTitle,
+  picture: Cousin.fati.asset('pose_high_five'),
+  icon: Icons.grid_3x3_rounded,
+  minBand: AgeBand.youngLearners,
+  builder: (_) => const TicTacToeScreen(),
+);
+
 final List<ActivityEntry> moreLetterGames = [letterBalloons, firstSound];
 final List<ActivityEntry> moreNumberGames = [feedJamal, numberTrain];
 final List<ActivityEntry> moreLogicGames = [
@@ -119,4 +132,5 @@ final List<ActivityEntry> moreLogicGames = [
   copyThePattern,
   trainFromMemory,
   whereIsIt,
+  playWithYako,
 ];

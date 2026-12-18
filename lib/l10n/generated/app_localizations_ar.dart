@@ -1186,4 +1186,26 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get creditsNote =>
       'عالم ياكو مجاني ومفتوح المصدر. يستخدم هذه الأصوات والخطوط والنصوص المجانية. شكرًا لكل من شاركها.';
+
+  @override
+  String get tictactoeTitle => 'اِلْعَبْ مَعَ ياكو';
+
+  @override
+  String get tictactoeInstruction =>
+      'أَنْتَ النَّجْمَةُ، وَياكو الْقَمَرُ. ضَعْ ثَلاثَ نُجومٍ في صَفٍّ واحِدٍ!';
+
+  @override
+  String get tictactoeYouWin => 'ثَلاثُ نُجومٍ في صَفٍّ! فُزْتَ!';
+
+  @override
+  String get tictactoeGoodGame => 'لُعْبَةٌ جَميلَةٌ! مَرَّةً أُخْرى؟';
+
+  @override
+  String get tictactoeStar => 'نَجْمَةٌ';
+
+  @override
+  String get tictactoeMoon => 'قَمَرٌ';
+
+  @override
+  String get tictactoeEmpty => 'مُرَبَّعٌ فارِغٌ';
 }
