@@ -345,5 +345,12 @@
   "tictactoeGoodGame": "لُعْبَةٌ جَميلَةٌ! مَرَّةً أُخْرى؟",
   "tictactoeStar": "نَجْمَةٌ",
   "tictactoeMoon": "قَمَرٌ",
-  "tictactoeEmpty": "مُرَبَّعٌ فارِغٌ"
+  "tictactoeEmpty": "مُرَبَّعٌ فارِغٌ",
+  "fairShareTitle": "قِسْمَةٌ عادِلَة",
+  "fairShareInstruction": "وَزِّعْ كُلَّ التَّمْر. كُلُّ صَديقٍ يَأْخُذُ نَفْسَ العَدَد!",
+  "fairShareEveryoneHas": "لِكُلِّ واحِدٍ {count}!",
+  "fairShareFair": "هٰذا عَدْل!",
+  "fairShareIsItFair": "هُمْ، هَلْ هٰذا عَدْل؟",
+  "fairSharePlate": "أَعْطِ تَمْرَة",
+  "fairShareTakeBack": "أَرْجِعِ التَّمْرَة"
 }

@@ -5,6 +5,7 @@ import '../profiles/age_band.dart';
 import '../world/world.dart';
 import 'copy_pattern/copy_pattern.dart';
 import 'copy_pattern/copy_pattern_screen.dart';
+import 'fair_share/fair_share_screen.dart';
 import 'feed_camel/feed_camel_screen.dart';
 import 'letter_balloons/letter_balloons_screen.dart';
 import 'number_choice/number_choice_screen.dart';
@@ -45,6 +46,18 @@ final ActivityEntry feedJamal = ActivityEntry(
   picture: Cousin.jawhar.asset('learning_counting'),
   icon: Icons.restaurant_rounded,
   builder: (_) => const FeedCamelScreen(),
+);
+
+/// Share the dates so every cousin has the same (idea from GCompris "Share
+/// pieces of candy", written from scratch).
+final ActivityEntry fairShare = ActivityEntry(
+  id: 'fair_share',
+  titleKey: 'fairShareTitle',
+  title: (l10n) => l10n.fairShareTitle,
+  picture: Cousin.jasmine.asset('values_sharing_cookies'),
+  icon: Icons.balance_rounded,
+  minBand: AgeBand.youngLearners,
+  builder: (_) => const FairShareScreen(),
 );
 
 /// Which number is missing from the train?
@@ -125,7 +138,7 @@ final ActivityEntry playWithYako = ActivityEntry(
 );
 
 final List<ActivityEntry> moreLetterGames = [letterBalloons, firstSound];
-final List<ActivityEntry> moreNumberGames = [feedJamal, numberTrain];
+final List<ActivityEntry> moreNumberGames = [feedJamal, numberTrain, fairShare];
 final List<ActivityEntry> moreLogicGames = [
   findTheShadow,
   whatsMissing,

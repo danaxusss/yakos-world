@@ -345,5 +345,12 @@
   "tictactoeGoodGame": "Belle partie ! On rejoue ?",
   "tictactoeStar": "Étoile",
   "tictactoeMoon": "Lune",
-  "tictactoeEmpty": "Case vide"
+  "tictactoeEmpty": "Case vide",
+  "fairShareTitle": "Partage juste",
+  "fairShareInstruction": "Partage toutes les dattes. Chaque ami en a autant !",
+  "fairShareEveryoneHas": "Chacun en a {count} !",
+  "fairShareFair": "C'est juste !",
+  "fairShareIsItFair": "Hmm, est-ce juste ?",
+  "fairSharePlate": "Donne une datte",
+  "fairShareTakeBack": "Remets la datte"
 }
