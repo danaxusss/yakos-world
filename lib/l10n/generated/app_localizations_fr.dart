@@ -43,6 +43,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get rhymesTitle => 'Comptines';
+
+  @override
+  String get rhymesPick => 'Choisis une comptine, on la lit ensemble !';
+
+  @override
+  String get rhymesTapLine =>
+      'Bravo ! Touche une ligne pour l\'entendre encore.';
+
+  @override
   String get booksTitle => 'Livres d\'images';
 
   @override
