@@ -176,82 +176,92 @@ class _CodeBreakerScreenState extends State<CodeBreakerScreen> {
       ];
     } else {
       final guesses = session.guesses.reversed.toList();
+      // The guesses and the controls sit together in the middle of the
+      // screen; the list of guesses grows upwards and scrolls once full.
       body = [
         Expanded(
-          child: ListView(
-            // Newest guess sits just above the guess being built.
-            reverse: true,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [for (final g in guesses) _GuessRow(guess: g)],
-          ),
-        ),
-        const SizedBox(height: 8),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (var i = 0; i < session.slots; i++)
-              _Slot(
-                key: ValueKey('slot$i'),
-                colour: session.current[i],
-                hinted: session.hinted.contains(i),
-                onTap: () => _clear(i),
-              ),
-            const SizedBox(width: 12),
-            Semantics(
-              button: true,
-              label: l10n.codeCheck,
-              child: GestureDetector(
-                key: const ValueKey('check'),
-                onTap: _check,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  width: 76,
-                  height: 76,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: session.isFull
-                        ? const Color(0xFF3FAE5A)
-                        : const Color(0xFFB8C7B0),
-                  ),
-                  child: const Icon(
-                    Icons.check_rounded,
-                    color: Colors.white,
-                    size: 52,
-                  ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child: ListView(
+                  // Newest guess sits just above the guess being built.
+                  reverse: true,
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  children: [for (final g in guesses) _GuessRow(guess: g)],
                 ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (final c in session.palette)
-              Semantics(
-                button: true,
-                label: c.label(l10n),
-                child: GestureDetector(
-                  key: ValueKey('colour_${c.name}'),
-                  onTap: () => _pick(c),
-                  child: Container(
-                    width: 80,
-                    height: 80,
-                    margin: const EdgeInsets.all(6),
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: const Color(0x33000000),
-                        width: 2,
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (var i = 0; i < session.slots; i++)
+                    _Slot(
+                      key: ValueKey('slot$i'),
+                      colour: session.current[i],
+                      hinted: session.hinted.contains(i),
+                      onTap: () => _clear(i),
+                    ),
+                  const SizedBox(width: 12),
+                  Semantics(
+                    button: true,
+                    label: l10n.codeCheck,
+                    child: GestureDetector(
+                      key: const ValueKey('check'),
+                      onTap: _check,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        width: 76,
+                        height: 76,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: session.isFull
+                              ? const Color(0xFF3FAE5A)
+                              : const Color(0xFFB8C7B0),
+                        ),
+                        child: const Icon(
+                          Icons.check_rounded,
+                          color: Colors.white,
+                          size: 52,
+                        ),
                       ),
                     ),
-                    child: ShapeSymbol(shape: c.shape, color: c.color),
                   ),
-                ),
+                ],
               ),
-          ],
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (final c in session.palette)
+                    Semantics(
+                      button: true,
+                      label: c.label(l10n),
+                      child: GestureDetector(
+                        key: ValueKey('colour_${c.name}'),
+                        onTap: () => _pick(c),
+                        child: Container(
+                          width: 80,
+                          height: 80,
+                          margin: const EdgeInsets.all(6),
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(
+                              color: const Color(0x33000000),
+                              width: 2,
+                            ),
+                          ),
+                          child: ShapeSymbol(shape: c.shape, color: c.color),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 8),
       ];

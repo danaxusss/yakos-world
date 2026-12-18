@@ -226,6 +226,9 @@ class _ScratchScreenState extends State<ScratchScreen> {
   }
 }
 
+/// Colour behind the tiles, seen in the thin gaps between them.
+const scratchGapColor = Color(0xFFD5E6DF);
+
 /// The picture under its cover of tiles. Touches and drags rub tiles off.
 class _Board extends StatelessWidget {
   const _Board({
@@ -284,21 +287,26 @@ class _Board extends StatelessWidget {
                     child: AnimatedOpacity(
                       opacity: session.isCovered(i) ? 1 : 0,
                       duration: const Duration(milliseconds: 250),
-                      child: AnimatedScale(
-                        scale: session.isCovered(i) ? 1 : 0.3,
-                        duration: const Duration(milliseconds: 250),
-                        child: Container(
-                          margin: const EdgeInsets.all(1.5),
-                          decoration: BoxDecoration(
-                            color:
-                                scratchTileColors[(i * 7 +
-                                        i ~/ session.columns) %
-                                    scratchTileColors.length],
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: const Icon(
-                            Icons.star_rounded,
-                            color: Color(0x55FFFFFF),
+                      // A solid backing fills the gaps between tiles so no
+                      // edge of the hidden picture shows through them.
+                      child: ColoredBox(
+                        color: scratchGapColor,
+                        child: AnimatedScale(
+                          scale: session.isCovered(i) ? 1 : 0.3,
+                          duration: const Duration(milliseconds: 250),
+                          child: Container(
+                            margin: const EdgeInsets.all(1.5),
+                            decoration: BoxDecoration(
+                              color:
+                                  scratchTileColors[(i * 7 +
+                                          i ~/ session.columns) %
+                                      scratchTileColors.length],
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Icon(
+                              Icons.star_rounded,
+                              color: Color(0x55FFFFFF),
+                            ),
                           ),
                         ),
                       ),
