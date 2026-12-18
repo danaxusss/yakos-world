@@ -69,6 +69,8 @@ flutter:
   uses-material-design: true
 
   assets:
+    # The privacy policy, shown offline in the parent area.
+    - docs/privacy/
     - assets/characters/yako/
     - assets/characters/fati/
     - assets/characters/jasmine/
@@ -90,6 +92,7 @@ flutter:
     - assets/pictures/zoo_families/
     - assets/pictures/money/
     - assets/pictures/stickers/
+    - assets/pictures/openmoji/
     - assets/content/colors/
     - assets/content/credits/
     - assets/content/letter_sounds/
@@ -99,16 +102,28 @@ flutter:
     - assets/content/sight_words/
     - assets/content/memory/
     - assets/content/letter_match/
+    - assets/content/tifinagh/
     - assets/content/music/
     - assets/content/tracing/
     - assets/content/robot/
     - assets/content/noor/
     - assets/content/values/
     - assets/content/stories/
+    - assets/content/rhymes/
+    - assets/pictures/books/i_like_to_read/
+    - assets/pictures/books/what_are_you_doing/
+    - assets/pictures/books/counting_animals/
+    - assets/pictures/books/fire/
+    - assets/pictures/books/a_very_tall_man/
+    - assets/pictures/books/zama_is_great/
+    - assets/pictures/books/khalai_talks_to_plants/
+    - assets/pictures/books/goat_dog_cow/
+    - assets/content/books/
     - assets/content/zoo/
     - assets/content/shapes/
     - assets/content/first_sound/
     - assets/content/art/
+    - assets/content/connect_dots/
     - assets/audio/
     - assets/audio/animals/
     - assets/audio/sfx/
@@ -197,6 +212,10 @@ flutter:
     - family: NotoNaskhArabic
       fonts:
         - asset: assets/fonts/NotoNaskhArabic.ttf
+    # Noto Sans Tifinagh (OFL): the IRCAM Tifinagh letters taught in Morocco.
+    - family: NotoSansTifinagh
+      fonts:
+        - asset: assets/fonts/NotoSansTifinagh-Regular.ttf
     # KFGQPC Uthmanic Warsh: Quran text only, unmodified, under its own
     # licence (assets/fonts/KFGQPC-Warsh-LICENSE.txt).
     - family: KFGQPCWarsh

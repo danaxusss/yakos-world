@@ -151,101 +151,149 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
-  /// Logic Forest game title.
+  /// Number Beach game: tap numbered dots in order to draw a hidden picture.
   ///
   /// In en, this message translates to:
-  /// **'Spot the difference'**
-  String get spotDiffTitle;
+  /// **'Connect the dots'**
+  String get connectDotsTitle;
 
-  /// Spot the difference: spoken instruction.
+  /// Connect the dots, spoken instruction.
   ///
   /// In en, this message translates to:
-  /// **'The two pictures are almost the same. Tap what is different!'**
-  String get spotDiffInstruction;
+  /// **'Tap the dots in order: one, two, three… What will you draw?'**
+  String get connectDotsInstruction;
 
-  /// Spot the difference: one difference found.
+  /// Screen-reader label of a numbered dot.
   ///
   /// In en, this message translates to:
-  /// **'Well spotted!'**
-  String get spotDiffFound;
+  /// **'Dot {number}'**
+  String connectDotsDot(String number);
 
-  /// Spot the difference: all differences of a round found.
+  /// Logic Forest game: move coloured discs between three pegs (Tower of Hanoi).
   ///
   /// In en, this message translates to:
-  /// **'You found every difference!'**
-  String get spotDiffAllFound;
+  /// **'Stack the tower'**
+  String get towerTitle;
 
-  /// Spot the difference: screen-reader label of the first grid.
+  /// Stack the tower, ages 3-6: copy the small tower picture.
   ///
   /// In en, this message translates to:
-  /// **'First picture'**
-  String get spotDiffFirstGrid;
+  /// **'Move the discs so the pegs look like the little picture.'**
+  String get towerCopyInstruction;
 
-  /// Spot the difference: screen-reader label of the second grid.
+  /// Stack the tower, ages 6-8: classic Tower of Hanoi.
   ///
   /// In en, this message translates to:
-  /// **'Second picture'**
-  String get spotDiffSecondGrid;
+  /// **'Move the whole tower to the peg with the star. One disc at a time, and never a big disc on a small one.'**
+  String get towerMoveInstruction;
 
-  /// Spot the difference: screen-reader label of a grid cell.
+  /// Gentle hint when a big disc is put on a smaller one. Never a failure.
   ///
   /// In en, this message translates to:
-  /// **'Look here'**
-  String get spotDiffCell;
+  /// **'Oops! A big disc can\'t go on a small one.'**
+  String get towerTooBig;
 
-  /// Logic Forest game title (a gentle Mastermind).
+  /// Praise when the pegs match the target.
   ///
   /// In en, this message translates to:
-  /// **'Colour code'**
-  String get codeTitle;
+  /// **'You did it! Just like the picture!'**
+  String get towerBuilt;
 
-  /// Colour code: spoken instruction.
+  /// Screen-reader label of a peg.
   ///
   /// In en, this message translates to:
-  /// **'Yako hid a secret colour code. Pick a colour for each place, then press the tick. A star means right colour, right place. A circle means right colour, wrong place.'**
-  String get codeInstruction;
+  /// **'Peg {number}'**
+  String towerPeg(String number);
 
-  /// Colour code: after a guess that is not the code yet.
+  /// Screen-reader label of the small target picture.
   ///
   /// In en, this message translates to:
-  /// **'Look at the stars and circles, and try again!'**
-  String get codeKeepGoing;
+  /// **'The tower to build'**
+  String get towerGoal;
 
-  /// Colour code: a hint after five tries.
+  /// Noor Garden activity title: Asmaa Allah al-Husna (a few names, discover mode).
   ///
   /// In en, this message translates to:
-  /// **'Here is a clue! One colour is already in its place.'**
-  String get codeHint;
+  /// **'The beautiful names of Allah'**
+  String get noorNamesTitle;
 
-  /// Colour code: the code is found.
+  /// Spoken instruction of the beautiful names discover game.
   ///
   /// In en, this message translates to:
-  /// **'You cracked the code!'**
-  String get codeSolved;
+  /// **'Tap each gift to discover a beautiful name of Allah!'**
+  String get noorNamesInstruction;
 
-  /// Colour code: label of the tick button.
+  /// Said when every name in the beautiful names game is discovered.
   ///
   /// In en, this message translates to:
-  /// **'Check my code'**
-  String get codeCheck;
+  /// **'Well done! You found every beautiful name.'**
+  String get noorNamesDone;
 
-  /// Colour code: screen-reader label of an empty slot.
+  /// Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools.
   ///
   /// In en, this message translates to:
-  /// **'Empty place'**
-  String get codeEmptySlot;
+  /// **'Tifinagh letters'**
+  String get tifinaghTitle;
 
-  /// Colour code: what a star means.
+  /// Spoken instruction of the Tifinagh letter match (ages 3+).
   ///
   /// In en, this message translates to:
-  /// **'Right colour, right place'**
-  String get codeStar;
+  /// **'Drag each Tifinagh letter to the letter that sounds the same.'**
+  String get tifinaghInstruction;
 
-  /// Colour code: what a circle means.
+  /// Music Studio: read-along nursery rhymes (tile title).
   ///
   /// In en, this message translates to:
-  /// **'Right colour, wrong place'**
-  String get codeCircle;
+  /// **'Rhymes'**
+  String get rhymesTitle;
+
+  /// Rhymes: spoken when the rhyme cards are shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a rhyme, and we\'ll read it together!'**
+  String get rhymesPick;
+
+  /// Rhymes: spoken after the last line of a rhyme.
+  ///
+  /// In en, this message translates to:
+  /// **'Lovely! Tap a line to hear it again.'**
+  String get rhymesTapLine;
+
+  /// Story Tree activity: a shelf of openly licensed picture books.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture books'**
+  String get booksTitle;
+
+  /// Spoken on the picture-book shelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a book!'**
+  String get booksPick;
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by {names}'**
+  String bookWrittenBy(String names);
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures by {names}'**
+  String bookIllustratedBy(String names);
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated by {names}'**
+  String bookTranslatedBy(String names);
+
+  /// Publisher and licence on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'{publisher}. Licence: {licence}'**
+  String bookLicence(String publisher, String licence);
 
   /// Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ).
   ///
@@ -2322,6 +2370,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Put the date back'**
   String get fairShareTakeBack;
+
+  /// Title of the balance scale game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance the scale'**
+  String get balanceTitle;
+
+  /// Spoken instruction of the balance game; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the scale level! The basket weighs {count}.'**
+  String balanceInstruction(int count);
+
+  /// Jamal's hint when the weights are heavier than the basket. Never a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Too heavy! Take one off.'**
+  String get balanceTooHeavy;
+
+  /// Praise when the scale is level with three or more weights; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'That makes {count}!'**
+  String balanceThatMakes(int count);
+
+  /// Accessibility label of a numbered weight block.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {count}'**
+  String balanceWeight(int count);
+
+  /// Parent area: title of the page that shows the app's privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyTitle;
 }
 
 class _AppLocalizationsDelegate

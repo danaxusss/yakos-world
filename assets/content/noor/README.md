@@ -23,6 +23,11 @@ Picture packs (`NoorQuizScreen` template, `lib/activities/noor/noor_quiz.dart`):
 - `ramadan_eid.json` (quiz, ages 3–8): Ramadan and Eid traditions familiar in
   Morocco (suhoor, iftar with dates and milk, the lantern, zakat al-fitr, Eid
   clothes, visiting family, sharing sweets).
+- `names_of_allah.json` (discover, ages 3–8): twelve of the beautiful names
+  of Allah (al-asma' al-husna) from the list in Sunan at-Tirmidhi 3507. Each
+  card shows the name in Arabic with full tashkeel (`"display"`); Yako says
+  what it means in our own simple words. Names only, no Quran text.
+  `"review": "pending scholar review"`.
 - `creation.json` (discover, ages 2–5): "Allah created the sun…"; every tap
   discovers a picture, so there are no wrong answers.
 

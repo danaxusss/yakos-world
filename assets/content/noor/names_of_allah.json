@@ -1,0 +1,190 @@
+{
+  "id": "names_of_allah",
+  "mode": "discover",
+  "ages": "3-8",
+  "review": "pending scholar review",
+  "source": "Twelve of the 99 beautiful names of Allah (al-asma' al-husna) as listed in the narration of Sunan at-Tirmidhi 3507; each of these twelve names also occurs in the Quran. Only the names are shown (no Quran text). Names written with full tashkeel in their pausal form.",
+  "note": "Discover mode: every card is a gift that opens on a name, so there are no wrong answers. The meanings are our own simple words for young children in EN/FR/AR, not a translation of any book. Names, tashkeel, transliterations and meanings need approval by a qualified scholar or Islamic studies teacher before release.",
+  "items": [
+    {
+      "id": "rahman",
+      "picture": "beautiful_name",
+      "display": "الرَّحْمَن",
+      "name": {
+        "en": "Ar-Rahman",
+        "fr": "Ar-Rahmân",
+        "ar": "الرَّحْمَن"
+      },
+      "fact": {
+        "en": "Ar-Rahman: Allah is the Most Merciful. His mercy is for everyone and everything.",
+        "fr": "Ar-Rahmân : Allah est le Tout Miséricordieux. Sa miséricorde est pour tout le monde.",
+        "ar": "الرَّحْمَن: الله رحمته وسعت كل شيء."
+      }
+    },
+    {
+      "id": "rahim",
+      "picture": "beautiful_name",
+      "display": "الرَّحِيم",
+      "name": {
+        "en": "Ar-Rahim",
+        "fr": "Ar-Rahîm",
+        "ar": "الرَّحِيم"
+      },
+      "fact": {
+        "en": "Ar-Rahim: Allah is always kind and merciful to us.",
+        "fr": "Ar-Rahîm : Allah est toujours bon et miséricordieux avec nous.",
+        "ar": "الرَّحِيم: الله رحيم بنا دائما."
+      }
+    },
+    {
+      "id": "salam",
+      "picture": "beautiful_name",
+      "display": "السَّلَام",
+      "name": {
+        "en": "As-Salam",
+        "fr": "As-Salâm",
+        "ar": "السَّلَام"
+      },
+      "fact": {
+        "en": "As-Salam: Allah is Peace, and peace comes from Him.",
+        "fr": "As-Salâm : Allah est la Paix, et la paix vient de Lui.",
+        "ar": "السَّلَام: الله هو السلام، ومنه السلام."
+      }
+    },
+    {
+      "id": "khaliq",
+      "picture": "beautiful_name",
+      "display": "الْخَالِق",
+      "name": {
+        "en": "Al-Khaliq",
+        "fr": "Al-Khâliq",
+        "ar": "الْخَالِق"
+      },
+      "fact": {
+        "en": "Al-Khaliq: Allah is the Creator. He created the sun, the sea, and you!",
+        "fr": "Al-Khâliq : Allah est le Créateur. Il a créé le soleil, la mer, et toi !",
+        "ar": "الْخَالِق: الله خلق الشمس والبحر، وخلقك أنت!"
+      }
+    },
+    {
+      "id": "razzaq",
+      "picture": "beautiful_name",
+      "display": "الرَّزَّاق",
+      "name": {
+        "en": "Ar-Razzaq",
+        "fr": "Ar-Razzâq",
+        "ar": "الرَّزَّاق"
+      },
+      "fact": {
+        "en": "Ar-Razzaq: Allah is the Provider. He gives us food, water and everything we need.",
+        "fr": "Ar-Razzâq : Allah est Celui qui pourvoit à tout. Il nous donne à manger, à boire et tout ce dont nous avons besoin.",
+        "ar": "الرَّزَّاق: الله يرزقنا الطعام والماء وكل ما نحتاج إليه."
+      }
+    },
+    {
+      "id": "sami",
+      "picture": "beautiful_name",
+      "display": "السَّمِيع",
+      "name": {
+        "en": "As-Sami'",
+        "fr": "As-Samî'",
+        "ar": "السَّمِيع"
+      },
+      "fact": {
+        "en": "As-Sami': Allah hears everything, even a tiny whisper.",
+        "fr": "As-Samî' : Allah entend tout, même un tout petit chuchotement.",
+        "ar": "السَّمِيع: الله يسمع كل شيء، حتى الهمس."
+      }
+    },
+    {
+      "id": "basir",
+      "picture": "beautiful_name",
+      "display": "الْبَصِير",
+      "name": {
+        "en": "Al-Basir",
+        "fr": "Al-Basîr",
+        "ar": "الْبَصِير"
+      },
+      "fact": {
+        "en": "Al-Basir: Allah sees everything, everywhere.",
+        "fr": "Al-Basîr : Allah voit tout, partout.",
+        "ar": "الْبَصِير: الله يرى كل شيء في كل مكان."
+      }
+    },
+    {
+      "id": "alim",
+      "picture": "beautiful_name",
+      "display": "الْعَلِيم",
+      "name": {
+        "en": "Al-'Alim",
+        "fr": "Al-'Alîm",
+        "ar": "الْعَلِيم"
+      },
+      "fact": {
+        "en": "Al-'Alim: Allah knows everything.",
+        "fr": "Al-'Alîm : Allah sait tout.",
+        "ar": "الْعَلِيم: الله يعلم كل شيء."
+      }
+    },
+    {
+      "id": "ghafur",
+      "picture": "beautiful_name",
+      "display": "الْغَفُور",
+      "name": {
+        "en": "Al-Ghafur",
+        "fr": "Al-Ghafoûr",
+        "ar": "الْغَفُور"
+      },
+      "fact": {
+        "en": "Al-Ghafur: Allah is the Forgiving. We can always ask Allah to forgive us.",
+        "fr": "Al-Ghafoûr : Allah est Celui qui pardonne. Nous pouvons toujours Lui demander pardon.",
+        "ar": "الْغَفُور: الله يغفر الذنوب، ونستطيع دائما أن نطلب منه المغفرة."
+      }
+    },
+    {
+      "id": "wadud",
+      "picture": "beautiful_name",
+      "display": "الْوَدُود",
+      "name": {
+        "en": "Al-Wadud",
+        "fr": "Al-Wadoûd",
+        "ar": "الْوَدُود"
+      },
+      "fact": {
+        "en": "Al-Wadud: Allah is the Loving. He loves those who do good.",
+        "fr": "Al-Wadoûd : Allah est Celui qui aime. Il aime ceux qui font le bien.",
+        "ar": "الْوَدُود: الله يحب الذين يعملون الخير."
+      }
+    },
+    {
+      "id": "karim",
+      "picture": "beautiful_name",
+      "display": "الْكَرِيم",
+      "name": {
+        "en": "Al-Karim",
+        "fr": "Al-Karîm",
+        "ar": "الْكَرِيم"
+      },
+      "fact": {
+        "en": "Al-Karim: Allah is the Most Generous. He gives us so many gifts.",
+        "fr": "Al-Karîm : Allah est le Très Généreux. Il nous donne tant de bienfaits.",
+        "ar": "الْكَرِيم: الله كريم، يعطينا نعما كثيرة."
+      }
+    },
+    {
+      "id": "latif",
+      "picture": "beautiful_name",
+      "display": "اللَّطِيف",
+      "name": {
+        "en": "Al-Latif",
+        "fr": "Al-Latîf",
+        "ar": "اللَّطِيف"
+      },
+      "fact": {
+        "en": "Al-Latif: Allah is the Most Gentle, and He knows even the tiniest things.",
+        "fr": "Al-Latîf : Allah est le Très Doux, et Il connaît même les plus petites choses.",
+        "ar": "اللَّطِيف: الله لطيف بعباده، ويعلم أدق الأشياء."
+      }
+    }
+  ]
+}

@@ -43,17 +43,6 @@
     "description": "Praise after a correct answer."
   },
   "letterSaysWord": "{letter} as in {word}",
-  "@letterSaysWord": {
-    "description": "Spoken after a correct answer, e.g. 's as in sun'.",
-    "placeholders": {
-      "letter": {
-        "type": "String"
-      },
-      "word": {
-        "type": "String"
-      }
-    }
-  },
   "spotDiffTitle": "Spot the difference",
   "@spotDiffTitle": {
     "description": "Logic Forest game title."
@@ -117,6 +106,146 @@
   "codeCircle": "Right colour, wrong place",
   "@codeCircle": {
     "description": "Colour code: what a circle means."
+  },
+  "connectDotsTitle": "Connect the dots",
+  "@connectDotsTitle": {
+    "description": "Number Beach game: tap numbered dots in order to draw a hidden picture."
+  },
+  "connectDotsInstruction": "Tap the dots in order: one, two, three… What will you draw?",
+  "@connectDotsInstruction": {
+    "description": "Connect the dots, spoken instruction."
+  },
+  "connectDotsDot": "Dot {number}",
+  "@connectDotsDot": {
+    "description": "Screen-reader label of a numbered dot.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "towerTitle": "Stack the tower",
+  "@towerTitle": {
+    "description": "Logic Forest game: move coloured discs between three pegs (Tower of Hanoi)."
+  },
+  "towerCopyInstruction": "Move the discs so the pegs look like the little picture.",
+  "@towerCopyInstruction": {
+    "description": "Stack the tower, ages 3-6: copy the small tower picture."
+  },
+  "towerMoveInstruction": "Move the whole tower to the peg with the star. One disc at a time, and never a big disc on a small one.",
+  "@towerMoveInstruction": {
+    "description": "Stack the tower, ages 6-8: classic Tower of Hanoi."
+  },
+  "towerTooBig": "Oops! A big disc can't go on a small one.",
+  "@towerTooBig": {
+    "description": "Gentle hint when a big disc is put on a smaller one. Never a failure."
+  },
+  "towerBuilt": "You did it! Just like the picture!",
+  "@towerBuilt": {
+    "description": "Praise when the pegs match the target."
+  },
+  "towerPeg": "Peg {number}",
+  "@towerPeg": {
+    "description": "Screen-reader label of a peg.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "towerGoal": "The tower to build",
+  "@towerGoal": {
+    "description": "Screen-reader label of the small target picture."
+  },
+  "noorNamesTitle": "The beautiful names of Allah",
+  "@noorNamesTitle": {
+    "description": "Noor Garden activity title: Asmaa Allah al-Husna (a few names, discover mode)."
+  },
+  "noorNamesInstruction": "Tap each gift to discover a beautiful name of Allah!",
+  "@noorNamesInstruction": {
+    "description": "Spoken instruction of the beautiful names discover game."
+  },
+  "noorNamesDone": "Well done! You found every beautiful name.",
+  "@noorNamesDone": {
+    "description": "Said when every name in the beautiful names game is discovered."
+  },
+  "tifinaghTitle": "Tifinagh letters",
+  "@tifinaghTitle": {
+    "description": "Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools."
+  },
+  "tifinaghInstruction": "Drag each Tifinagh letter to the letter that sounds the same.",
+  "@tifinaghInstruction": {
+    "description": "Spoken instruction of the Tifinagh letter match (ages 3+)."
+  },
+  "rhymesTitle": "Rhymes",
+  "@rhymesTitle": {
+    "description": "Music Studio: read-along nursery rhymes (tile title)."
+  },
+  "rhymesPick": "Pick a rhyme, and we'll read it together!",
+  "@rhymesPick": {
+    "description": "Rhymes: spoken when the rhyme cards are shown."
+  },
+  "rhymesTapLine": "Lovely! Tap a line to hear it again.",
+  "@rhymesTapLine": {
+    "description": "Rhymes: spoken after the last line of a rhyme."
+  },
+  "@letterSaysWord": {
+    "description": "Spoken after a correct answer, e.g. 's as in sun'.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "booksTitle": "Picture books",
+  "@booksTitle": {
+    "description": "Story Tree activity: a shelf of openly licensed picture books."
+  },
+  "booksPick": "Pick a book!",
+  "@booksPick": {
+    "description": "Spoken on the picture-book shelf."
+  },
+  "bookWrittenBy": "Written by {names}",
+  "@bookWrittenBy": {
+    "description": "Credit line on a picture book's last page.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "bookIllustratedBy": "Pictures by {names}",
+  "@bookIllustratedBy": {
+    "description": "Credit line on a picture book's last page.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "bookTranslatedBy": "Translated by {names}",
+  "@bookTranslatedBy": {
+    "description": "Credit line on a picture book's last page.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "bookLicence": "{publisher}. Licence: {licence}",
+  "@bookLicence": {
+    "description": "Publisher and licence on a picture book's last page.",
+    "placeholders": {
+      "publisher": {
+        "type": "String"
+      },
+      "licence": {
+        "type": "String"
+      }
+    }
   },
   "letterMatchMedialInstruction": "Drag each letter to its shape in the middle of a word.",
   "@letterMatchMedialInstruction": {
@@ -1675,5 +1804,44 @@
   "fairShareTakeBack": "Put the date back",
   "@fairShareTakeBack": {
     "description": "Accessibility label of a date on a plate: tapping it puts it back on the tray."
+  },
+  "balanceTitle": "Balance the scale",
+  "@balanceTitle": {
+    "description": "Title of the balance scale game on Number Beach."
+  },
+  "balanceInstruction": "Make the scale level! The basket weighs {count}.",
+  "@balanceInstruction": {
+    "description": "Spoken instruction of the balance game; the number clip follows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceTooHeavy": "Too heavy! Take one off.",
+  "@balanceTooHeavy": {
+    "description": "Jamal's hint when the weights are heavier than the basket. Never a failure."
+  },
+  "balanceThatMakes": "That makes {count}!",
+  "@balanceThatMakes": {
+    "description": "Praise when the scale is level with three or more weights; the number clip follows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceWeight": "Weight {count}",
+  "@balanceWeight": {
+    "description": "Accessibility label of a numbered weight block.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyTitle": "Privacy policy",
+  "@privacyTitle": {
+    "description": "Parent area: title of the page that shows the app's privacy policy."
   }
 }

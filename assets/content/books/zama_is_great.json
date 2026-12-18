@@ -1,0 +1,86 @@
+{
+  "id": "zama_is_great",
+  "review": "pending native-speaker review",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "publisher": "African Storybook (Saide), adapted by Global Storybooks",
+  "cover": "assets/pictures/books/zama_is_great/01.jpg",
+  "pictures": [
+    "assets/pictures/books/zama_is_great/02.jpg",
+    "assets/pictures/books/zama_is_great/03.jpg",
+    "assets/pictures/books/zama_is_great/04.jpg",
+    "assets/pictures/books/zama_is_great/05.jpg",
+    "assets/pictures/books/zama_is_great/06.jpg",
+    "assets/pictures/books/zama_is_great/07.jpg",
+    "assets/pictures/books/zama_is_great/08.jpg",
+    "assets/pictures/books/zama_is_great/09.jpg",
+    "assets/pictures/books/zama_is_great/10.jpg",
+    "assets/pictures/books/zama_is_great/11.jpg",
+    "assets/pictures/books/zama_is_great/12.jpg",
+    "assets/pictures/books/zama_is_great/13.jpg"
+  ],
+  "languages": {
+    "en": {
+      "title": "Zama is great!",
+      "author": "Michael Oguttu",
+      "illustrator": "Vusi Malindi",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0095/",
+      "pages": [
+        "My little brother sleeps very late. I wake early, because I am great!",
+        "I am the one who lets in the sun.",
+        "“You’re my morning star,” says Ma.",
+        "I wash myself, I don’t need any help.",
+        "I can cope with cold water and blue smelly soap.",
+        "Ma reminds, “Don’t forget teeth.” I reply, “Never, not me!”",
+        "After washing, I greet Grandpa and Auntie, and wish them a good day.",
+        "Then I dress myself, “I’m big now Ma,” I say.",
+        "I can close my buttons and buckle my shoes.",
+        "And I make sure little brother knows all the school news.",
+        "In class I do my best in every way.",
+        "I do all these good things every day. But the thing I like most, is to play and play!"
+      ]
+    },
+    "ar": {
+      "title": "زَامَا المُمَيَّزةْ!",
+      "author": "Michael Oguttu",
+      "illustrator": "Vusi Malindi",
+      "translator": "Heba Tesheh, Maaouia Haj Mabrouk",
+      "source": "https://global-asp.github.io/storybooks-arabic/stories/ar/0095/",
+      "pages": [
+        "يَنامُ أَخِي الصَّغِيرُ مُتَأَخِّرًا جِدًّا. أَنَا اَسْتيْقِظُ بَاكِراً لِأَنَّنِي مُمَيَّزَةٌ.",
+        "أَنَا وَاحِدَةٌ مِنَ اَلَّذينَ يَسْمَحُونَ لِلشَّمْسِ أَن تَدْخُلَ.",
+        "مَامَا تقُولُ لِي: “أَنْتِ نَجْمَتِي اَلصَّباحيّةُ”.",
+        "أَنَا اَسْتَحِمُّ وَحْدِي، أَنَا لَا أَحْتَاجُ لِمُسَاعَدَةِ أَحَدٍ.",
+        "أَنَا يُمْكِنُنِي أَنْ أَتَعَامَلَ مَعَ المَاءِ البَارِدِ وَالرَّائِحَةُ اَلكَرِيهَةُ لِلصَّابُونَةِ الزَّرْقَاءِ.",
+        "مَامَا تُذَكِّرُنِي: “لَا تَنْسَيْ أَسْنَانَكِ”، فَأُجِيبُهَا: “أَنَا مُسْتَحِيلْ!”",
+        "بَعْدَ اَلاِسْتِحْمَامِ، أُسَلِّمُ عَلَى جَدِّي وَعَمَّتِي، وَأُوَدِّعُهُمْ.",
+        "ثُمَّ أَلْبِسُ ثِيَابِي بِنَفْسِي، وَأَقُولُ: “أَنَا الآنَ كَبِيرَةٌ”.",
+        "أَنَا اَسْتَطِيعُ أَنْ أُغْلِقَ أَزْرَارِي وَأَرْبِطَ حِذَائِي.",
+        "أَنَا أَتَأَكَّدُ مِنْ أَنَّ أَخِي اَلصَّغِيرُ يَعْرفُ كُلَّ أَخْبَارِ اَلمَدْرَسَةِ.",
+        "أَبْذُلُ جُهْدِي فِي الصَّفِّ لِأَقُومَ بِالأفْضَلِ بِكُلِّ شَيْءٍ.",
+        "أَنَا أَقُومُ بِكُلِّ هَذِهِ اَلأفْعَالِ كُلَّ يَوْمٍ. لَكِنَّ أَكْثَرَ الأَشْيَاءِ التِي أُحِبُّهَا اللَّعِبُ. ثُمَّ اللَّعِبُ."
+      ]
+    },
+    "fr": {
+      "title": "Zama est formidable !",
+      "author": "Michael Oguttu",
+      "illustrator": "Vusi Malindi",
+      "translator": "Alexandra Danahy",
+      "source": "https://global-asp.github.io/storybooks-french/stories/fr/0095/",
+      "pages": [
+        "Mon petit frère dort très tard. Je me réveille tôt, parce que je suis formidable !",
+        "Je suis celle qui laisse entrer le soleil.",
+        "« Tu es mon étoile du matin, » me dit maman.",
+        "Je me lave, je n’ai pas besoin d’aide.",
+        "Je peux m’adapter à de l’eau froide et du savon bleu malodorant.",
+        "Maman me rappelle, « N’oublie pas tes dents. » Je réponds, « Jamais, pas moi ! »",
+        "Après m’être lavée, j’accueille grand-papa et tantine et je leur souhaite une bonne journée.",
+        "Ensuite, je m’habille, « Je suis grande maintenant maman, » dis-je.",
+        "Je peux attacher mes boutons et boucler mes chaussures.",
+        "Et je m’assure que mon petit frère connaît toutes les nouvelles de l’école.",
+        "En classe je fais de mon mieux de toutes les façons possibles.",
+        "Je fais toutes ces bonnes choses chaque jour. Mais la chose que j’aime le mieux, c’est de jouer et jouer encore!"
+      ]
+    }
+  }
+}

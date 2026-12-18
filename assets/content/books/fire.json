@@ -1,0 +1,70 @@
+{
+  "id": "fire",
+  "review": "pending native-speaker review",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "publisher": "African Storybook (Saide), adapted by Global Storybooks",
+  "cover": "assets/pictures/books/fire/01.jpg",
+  "pictures": [
+    "assets/pictures/books/fire/02.jpg",
+    "assets/pictures/books/fire/03.jpg",
+    "assets/pictures/books/fire/04.jpg",
+    "assets/pictures/books/fire/05.jpg",
+    "assets/pictures/books/fire/06.jpg",
+    "assets/pictures/books/fire/07.jpg",
+    "assets/pictures/books/fire/08.jpg",
+    "assets/pictures/books/fire/09.jpg"
+  ],
+  "languages": {
+    "en": {
+      "title": "Fire",
+      "author": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano",
+      "illustrator": "Rob Owen",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0302/",
+      "pages": [
+        "Look, fire!",
+        "Fire burns.",
+        "Fire cooks.",
+        "Fire gives warmth.",
+        "Fire gives light.",
+        "Look, fire!",
+        "Fire is wonderful.",
+        "And it is powerful."
+      ]
+    },
+    "ar": {
+      "title": "النَّارُ",
+      "author": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano",
+      "illustrator": "Rob Owen",
+      "translator": "Hanadi Traifeh, Maaouia Haj Mabrouk",
+      "source": "https://global-asp.github.io/storybooks-arabic/stories/ar/0302/",
+      "pages": [
+        "انْظُرْ إلَى النَّار!",
+        "النَّارُ تَحْرُقُ.",
+        "النَّارُ تُمَكِّنُنَا مِنْ طَهْيِ الطَّعَامِ.",
+        "النَّارُ تُعْطِينَا الدِّفْءَ.",
+        "النَّارُ تُزَوِّدُنَا بِالضَّوْءِ.",
+        "أُنْظُرْ إلَى النَّارِ!",
+        "النَّارُ رَائِعَةٌ.",
+        "النَّارُ قَوِيَّةٌ."
+      ]
+    },
+    "fr": {
+      "title": "Le feu",
+      "author": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano",
+      "illustrator": "Rob Owen",
+      "translator": "Alexandra Danahy",
+      "source": "https://global-asp.github.io/storybooks-french/stories/fr/0302/",
+      "pages": [
+        "Regardez, le feu !",
+        "Le feu brûle.",
+        "Le feu cuit.",
+        "Le feu donne de la chaleur.",
+        "Le feu donne de la lumière.",
+        "Regardez, le feu !",
+        "Le feu est merveilleux.",
+        "Et il est puissant."
+      ]
+    }
+  }
+}

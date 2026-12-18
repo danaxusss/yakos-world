@@ -1,0 +1,82 @@
+{
+  "id": "a_very_tall_man",
+  "review": "pending native-speaker review",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "publisher": "African Storybook (Saide), adapted by Global Storybooks",
+  "cover": "assets/pictures/books/a_very_tall_man/01.jpg",
+  "pictures": [
+    "assets/pictures/books/a_very_tall_man/02.jpg",
+    "assets/pictures/books/a_very_tall_man/03.jpg",
+    "assets/pictures/books/a_very_tall_man/04.jpg",
+    "assets/pictures/books/a_very_tall_man/05.jpg",
+    "assets/pictures/books/a_very_tall_man/06.jpg",
+    "assets/pictures/books/a_very_tall_man/07.jpg",
+    "assets/pictures/books/a_very_tall_man/08.jpg",
+    "assets/pictures/books/a_very_tall_man/09.jpg",
+    "assets/pictures/books/a_very_tall_man/10.jpg",
+    "assets/pictures/books/a_very_tall_man/11.jpg",
+    "assets/pictures/books/a_very_tall_man/12.jpg"
+  ],
+  "languages": {
+    "en": {
+      "title": "A very tall man",
+      "author": "Cornelius Gulere",
+      "illustrator": "Catherine Groenewald",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0001/",
+      "pages": [
+        "His hoe was too short.",
+        "His doorway was too low.",
+        "His bed was too short.",
+        "His bicycle was too short.",
+        "This man was too tall!",
+        "He made a very long hoe handle.",
+        "He made very high door frames.",
+        "He made a very long bed.",
+        "He bought a very high bicycle.",
+        "He sat on a very high chair. He ate with a very long fork.",
+        "He left his house and lived in a big forest. He lived for many years."
+      ]
+    },
+    "ar": {
+      "title": "الرَّجُلُ ذُو القَامَةِ الطَّويلَةِ",
+      "author": "Cornelius Gulere",
+      "illustrator": "Catherine Groenewald",
+      "translator": "Hanadi Traifeh, Maaouia Haj Mabrouk",
+      "source": "https://global-asp.github.io/storybooks-arabic/stories/ar/0001/",
+      "pages": [
+        "كانَ مِعْوَلُهُ قَصِيرًا جِدًّا.",
+        "وَمَدْخَلُ مَنْزِلِهِ مُنْخَفضاً جِدًّا.",
+        "كَانَ فِرَاشُهُ قَصِيرًا جِدًّا.",
+        "وَكَذَلِكَ دَرَّاجَتَهُ الهَوَائِيَّةُ.",
+        "إِنَّهُ لَرَجُلٌ طَويلٌ جِدًّا.",
+        "وَلِذَلِكَ فَقَدْ قامَ بِصِناعَةِ مَسْكَةٍ طَويلَةٍ لِمِجْرَفَتِهِ.",
+        "وَوَسَّعَ بابَ مَنْزِلِهِ.",
+        "كَما قَامَ بِصِناعَةِ فِرَاشٍ طَوِيلٍ جِدًّا.",
+        "وَاشْتَرَى دَرَّاجَةً هَوَائِيَّةً عَالِيَةً.",
+        "لَقَدْ جَلَسَ عَلَى كُرْسِيٍّ مُرْتَفِعٍ وتَناوَلَ طَعامَهُ بِشَوْكَةٍ طَوِيلَةٍ.",
+        "تَرَكَ الرَّجُلُ الطَّويلُ مَنْزِلَهُ وَذَهَبَ لِلْعَيْشِ فِي غَابَةٍ كَبِيرَةٍ حَيْثُ أَمْضَى سِنِيناً عَديدَةً مِنْ عُمْرِهِ هُنَاكَ."
+      ]
+    },
+    "fr": {
+      "title": "Un homme très grand",
+      "author": "Cornelius Gulere",
+      "illustrator": "Catherine Groenewald",
+      "translator": "Isabelle Duston, Véronique Biddau",
+      "source": "https://global-asp.github.io/storybooks-french/stories/fr/0001/",
+      "pages": [
+        "Sa houe était trop courte.",
+        "Sa porte d’entrée était trop basse.",
+        "Son lit était trop court.",
+        "Sa bicyclette était trop petite.",
+        "Cet homme était trop grand.",
+        "Il fabriqua un long manche pour sa houe.",
+        "Il agrandit ses portes.",
+        "Il fabriqua un très grand lit.",
+        "Il acheta une bicyclette très haute.",
+        "Il s’assit sur une chaise très haute et mangea avec une très grande fourchette.",
+        "Il quitta sa maison et vécut dans une grande forêt. Il vécut pendant de longues années."
+      ]
+    }
+  }
+}

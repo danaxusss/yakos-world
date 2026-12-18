@@ -1,0 +1,70 @@
+{
+  "id": "counting_animals",
+  "review": "pending native-speaker review",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "publisher": "African Storybook (Saide), adapted by Global Storybooks",
+  "cover": "assets/pictures/books/counting_animals/01.jpg",
+  "pictures": [
+    "assets/pictures/books/counting_animals/02.jpg",
+    "assets/pictures/books/counting_animals/03.jpg",
+    "assets/pictures/books/counting_animals/04.jpg",
+    "assets/pictures/books/counting_animals/05.jpg",
+    "assets/pictures/books/counting_animals/06.jpg",
+    "assets/pictures/books/counting_animals/07.jpg",
+    "assets/pictures/books/counting_animals/08.jpg",
+    "assets/pictures/books/counting_animals/09.jpg"
+  ],
+  "languages": {
+    "en": {
+      "title": "Counting animals",
+      "author": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
+      "illustrator": "Rob Owen",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0327/",
+      "pages": [
+        "One elephant is going to drink water.",
+        "Two giraffes are going to drink water.",
+        "Three buffaloes and four birds are also going to drink water.",
+        "Five impalas and six warthogs are walking to the water.",
+        "Seven zebras are running to the water.",
+        "Eight frogs and nine fish are swimming in the water.",
+        "One lion roars. He also wants to drink. Who is afraid of the lion?",
+        "One elephant is drinking water with the lion."
+      ]
+    },
+    "ar": {
+      "title": "لِنَعُدَّ الحَيَوَانَاتِ",
+      "author": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
+      "illustrator": "Rob Owen",
+      "translator": "Maaouia Haj Mabrouk",
+      "source": "https://global-asp.github.io/storybooks-arabic/stories/ar/0327/",
+      "pages": [
+        "فِيلٌ وَاحِدٌ ذَاهِبٌ لِشُرْبِ المَاءِ.",
+        "زَرَافَتَانِ ذَاهِبَتَانِ لِشُرْبِ المَاءِ.",
+        "ثَلاَثَة جَوَامِيسَ وَأَرْبَعَةُ طُيُورٍ ذَاهِبُونَ أَيْضًا لِشُرْبِ المَاءِ.",
+        "خَمْسَةُ ظِبَاءٍ وَسِتَّةُ خَنَازِيرَ بَرِّيَّةٍ يَسِيرُونَ نَحْوَ المَاءِ.",
+        "سَبْعَةُ أَحْمِرَةٍ وَحْشِيَّةٍ تَجْرِي نَحْوَ المَاءِ.",
+        "ثَمَانِي ضَفَادِعَ وَتِسْعُ سَمَكَاتٍ يَسْبَحْنَ فِي المَاءِ.",
+        "أَسَدٌ وَاحِدٌ يُزَمْجِرُ. هُوَ أَيْضًا يُرِيدُ أَنْ يَشْرَبَ. مَنْ ذَا الذِي يَخَافُ مِنَ الأَسَدِ؟",
+        "فِيلٌ وَاحِدٌ يَشْرَبُ المَاءَ مَعَ الأَسَدِ."
+      ]
+    },
+    "fr": {
+      "title": "Compter les animaux",
+      "author": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
+      "illustrator": "Rob Owen",
+      "translator": "Alexandra Danahy",
+      "source": "https://global-asp.github.io/storybooks-french/stories/fr/0327/",
+      "pages": [
+        "Un éléphant va boire de l’eau.",
+        "Deux girafes vont boire de l’eau.",
+        "Trois bœufs et quatre oiseaux vont boire de l’eau.",
+        "Cinq impalas et six phacochères vont boire de l’eau.",
+        "Sept zèbres courent vers l’eau.",
+        "Huit grenouilles et neuf poissons nagent dans l’eau.",
+        "Un lion rugit. Il veut boire aussi. Qui a peur du lion ?",
+        "Un éléphant boit de l’eau avec le lion."
+      ]
+    }
+  }
+}

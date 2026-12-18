@@ -45,9 +45,14 @@ keyPassword=…
 Without a key, release builds are signed with the debug key: fine for testing,
 refused by Google Play.
 
+## Store submission
+
+Listing text, screenshots, the feature graphic and the answers for every
+Play Console and App Store Connect form are in [store/](store/README.md).
+
 ## Later, per store
 
 - **Apple (iOS and macOS):** an Apple Developer account, then signing and
-  notarisation; Kids category needs the parental gate (already in the app).
+  notarisation; see [store/app-store.md](store/app-store.md) for the iOS steps.
 - **Microsoft Store:** package the Windows build as MSIX.
 - **Linux:** a Flatpak manifest for Flathub.

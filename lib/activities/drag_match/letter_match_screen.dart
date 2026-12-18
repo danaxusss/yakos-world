@@ -16,8 +16,26 @@ import '../../rewards/celebration.dart';
 /// Letter match: drag each letter onto its partner (capital to small letter
 /// in English and French; isolated to initial form in Arabic). Ages 2–3 tap
 /// instead of dragging, and the letter flies home by itself.
+///
+/// The same screen plays other match packs in `assets/content/<folder>/`,
+/// e.g. Tifinagh letters matched to the letters of the app's language.
 class LetterMatchScreen extends StatefulWidget {
-  const LetterMatchScreen({super.key, this.random});
+  const LetterMatchScreen({
+    super.key,
+    this.folder = 'letter_match',
+    this.instructionKey,
+    this.instruction,
+    this.random,
+  }) : assert((instruction == null) == (instructionKey == null));
+
+  /// Content folder of the pack; its recordings are in
+  /// `assets/audio/<language>/<folder>/`.
+  final String folder;
+
+  /// Drag instruction and the ARB key of its voice clip, for packs that are
+  /// not big and small letters. Ages 2–3 always hear the tap instruction.
+  final String? instructionKey;
+  final String Function(AppLocalizations l10n)? instruction;
 
   final Random? random;
 
@@ -50,7 +68,7 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
     final language = Localizations.localeOf(context).languageCode;
     if (language == _language) return;
     _language = language;
-    MatchPack.load('letter_match', language).then((pack) {
+    MatchPack.load(widget.folder, language).then((pack) {
       if (!mounted) return;
       _pack = pack;
       _start();
@@ -85,6 +103,8 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
     final l10n = AppLocalizations.of(context);
     if (_tapOnly) {
       _say(l10n.letterMatchTapInstruction, [_ui('letterMatchTapInstruction')]);
+    } else if (widget.instruction case final instruction?) {
+      _say(instruction(l10n), [_ui(widget.instructionKey!)]);
     } else {
       final (text, key) = switch (_form) {
         'medial' => (
@@ -104,7 +124,7 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
   void _drop(MatchPair source, MatchPair target) {
     final session = _session!;
     final l10n = AppLocalizations.of(context);
-    final clip = 'assets/audio/$_language/letter_match/${source.clip}.mp3';
+    final clip = 'assets/audio/$_language/${widget.folder}/${source.clip}.mp3';
     switch (session.drop(source, target)) {
       case DropOutcome.matched:
         unawaited(
@@ -148,7 +168,7 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
       return;
     }
     _say(source.say, [
-      'assets/audio/$_language/letter_match/${source.clip}.mp3',
+      'assets/audio/$_language/${widget.folder}/${source.clip}.mp3',
     ]);
     setState(() => _selected = _selected?.id == source.id ? null : source);
   }

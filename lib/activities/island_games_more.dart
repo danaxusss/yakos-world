@@ -3,9 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import '../characters/cousins.dart';
 import '../profiles/age_band.dart';
 import '../world/world.dart';
+
+import 'balance/balance_screen.dart';
 import 'code_breaker/code_breaker_screen.dart';
+import 'connect_dots/connect_dots_screen.dart';
 import 'copy_pattern/copy_pattern.dart';
 import 'copy_pattern/copy_pattern_screen.dart';
+import 'drag_match/letter_match_screen.dart';
 import 'fair_share/fair_share_screen.dart';
 import 'feed_camel/feed_camel_screen.dart';
 import 'letter_balloons/letter_balloons_screen.dart';
@@ -16,6 +20,7 @@ import 'picture_pick/picture_pick_screen.dart';
 import 'positions/positions_screen.dart';
 import 'spot_difference/spot_difference_screen.dart';
 import 'tictactoe/tictactoe_screen.dart';
+import 'tower/tower_screen.dart';
 
 // More games for Letter Garden, Number Beach and Logic Forest. Kept here so
 // world.dart only needs one line per island.
@@ -163,8 +168,72 @@ final ActivityEntry colourCode = ActivityEntry(
   builder: (_) => const CodeBreakerScreen(),
 );
 
-final List<ActivityEntry> moreLetterGames = [letterBalloons, firstSound];
-final List<ActivityEntry> moreNumberGames = [feedJamal, numberTrain, fairShare];
+/// Tap 1, 2, 3… in order to draw a hidden picture (idea from GCompris
+/// "Click on the dots", rebuilt from scratch). Pictures are JSON content.
+final ActivityEntry connectTheDots = ActivityEntry(
+  id: 'connect_dots',
+  titleKey: 'connectDotsTitle',
+  title: (l10n) => l10n.connectDotsTitle,
+  picture: Cousin.jawhar.asset('learning_drawing'),
+  icon: Icons.timeline_rounded,
+  minBand: AgeBand.curiousMinds,
+  builder: (_) => const ConnectDotsScreen(),
+);
+
+/// Move coloured discs between three pegs: copy a small tower (3–6) or
+/// move a whole tower to the star peg (6–8). Idea from the Tower of Hanoi
+/// and GCompris "Simplified Tower of Hanoi", rebuilt from scratch.
+final ActivityEntry stackTheTower = ActivityEntry(
+  id: 'tower',
+  titleKey: 'towerTitle',
+  title: (l10n) => l10n.towerTitle,
+  picture: Cousin.fati.asset('expression_thinking'),
+  icon: Icons.stacked_bar_chart_rounded,
+  minBand: AgeBand.curiousMinds,
+  builder: (_) => const TowerScreen(),
+);
+
+/// Put weights on a scale until it is level with the basket (idea from
+/// GCompris "Balance the scales", rebuilt from scratch).
+final ActivityEntry balanceTheScale = ActivityEntry(
+  id: 'balance',
+  titleKey: 'balanceTitle',
+  title: (l10n) => l10n.balanceTitle,
+  picture: Cousin.jasmine.asset('learning_counting'),
+  icon: Icons.scale_rounded,
+  minBand: AgeBand.youngLearners,
+  builder: (_) => const BalanceScreen(),
+);
+
+/// Tifinagh, the Amazigh alphabet taught in Moroccan schools (IRCAM):
+/// drag each letter to the letter of the app's language that sounds the same.
+/// Shown with Noto Sans Tifinagh (OFL).
+final ActivityEntry tifinaghLetters = ActivityEntry(
+  id: 'tifinagh',
+  titleKey: 'tifinaghTitle',
+  title: (l10n) => l10n.tifinaghTitle,
+  picture: Cousin.jasmine.asset('learning_reading'),
+  icon: Icons.translate_rounded,
+  minBand: AgeBand.curiousMinds,
+  builder: (_) => LetterMatchScreen(
+    folder: 'tifinagh',
+    instructionKey: 'tifinaghInstruction',
+    instruction: (l10n) => l10n.tifinaghInstruction,
+  ),
+);
+
+final List<ActivityEntry> moreLetterGames = [
+  letterBalloons,
+  firstSound,
+  tifinaghLetters,
+];
+final List<ActivityEntry> moreNumberGames = [
+  feedJamal,
+  numberTrain,
+  fairShare,
+  balanceTheScale,
+  connectTheDots,
+];
 final List<ActivityEntry> moreLogicGames = [
   findTheShadow,
   whatsMissing,
@@ -172,6 +241,7 @@ final List<ActivityEntry> moreLogicGames = [
   trainFromMemory,
   whereIsIt,
   playWithYako,
+  stackTheTower,
   spotTheDifference,
   colourCode,
 ];

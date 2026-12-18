@@ -1,0 +1,70 @@
+{
+  "id": "i_like_to_read",
+  "review": "pending native-speaker review",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "publisher": "African Storybook (Saide), adapted by Global Storybooks",
+  "cover": "assets/pictures/books/i_like_to_read/01.jpg",
+  "pictures": [
+    "assets/pictures/books/i_like_to_read/02.jpg",
+    "assets/pictures/books/i_like_to_read/03.jpg",
+    "assets/pictures/books/i_like_to_read/04.jpg",
+    "assets/pictures/books/i_like_to_read/05.jpg",
+    "assets/pictures/books/i_like_to_read/06.jpg",
+    "assets/pictures/books/i_like_to_read/07.jpg",
+    "assets/pictures/books/i_like_to_read/08.jpg",
+    "assets/pictures/books/i_like_to_read/09.jpg"
+  ],
+  "languages": {
+    "en": {
+      "title": "I like to read!",
+      "author": "Letta Machoga",
+      "illustrator": "Wiehan de Jager",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0087/",
+      "pages": [
+        "I like to read.",
+        "Who can I read to?",
+        "My sister is asleep.",
+        "Who can I read to?",
+        "My mother and grandmother are busy.",
+        "Who can I read to?",
+        "My father and grandfather are busy.",
+        "Who can I read to? I can read to myself!"
+      ]
+    },
+    "ar": {
+      "title": "أُحِبُّ أَنْ أَقْرَأَ!",
+      "author": "Letta Machoga",
+      "illustrator": "Wiehan de Jager",
+      "translator": "Hanadi Traifeh, Maaouia Haj Mabrouk",
+      "source": "https://global-asp.github.io/storybooks-arabic/stories/ar/0087/",
+      "pages": [
+        "أُحِبُّ أَنْ أَقْرَأَ.",
+        "لِمَنْ سَأقْرَأُ؟",
+        "أُخْتِي نَائِمَةٌ.",
+        "لِمَنْ سَأقْرَأُ؟",
+        "أُمِّي وَجَدَّتِي مَشْغُولَتَانِ.",
+        "لِمَنْ سَأقْرَأ؟",
+        "أَبِي وَجَدِّي مَشْغُولَانِ.",
+        "لِمَنْ سَأقْرَأ؟ سَأَقْرَأُ لِنَفْسِي!"
+      ]
+    },
+    "fr": {
+      "title": "J’aime lire",
+      "author": "Letta Machoga",
+      "illustrator": "Wiehan de Jager",
+      "translator": "Lina Scarpellini, Translators without Borders",
+      "source": "https://global-asp.github.io/storybooks-french/stories/fr/0087/",
+      "pages": [
+        "J’aime lire.",
+        "À qui puis-je faire la lecture ?",
+        "Ma sœur est en train de dormir.",
+        "À qui puis-je faire la lecture ?",
+        "Ma mère et ma grand-mère sont occupées.",
+        "À qui puis-je faire la lecture ?",
+        "Mon père et mon grand-père sont occupés.",
+        "À qui puis-je faire la lecture ? Je peux me faire la lecture à moi-même !"
+      ]
+    }
+  }
+}

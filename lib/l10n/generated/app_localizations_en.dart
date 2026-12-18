@@ -43,54 +43,93 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get spotDiffTitle => 'Spot the difference';
+  String get connectDotsTitle => 'Connect the dots';
 
   @override
-  String get spotDiffInstruction =>
-      'The two pictures are almost the same. Tap what is different!';
+  String get connectDotsInstruction =>
+      'Tap the dots in order: one, two, three… What will you draw?';
 
   @override
-  String get spotDiffFound => 'Well spotted!';
+  String connectDotsDot(String number) {
+    return 'Dot $number';
+  }
 
   @override
-  String get spotDiffAllFound => 'You found every difference!';
+  String get towerTitle => 'Stack the tower';
 
   @override
-  String get spotDiffFirstGrid => 'First picture';
+  String get towerCopyInstruction =>
+      'Move the discs so the pegs look like the little picture.';
 
   @override
-  String get spotDiffSecondGrid => 'Second picture';
+  String get towerMoveInstruction =>
+      'Move the whole tower to the peg with the star. One disc at a time, and never a big disc on a small one.';
 
   @override
-  String get spotDiffCell => 'Look here';
+  String get towerTooBig => 'Oops! A big disc can\'t go on a small one.';
 
   @override
-  String get codeTitle => 'Colour code';
+  String get towerBuilt => 'You did it! Just like the picture!';
 
   @override
-  String get codeInstruction =>
-      'Yako hid a secret colour code. Pick a colour for each place, then press the tick. A star means right colour, right place. A circle means right colour, wrong place.';
+  String towerPeg(String number) {
+    return 'Peg $number';
+  }
 
   @override
-  String get codeKeepGoing => 'Look at the stars and circles, and try again!';
+  String get towerGoal => 'The tower to build';
 
   @override
-  String get codeHint => 'Here is a clue! One colour is already in its place.';
+  String get noorNamesTitle => 'The beautiful names of Allah';
 
   @override
-  String get codeSolved => 'You cracked the code!';
+  String get noorNamesInstruction =>
+      'Tap each gift to discover a beautiful name of Allah!';
 
   @override
-  String get codeCheck => 'Check my code';
+  String get noorNamesDone => 'Well done! You found every beautiful name.';
 
   @override
-  String get codeEmptySlot => 'Empty place';
+  String get tifinaghTitle => 'Tifinagh letters';
 
   @override
-  String get codeStar => 'Right colour, right place';
+  String get tifinaghInstruction =>
+      'Drag each Tifinagh letter to the letter that sounds the same.';
 
   @override
-  String get codeCircle => 'Right colour, wrong place';
+  String get rhymesTitle => 'Rhymes';
+
+  @override
+  String get rhymesPick => 'Pick a rhyme, and we\'ll read it together!';
+
+  @override
+  String get rhymesTapLine => 'Lovely! Tap a line to hear it again.';
+
+  @override
+  String get booksTitle => 'Picture books';
+
+  @override
+  String get booksPick => 'Pick a book!';
+
+  @override
+  String bookWrittenBy(String names) {
+    return 'Written by $names';
+  }
+
+  @override
+  String bookIllustratedBy(String names) {
+    return 'Pictures by $names';
+  }
+
+  @override
+  String bookTranslatedBy(String names) {
+    return 'Translated by $names';
+  }
+
+  @override
+  String bookLicence(String publisher, String licence) {
+    return '$publisher. Licence: $licence';
+  }
 
   @override
   String get letterMatchMedialInstruction =>
@@ -1263,4 +1302,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'Put the date back';
+
+  @override
+  String get balanceTitle => 'Balance the scale';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'Make the scale level! The basket weighs $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'Too heavy! Take one off.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'That makes $count!';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'Weight $count';
+  }
+
+  @override
+  String get privacyTitle => 'Privacy policy';
 }
