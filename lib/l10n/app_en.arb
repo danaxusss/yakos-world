@@ -1459,6 +1459,14 @@
   "@gamesBDeedsPraise": {
     "description": "Spoken after the right good deed is picked."
   },
+  "scratchTitle": "Scratch and find",
+  "@scratchTitle": {
+    "description": "Title of the scratch-to-reveal game on the Zoo island."
+  },
+  "scratchInstruction": "Rub the colours away to find the hidden animal!",
+  "@scratchInstruction": {
+    "description": "Spoken instruction of scratch to reveal."
+  },
   "creditsTitle": "Credits",
   "creditsNote": "Yako's World is free and open. It uses these free sounds, fonts and texts. Thank you to everyone who shared them.",
   "@creditsTitle": {

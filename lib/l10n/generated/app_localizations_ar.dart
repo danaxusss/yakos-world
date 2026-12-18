@@ -1121,6 +1121,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gamesBDeedsPraise => 'نَعَمْ! هَذَا عَمَلٌ طَيِّبٌ!';
 
   @override
+  String get scratchTitle => 'اِمْسَحْ وَاكْتَشِفْ';
+
+  @override
+  String get scratchInstruction =>
+      'اِمْسَحِ الأَلْوانَ لِتَجِدَ الحَيَوانَ المُخْتَبِئَ!';
+
+  @override
   String get creditsTitle => 'شكر وتقدير';
 
   @override

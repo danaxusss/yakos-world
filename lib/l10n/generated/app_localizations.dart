@@ -2005,6 +2005,18 @@ abstract class AppLocalizations {
   /// **'Yes! That\'s a good deed!'**
   String get gamesBDeedsPraise;
 
+  /// Title of the scratch-to-reveal game on the Zoo island.
+  ///
+  /// In en, this message translates to:
+  /// **'Scratch and find'**
+  String get scratchTitle;
+
+  /// Spoken instruction of scratch to reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Rub the colours away to find the hidden animal!'**
+  String get scratchInstruction;
+
   /// Parent area: title of the page that credits third-party sounds, fonts and texts.
   ///
   /// In en, this message translates to:

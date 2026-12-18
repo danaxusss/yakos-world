@@ -318,6 +318,8 @@
   "gamesBDeedsTitle": "Les bonnes actions",
   "gamesBDeedsQuestion": "Quelle bonne action vois-tu ?",
   "gamesBDeedsPraise": "Oui ! C'est une bonne action !",
+  "scratchTitle": "Gratte et trouve",
+  "scratchInstruction": "Frotte les couleurs pour trouver l'animal caché !",
   "creditsTitle": "Remerciements",
   "creditsNote": "Le monde de Yako est libre et gratuit. Il utilise ces sons, polices et textes libres. Merci à toutes les personnes qui les ont partagés."
 }

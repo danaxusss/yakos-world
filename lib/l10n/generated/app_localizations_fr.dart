@@ -1113,6 +1113,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gamesBDeedsPraise => 'Oui ! C\'est une bonne action !';
 
   @override
+  String get scratchTitle => 'Gratte et trouve';
+
+  @override
+  String get scratchInstruction =>
+      'Frotte les couleurs pour trouver l\'animal caché !';
+
+  @override
   String get creditsTitle => 'Remerciements';
 
   @override
