@@ -299,5 +299,21 @@
   "gamesANumberTrainInstruction": "أَيُّ رَقْمٍ ناقِص؟",
   "gamesAShadowTitle": "اِبْحَثْ عَنِ الظِّلّ",
   "gamesAMissingTitle": "ماذا اخْتَفى؟",
-  "gamesAMissingLook": "اُنْظُرْ جَيِّدًا!"
+  "gamesAMissingLook": "اُنْظُرْ جَيِّدًا!",
+  "gamesBHomesTitle": "أَيْنَ أَعِيشُ؟",
+  "gamesBHomesInstruction": "أَيْنَ يَعِيشُ؟",
+  "gamesBHidingTitle": "مَنْ يَخْتَبِئُ؟",
+  "gamesBHidingInstruction": "مَنْ يَخْتَبِئُ؟ اِسْتَمِعْ!",
+  "gamesBLoudQuietTitle": "عَالٍ وَهَادِئٌ",
+  "gamesBLoud": "بِصَوْتٍ عَالٍ!",
+  "gamesBQuiet": "بِصَوْتٍ هَادِئٍ!",
+  "gamesBLoudQuietListen": "اِسْتَمِعْ، ثُمَّ اِعْزِفْ عَلَى الطَّبْلِ!",
+  "gamesBStampTitle": "اِطْبَعْ صُورَةً",
+  "gamesBStampInstruction": "اِخْتَرْ خَتْمًا، ثُمَّ اُنْقُرْ عَلَى الصُّورَةِ!",
+  "gamesBStampBackground": "غَيِّرِ الْخَلْفِيَّةَ",
+  "gamesBRobotCollectTitle": "اِجْمَعِ النُّجُومَ",
+  "gamesBRobotCollectInstruction": "اِجْمَعْ كُلَّ النُّجُومِ، ثُمَّ اضْغَطْ عَلَى تَشْغِيلٍ.",
+  "gamesBDeedsTitle": "أَعْمَالٌ طَيِّبَةٌ",
+  "gamesBDeedsQuestion": "مَا الْعَمَلُ الطَّيِّبُ الَّذِي تَرَاهُ؟",
+  "gamesBDeedsPraise": "نَعَمْ! هَذَا عَمَلٌ طَيِّبٌ!"
 }

@@ -126,7 +126,16 @@ abstract final class Synth {
     return bytes.buffer.asUint8List();
   }
 
-  /// A ready-to-play WAV of one note.
-  static Uint8List note(Timbre timbre, String note) =>
-      wav(samples(timbre, frequency: frequency(note)));
+  /// A ready-to-play WAV of one note. [volume] from 0 (silent) to 1 (full)
+  /// makes quiet notes.
+  static Uint8List note(Timbre timbre, String note, {double volume = 1}) {
+    final out = samples(timbre, frequency: frequency(note));
+    if (volume != 1) {
+      final v = volume.clamp(0.0, 1.0);
+      for (var i = 0; i < out.length; i++) {
+        out[i] *= v;
+      }
+    }
+    return wav(out);
+  }
 }

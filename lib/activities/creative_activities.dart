@@ -4,12 +4,16 @@ import '../widgets/yako_image.dart';
 import '../world/world.dart';
 import 'art/colouring_screen.dart';
 import 'art/drawing_screen.dart';
+import 'art/stamp_screen.dart';
 import 'music/echo_screen.dart';
+import 'music/loud_quiet_screen.dart';
 import 'music/music_pad_screen.dart';
 import 'shapes/color_shape_screen.dart';
+import 'sort/picture_sort_screen.dart';
 import 'sort/sort_it_screen.dart';
 import 'zoo/animal_sounds_screen.dart';
 import 'zoo/baby_animals_screen.dart';
+import 'zoo/hiding_screen.dart';
 
 // Activities of the creative islands (Music Studio, Art Corner, Discovery
 // Zoo), plus Logic Forest's sorting game. Kept here so world.dart only needs one line per island.
@@ -32,7 +36,20 @@ final ActivityEntry copyTheTune = ActivityEntry(
   builder: (_) => const EchoScreen(),
 );
 
-final List<ActivityEntry> musicActivities = [musicPad, copyTheTune];
+final ActivityEntry loudAndQuiet = ActivityEntry(
+  id: 'loud_quiet',
+  titleKey: 'gamesBLoudQuietTitle',
+  title: (l10n) => l10n.gamesBLoudQuietTitle,
+  picture: YakoPose.clapping.assetPath,
+  icon: Icons.volume_up_rounded,
+  builder: (_) => const LoudQuietScreen(),
+);
+
+final List<ActivityEntry> musicActivities = [
+  musicPad,
+  copyTheTune,
+  loudAndQuiet,
+];
 
 final ActivityEntry freeDrawing = ActivityEntry(
   id: 'drawing',
@@ -61,9 +78,19 @@ final ActivityEntry colouringPages = ActivityEntry(
   builder: (_) => const ColouringScreen(),
 );
 
+final ActivityEntry stampAPicture = ActivityEntry(
+  id: 'stamps',
+  titleKey: 'gamesBStampTitle',
+  title: (l10n) => l10n.gamesBStampTitle,
+  picture: YakoPose.happy.assetPath,
+  icon: Icons.approval_rounded,
+  builder: (_) => const StampScreen(),
+);
+
 final List<ActivityEntry> artActivities = [
   freeDrawing,
   colouringPages,
+  stampAPicture,
   findTheColour,
 ];
 
@@ -85,7 +112,34 @@ final ActivityEntry babyAnimals = ActivityEntry(
   builder: (_) => const BabyAnimalsScreen(),
 );
 
-final List<ActivityEntry> zooActivities = [animalSounds, babyAnimals];
+final ActivityEntry whereDoILive = ActivityEntry(
+  id: 'zoo_homes',
+  titleKey: 'gamesBHomesTitle',
+  title: (l10n) => l10n.gamesBHomesTitle,
+  picture: YakoPose.pointing.assetPath,
+  icon: Icons.cottage_rounded,
+  builder: (_) => PictureSortScreen(
+    assetPath: 'assets/content/zoo/homes.json',
+    instructionKey: 'gamesBHomesInstruction',
+    instruction: (l10n) => l10n.gamesBHomesInstruction,
+  ),
+);
+
+final ActivityEntry whosHiding = ActivityEntry(
+  id: 'zoo_hiding',
+  titleKey: 'gamesBHidingTitle',
+  title: (l10n) => l10n.gamesBHidingTitle,
+  picture: YakoPose.curious.assetPath,
+  icon: Icons.grass_rounded,
+  builder: (_) => const HidingScreen(),
+);
+
+final List<ActivityEntry> zooActivities = [
+  animalSounds,
+  babyAnimals,
+  whereDoILive,
+  whosHiding,
+];
 
 /// Logic Forest: sort things into two baskets by colour or by shape.
 final ActivityEntry sortIt = ActivityEntry(

@@ -1,0 +1,138 @@
+{
+  "id": "good_deeds",
+  "template": "scene_choice",
+  "review": "pending native-speaker review",
+  "note": "Good deeds of Yako's cousins: look at the cousin's values picture, pick the good deed. Choice clips: assets/audio/<lang>/good_deeds/choice_<id>.mp3.",
+  "choices": [
+    {
+      "id": "share",
+      "words": {
+        "en": "Sharing",
+        "ar": "المُشَارَكَة",
+        "fr": "Partager"
+      }
+    },
+    {
+      "id": "help",
+      "words": {
+        "en": "Helping",
+        "ar": "المُسَاعَدَة",
+        "fr": "Aider"
+      }
+    },
+    {
+      "id": "tidy",
+      "words": {
+        "en": "Tidying up",
+        "ar": "التَّرْتِيب",
+        "fr": "Ranger"
+      }
+    },
+    {
+      "id": "plants",
+      "words": {
+        "en": "Caring for plants",
+        "ar": "العِنَايَةُ بِالنَّبَات",
+        "fr": "Soigner les plantes"
+      }
+    },
+    {
+      "id": "animals",
+      "words": {
+        "en": "Gentle with animals",
+        "ar": "الرِّفْقُ بِالحَيَوَان",
+        "fr": "Doux avec les animaux"
+      }
+    },
+    {
+      "id": "thanks",
+      "words": {
+        "en": "Saying thank you",
+        "ar": "قَوْلُ شُكْرًا",
+        "fr": "Dire merci"
+      }
+    },
+    {
+      "id": "clean",
+      "words": {
+        "en": "Washing hands",
+        "ar": "غَسْلُ اليَدَيْن",
+        "fr": "Se laver les mains"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "fati_apple",
+      "character": "fati",
+      "yako": "values_giving_apple",
+      "answer": "share"
+    },
+    {
+      "id": "fati_gift",
+      "character": "fati",
+      "yako": "values_gift",
+      "answer": "share"
+    },
+    {
+      "id": "fati_kitten",
+      "character": "fati",
+      "yako": "values_kitten",
+      "answer": "animals"
+    },
+    {
+      "id": "fati_thank_you",
+      "character": "fati",
+      "yako": "values_thank_you",
+      "answer": "thanks"
+    },
+    {
+      "id": "fati_watering",
+      "character": "fati",
+      "yako": "values_watering",
+      "answer": "plants"
+    },
+    {
+      "id": "jasmine_helping",
+      "character": "jasmine",
+      "yako": "values_helping_hand",
+      "answer": "help"
+    },
+    {
+      "id": "jasmine_cookies",
+      "character": "jasmine",
+      "yako": "values_sharing_cookies",
+      "answer": "share"
+    },
+    {
+      "id": "jasmine_tidying",
+      "character": "jasmine",
+      "yako": "values_tidying",
+      "answer": "tidy"
+    },
+    {
+      "id": "jawhar_basket",
+      "character": "jawhar",
+      "yako": "values_helping_basket",
+      "answer": "help"
+    },
+    {
+      "id": "jawhar_plant",
+      "character": "jawhar",
+      "yako": "values_plant",
+      "answer": "plants"
+    },
+    {
+      "id": "jawhar_ball",
+      "character": "jawhar",
+      "yako": "values_sharing_ball",
+      "answer": "share"
+    },
+    {
+      "id": "jawhar_washing",
+      "character": "jawhar",
+      "yako": "values_washing_hands",
+      "answer": "clean"
+    }
+  ]
+}
