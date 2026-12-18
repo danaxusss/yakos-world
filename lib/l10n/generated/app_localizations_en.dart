@@ -1094,4 +1094,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamesBDeedsPraise => 'Yes! That\'s a good deed!';
+
+  @override
+  String get songBoxTitle => 'Song box';
+
+  @override
+  String get songBoxInstruction =>
+      'Tap a picture to hear a song! Tap it again to stop.';
+
+  @override
+  String get creditsTitle => 'Music and sound credits';
+
+  @override
+  String get creditsNote =>
+      'These songs and tunes are shared by their authors under open licences. Thank you!';
+
+  @override
+  String creditsLicence(String licence) {
+    return 'Licence: $licence';
+  }
+
+  @override
+  String creditsSource(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String creditsChanges(String changes) {
+    return 'Changes: $changes';
+  }
 }

@@ -2004,6 +2004,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes! That\'s a good deed!'**
   String get gamesBDeedsPraise;
+
+  /// Name of the song box on Music Studio: tap a card to hear a song.
+  ///
+  /// In en, this message translates to:
+  /// **'Song box'**
+  String get songBoxTitle;
+
+  /// Spoken instruction of the song box.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a picture to hear a song! Tap it again to stop.'**
+  String get songBoxInstruction;
+
+  /// Parent area: title of the list of third-party songs and music with their authors and licences.
+  ///
+  /// In en, this message translates to:
+  /// **'Music and sound credits'**
+  String get creditsTitle;
+
+  /// Parent area: line at the top of the credits list.
+  ///
+  /// In en, this message translates to:
+  /// **'These songs and tunes are shared by their authors under open licences. Thank you!'**
+  String get creditsNote;
+
+  /// Parent area: licence of one credited work, e.g. CC BY-SA 4.0.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence: {licence}'**
+  String creditsLicence(String licence);
+
+  /// Parent area: where a credited work was found (a web address shown as text, not a link).
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String creditsSource(String source);
+
+  /// Parent area: what we changed in a credited work, e.g. converted to MP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes: {changes}'**
+  String creditsChanges(String changes);
 }
 
 class _AppLocalizationsDelegate

@@ -1458,5 +1458,48 @@
   "gamesBDeedsPraise": "Yes! That's a good deed!",
   "@gamesBDeedsPraise": {
     "description": "Spoken after the right good deed is picked."
+  },
+  "songBoxTitle": "Song box",
+  "@songBoxTitle": {
+    "description": "Name of the song box on Music Studio: tap a card to hear a song."
+  },
+  "songBoxInstruction": "Tap a picture to hear a song! Tap it again to stop.",
+  "@songBoxInstruction": {
+    "description": "Spoken instruction of the song box."
+  },
+  "creditsTitle": "Music and sound credits",
+  "@creditsTitle": {
+    "description": "Parent area: title of the list of third-party songs and music with their authors and licences."
+  },
+  "creditsNote": "These songs and tunes are shared by their authors under open licences. Thank you!",
+  "@creditsNote": {
+    "description": "Parent area: line at the top of the credits list."
+  },
+  "creditsLicence": "Licence: {licence}",
+  "@creditsLicence": {
+    "description": "Parent area: licence of one credited work, e.g. CC BY-SA 4.0.",
+    "placeholders": {
+      "licence": {
+        "type": "String"
+      }
+    }
+  },
+  "creditsSource": "Source: {source}",
+  "@creditsSource": {
+    "description": "Parent area: where a credited work was found (a web address shown as text, not a link).",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "creditsChanges": "Changes: {changes}",
+  "@creditsChanges": {
+    "description": "Parent area: what we changed in a credited work, e.g. converted to MP3.",
+    "placeholders": {
+      "changes": {
+        "type": "String"
+      }
+    }
   }
 }

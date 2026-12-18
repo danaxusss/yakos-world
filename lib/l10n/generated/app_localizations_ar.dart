@@ -1119,4 +1119,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gamesBDeedsPraise => 'نَعَمْ! هَذَا عَمَلٌ طَيِّبٌ!';
+
+  @override
+  String get songBoxTitle => 'صُنْدُوقُ الْأَغَانِي';
+
+  @override
+  String get songBoxInstruction =>
+      'اُنْقُرْ عَلَى صُورَةٍ لِتَسْمَعَ أُغْنِيَةً! اُنْقُرْ مَرَّةً أُخْرَى لِلتَّوَقُّفِ.';
+
+  @override
+  String get creditsTitle => 'حقوق الموسيقى والأصوات';
+
+  @override
+  String get creditsNote =>
+      'يشارك مؤلفو هذه الأغاني والألحان أعمالهم بتراخيص مفتوحة. شكرًا لهم!';
+
+  @override
+  String creditsLicence(String licence) {
+    return 'الترخيص: $licence';
+  }
+
+  @override
+  String creditsSource(String source) {
+    return 'المصدر: $source';
+  }
+
+  @override
+  String creditsChanges(String changes) {
+    return 'التعديلات: $changes';
+  }
 }

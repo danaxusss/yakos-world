@@ -131,7 +131,7 @@ abstract class _StoredSounds extends Sounds {
 class DeviceSounds extends _StoredSounds {
   DeviceSounds({super.effectsOn, super.musicOn, super.save});
 
-  static const String musicAsset = 'audio/music/island_breeze.mp3';
+  static const String musicAsset = 'audio/music/good_morning.mp3';
 
   /// Quiet, so Yako's voice is always clear above it.
   static const double musicVolume = 0.18;

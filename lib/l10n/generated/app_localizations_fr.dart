@@ -1111,4 +1111,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gamesBDeedsPraise => 'Oui ! C\'est une bonne action !';
+
+  @override
+  String get songBoxTitle => 'Boîte à chansons';
+
+  @override
+  String get songBoxInstruction =>
+      'Touche une image pour écouter une chanson ! Touche-la encore pour arrêter.';
+
+  @override
+  String get creditsTitle => 'Crédits musique et sons';
+
+  @override
+  String get creditsNote =>
+      'Ces chansons et mélodies sont partagées par leurs auteurs sous licence libre. Merci !';
+
+  @override
+  String creditsLicence(String licence) {
+    return 'Licence : $licence';
+  }
+
+  @override
+  String creditsSource(String source) {
+    return 'Source : $source';
+  }
+
+  @override
+  String creditsChanges(String changes) {
+    return 'Modifications : $changes';
+  }
 }

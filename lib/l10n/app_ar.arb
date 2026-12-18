@@ -317,5 +317,12 @@
   "gamesBRobotCollectInstruction": "اِجْمَعْ كُلَّ النُّجُومِ، ثُمَّ اضْغَطْ عَلَى تَشْغِيلٍ.",
   "gamesBDeedsTitle": "أَعْمَالٌ طَيِّبَةٌ",
   "gamesBDeedsQuestion": "مَا الْعَمَلُ الطَّيِّبُ الَّذِي تَرَاهُ؟",
-  "gamesBDeedsPraise": "نَعَمْ! هَذَا عَمَلٌ طَيِّبٌ!"
+  "gamesBDeedsPraise": "نَعَمْ! هَذَا عَمَلٌ طَيِّبٌ!",
+  "songBoxTitle": "صُنْدُوقُ الْأَغَانِي",
+  "songBoxInstruction": "اُنْقُرْ عَلَى صُورَةٍ لِتَسْمَعَ أُغْنِيَةً! اُنْقُرْ مَرَّةً أُخْرَى لِلتَّوَقُّفِ.",
+  "creditsTitle": "حقوق الموسيقى والأصوات",
+  "creditsNote": "يشارك مؤلفو هذه الأغاني والألحان أعمالهم بتراخيص مفتوحة. شكرًا لهم!",
+  "creditsLicence": "الترخيص: {licence}",
+  "creditsSource": "المصدر: {source}",
+  "creditsChanges": "التعديلات: {changes}"
 }

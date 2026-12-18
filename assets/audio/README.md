@@ -40,8 +40,19 @@ before any release. Parent-area lines are not recorded yet (device voice is used
 
 `sfx/` and `music/` are made by `tools/audio/make_sounds.py` from plain sine
 waves and noise (no samples), so they are original and CC BY-SA 4.0. Re-run the
-script to change them. `music/island_breeze.mp3` is a placeholder loop until the
-composer's songs arrive; it plays quietly on the world map only. Parents can
+script to change them. `music/island_breeze.mp3` is our own placeholder loop
+(no longer played).
+
+# Openly licensed songs and music
+
+`songs/` (the Song box on Music Studio) and `music/good_morning.mp3` (the
+world-map loop, CC0) come from other authors under public domain, CC0, CC BY
+or CC BY-SA licences. Each file's author, licence, source and download link
+is in `assets/content/credits/audio.json`, which parents can read in the parent
+area. `python3 -I tools/audio/import_open_audio.py` downloads and converts them
+again. Never add NC or ND material; `test/content/song_box_credits_test.dart`
+fails if a file has no credit. Songs are listed in
+`assets/content/music/song_box.json`. Parents can
 turn effects and music off in the parent area.
 
 ## Adding a new audio folder

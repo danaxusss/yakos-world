@@ -12,3 +12,4 @@ Third-party files bundled in this repository:
 - web/sqlite3.wasm: SQLite (public domain) built by the sqlite3 Dart package (MIT).
 - web/drift_worker.js: from the drift package (MIT).
 - assets/audio/{en,ar,fr}/**/*.mp3 (draft voice clips): generated with ElevenLabs text-to-speech on a free plan; Voice by ElevenLabs, non-commercial use only, to be replaced (see assets/audio/README.md).
+- assets/audio/songs/*.mp3 and assets/audio/music/good_morning.mp3: openly licensed songs and music (public domain, CC0, CC BY 3.0, CC BY-SA 3.0) by their authors; each file's author, licence and source is in assets/content/credits/audio.json and shown to parents under Parent area > Music and sound credits.

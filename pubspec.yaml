@@ -99,6 +99,7 @@ flutter:
     - assets/content/memory/
     - assets/content/letter_match/
     - assets/content/music/
+    - assets/content/credits/
     - assets/content/tracing/
     - assets/content/robot/
     - assets/content/noor/
@@ -151,6 +152,7 @@ flutter:
     - assets/audio/fr/numbers/
     - assets/audio/fr/tracing/
     - assets/audio/fr/adding/
+    - assets/audio/songs/
     - assets/audio/fr/robot/
     - assets/audio/fr/syllables/
     - assets/audio/fr/ui/

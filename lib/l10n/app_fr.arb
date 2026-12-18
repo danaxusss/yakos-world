@@ -317,5 +317,12 @@
   "gamesBRobotCollectInstruction": "Ramasse toutes les étoiles, puis appuie sur jouer.",
   "gamesBDeedsTitle": "Les bonnes actions",
   "gamesBDeedsQuestion": "Quelle bonne action vois-tu ?",
-  "gamesBDeedsPraise": "Oui ! C'est une bonne action !"
+  "gamesBDeedsPraise": "Oui ! C'est une bonne action !",
+  "songBoxTitle": "Boîte à chansons",
+  "songBoxInstruction": "Touche une image pour écouter une chanson ! Touche-la encore pour arrêter.",
+  "creditsTitle": "Crédits musique et sons",
+  "creditsNote": "Ces chansons et mélodies sont partagées par leurs auteurs sous licence libre. Merci !",
+  "creditsLicence": "Licence : {licence}",
+  "creditsSource": "Source : {source}",
+  "creditsChanges": "Modifications : {changes}"
 }
