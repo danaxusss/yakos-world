@@ -8,6 +8,7 @@ import '../../audio/sounds.dart';
 import '../../profiles/age_band.dart';
 import '../counting/counting.dart';
 import 'number_game.dart';
+import '../../content/numerals.dart';
 
 /// Biggest number on the train: number clips go up to 20.
 const int trainMax = 20;
@@ -237,7 +238,9 @@ class _Carriage extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: AspectRatio(
         aspectRatio: 0.9,
+        // Stretch: the carriage is as wide as its slot, whatever the number.
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
               child: DecoratedBox(
@@ -259,7 +262,7 @@ class _Carriage extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(8),
                         child: Text(
-                          missing ? '?' : '$number',
+                          missing ? '?' : formatNumber(number!),
                           style: TextStyle(
                             fontFamily: 'Andika',
                             fontWeight: FontWeight.w700,

@@ -24,7 +24,9 @@ class Picture {
     required this.color,
     this.scale = 1,
     this.count = 1,
-  }) : assert(scale > 0 && scale <= 1),
+    int? slots,
+  }) : slots = slots ?? count,
+       assert(scale > 0 && scale <= 1),
        assert(count >= 1);
 
   final PictureShape shape;
@@ -34,16 +36,21 @@ class Picture {
   final double scale;
   final int count;
 
+  /// Items are drawn as small as in a group of this many, so groups being
+  /// compared share one item size (one star is not drawn bigger than four).
+  final int slots;
+
   @override
   bool operator ==(Object other) =>
       other is Picture &&
       other.shape == shape &&
       other.color == color &&
       other.scale == scale &&
-      other.count == count;
+      other.count == count &&
+      other.slots == slots;
 
   @override
-  int get hashCode => Object.hash(shape, color, scale, count);
+  int get hashCode => Object.hash(shape, color, scale, count, slots);
 
   @override
   String toString() => 'Picture(${shape.name}, ${color.name}, $scale, x$count)';
@@ -57,7 +64,7 @@ class PictureView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (picture.count == 1) {
+    if (picture.count == 1 && picture.slots <= 1) {
       return FractionallySizedBox(
         widthFactor: picture.scale,
         heightFactor: picture.scale,
@@ -67,8 +74,9 @@ class PictureView extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, c) {
         final n = picture.count;
-        final columns = sqrt(n).ceil();
-        final rows = (n / columns).ceil();
+        final grid = max(n, picture.slots);
+        final columns = sqrt(grid).ceil();
+        final rows = (grid / columns).ceil();
         final cell = min(c.maxWidth / columns, c.maxHeight / rows) * 0.9;
         return Center(
           child: Wrap(

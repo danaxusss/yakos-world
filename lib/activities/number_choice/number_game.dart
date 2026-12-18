@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../profiles/age_band.dart';
 import '../counting/counting.dart';
+import '../../content/numerals.dart';
 
 /// One round of a number game: the number to find, and a seed so the picture
 /// for the round is stable while the child plays it.
@@ -158,7 +159,7 @@ class ClockTime extends NumberItem {
   String get id => '$hour-$_minutes';
 
   @override
-  String get glyph => '$hour:$_minutes';
+  String get glyph => formatDigits('$hour:$_minutes');
 }
 
 /// Times to read: from 1:00, the first hours for younger children, the whole

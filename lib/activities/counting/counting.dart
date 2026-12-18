@@ -1,5 +1,6 @@
 import '../../content/letter_sounds_pack.dart';
 import '../../profiles/age_band.dart';
+import '../../content/numerals.dart';
 
 /// A number the child can pick in the counting game.
 class NumberItem implements ChoiceItem {
@@ -13,7 +14,7 @@ class NumberItem implements ChoiceItem {
   /// Western digits, as used in Moroccan schools. An Eastern Arabic digits
   /// option comes with the settings for numerals.
   @override
-  String get glyph => '$value';
+  String get glyph => formatNumber(value);
 
   @override
   bool operator ==(Object other) => other is NumberItem && other.value == value;

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/theme.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'beach_scenes.dart';
+import '../../content/numerals.dart';
 
 const Color _silver = Color(0xFFC9CED6);
 const Color _silverDark = Color(0xFF8E96A3);
@@ -129,7 +130,7 @@ class DirhamCoin extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  '$value',
+                  formatNumber(value),
                   textDirection: TextDirection.ltr,
                   style: const TextStyle(
                     fontFamily: 'Andika',

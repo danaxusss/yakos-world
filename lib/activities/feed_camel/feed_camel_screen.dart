@@ -13,6 +13,7 @@ import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/friend_game_bar.dart';
 import 'feed_camel.dart';
+import '../../content/numerals.dart';
 
 /// "Feed Jamal" on Number Beach: Jamal the camel asks for a number of dates;
 /// each tap drops one into his bowl and counts it aloud.
@@ -175,10 +176,93 @@ class _FeedCamelScreenState extends State<FeedCamelScreen> {
     _ask();
   }
 
+  /// Below this height (a phone on its side) the tray moves beside the bowl
+  /// and Jamal gets smaller, so dates stay big enough to tap.
+  static const double shortScreen = 520;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final session = _session!;
+    final short = MediaQuery.sizeOf(context).height < shortScreen;
+    final sign = _NumberSign(
+      number: session.target,
+      onTap: _ask,
+      size: short ? 88 : 110,
+    );
+    final bowl = _Bowl(
+      key: ValueKey('bowl${session.roundIndex}'),
+      count: session.inBowl,
+      wobble: _bowlWobble,
+      full: session.isSolved,
+      onTapDate: session.autoFeed ? null : _takeBack,
+    );
+    final give = session.autoFeed
+        ? null
+        : BigRoundButton(
+            icon: Icons.check_rounded,
+            label: l10n.gamesAGiveButton,
+            color: YakoColors.olive,
+            size: short ? 88 : 110,
+            onPressed: _give,
+          );
+    final tray = _Tray(
+      key: ValueKey('tray${session.roundIndex}'),
+      count: session.onTray,
+      onTap: _add,
+      margin: short ? 8 : 24,
+    );
+    final stars = RoundStars(
+      total: session.totalRounds,
+      earned: session.finishedRounds,
+    );
+    final List<Widget> play;
+    if (_celebrating) {
+      play = [
+        Expanded(child: PlayAgainButton(onPressed: () => setState(_start))),
+      ];
+    } else if (short) {
+      // Sign, bowl and give button on the start side; the tray at the end.
+      play = [
+        Expanded(
+          child: Row(
+            children: [
+              const SizedBox(width: 12),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  sign,
+                  if (give != null) ...[const SizedBox(height: 12), give],
+                ],
+              ),
+              Expanded(flex: 5, child: bowl),
+              Expanded(flex: 4, child: tray),
+            ],
+          ),
+        ),
+      ];
+    } else {
+      play = [
+        Expanded(
+          flex: 3,
+          child: Row(
+            children: [
+              const SizedBox(width: 16),
+              sign,
+              Expanded(child: bowl),
+              if (give != null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: give,
+                )
+              else
+                const SizedBox(width: 16),
+            ],
+          ),
+        ),
+        Expanded(flex: 2, child: tray),
+      ];
+    }
     return Scaffold(
       backgroundColor: const Color(0xFFF6E7C8),
       body: SafeArea(
@@ -187,57 +271,13 @@ class _FeedCamelScreenState extends State<FeedCamelScreen> {
             FriendGameBar(
               friend: Friend.jamal,
               reaction: _reaction,
-              friendHeight: 150,
+              friendHeight: short ? 88 : 150,
               onRepeat: _celebrating ? null : _ask,
             ),
-            if (_celebrating)
-              Expanded(
-                child: PlayAgainButton(onPressed: () => setState(_start)),
-              )
-            else ...[
-              Expanded(
-                flex: 3,
-                child: Row(
-                  children: [
-                    const SizedBox(width: 16),
-                    _NumberSign(number: session.target, onTap: _ask),
-                    Expanded(
-                      child: _Bowl(
-                        key: ValueKey('bowl${session.roundIndex}'),
-                        count: session.inBowl,
-                        wobble: _bowlWobble,
-                        full: session.isSolved,
-                        onTapDate: session.autoFeed ? null : _takeBack,
-                      ),
-                    ),
-                    if (!session.autoFeed)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: BigRoundButton(
-                          icon: Icons.check_rounded,
-                          label: l10n.gamesAGiveButton,
-                          color: YakoColors.olive,
-                          size: 110,
-                          onPressed: _give,
-                        ),
-                      )
-                    else
-                      const SizedBox(width: 16),
-                  ],
-                ),
-              ),
-              Expanded(
-                flex: 2,
-                child: _Tray(
-                  key: ValueKey('tray${session.roundIndex}'),
-                  count: session.onTray,
-                  onTap: _add,
-                ),
-              ),
-            ],
-            RoundStars(
-              total: session.totalRounds,
-              earned: session.finishedRounds,
+            ...play,
+            Padding(
+              padding: EdgeInsets.only(top: short ? 4 : 0),
+              child: stars,
             ),
           ],
         ),
@@ -248,10 +288,15 @@ class _FeedCamelScreenState extends State<FeedCamelScreen> {
 
 /// The number Jamal asks for, on a little wooden sign.
 class _NumberSign extends StatelessWidget {
-  const _NumberSign({required this.number, required this.onTap});
+  const _NumberSign({
+    required this.number,
+    required this.onTap,
+    this.size = 110,
+  });
 
   final int number;
   final VoidCallback onTap;
+  final double size;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -262,14 +307,14 @@ class _NumberSign extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       onTap: onTap,
       child: Container(
-        width: 110,
-        height: 110,
+        width: size,
+        height: size,
         alignment: Alignment.center,
         child: Text(
-          '$number',
-          style: const TextStyle(
+          formatNumber(number),
+          style: TextStyle(
             fontFamily: 'Andika',
-            fontSize: 64,
+            fontSize: size * 0.58,
             fontWeight: FontWeight.w700,
             color: Colors.white,
           ),
@@ -319,47 +364,33 @@ class _BowlState extends State<_Bowl> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _shake,
-      builder: (context, child) => Transform.rotate(
-        angle: sin(_shake.value * pi * 4) * 0.06 * (1 - _shake.value),
-        child: child,
-      ),
-      child: AnimatedScale(
-        scale: widget.full ? 1.1 : 1,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.elasticOut,
-        child: CustomPaint(
-          painter: const _BowlPainter(),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(40, 8, 40, 36),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: SizedBox(
-                // Five dates a row, like a ten frame.
-                width: 5 * 52,
-                child: Wrap(
-                  spacing: 4,
-                  runSpacing: 4,
-                  children: [
-                    for (var i = 0; i < widget.count; i++)
-                      TweenAnimationBuilder<double>(
-                        key: ValueKey(i),
-                        tween: Tween(begin: 0, end: 1),
-                        duration: const Duration(milliseconds: 400),
-                        curve: Curves.elasticOut,
-                        builder: (context, t, child) =>
-                            Transform.scale(scale: t, child: child),
-                        child: GestureDetector(
-                          onTap: widget.onTapDate,
-                          child: const SizedBox(
-                            width: 48,
-                            height: 48,
-                            child: DateFruit(),
-                          ),
-                        ),
-                      ),
-                  ],
+    // A bowl of fixed shape, whatever it holds. The padding leaves room for
+    // the little "full" bounce, so it never covers the sign or leaves the
+    // screen.
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: 2,
+          child: AnimatedBuilder(
+            animation: _shake,
+            builder: (context, child) => Transform.rotate(
+              angle: sin(_shake.value * pi * 4) * 0.06 * (1 - _shake.value),
+              child: child,
+            ),
+            child: AnimatedScale(
+              scale: widget.full ? 1.05 : 1,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.elasticOut,
+              child: CustomPaint(
+                painter: const _BowlPainter(),
+                child: LayoutBuilder(
+                  builder: (context, c) => Stack(
+                    children: [
+                      for (var i = 0; i < widget.count; i++)
+                        _date(i, bowlDateSlot(i, widget.count, c.biggest)),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -368,6 +399,38 @@ class _BowlState extends State<_Bowl> with SingleTickerProviderStateMixin {
       ),
     );
   }
+
+  Widget _date(int i, Rect slot) => PositionedDirectional(
+    key: ValueKey(i),
+    start: slot.left,
+    top: slot.top,
+    width: slot.width,
+    height: slot.height,
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.elasticOut,
+      builder: (context, t, child) => Transform.scale(scale: t, child: child),
+      child: GestureDetector(
+        onTap: widget.onTapDate,
+        child: const Padding(padding: EdgeInsets.all(2), child: DateFruit()),
+      ),
+    ),
+  );
+}
+
+/// Where date [index] of [count] sits in a bowl of [size], measured from the
+/// start edge: rows of five like a ten frame, filled from the bottom row up.
+/// Two rows (three past ten) of equal cells, so dates never shrink as the
+/// bowl fills.
+Rect bowlDateSlot(int index, int count, Size size) {
+  final rows = count > 10 ? 3 : 2;
+  final cell = min(size.width * 0.76 / 5, size.height * 0.8 / rows);
+  final left = (size.width - 5 * cell) / 2;
+  final top = size.height * 0.58 - rows * cell / 2;
+  final row = rows - 1 - index ~/ 5;
+  final column = index % 5;
+  return Rect.fromLTWH(left + column * cell, top + row * cell, cell, cell);
 }
 
 class _BowlPainter extends CustomPainter {
@@ -396,16 +459,22 @@ class _BowlPainter extends CustomPainter {
 
 /// The dates on the tray, each a big tappable date.
 class _Tray extends StatelessWidget {
-  const _Tray({super.key, required this.count, required this.onTap});
+  const _Tray({
+    super.key,
+    required this.count,
+    required this.onTap,
+    this.margin = 24,
+  });
 
   final int count;
   final VoidCallback onTap;
+  final double margin;
 
   @override
   Widget build(BuildContext context) {
     final label = AppLocalizations.of(context).gamesAFeedCamelTitle;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 24),
+      margin: EdgeInsets.symmetric(horizontal: margin),
       decoration: BoxDecoration(
         color: const Color(0xFFE4CB98),
         borderRadius: BorderRadius.circular(32),
