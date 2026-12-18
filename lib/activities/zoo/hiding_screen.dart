@@ -11,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/picture_art.dart';
+import '../../widgets/prop_picture.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'animal_sounds_pack.dart';
@@ -361,7 +362,11 @@ class Bush extends StatelessWidget {
                       alignment: Alignment.bottomCenter,
                       child: child,
                     ),
-                    child: const CustomPaint(painter: _BushPainter()),
+                    child: PropPicture(
+                      asset: propPath('bush'),
+                      fallback: const _BushPainter(),
+                      fit: BoxFit.fill,
+                    ),
                   ),
                 ),
               ],

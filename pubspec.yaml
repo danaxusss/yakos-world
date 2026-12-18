@@ -75,6 +75,10 @@ flutter:
     - assets/characters/jawhar/
     - assets/pictures/scenes/
     - assets/characters/friends/
+    - assets/pictures/stories/
+    - assets/pictures/art_stamps/
+    - assets/pictures/homes/
+    - assets/pictures/props/
     - assets/pictures/zoo/
     - assets/pictures/memory/
     - assets/pictures/noor/wudu/

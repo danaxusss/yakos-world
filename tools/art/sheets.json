@@ -302,5 +302,92 @@
         "sticker_frame"
       ]
     ]
+  },
+  "sheet_zoo_v3": {
+    "out": "assets/pictures/zoo",
+    "rows": [
+      [
+        "horse",
+        "fish",
+        "octopus",
+        "whale"
+      ],
+      [
+        "crab",
+        "dolphin",
+        "monkey",
+        "elephant"
+      ],
+      [
+        "tiger",
+        "giraffe",
+        "eagle",
+        "butterfly"
+      ]
+    ]
+  },
+  "sheet_story_objects": {
+    "out": "assets/pictures/stories",
+    "rows": [
+      [
+        "apple_slice",
+        "lantern",
+        "ball",
+        "blocks"
+      ],
+      [
+        "car",
+        "teddy",
+        "puzzle",
+        "robot"
+      ],
+      [
+        "book_red",
+        "book_blue",
+        "book_green",
+        "date"
+      ]
+    ]
+  },
+  "sheet_stamps": {
+    "out": "assets/pictures/art_stamps",
+    "rows": [
+      [
+        "star",
+        "flower",
+        "sun",
+        "tree"
+      ],
+      [
+        "heart",
+        "butterfly",
+        "rainbow",
+        "cloud"
+      ],
+      [
+        "fish",
+        "home_farm",
+        "home_sea",
+        "home_jungle"
+      ],
+      [
+        "home_sky"
+      ]
+    ]
+  },
+  "sheet_props_v3": {
+    "out": "assets/pictures/props",
+    "rows": [
+      [
+        "drum_big",
+        "drum_small",
+        "bush"
+      ],
+      [
+        "camel_bowl",
+        "train_engine",
+        "train_carriage"
+      ]
+    ]
   }
 }

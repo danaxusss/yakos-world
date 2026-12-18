@@ -22,12 +22,14 @@ class SortBasket {
     required this.emoji,
     required this.color,
     required this.words,
+    this.picture,
   });
 
   factory SortBasket.fromJson(Map<String, dynamic> json) {
     final id = json['id'];
     final emoji = json['emoji'];
     final color = json['color'];
+    final picture = json['picture'];
     if (id is! String || id.isEmpty || emoji is! String || color is! String) {
       throw const FormatException(
         'A basket needs an id, an emoji and a colour.',
@@ -38,13 +40,17 @@ class SortBasket {
       emoji: emoji,
       color: int.parse(color.replaceFirst('#', 'FF'), radix: 16),
       words: _words(json['words'], 'Basket $id'),
+      picture: picture is String ? picture : null,
     );
   }
 
   final String id;
 
-  /// Placeholder picture until the illustrator's art arrives.
+  /// Shown if [picture] is missing.
   final String emoji;
+
+  /// Asset path of the basket's picture; shown instead of [emoji] when set.
+  final String? picture;
 
   /// ARGB colour of the basket.
   final int color;

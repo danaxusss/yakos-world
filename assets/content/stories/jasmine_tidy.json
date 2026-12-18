@@ -82,11 +82,11 @@
       "interaction": {
         "type": "count",
         "objects": [
-          "obj:blocks",
-          "obj:car",
-          "obj:teddy",
-          "obj:puzzle",
-          "obj:robot"
+          "pictures/stories/blocks",
+          "pictures/stories/car",
+          "pictures/stories/teddy",
+          "pictures/stories/puzzle",
+          "pictures/stories/robot"
         ],
         "little": 3
       }
@@ -130,7 +130,7 @@
         "options": [
           {
             "id": "red",
-            "picture": "obj:book_red",
+            "picture": "pictures/stories/book_red",
             "label": "storyOptionRedBook",
             "kind": true,
             "then": {
@@ -140,7 +140,7 @@
           },
           {
             "id": "blue",
-            "picture": "obj:book_blue",
+            "picture": "pictures/stories/book_blue",
             "label": "storyOptionBlueBook",
             "kind": true,
             "then": {
@@ -150,7 +150,7 @@
           },
           {
             "id": "green",
-            "picture": "obj:book_green",
+            "picture": "pictures/stories/book_green",
             "label": "storyOptionGreenBook",
             "kind": true,
             "then": {
