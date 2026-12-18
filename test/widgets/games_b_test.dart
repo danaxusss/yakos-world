@@ -153,6 +153,8 @@ void main() {
     await open(tester, 'Art Corner', 'Stamp a picture');
     expect(find.byType(StampScreen), findsOneWidget);
     expect(voice.said.last, 'Pick a stamp, then tap the picture!');
+    // Home sits in the top corner, as on every other screen.
+    expect(tester.getRect(find.bySemanticsLabel('Home')).top, lessThan(40));
 
     final paper = find.bySemanticsLabel('Drawing paper');
     final onPaper = find.descendant(

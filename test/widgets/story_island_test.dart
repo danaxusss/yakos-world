@@ -105,11 +105,14 @@ void main() {
     await tester.pumpAndSettle();
     final tiles = tester.widgetList<ActivityTile>(find.byType(ActivityTile));
     expect(tiles.map((t) => t.picture).toList(), [
-      for (final info in storyInfos) info.cousin.avatar,
+      for (final info in storyInfos) info.picture ?? info.cousin.avatar,
     ]);
     for (final tile in tiles) {
       expect(File(tile.picture).existsSync(), isTrue);
     }
+    // Lantern night has its own picture, not the same face as Jasmine's
+    // other story.
+    expect(tiles.map((t) => t.picture).toSet(), hasLength(storyInfos.length));
     await tester.pump(IslandScreen.helloDelay);
   });
 

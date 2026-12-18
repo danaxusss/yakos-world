@@ -10,6 +10,7 @@ import 'package:yakos_world/activities/sequence/sequence_screen.dart';
 import 'package:yakos_world/activities/values/values_activities.dart';
 import 'package:yakos_world/l10n/generated/app_localizations.dart';
 import 'package:yakos_world/profiles/age_band.dart';
+import 'package:yakos_world/widgets/picture_art.dart';
 
 import 'app_test.dart' show pumpApp;
 import 'creative_islands_test.dart' show open;
@@ -104,6 +105,17 @@ void main() {
       helpingRoutines.map((r) => r.instruction(en)),
       contains(voice.said.last),
     );
+    // The routine's own picture shows beside Yako.
+    final scene = tester.widget<PictureArt>(
+      find.descendant(
+        of: find.byKey(const ValueKey('sequenceScene')),
+        matching: find.byType(PictureArt),
+      ),
+    );
+    expect(helpingRoutines.map((r) => r.scene), contains(scene.asset));
+    for (final r in helpingRoutines) {
+      expect(File(r.scene).existsSync(), isTrue, reason: r.scene);
+    }
   });
 
   testWidgets('Values House opens in Arabic, right to left', (tester) async {

@@ -114,6 +114,9 @@ class _StampScreenState extends State<StampScreen> {
     return Scaffold(
       body: SafeArea(
         child: Row(
+          // Tools start at the top, so Home sits in the top corner as on
+          // every other screen.
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SingleChildScrollView(
               padding: const EdgeInsets.all(12),

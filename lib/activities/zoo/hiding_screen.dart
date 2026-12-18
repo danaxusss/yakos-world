@@ -324,18 +324,27 @@ class Bush extends StatelessWidget {
         onTap: onTap,
         child: LayoutBuilder(
           builder: (context, c) {
-            final size = min(c.maxHeight * 0.8, c.maxWidth * 0.6);
+            // Leaves headroom so the whole animal fits when it jumps out.
+            final size = min(c.maxHeight * 0.66, c.maxWidth * 0.6);
             final bushHeight = size * 0.55;
             // The animal stands behind the bush: the top [shown] part of it
             // shows above the bush's top edge.
             final peeking = bushHeight + (0.85 * shown - 1) * size;
+            // Out, at 1.1x scale, its head must stay inside the box.
+            final jumped = max(
+              peeking,
+              min(bushHeight * 0.9, c.maxHeight - size * 1.06),
+            );
             return Stack(
               alignment: Alignment.bottomCenter,
+              clipBehavior: Clip.none,
               children: [
                 AnimatedPositioned(
                   duration: duration,
-                  curve: out ? Curves.elasticOut : Curves.easeOutBack,
-                  bottom: out ? bushHeight * 0.9 : peeking,
+                  // Elastic only on the scale: an elastic jump overshoots
+                  // past the top.
+                  curve: Curves.easeOutBack,
+                  bottom: out ? jumped : peeking,
                   width: size,
                   height: size,
                   child: AnimatedScale(
