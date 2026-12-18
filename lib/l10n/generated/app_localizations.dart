@@ -2226,6 +2226,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Put the date back'**
   String get fairShareTakeBack;
+
+  /// Title of the balance scale game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance the scale'**
+  String get balanceTitle;
+
+  /// Spoken instruction of the balance game; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the scale level! The basket weighs {count}.'**
+  String balanceInstruction(int count);
+
+  /// Jamal's hint when the weights are heavier than the basket. Never a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Too heavy! Take one off.'**
+  String get balanceTooHeavy;
+
+  /// Praise when the scale is level with three or more weights; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'That makes {count}!'**
+  String balanceThatMakes(int count);
+
+  /// Accessibility label of a numbered weight block.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {count}'**
+  String balanceWeight(int count);
 }
 
 class _AppLocalizationsDelegate

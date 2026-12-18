@@ -1611,5 +1611,40 @@
   "fairShareTakeBack": "Put the date back",
   "@fairShareTakeBack": {
     "description": "Accessibility label of a date on a plate: tapping it puts it back on the tray."
+  },
+  "balanceTitle": "Balance the scale",
+  "@balanceTitle": {
+    "description": "Title of the balance scale game on Number Beach."
+  },
+  "balanceInstruction": "Make the scale level! The basket weighs {count}.",
+  "@balanceInstruction": {
+    "description": "Spoken instruction of the balance game; the number clip follows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceTooHeavy": "Too heavy! Take one off.",
+  "@balanceTooHeavy": {
+    "description": "Jamal's hint when the weights are heavier than the basket. Never a failure."
+  },
+  "balanceThatMakes": "That makes {count}!",
+  "@balanceThatMakes": {
+    "description": "Praise when the scale is level with three or more weights; the number clip follows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceWeight": "Weight {count}",
+  "@balanceWeight": {
+    "description": "Accessibility label of a numbered weight block.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }
