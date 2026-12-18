@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app/app_services.dart';
 import '../audio/sounds.dart';
 
+import 'micro_motion.dart';
 import 'yako_motion.dart';
 
 export 'yako_motion.dart';
@@ -97,6 +98,9 @@ class _YakoImageState extends State<YakoImage>
   bool _reduceMotion = false;
   bool _started = false;
 
+  /// Bumped on each happy pose change, to play a sparkle burst.
+  int _sparkle = 0;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -119,6 +123,11 @@ class _YakoImageState extends State<YakoImage>
       if (reaction != null) _play(reaction);
       final sound = widget.pose.sound;
       if (oldWidget.pose != widget.pose && sound != null) _sound(sound);
+      // A right answer (or any happy pose) twinkles.
+      if (oldWidget.pose != widget.pose &&
+          widget.pose.reaction == YakoMotion.celebrate) {
+        _sparkle++;
+      }
     }
   }
 
@@ -154,16 +163,19 @@ class _YakoImageState extends State<YakoImage>
     final image = SizedBox(
       height: widget.height,
       width: widget.height * YakoImage.aspectRatio,
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 200),
-        transitionBuilder: (child, animation) =>
-            ScaleTransition(scale: animation, child: child),
-        child: Image.asset(
-          widget.pose.assetPath,
-          key: ValueKey(widget.pose),
-          height: widget.height,
-          fit: BoxFit.contain,
-          excludeFromSemantics: true,
+      child: SparkleBurst(
+        trigger: _sparkle,
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          transitionBuilder: (child, animation) =>
+              ScaleTransition(scale: animation, child: child),
+          child: Image.asset(
+            widget.pose.assetPath,
+            key: ValueKey(widget.pose),
+            height: widget.height,
+            fit: BoxFit.contain,
+            excludeFromSemantics: true,
+          ),
         ),
       ),
     );

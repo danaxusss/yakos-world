@@ -5,9 +5,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/app_services.dart';
 import '../audio/sounds.dart';
+import '../characters/cousin_view.dart';
 import '../characters/friends.dart';
+import '../widgets/motion_prefs.dart';
+import '../widgets/yako_image.dart';
 import '../world/world.dart';
 import 'activity_scope.dart';
+import 'celebration_effects.dart';
 import 'sticker_book.dart';
 import 'stickers.dart';
 
@@ -43,8 +47,25 @@ Future<void> celebrateFinish(BuildContext context) async {
   overlay.insert(entry);
 }
 
-/// Confetti, the sticker popping in and the friend cheering. Tapping
-/// anywhere closes it; it also closes by itself after [duration].
+/// Who jumps in to celebrate beside the island's friend.
+enum CelebrationGuest {
+  yako,
+  fati,
+  jasmine,
+  jawhar;
+
+  /// The cousin, or null for Yako.
+  Cousin? get cousin => switch (this) {
+    yako => null,
+    fati => Cousin.fati,
+    jasmine => Cousin.jasmine,
+    jawhar => Cousin.jawhar,
+  };
+}
+
+/// A party effect, the sticker popping in, the friend cheering and Yako or a
+/// cousin jumping in. The effect and the guest change from game to game.
+/// Tapping anywhere closes it; it also closes by itself after [duration].
 class CelebrationOverlay extends StatefulWidget {
   const CelebrationOverlay({
     super.key,
@@ -54,6 +75,8 @@ class CelebrationOverlay extends StatefulWidget {
     required this.stars,
     required this.onDone,
     this.random,
+    this.style,
+    this.guest,
   });
 
   final ActivityEntry activity;
@@ -62,6 +85,15 @@ class CelebrationOverlay extends StatefulWidget {
   final int stars;
   final VoidCallback onDone;
   final Random? random;
+
+  /// The party effect; random when null.
+  final CelebrationStyle? style;
+
+  /// Who jumps in; random when null.
+  final CelebrationGuest? guest;
+
+  /// How long the guest takes to jump in.
+  static const Duration guestEntry = Duration(milliseconds: 500);
 
   static const Duration duration = Duration(milliseconds: 3400);
 
@@ -76,13 +108,25 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
     duration: CelebrationOverlay.duration,
   );
   late final List<Confetto> _confetti;
+  late final CelebrationStyle _style;
+  late final CelebrationGuest _guest;
+  late final int _seed;
   bool _done = false;
 
   @override
   void initState() {
     super.initState();
     final random = widget.random ?? Random();
-    _confetti = List.generate(90, (_) => Confetto.random(random));
+    _style =
+        widget.style ??
+        CelebrationStyle.values[random.nextInt(CelebrationStyle.values.length)];
+    _guest =
+        widget.guest ??
+        CelebrationGuest.values[random.nextInt(CelebrationGuest.values.length)];
+    _seed = random.nextInt(1 << 20);
+    _confetti = _style == CelebrationStyle.confetti
+        ? List.generate(90, (_) => Confetto.random(random))
+        : const [];
     _controller
       ..addStatusListener((status) {
         if (status == AnimationStatus.completed) _finish();
@@ -102,9 +146,45 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
     super.dispose();
   }
 
+  CustomPainter _painter(double t, bool contrast) => switch (_style) {
+    CelebrationStyle.confetti => ConfettiPainter(
+      _confetti,
+      t,
+      highContrast: contrast,
+    ),
+    CelebrationStyle.starBurst => StarBurstPainter(
+      t,
+      seed: _seed,
+      highContrast: contrast,
+    ),
+    CelebrationStyle.balloons => BalloonsPainter(
+      t,
+      seed: _seed,
+      highContrast: contrast,
+    ),
+    CelebrationStyle.fireworks => FireworksPainter(
+      t,
+      seed: _seed,
+      highContrast: contrast,
+    ),
+  };
+
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final reduceMotion = reduceMotionOf(context);
+    final contrast = highContrastOf(context);
+    final guestCousin = _guest.cousin;
+    final guest = guestCousin == null
+        ? const YakoImage(YakoPose.jumping, height: 170)
+        : CousinView(
+            guestCousin,
+            height: 170,
+            motion: CousinMotion.jump,
+            ambient: false,
+          );
+    final entryEnd =
+        CelebrationOverlay.guestEntry.inMicroseconds /
+        CelebrationOverlay.duration.inMicroseconds;
     final island = islandOfActivity(widget.activity.id);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -126,12 +206,18 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
             opacity: fade,
             child: Stack(
               children: [
-                const Positioned.fill(
-                  child: ColoredBox(color: Color(0x66000000)),
+                Positioned.fill(
+                  child: ColoredBox(
+                    color: contrast
+                        ? const Color(0xB3000000)
+                        : const Color(0x66000000),
+                  ),
                 ),
                 if (!reduceMotion)
                   Positioned.fill(
-                    child: CustomPaint(painter: ConfettiPainter(_confetti, t)),
+                    child: RepaintBoundary(
+                      child: CustomPaint(painter: _painter(t, contrast)),
+                    ),
                   ),
                 Center(
                   child: Transform.scale(
@@ -145,6 +231,26 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
                         stars: widget.stars,
                         shine: widget.isNew,
                       ),
+                    ),
+                  ),
+                ),
+                // Yako or a cousin jumps in from below.
+                PositionedDirectional(
+                  bottom: 16,
+                  start: 24,
+                  child: ExcludeSemantics(
+                    child: Transform.translate(
+                      offset: Offset(
+                        0,
+                        reduceMotion
+                            ? 0
+                            : 260 *
+                                  (1 -
+                                      Curves.easeOutBack.transform(
+                                        (t / entryEnd).clamp(0.0, 1.0),
+                                      )),
+                      ),
+                      child: guest,
                     ),
                   ),
                 ),
@@ -208,10 +314,13 @@ const List<Color> confettiColors = [
 
 /// Confetti bursting up from the middle and drifting down.
 class ConfettiPainter extends CustomPainter {
-  ConfettiPainter(this.pieces, this.t);
+  ConfettiPainter(this.pieces, this.t, {this.highContrast = false});
 
   final List<Confetto> pieces;
   final double t;
+
+  /// Adds dark outlines so every piece stands out.
+  final bool highContrast;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -225,17 +334,21 @@ class ConfettiPainter extends CustomPainter {
         ..save()
         ..translate(x, y)
         ..rotate(p.spin * t);
+      final outline = Paint()
+        ..color = const Color(0xFF000000)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5;
       if (p.round) {
         canvas.drawCircle(Offset.zero, p.size / 2, paint);
+        if (highContrast) canvas.drawCircle(Offset.zero, p.size / 2, outline);
       } else {
-        canvas.drawRect(
-          Rect.fromCenter(
-            center: Offset.zero,
-            width: p.size,
-            height: p.size * 0.5,
-          ),
-          paint,
+        final rect = Rect.fromCenter(
+          center: Offset.zero,
+          width: p.size,
+          height: p.size * 0.5,
         );
+        canvas.drawRect(rect, paint);
+        if (highContrast) canvas.drawRect(rect, outline);
       }
       canvas.restore();
     }
