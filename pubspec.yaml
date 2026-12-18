@@ -96,6 +96,7 @@ flutter:
     - assets/content/zoo/
     - assets/content/shapes/
     - assets/content/first_sound/
+    - assets/content/art/
     - assets/audio/
     - assets/audio/animals/
     - assets/audio/sfx/
@@ -166,6 +167,12 @@ flutter:
     - assets/audio/fr/pillars/
     - assets/audio/fr/ramadan_eid/
     - assets/audio/fr/creation/
+    - assets/audio/ar/homes/
+    - assets/audio/ar/good_deeds/
+    - assets/audio/en/homes/
+    - assets/audio/en/good_deeds/
+    - assets/audio/fr/homes/
+    - assets/audio/fr/good_deeds/
 
   fonts:
     # Andika (SIL, OFL): made for early readers; clear a/g and l/I shapes.

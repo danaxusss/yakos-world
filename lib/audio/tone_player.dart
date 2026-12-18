@@ -5,7 +5,8 @@ import 'synth.dart';
 
 /// Plays short synthesised instrument notes.
 abstract class TonePlayer {
-  Future<void> play(Timbre timbre, String note);
+  /// Plays [note]; a [volume] below 1 plays it more quietly.
+  Future<void> play(Timbre timbre, String note, {double volume = 1});
   Future<void> dispose();
 }
 
@@ -22,10 +23,10 @@ class DeviceTonePlayer implements TonePlayer {
   int _next = 0;
 
   @override
-  Future<void> play(Timbre timbre, String note) async {
+  Future<void> play(Timbre timbre, String note, {double volume = 1}) async {
     final bytes = _cache.putIfAbsent(
-      '${timbre.name}:$note',
-      () => Synth.note(timbre, note),
+      '${timbre.name}:$note:$volume',
+      () => Synth.note(timbre, note, volume: volume),
     );
     try {
       if (_players.length < _voices) {
@@ -52,13 +53,14 @@ class DeviceTonePlayer implements TonePlayer {
   }
 }
 
-/// Records the notes it was asked to play. Used in tests.
+/// Records the notes it was asked to play, as `timbre:note`, with
+/// `@volume` added for quieter notes. Used in tests.
 class RecordingTonePlayer implements TonePlayer {
   final List<String> played = [];
 
   @override
-  Future<void> play(Timbre timbre, String note) async {
-    played.add('${timbre.name}:$note');
+  Future<void> play(Timbre timbre, String note, {double volume = 1}) async {
+    played.add('${timbre.name}:$note${volume == 1 ? '' : '@$volume'}');
   }
 
   @override

@@ -1,0 +1,243 @@
+{
+ "id": "homes",
+ "template": "picture_sort",
+ "review": "pending native-speaker review",
+ "note": "Where do I live? Sort animals into their homes. Pictures are assets/pictures/zoo/<picture>.png; emoji are placeholders until the illustrator's art arrives. Animal names: assets/audio/<lang>/animals/<id>.mp3 (shared with Animal sounds); homes: assets/audio/<lang>/homes/<id>.mp3.",
+ "pictures": "zoo",
+ "item_audio": "animals",
+ "basket_audio": "homes",
+ "baskets": [
+  {
+   "id": "farm",
+   "emoji": "🏡",
+   "color": "#E9C46A",
+   "words": {
+    "en": "farm",
+    "ar": "المَزْرَعَة",
+    "fr": "la ferme"
+   }
+  },
+  {
+   "id": "sea",
+   "emoji": "🌊",
+   "color": "#8FC9E8",
+   "words": {
+    "en": "sea",
+    "ar": "البَحْر",
+    "fr": "la mer"
+   }
+  },
+  {
+   "id": "jungle",
+   "emoji": "🌴",
+   "color": "#8CC084",
+   "words": {
+    "en": "jungle",
+    "ar": "الغَابَة",
+    "fr": "la jungle"
+   }
+  },
+  {
+   "id": "sky",
+   "emoji": "☁️",
+   "color": "#CFE3F7",
+   "words": {
+    "en": "sky",
+    "ar": "السَّمَاء",
+    "fr": "le ciel"
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "cow",
+   "basket": "farm",
+   "picture": "cow",
+   "words": {
+    "en": "cow",
+    "ar": "بَقَرَة",
+    "fr": "vache"
+   }
+  },
+  {
+   "id": "sheep",
+   "basket": "farm",
+   "picture": "sheep",
+   "words": {
+    "en": "sheep",
+    "ar": "خَرُوف",
+    "fr": "mouton"
+   }
+  },
+  {
+   "id": "rooster",
+   "basket": "farm",
+   "picture": "rooster",
+   "words": {
+    "en": "rooster",
+    "ar": "دِيك",
+    "fr": "coq"
+   }
+  },
+  {
+   "id": "duck",
+   "basket": "farm",
+   "picture": "duck",
+   "words": {
+    "en": "duck",
+    "ar": "بَطَّة",
+    "fr": "canard"
+   }
+  },
+  {
+   "id": "horse",
+   "basket": "farm",
+   "emoji": "🐴",
+   "words": {
+    "en": "horse",
+    "ar": "حِصَان",
+    "fr": "cheval"
+   }
+  },
+  {
+   "id": "fish",
+   "basket": "sea",
+   "emoji": "🐟",
+   "words": {
+    "en": "fish",
+    "ar": "سَمَكَة",
+    "fr": "poisson"
+   }
+  },
+  {
+   "id": "octopus",
+   "basket": "sea",
+   "emoji": "🐙",
+   "words": {
+    "en": "octopus",
+    "ar": "أُخْطُبُوط",
+    "fr": "pieuvre"
+   }
+  },
+  {
+   "id": "whale",
+   "basket": "sea",
+   "emoji": "🐳",
+   "words": {
+    "en": "whale",
+    "ar": "حُوت",
+    "fr": "baleine"
+   }
+  },
+  {
+   "id": "crab",
+   "basket": "sea",
+   "emoji": "🦀",
+   "words": {
+    "en": "crab",
+    "ar": "سَلْطَعُون",
+    "fr": "crabe"
+   }
+  },
+  {
+   "id": "dolphin",
+   "basket": "sea",
+   "emoji": "🐬",
+   "words": {
+    "en": "dolphin",
+    "ar": "دُلْفِين",
+    "fr": "dauphin"
+   }
+  },
+  {
+   "id": "lion",
+   "basket": "jungle",
+   "picture": "lion",
+   "words": {
+    "en": "lion",
+    "ar": "أَسَد",
+    "fr": "lion"
+   }
+  },
+  {
+   "id": "monkey",
+   "basket": "jungle",
+   "emoji": "🐒",
+   "words": {
+    "en": "monkey",
+    "ar": "قِرْد",
+    "fr": "singe"
+   }
+  },
+  {
+   "id": "elephant",
+   "basket": "jungle",
+   "emoji": "🐘",
+   "words": {
+    "en": "elephant",
+    "ar": "فِيل",
+    "fr": "éléphant"
+   }
+  },
+  {
+   "id": "tiger",
+   "basket": "jungle",
+   "emoji": "🐅",
+   "words": {
+    "en": "tiger",
+    "ar": "نَمِر",
+    "fr": "tigre"
+   }
+  },
+  {
+   "id": "giraffe",
+   "basket": "jungle",
+   "emoji": "🦒",
+   "words": {
+    "en": "giraffe",
+    "ar": "زَرَافَة",
+    "fr": "girafe"
+   }
+  },
+  {
+   "id": "owl",
+   "basket": "sky",
+   "picture": "owl",
+   "words": {
+    "en": "owl",
+    "ar": "بُومَة",
+    "fr": "hibou"
+   }
+  },
+  {
+   "id": "bee",
+   "basket": "sky",
+   "picture": "bee",
+   "words": {
+    "en": "bee",
+    "ar": "نَحْلَة",
+    "fr": "abeille"
+   }
+  },
+  {
+   "id": "eagle",
+   "basket": "sky",
+   "emoji": "🦅",
+   "words": {
+    "en": "eagle",
+    "ar": "نَسْر",
+    "fr": "aigle"
+   }
+  },
+  {
+   "id": "butterfly",
+   "basket": "sky",
+   "emoji": "🦋",
+   "words": {
+    "en": "butterfly",
+    "ar": "فَرَاشَة",
+    "fr": "papillon"
+   }
+  }
+ ]
+}

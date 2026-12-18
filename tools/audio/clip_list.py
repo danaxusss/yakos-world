@@ -256,11 +256,33 @@ def dua_clips(lang):
         yield audio(lang, "dua", f"{item['id']}_scene"), item["scene"][lang]
 
 
+def homes_clips(lang):
+    """Where do I live?: animal names (shared animals/ folder) and homes."""
+    pack = load("assets/content/zoo/homes.json")
+    for item in pack["items"]:
+        yield audio(lang, pack["item_audio"], item["id"]), item["words"][lang]
+    for basket in pack["baskets"]:
+        yield audio(lang, pack["basket_audio"], basket["id"]), basket["words"][lang]
+
+
+def scene_choice_clips(lang):
+    """Scene-choice packs: <pack id>/choice_<id>.mp3 and story scenes."""
+    for name in ["good_deeds"]:
+        pack = load(f"assets/content/values/{name}.json")
+        for choice in pack["choices"]:
+            yield audio(lang, pack["id"], f"choice_{choice['id']}"), choice["words"][lang]
+        for scene in pack["scenes"]:
+            if scene.get("prompt"):
+                yield audio(lang, pack["id"], scene["id"]), scene["prompt"][lang]
+
+
 SOURCES = [
     ui_clips,
     ui_prompt_clips,
     word_pack_clips,
     animal_clips,
+    homes_clips,
+    scene_choice_clips,
     sequence_clips,
     kind_clips,
     dua_clips,

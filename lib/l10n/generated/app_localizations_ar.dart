@@ -1060,4 +1060,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gamesAMissingLook => 'اُنْظُرْ جَيِّدًا!';
+
+  @override
+  String get gamesBHomesTitle => 'أَيْنَ أَعِيشُ؟';
+
+  @override
+  String get gamesBHomesInstruction => 'أَيْنَ يَعِيشُ؟';
+
+  @override
+  String get gamesBHidingTitle => 'مَنْ يَخْتَبِئُ؟';
+
+  @override
+  String get gamesBHidingInstruction => 'مَنْ يَخْتَبِئُ؟ اِسْتَمِعْ!';
+
+  @override
+  String get gamesBLoudQuietTitle => 'عَالٍ وَهَادِئٌ';
+
+  @override
+  String get gamesBLoud => 'بِصَوْتٍ عَالٍ!';
+
+  @override
+  String get gamesBQuiet => 'بِصَوْتٍ هَادِئٍ!';
+
+  @override
+  String get gamesBLoudQuietListen =>
+      'اِسْتَمِعْ، ثُمَّ اِعْزِفْ عَلَى الطَّبْلِ!';
+
+  @override
+  String get gamesBStampTitle => 'اِطْبَعْ صُورَةً';
+
+  @override
+  String get gamesBStampInstruction =>
+      'اِخْتَرْ خَتْمًا، ثُمَّ اُنْقُرْ عَلَى الصُّورَةِ!';
+
+  @override
+  String get gamesBStampBackground => 'غَيِّرِ الْخَلْفِيَّةَ';
+
+  @override
+  String get gamesBRobotCollectTitle => 'اِجْمَعِ النُّجُومَ';
+
+  @override
+  String get gamesBRobotCollectInstruction =>
+      'اِجْمَعْ كُلَّ النُّجُومِ، ثُمَّ اضْغَطْ عَلَى تَشْغِيلٍ.';
+
+  @override
+  String get gamesBDeedsTitle => 'أَعْمَالٌ طَيِّبَةٌ';
+
+  @override
+  String get gamesBDeedsQuestion => 'مَا الْعَمَلُ الطَّيِّبُ الَّذِي تَرَاهُ؟';
+
+  @override
+  String get gamesBDeedsPraise => 'نَعَمْ! هَذَا عَمَلٌ طَيِّبٌ!';
 }

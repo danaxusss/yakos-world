@@ -183,8 +183,47 @@ class _HelpingHandsScreenState extends State<HelpingHandsScreen> {
   );
 }
 
+/// Placeholder pictures of the good deeds' answer cards.
+const Map<String, IconData> goodDeedIcons = {
+  'share': Icons.volunteer_activism_rounded,
+  'help': Icons.handshake_rounded,
+  'tidy': Icons.inventory_2_rounded,
+  'plants': Icons.local_florist_rounded,
+  'animals': Icons.pets_rounded,
+  'thanks': Icons.favorite_rounded,
+  'clean': Icons.clean_hands_rounded,
+};
+
+/// Draws a good-deed answer card.
+Widget goodDeedPicture(String key, double size) => Icon(
+  goodDeedIcons[key] ?? Icons.help_rounded,
+  size: size,
+  color: valuesColor,
+);
+
+/// Good deeds: a cousin (Fati, Jasmine or Jawhar) does something kind; the
+/// child names the good deed. Scene-choice template with the cousins'
+/// values pictures.
+final ActivityEntry goodDeeds = ActivityEntry(
+  id: 'values_good_deeds',
+  titleKey: 'gamesBDeedsTitle',
+  title: (l10n) => l10n.gamesBDeedsTitle,
+  picture: 'assets/characters/jasmine/values_helping_hand.png',
+  icon: Icons.favorite_rounded,
+  builder: (_) => SceneChoiceScreen(
+    assetPath: 'assets/content/values/good_deeds.json',
+    questionKey: 'gamesBDeedsQuestion',
+    question: (l10n) => l10n.gamesBDeedsQuestion,
+    praiseKey: 'gamesBDeedsPraise',
+    praise: (l10n) => l10n.gamesBDeedsPraise,
+    picture: goodDeedPicture,
+    color: valuesColor,
+  ),
+);
+
 final List<ActivityEntry> valuesActivities = [
   yakoFeelings,
   magicWords,
   helpingHands,
+  goodDeeds,
 ];

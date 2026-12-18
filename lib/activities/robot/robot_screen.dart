@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_services.dart';
 import '../../app/theme.dart';
+import '../../audio/sounds.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
@@ -16,7 +17,8 @@ const Color _bipColor = Color(0xFF6B5CA5);
 
 /// Reusable robot screen: guide Bip the robot to the star on a small grid.
 /// The pack's mode decides how: drive (arrow moves at once), plan (build a
-/// row of arrows, then play) or fix (change the wrong arrow, then play).
+/// row of arrows, then play), fix (change the wrong arrow, then play) or
+/// collect (plan a row that picks up every star).
 class RobotScreen extends StatefulWidget {
   const RobotScreen({super.key, required this.packName, this.stepTime});
 
@@ -34,6 +36,7 @@ class _RobotScreenState extends State<RobotScreen> {
   RobotPack? _pack;
   int _index = 0;
   late Point<int> _bip;
+  Set<Point<int>> _collected = {};
   List<RobotMove> _program = [];
   bool _running = false;
   int _step = -1;
@@ -75,12 +78,14 @@ class _RobotScreenState extends State<RobotScreen> {
     RobotMode.drive => 'robotDriveInstruction',
     RobotMode.plan => 'robotPlanInstruction',
     RobotMode.fix => 'robotFixInstruction',
+    RobotMode.collect => 'gamesBRobotCollectInstruction',
   };
 
   String _instruction(AppLocalizations l10n) => switch (_mode) {
     RobotMode.drive => l10n.robotDriveInstruction,
     RobotMode.plan => l10n.robotPlanInstruction,
     RobotMode.fix => l10n.robotFixInstruction,
+    RobotMode.collect => l10n.gamesBRobotCollectInstruction,
   };
 
   void _sayInstruction() {
@@ -100,6 +105,7 @@ class _RobotScreenState extends State<RobotScreen> {
     _timer?.cancel();
     setState(() {
       _bip = _level.start;
+      _collected = {};
       _program = List.of(_level.program);
       _running = false;
       _solved = false;
@@ -152,10 +158,20 @@ class _RobotScreenState extends State<RobotScreen> {
       _bip = next;
       _yako = YakoPose.happy;
     });
-    if (next == _level.goal) _success();
+    _pickUp(next);
+    if (_level.targets.every((t) => t == next || _collected.contains(t))) {
+      _success();
+    }
   }
 
-  // Plan mode: add an arrow to the row.
+  /// Bip picks up a star on [cell], with a twinkle.
+  void _pickUp(Point<int> cell) {
+    if (!_level.stars.contains(cell) || _collected.contains(cell)) return;
+    _services.sounds.play(Sfx.star);
+    setState(() => _collected = {..._collected, cell});
+  }
+
+  // Plan and collect modes: add an arrow to the row.
   void _add(RobotMove move) {
     if (_running || _solved || _program.length >= _level.maxCards) return;
     setState(() {
@@ -195,6 +211,7 @@ class _RobotScreenState extends State<RobotScreen> {
           _bip = run.path[i];
           _step = i - 1;
         });
+        _pickUp(run.path[i]);
         return;
       }
       t.cancel();
@@ -213,6 +230,7 @@ class _RobotScreenState extends State<RobotScreen> {
           if (!mounted) return;
           setState(() {
             _bip = _level.start;
+            _collected = {};
             _step = -1;
           });
         });
@@ -268,6 +286,7 @@ class _RobotScreenState extends State<RobotScreen> {
                           key: ValueKey('${pack.id}-$_index-$_sessionId'),
                           level: _level,
                           bip: _bip,
+                          collected: _collected,
                           stepTime: _stepTime,
                         ),
                       ),
@@ -276,9 +295,9 @@ class _RobotScreenState extends State<RobotScreen> {
                   if (_mode != RobotMode.drive)
                     _ProgramRow(
                       program: _program,
-                      slots: _mode == RobotMode.plan
-                          ? _level.maxCards
-                          : _program.length,
+                      slots: _mode == RobotMode.fix
+                          ? _program.length
+                          : _level.maxCards,
                       active: _running ? _step : -1,
                       onTap: _tapCard,
                       labelFor: (m) => _moveLabel(l10n, m),
@@ -433,11 +452,15 @@ class RobotGrid extends StatelessWidget {
     super.key,
     required this.level,
     required this.bip,
+    this.collected = const {},
     this.stepTime = const Duration(milliseconds: 450),
   });
 
   final RobotLevel level;
   final Point<int> bip;
+
+  /// Stars Bip has picked up: they pop away.
+  final Set<Point<int>> collected;
   final Duration stepTime;
 
   @override
@@ -483,15 +506,31 @@ class RobotGrid extends StatelessWidget {
                       size: cell * 0.6,
                     ),
                   ),
-                at(
-                  level.goal,
-                  Icon(
-                    Icons.star_rounded,
-                    key: const ValueKey('robotStar'),
-                    color: const Color(0xFFD9A441),
-                    size: cell * 0.75,
+                if (level.goal case final goal?)
+                  at(
+                    goal,
+                    Icon(
+                      Icons.star_rounded,
+                      key: const ValueKey('robotStar'),
+                      color: const Color(0xFFD9A441),
+                      size: cell * 0.75,
+                    ),
                   ),
-                ),
+                for (final star in level.stars)
+                  at(
+                    star,
+                    AnimatedScale(
+                      key: ValueKey('robotStar-${star.x}-${star.y}'),
+                      scale: collected.contains(star) ? 0 : 1,
+                      duration: stepTime * 0.8,
+                      curve: Curves.easeInBack,
+                      child: Icon(
+                        Icons.star_rounded,
+                        color: const Color(0xFFD9A441),
+                        size: cell * 0.6,
+                      ),
+                    ),
+                  ),
                 AnimatedPositioned(
                   duration: stepTime * 0.8,
                   curve: Curves.easeInOut,

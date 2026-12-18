@@ -42,6 +42,7 @@ class Scene {
     this.icon,
     this.prompt = const {},
     this.reveal,
+    this.character = 'yako',
   });
 
   factory Scene.fromJson(Map<String, dynamic> json) {
@@ -58,6 +59,7 @@ class Scene {
       icon: json['icon'] as String?,
       prompt: prompt is Map ? Map<String, String>.from(prompt) : const {},
       reveal: json['reveal'] as String?,
+      character: (json['character'] as String?) ?? 'yako',
     );
     if (scene.yako == null && scene.icon == null) {
       throw FormatException('Scene $id needs a Yako picture or an icon.');
@@ -70,8 +72,13 @@ class Scene {
   /// Id of the right [SceneChoiceOption].
   final String answer;
 
-  /// Yako picture shown while asking, for example `expression_sad`.
+  /// Picture of [character] shown while asking, for example
+  /// `expression_sad`.
   final String? yako;
+
+  /// Whose picture folder [yako] and [reveal] come from: `yako`, or a
+  /// cousin (`fati`, `jasmine`, `jawhar`).
+  final String character;
 
   /// Picture key of the scene when Yako is not shown (a story).
   final String? icon;
@@ -88,10 +95,10 @@ class Scene {
   String? promptText(String language) => prompt[language] ?? prompt['en'];
 
   String? get yakoAsset =>
-      yako == null ? null : 'assets/characters/yako/$yako.png';
+      yako == null ? null : 'assets/characters/$character/$yako.png';
 
   String? get revealAsset =>
-      reveal == null ? yakoAsset : 'assets/characters/yako/$reveal.png';
+      reveal == null ? yakoAsset : 'assets/characters/$character/$reveal.png';
 }
 
 /// Content of a "look or listen, then pick" activity (feelings, good
