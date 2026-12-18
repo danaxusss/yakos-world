@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/world/world.dart';
 
 void main() {
@@ -58,5 +59,60 @@ void main() {
     expect(sightWords.isFor('fr'), isFalse);
     expect(syllables.isFor('fr'), isTrue);
     expect(syllables.isFor('en'), isFalse);
+  });
+
+  group('age bands', () {
+    test('tracing, reading, clock, money and planning are not for 2–3', () {
+      for (final entry in [
+        traceLetters,
+        traceNumbers,
+        harakat,
+        blending,
+        sightWords,
+        syllables,
+        whatTimeIsIt,
+        dirhamShop,
+        planBipPath,
+        fixBipPath,
+      ]) {
+        expect(entry.suits(AgeBand.littleExplorers), isFalse, reason: entry.id);
+        expect(entry.suits(AgeBand.brightStars), isTrue, reason: entry.id);
+      }
+      expect(whatTimeIsIt.suits(AgeBand.curiousMinds), isFalse);
+      expect(traceNumbers.suits(AgeBand.curiousMinds), isTrue);
+    });
+
+    test('band and language filters combine', () {
+      expect(harakat.isAvailable('ar', AgeBand.curiousMinds), isTrue);
+      expect(harakat.isAvailable('en', AgeBand.youngLearners), isFalse);
+      expect(harakat.isAvailable('ar', AgeBand.littleExplorers), isFalse);
+      expect(countTheFish.isAvailable('fr', AgeBand.littleExplorers), isTrue);
+    });
+
+    test('every open island keeps games for every band and language', () {
+      for (final island in worldIslands.where((i) => i.isOpen)) {
+        for (final band in AgeBand.values) {
+          for (final lang in ['en', 'ar', 'fr']) {
+            expect(
+              island.activities.where((a) => a.isAvailable(lang, band)),
+              isNotEmpty,
+              reason: '${island.id} $lang ${band.name}',
+            );
+          }
+        }
+      }
+    });
+
+    test('a band range is never empty', () {
+      for (final island in worldIslands) {
+        for (final a in island.activities) {
+          expect(
+            a.minBand.index,
+            lessThanOrEqualTo(a.maxBand.index),
+            reason: a.id,
+          );
+        }
+      }
+    });
   });
 }
