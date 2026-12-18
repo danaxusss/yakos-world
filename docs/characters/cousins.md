@@ -1,6 +1,6 @@
 # Yako's cousins
 
-Fati, Jasmine and Jawhar are Yako's cousins. Each folder holds the
+Fati, Jasmin and Jawhar are Yako's cousins. Each folder holds the
 approved character sheet (`character_sheet.png`, from Nouredine,
 2026-12-17) and the separate pictures cut from it with
 `tools/art/cut_character_sheet.py`. The layout and file names match
@@ -9,7 +9,7 @@ Yako's folder; only the values row differs.
 | Cousin | Look | Values pictures |
 | --- | --- | --- |
 | Fati | about 3, pink pinafore, curly bun with a pink bow | `values_kitten`, `values_giving_apple`, `values_watering`, `values_thank_you`, `values_gift`, `values_bubbles` |
-| Jasmine | about 6, red glasses, braids, yellow top, teal skirt | `values_helping_hand`, `values_tidying`, `values_ramadan_lantern`, `values_dua`, `values_reading_green_book`, `values_sharing_cookies` |
+| Jasmin | about 6, red glasses, braids, yellow top, teal skirt | `values_helping_hand`, `values_tidying`, `values_ramadan_lantern`, `values_dua`, `values_reading_green_book`, `values_sharing_cookies` |
 | Jawhar | about 6, cream T-shirt with a sun, rolled jeans | `values_sharing_ball`, `values_helping_basket`, `values_football`, `values_teddy`, `values_washing_hands`, `values_plant` |
 
 Every folder also has the turnaround, expressions, action poses,

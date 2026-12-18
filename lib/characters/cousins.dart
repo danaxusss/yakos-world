@@ -9,7 +9,7 @@ enum Cousin {
     'values_gift',
     'values_bubbles',
   ]),
-  jasmine([
+  jasmin([
     'values_helping_hand',
     'values_tidying',
     'values_ramadan_lantern',
