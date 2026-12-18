@@ -1,0 +1,25 @@
+{
+  "id": "traffic_jam",
+  "levels": [
+    {"id": "j01", "moves": 2, "board": ["......", "c..a..", "cRRa..", ".ddd..", "......", "...bb."]},
+    {"id": "j02", "moves": 3, "board": ["...ffa", "..gg.a", "RRbh..", "..bhc.", "....c.", "dddee."]},
+    {"id": "j03", "moves": 3, "board": ["..ffll", "gghh.c", "jRR..c", "jd.aaa", "kdii..", "keeebb"]},
+    {"id": "j04", "moves": 4, "board": ["......", "......", ".RRbcd", "...bcd", "...bed", "aa..e."]},
+    {"id": "j05", "moves": 4, "board": ["b.afee", "b.af..", "RR.f..", ".hhhd.", "ii..d.", "..ccgg"]},
+    {"id": "j06", "moves": 5, "board": [".aaa..", "ddbbgg", "..RRk.", "e.iik.", "eff.hh", "jj.cc."]},
+    {"id": "j07", "moves": 5, "board": [".hh.g.", "cc.bga", "iRRb.a", "i.eeea", "i.ffkk", "jjdd.."]},
+    {"id": "j08", "moves": 6, "board": [".baaa.", ".bg.f.", "RRg.f.", ".hh...", ".eecc.", "....dd"]},
+    {"id": "j09", "moves": 6, "board": [".....i", "aaa..i", "RRbf.h", "e.bf.h", "egccd.", ".g..d."]},
+    {"id": "j10", "moves": 7, "board": ["fhhll.", "f.aae.", "RR..ei", ".ccdki", "gb.dk.", "gb..jj"]},
+    {"id": "j11", "moves": 7, "board": [".ii.c.", "....ce", "RR.fce", "hggfdd", "haa...", ".bb..."]},
+    {"id": "j12", "moves": 8, "board": ["ik..cc", "ikaa.f", "RRb..f", "..b..f", "eeegdd", ".hhgjj"]},
+    {"id": "j13", "moves": 8, "board": ["ii.cc.", "gga.hf", "RRa.hf", ".ba..f", "db....", "dbeee."]},
+    {"id": "j14", "moves": 9, "board": ["..hdjj", "i.hdgg", "iRRd.e", "..ccce", "kb...a", "kb.ffa"]},
+    {"id": "j15", "moves": 9, "board": ["....aj", "kgggaj", "kRR.cf", "e.hhcf", "ebddll", ".b..ii"]},
+    {"id": "j16", "moves": 10, "board": ["cc.iii", "gg..bk", ".RR.bk", "lefjj.", "lefhhd", "aa...d"]},
+    {"id": "j17", "moves": 11, "board": ["ifgggc", "ifbd.c", "RRbd..", ".j.eeh", ".ja..h", "kka..."]},
+    {"id": "j18", "moves": 12, "board": ["......", "...ba.", "RR.ba.", "...ba.", ".d.cc.", ".d.ee."]},
+    {"id": "j19", "moves": 13, "board": ["bb.ccc", ".ii.g.", ".RR.gf", "ellddf", "ehjjjk", ".h.aak"]},
+    {"id": "j20", "moves": 14, "board": ["ggg.c.", "iii.cf", "ahRRcf", "ahdee.", "a.d..k", "jjbb.k"]}
+  ]
+}

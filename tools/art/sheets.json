@@ -702,5 +702,29 @@
       ]
     ],
     "max_px": 768
+  },
+  "sheet_stickers_6": {
+    "out": "assets/pictures/stickers/games",
+    "rows": [
+      [
+        "rhymes",
+        "song_box",
+        "four_in_a_row",
+        "traffic_jam"
+      ],
+      [
+        "spot_difference",
+        "code_breaker",
+        "connect_dots",
+        "tower"
+      ],
+      [
+        "tifinagh",
+        "noor_names",
+        "story_books"
+      ]
+    ],
+    "max_px": 384,
+    "circle": true
   }
 }

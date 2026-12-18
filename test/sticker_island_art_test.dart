@@ -16,11 +16,20 @@ void main() {
     expect(pubspec, contains('- $folder\n'), reason: '$folder not in pubspec');
   }
 
-  test('every game has a sticker picture', () {
-    for (final island in worldIslands) {
-      for (final activity in island.activities) {
-        expectPicture(stickerPicture(activity.id));
-      }
+  test('sticker pictures belong to real games', () {
+    // A new game may ship before its sticker is drawn (it then shows its
+    // icon), but every sticker picture must match a game id.
+    final ids = {
+      for (final island in worldIslands)
+        for (final activity in island.activities) activity.id,
+    };
+    final dir = Directory('assets/pictures/stickers/games');
+    final files = dir.listSync().whereType<File>().map((f) => f.path).toList();
+    expect(files, isNotEmpty);
+    for (final path in files) {
+      final id = path.split('/').last.replaceAll('.png', '');
+      expect(ids, contains(id), reason: '$path has no game');
+      expectPicture(stickerPicture(id));
     }
   });
 

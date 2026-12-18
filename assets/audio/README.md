@@ -54,9 +54,18 @@ Every file there must be listed in `assets/content/credits/credits.json`
 `tools/audio/make_sounds.py --sfx` can still write the older synthesised effects.
 
 `music/island_breeze.mp3` is made by `tools/audio/make_sounds.py` from plain sine
-waves (CC BY-SA 4.0), a placeholder loop until the composer's songs arrive; it
-plays quietly on the world map only. Parents can turn effects and music off in
+waves (CC BY-SA 4.0), no longer played: the world map now loops `music/good_morning.mp3` (CC0). Parents can turn effects and music off in
 the parent area.
+
+# Openly licensed songs and music
+
+`songs/` (the Song box on Music Studio) and `music/good_morning.mp3` come from
+other authors under public domain, CC0, CC BY or CC BY-SA licences. Each
+file's author, licence, source and download link is in
+`assets/content/credits/credits.json` (`test/credits_test.dart` checks).
+`python3 -I tools/audio/import_open_audio.py` downloads and converts them
+again. Never add NC or ND material. Songs are listed in
+`assets/content/music/song_box.json`.
 
 ## Adding a new audio folder
 
