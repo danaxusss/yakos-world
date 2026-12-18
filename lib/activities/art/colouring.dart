@@ -97,7 +97,8 @@ ColouringPage _house() => ColouringPage(
     ),
     ColouringRegion(
       'roof',
-      _poly(const [Offset(12, 47), Offset(50, 14), Offset(88, 47)]),
+      // The roof sits right on the wall top: one shared line.
+      _poly(const [Offset(12, 45), Offset(50, 12), Offset(88, 45)]),
     ),
     ColouringRegion(
       'door',
@@ -147,8 +148,9 @@ ColouringPage _fish() => ColouringPage(
   ],
   details: Path()
     ..addOval(Rect.fromCircle(center: const Offset(67, 45), radius: 1.8))
-    ..moveTo(72, 58)
-    ..quadraticBezierTo(76, 61, 79, 56),
+    // The smile stays inside the body.
+    ..moveTo(67, 57)
+    ..quadraticBezierTo(71, 61, 75, 55),
 );
 
 /// A flower: petals, a middle, a stem and two leaves.

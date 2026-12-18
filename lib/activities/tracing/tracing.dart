@@ -183,3 +183,35 @@ class TraceSession {
     return (p - (a + ab * t)).distance;
   }
 }
+
+/// The box around every stroke point of [item], in normalised units.
+Rect strokeBounds(TraceItem item) {
+  var l = double.infinity, t = double.infinity;
+  var r = -double.infinity, b = -double.infinity;
+  for (final s in item.strokes) {
+    for (final p in s) {
+      l = min(l, p.dx);
+      t = min(t, p.dy);
+      r = max(r, p.dx);
+      b = max(b, p.dy);
+    }
+  }
+  return Rect.fromLTRB(l, t, r, b);
+}
+
+/// How to place a font glyph so it sits under the tracing strokes.
+///
+/// [ink] is the glyph's painted bounds and [strokes] the strokes' bounds in
+/// the same units the result is used in. The glyph keeps its proportions:
+/// it is scaled by the strokes' main dimension (height, unless the strokes
+/// are much wider than tall) and centred on them. Returns the scale and the
+/// offset to apply after scaling (`point * scale + offset`).
+({double scale, Offset offset}) fitGlyphToStrokes(Rect ink, Rect strokes) {
+  if (ink.isEmpty) return (scale: 1, offset: Offset.zero);
+  final useHeight = strokes.height >= strokes.width * 0.5 || ink.width <= 0;
+  final scale = useHeight
+      ? strokes.height / ink.height
+      : strokes.width / ink.width;
+  final offset = strokes.center - ink.center * scale;
+  return (scale: scale, offset: offset);
+}
