@@ -517,5 +517,214 @@
         "-clock_hand_minute"
       ]
     ]
+  },
+  "sheet_stickers_1": {
+    "out": "assets/pictures/stickers/games",
+    "rows": [
+      [
+        "letter_sounds",
+        "letter_match",
+        "trace_letters",
+        "harakat"
+      ],
+      [
+        "blending",
+        "sight_words",
+        "syllables",
+        "letter_balloons"
+      ],
+      [
+        "first_sound",
+        "counting",
+        "find_number",
+        "adding"
+      ],
+      [
+        "subtract",
+        "next_number",
+        "trace_numbers",
+        "more_or_fewer"
+      ]
+    ],
+    "max_px": 384,
+    "circle": true
+  },
+  "sheet_stickers_2": {
+    "out": "assets/pictures/stickers/games",
+    "rows": [
+      [
+        "shape_hunt",
+        "clock",
+        "dirham_shop",
+        "feed_camel"
+      ],
+      [
+        "number_train",
+        "fair_share",
+        "balance",
+        "memory"
+      ],
+      [
+        "patterns",
+        "odd_one_out",
+        "big_and_small",
+        "sort_it"
+      ],
+      [
+        "find_shadow",
+        "whats_missing",
+        "copy_pattern",
+        "copy_train"
+      ]
+    ],
+    "max_px": 384,
+    "circle": true
+  },
+  "sheet_stickers_3": {
+    "out": "assets/pictures/stickers/games",
+    "rows": [
+      [
+        "places",
+        "tictactoe",
+        "robot_drive",
+        "robot_plan"
+      ],
+      [
+        "robot_fix",
+        "robot_collect",
+        "animal_sounds",
+        "baby_animals"
+      ],
+      [
+        "zoo_homes",
+        "zoo_hiding",
+        "zoo_scratch",
+        "music_pad"
+      ],
+      [
+        "echo",
+        "loud_quiet",
+        "drawing",
+        "colouring"
+      ]
+    ],
+    "max_px": 384,
+    "circle": true
+  },
+  "sheet_stickers_4": {
+    "out": "assets/pictures/stickers/games",
+    "rows": [
+      [
+        "stamps",
+        "colors",
+        "values_feelings",
+        "values_manners"
+      ],
+      [
+        "values_helping",
+        "values_good_deeds",
+        "story_fati_apple",
+        "story_jasmine_tidy"
+      ],
+      [
+        "story_jawhar_ball",
+        "story_ramadan_lantern",
+        "noor_surahs",
+        "noor_wudu"
+      ],
+      [
+        "noor_salah",
+        "noor_dua",
+        "noor_kind",
+        "noor_creation"
+      ]
+    ],
+    "max_px": 384,
+    "circle": true
+  },
+  "sheet_stickers_5": {
+    "out": "assets/pictures/stickers/games",
+    "rows": [
+      [
+        "noor_ramadan",
+        "noor_pillars"
+      ]
+    ],
+    "max_px": 384,
+    "circle": true
+  },
+  "sheet_islands_1": {
+    "out": "assets/pictures/islands",
+    "rows": [
+      [
+        "letters",
+        "numbers"
+      ]
+    ],
+    "max_px": 768
+  },
+  "sheet_islands_2": {
+    "out": "assets/pictures/islands",
+    "rows": [
+      [
+        "logic",
+        "robots"
+      ]
+    ],
+    "max_px": 768
+  },
+  "sheet_islands_3": {
+    "out": "assets/pictures/islands",
+    "rows": [
+      [
+        "zoo",
+        "music"
+      ]
+    ],
+    "max_px": 768
+  },
+  "sheet_islands_4": {
+    "out": "assets/pictures/islands",
+    "rows": [
+      [
+        "art",
+        "values"
+      ]
+    ],
+    "max_px": 768
+  },
+  "sheet_islands_5": {
+    "out": "assets/pictures/islands",
+    "rows": [
+      [
+        "stories",
+        "noor"
+      ]
+    ],
+    "max_px": 768
+  },
+  "sheet_stickers_6": {
+    "out": "assets/pictures/stickers/games",
+    "rows": [
+      [
+        "rhymes",
+        "song_box",
+        "four_in_a_row",
+        "traffic_jam"
+      ],
+      [
+        "spot_difference",
+        "code_breaker",
+        "connect_dots",
+        "tower"
+      ],
+      [
+        "tifinagh",
+        "noor_names",
+        "story_books"
+      ]
+    ],
+    "max_px": 384,
+    "circle": true
   }
 }
