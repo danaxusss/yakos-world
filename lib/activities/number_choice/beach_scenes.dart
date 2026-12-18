@@ -47,9 +47,14 @@ class ShellGroup extends StatelessWidget {
     required this.count,
     this.colorOffset = 0,
     this.rollAway = 0,
+    this.sizeLike,
   }) : assert(rollAway >= 0 && rollAway <= count);
 
   final int count;
+
+  /// Draw shells as big as in a group of this many, so two groups side by
+  /// side share one shell size. Defaults to [count].
+  final int? sizeLike;
   final int colorOffset;
   final int rollAway;
 
@@ -58,11 +63,12 @@ class ShellGroup extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, c) {
         final rows = shellRows(count);
-        final columns = rows.fold(0, max);
+        final grid = shellRows(max(count, sizeLike ?? count));
+        final columns = grid.fold(0, max);
         const gap = 0.15;
         final size = min(
           c.maxWidth / max(columns + gap * (columns - 1), 1),
-          c.maxHeight / max(rows.length + gap * (rows.length - 1), 1),
+          c.maxHeight / max(grid.length + gap * (grid.length - 1), 1),
         ).clamp(0.0, 180.0);
         var i = 0;
         Widget shell() {
@@ -183,12 +189,17 @@ class ShellSum extends StatelessWidget {
         // left to right as in school.
         child: Row(
           children: [
-            Expanded(child: ShellGroup(count: a)),
+            // One shell size for both groups: size is no hint.
+            Expanded(
+              child: ShellGroup(count: a, sizeLike: max(a, b)),
+            ),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 12),
               child: Icon(Icons.add_rounded, size: 72, color: YakoColors.ink),
             ),
-            Expanded(child: ShellGroup(count: b, colorOffset: 2)),
+            Expanded(
+              child: ShellGroup(count: b, colorOffset: 2, sizeLike: max(a, b)),
+            ),
           ],
         ),
       ),
