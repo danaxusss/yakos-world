@@ -274,7 +274,7 @@ class _PageView extends StatelessWidget {
   }
 }
 
-/// Paints a colouring page: fills, then thick friendly outlines.
+/// Paints a colouring page: each region's fill, then its outline.
 class ColouringPainter extends CustomPainter {
   ColouringPainter(
     this.session, {
@@ -296,6 +296,14 @@ class ColouringPainter extends CustomPainter {
     canvas.save();
     canvas.scale(scale);
     final page = session.page;
+    final line = Paint()
+      ..color = YakoColors.ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round;
+    // Each region is outlined right after its own fill, in z-order, so a
+    // region on top hides the lines of the regions under it.
     for (final region in page.regions) {
       final fill = session.fillOf(region.id) ?? Colors.white;
       if (region.id == spreadRegion && spread.value < 1) {
@@ -314,14 +322,6 @@ class ColouringPainter extends CustomPainter {
       } else {
         canvas.drawPath(region.path, Paint()..color = fill);
       }
-    }
-    final line = Paint()
-      ..color = YakoColors.ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4
-      ..strokeJoin = StrokeJoin.round
-      ..strokeCap = StrokeCap.round;
-    for (final region in page.regions) {
       canvas.drawPath(region.path, line);
     }
     final details = page.details;

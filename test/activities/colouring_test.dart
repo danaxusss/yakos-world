@@ -1,6 +1,19 @@
+import 'package:flutter/animation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yakos_world/activities/art/colouring.dart';
+import 'package:yakos_world/activities/art/colouring_screen.dart';
+
+/// Records the style of each path drawn, in order.
+class _RecordingCanvas implements Canvas {
+  final List<(Path, PaintingStyle)> paths = [];
+
+  @override
+  void drawPath(Path path, Paint paint) => paths.add((path, paint.style));
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
 
 const red = Color(0xFFE03A3E);
 const blue = Color(0xFF2F6FD0);
@@ -56,5 +69,38 @@ void main() {
     expect(s.isComplete, isTrue);
     s.clear();
     expect(s.filledCount, 0);
+  });
+
+  test('each region is outlined right after its own fill', () {
+    for (final page in colouringPages) {
+      final canvas = _RecordingCanvas();
+      ColouringPainter(
+        ColouringSession(page),
+        spread: const AlwaysStoppedAnimation(1),
+      ).paint(canvas, const Size(400, 400));
+      for (var i = 0; i < page.regions.length; i++) {
+        final region = page.regions[i].path;
+        expect(canvas.paths[i * 2], (region, PaintingStyle.fill));
+        expect(canvas.paths[i * 2 + 1], (region, PaintingStyle.stroke));
+      }
+    }
+  });
+
+  test('the house roof sits on the wall without a gap', () {
+    final page = colouringPages.firstWhere((p) => p.id == 'house');
+    Rect bounds(String id) =>
+        page.regions.firstWhere((r) => r.id == id).path.getBounds();
+    expect(bounds('roof').bottom, bounds('wall').top);
+  });
+
+  test("the fish's face lines stay inside its body", () {
+    final page = colouringPages.firstWhere((p) => p.id == 'fish');
+    final body = page.regions.firstWhere((r) => r.id == 'body').path;
+    for (final metric in page.details!.computeMetrics()) {
+      for (var d = 0.0; d <= metric.length; d += 0.5) {
+        final p = metric.getTangentForOffset(d)!.position;
+        expect(body.contains(p), isTrue, reason: '$p');
+      }
+    }
   });
 }
