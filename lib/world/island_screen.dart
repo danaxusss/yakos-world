@@ -84,9 +84,11 @@ class _IslandScreenState extends State<IslandScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final language = Localizations.localeOf(context).languageCode;
+    // Only the games that suit the child's age band and language.
+    final band = AppServices.maybeOf(context)?.settings.ageBand;
     final activities = [
       for (final a in island.activities)
-        if (a.isFor(language)) a,
+        if (band == null ? a.isFor(language) : a.isAvailable(language, band)) a,
     ];
     return Scaffold(
       backgroundColor: Color.lerp(YakoColors.sand, island.color, 0.15),
