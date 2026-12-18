@@ -109,6 +109,7 @@ flutter:
     - assets/content/shapes/
     - assets/content/first_sound/
     - assets/content/art/
+    - assets/content/connect_dots/
     - assets/audio/
     - assets/audio/animals/
     - assets/audio/sfx/

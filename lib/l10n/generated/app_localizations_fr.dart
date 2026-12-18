@@ -43,6 +43,43 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get connectDotsTitle => 'Relie les points';
+
+  @override
+  String get connectDotsInstruction =>
+      'Touche les points dans l\'ordre : un, deux, trois… Que vas-tu dessiner ?';
+
+  @override
+  String connectDotsDot(String number) {
+    return 'Point $number';
+  }
+
+  @override
+  String get towerTitle => 'Empile la tour';
+
+  @override
+  String get towerCopyInstruction =>
+      'Déplace les disques pour que les bâtons ressemblent à la petite image.';
+
+  @override
+  String get towerMoveInstruction =>
+      'Déplace toute la tour sur le bâton à l\'étoile. Un disque à la fois, et jamais un grand disque sur un petit.';
+
+  @override
+  String get towerTooBig => 'Oups ! Un grand disque ne va pas sur un petit.';
+
+  @override
+  String get towerBuilt => 'Bravo ! Exactement comme l\'image !';
+
+  @override
+  String towerPeg(String number) {
+    return 'Bâton $number';
+  }
+
+  @override
+  String get towerGoal => 'La tour à construire';
+
+  @override
   String get letterMatchMedialInstruction =>
       'Glisse chaque lettre sur sa forme au milieu du mot.';
 

@@ -54,6 +54,56 @@
       }
     }
   },
+  "connectDotsTitle": "Connect the dots",
+  "@connectDotsTitle": {
+    "description": "Number Beach game: tap numbered dots in order to draw a hidden picture."
+  },
+  "connectDotsInstruction": "Tap the dots in order: one, two, three… What will you draw?",
+  "@connectDotsInstruction": {
+    "description": "Connect the dots, spoken instruction."
+  },
+  "connectDotsDot": "Dot {number}",
+  "@connectDotsDot": {
+    "description": "Screen-reader label of a numbered dot.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "towerTitle": "Stack the tower",
+  "@towerTitle": {
+    "description": "Logic Forest game: move coloured discs between three pegs (Tower of Hanoi)."
+  },
+  "towerCopyInstruction": "Move the discs so the pegs look like the little picture.",
+  "@towerCopyInstruction": {
+    "description": "Stack the tower, ages 3-6: copy the small tower picture."
+  },
+  "towerMoveInstruction": "Move the whole tower to the peg with the star. One disc at a time, and never a big disc on a small one.",
+  "@towerMoveInstruction": {
+    "description": "Stack the tower, ages 6-8: classic Tower of Hanoi."
+  },
+  "towerTooBig": "Oops! A big disc can't go on a small one.",
+  "@towerTooBig": {
+    "description": "Gentle hint when a big disc is put on a smaller one. Never a failure."
+  },
+  "towerBuilt": "You did it! Just like the picture!",
+  "@towerBuilt": {
+    "description": "Praise when the pegs match the target."
+  },
+  "towerPeg": "Peg {number}",
+  "@towerPeg": {
+    "description": "Screen-reader label of a peg.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "towerGoal": "The tower to build",
+  "@towerGoal": {
+    "description": "Screen-reader label of the small target picture."
+  },
   "letterMatchMedialInstruction": "Drag each letter to its shape in the middle of a word.",
   "@letterMatchMedialInstruction": {
     "description": "Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ)."
