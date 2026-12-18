@@ -1,0 +1,182 @@
+{
+  "id": "jasmine_tidy",
+  "titleKey": "storyJasmineTidyTitle",
+  "cousin": "jasmine",
+  "review": "pending native-speaker review",
+  "pages": [
+    {
+      "id": "p1",
+      "scene": "home",
+      "line": "storyJasmineTidy1",
+      "characters": [
+        {
+          "who": "jasmine",
+          "picture": "expression_surprised",
+          "tap": "pose_pointing"
+        },
+        {
+          "who": "yako",
+          "picture": "expression_surprised",
+          "tap": "expression_laughing"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "scene": "home",
+      "line": "storyJasmineTidy2",
+      "characters": [
+        {
+          "who": "jasmine",
+          "picture": "expression_thinking",
+          "tap": "expression_curious"
+        },
+        {
+          "who": "yako",
+          "picture": "expression_curious",
+          "tap": "expression_happy"
+        }
+      ],
+      "interaction": {
+        "type": "choose",
+        "options": [
+          {
+            "id": "tidy",
+            "picture": "characters/jasmine/values_tidying",
+            "label": "storyOptionTidy",
+            "kind": true,
+            "then": {
+              "jasmine": "values_tidying",
+              "yako": "expression_happy"
+            }
+          },
+          {
+            "id": "walk_away",
+            "picture": "pictures/noor/kind/walk_away",
+            "label": "storyOptionWalkAway"
+          },
+          {
+            "id": "keep_playing",
+            "picture": "pictures/noor/kind/play",
+            "label": "storyOptionKeepPlaying"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p3",
+      "scene": "home",
+      "line": "storyJasmineTidy3",
+      "characters": [
+        {
+          "who": "jasmine",
+          "picture": "values_tidying",
+          "tap": "expression_laughing"
+        },
+        {
+          "who": "yako",
+          "picture": "pose_pointing",
+          "tap": "pose_thumbs_up"
+        }
+      ],
+      "interaction": {
+        "type": "count",
+        "objects": [
+          "obj:blocks",
+          "obj:car",
+          "obj:teddy",
+          "obj:puzzle",
+          "obj:robot"
+        ],
+        "little": 3
+      }
+    },
+    {
+      "id": "p4",
+      "scene": "home",
+      "line": "storyJasmineTidy4",
+      "characters": [
+        {
+          "who": "jasmine",
+          "picture": "pose_thumbs_up",
+          "tap": "pose_jumping"
+        },
+        {
+          "who": "yako",
+          "picture": "learning_reading",
+          "tap": "expression_laughing"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "scene": "home",
+      "line": "storyJasmineTidy5",
+      "characters": [
+        {
+          "who": "jasmine",
+          "picture": "pose_pointing",
+          "tap": "expression_happy"
+        },
+        {
+          "who": "yako",
+          "picture": "expression_curious",
+          "tap": "expression_happy"
+        }
+      ],
+      "interaction": {
+        "type": "choose",
+        "praise": "storyGoodChoice",
+        "options": [
+          {
+            "id": "red",
+            "picture": "obj:book_red",
+            "label": "storyOptionRedBook",
+            "kind": true,
+            "then": {
+              "jasmine": "values_reading_green_book",
+              "yako": "learning_reading"
+            }
+          },
+          {
+            "id": "blue",
+            "picture": "obj:book_blue",
+            "label": "storyOptionBlueBook",
+            "kind": true,
+            "then": {
+              "jasmine": "values_reading_green_book",
+              "yako": "learning_reading"
+            }
+          },
+          {
+            "id": "green",
+            "picture": "obj:book_green",
+            "label": "storyOptionGreenBook",
+            "kind": true,
+            "then": {
+              "jasmine": "values_reading_green_book",
+              "yako": "learning_reading"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "p6",
+      "scene": "home",
+      "line": "storyJasmineTidy6",
+      "characters": [
+        {
+          "who": "jasmine",
+          "picture": "values_reading_green_book",
+          "tap": "pose_high_five"
+        },
+        {
+          "who": "yako",
+          "picture": "expression_happy",
+          "tap": "pose_high_five"
+        }
+      ]
+    }
+  ]
+}

@@ -866,4 +866,147 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get animCousinJawhar => 'جَوْهَر';
+
+  @override
+  String get storyIslandName => 'شَجَرَةُ الحِكاياتِ';
+
+  @override
+  String get storyFatiAppleTitle => 'تُفّاحَةُ فاطي';
+
+  @override
+  String get storyJawharBallTitle => 'كُرَةُ جَوْهَر';
+
+  @override
+  String get storyJasmineTidyTitle => 'ياسمين تُرَتِّبُ';
+
+  @override
+  String get storyRamadanTitle => 'لَيْلَةُ الفَوانيسِ';
+
+  @override
+  String get storyKindPraise => 'ما أَلْطَفَ هٰذا!';
+
+  @override
+  String get storyThinkAgain => 'هُمْمْ. أَيُّهُما أَلْطَفُ؟';
+
+  @override
+  String get storyKindShown => 'لِنَكُنْ لُطَفاءَ، هٰكَذا!';
+
+  @override
+  String get storyGoodChoice => 'اِخْتِيارٌ جَميلٌ!';
+
+  @override
+  String get storyTheEnd => 'النِّهايَةُ! يا لَها مِنْ قِصَّةٍ جَميلَةٍ.';
+
+  @override
+  String get storyOptionShare => 'المُشارَكَةُ';
+
+  @override
+  String get storyOptionKeep => 'الاِحْتِفاظُ بِالكُلِّ';
+
+  @override
+  String get storyOptionWalkAway => 'الذَّهابُ بَعيدًا';
+
+  @override
+  String get storyOptionGiveTurn => 'إِعْطاءُ دَوْرٍ';
+
+  @override
+  String get storyOptionKeepPlaying => 'مُواصَلَةُ اللَّعِبِ';
+
+  @override
+  String get storyOptionTidy => 'التَّرْتيبُ';
+
+  @override
+  String get storyOptionRedBook => 'الكِتابُ الأَحْمَرُ';
+
+  @override
+  String get storyOptionBlueBook => 'الكِتابُ الأَزْرَقُ';
+
+  @override
+  String get storyOptionGreenBook => 'الكِتابُ الأَخْضَرُ';
+
+  @override
+  String get storyNameYako => 'ياكو';
+
+  @override
+  String get storyNameFati => 'فاطي';
+
+  @override
+  String get storyNameJasmine => 'ياسمين';
+
+  @override
+  String get storyNameJawhar => 'جَوْهَر';
+
+  @override
+  String get storyFatiApple1 => 'مَعَ فاطي تُفّاحَةٌ حَمْراءُ كَبيرَةٌ.';
+
+  @override
+  String get storyFatiApple2 => 'ياكو جائِعٌ. بَطْنُهُ يُقَرْقِرُ!';
+
+  @override
+  String get storyFatiApple3 => 'ماذا تَفْعَلُ فاطي؟';
+
+  @override
+  String get storyFatiApple4 => 'لِنُقَطِّعْها. عُدَّ القِطَعَ!';
+
+  @override
+  String get storyFatiApple5 => 'ياكو وَفاطي يَأْكُلانِ مَعًا. لَذيذٌ!';
+
+  @override
+  String get storyFatiApple6 => 'المُشارَكَةُ تُفْرِحُ الجَميعَ!';
+
+  @override
+  String get storyJawharBall1 => 'جَوْهَرُ يُحِبُّ كُرَةَ القَدَمِ.';
+
+  @override
+  String get storyJawharBall2 => 'فاطي تُريدُ دَوْرًا أَيْضًا.';
+
+  @override
+  String get storyJawharBall3 => 'ماذا يَفْعَلُ جَوْهَرُ؟';
+
+  @override
+  String get storyJawharBall4 => 'اِرْكُلي يا فاطي! ثُمَّ دَوْرُ جَوْهَرَ.';
+
+  @override
+  String get storyJawharBall5 => 'عُدَّ الأَهْدافَ مَعَ جَوْهَرَ!';
+
+  @override
+  String get storyJawharBall6 => 'اللَّعِبُ بِالدَّوْرِ أَمْتَعُ!';
+
+  @override
+  String get storyJasmineTidy1 => 'أوه! الأَلْعابُ في كُلِّ مَكانٍ!';
+
+  @override
+  String get storyJasmineTidy2 => 'ماذا تَفْعَلُ ياسمينُ؟';
+
+  @override
+  String get storyJasmineTidy3 => 'ساعِدْ ياسمينَ في جَمْعِ الأَلْعابِ!';
+
+  @override
+  String get storyJasmineTidy4 =>
+      'كُلُّ شَيْءٍ مُرَتَّبٌ! حانَ وَقْتُ القِصَّةِ.';
+
+  @override
+  String get storyJasmineTidy5 => 'أَيَّ كِتابٍ نَقْرَأُ؟';
+
+  @override
+  String get storyJasmineTidy6 =>
+      'شُكْرًا يا ياسمينُ! القِراءَةُ مَعًا مُمْتِعَةٌ.';
+
+  @override
+  String get storyRamadan1 => 'اُنْظُرْ إِلى الهِلالِ. إِنَّهُ رَمَضانُ!';
+
+  @override
+  String get storyRamadan2 => 'أَضِئِ الفَوانيسَ! عُدَّها.';
+
+  @override
+  String get storyRamadan3 => 'غَرَبَتِ الشَّمْسُ. حانَ وَقْتُ الإِفْطارِ!';
+
+  @override
+  String get storyRamadan4 => 'مَعَ ياسمينَ حَلْوى. ماذا تَفْعَلُ؟';
+
+  @override
+  String get storyRamadan5 => 'جَوْهَرُ يُساعِدُ في حَمْلِ الطَّعامِ.';
+
+  @override
+  String get storyRamadan6 => 'يَدْعونَ اللهَ مَعًا. رَمَضانُ كَريمٌ!';
 }

@@ -10,6 +10,7 @@ import '../activities/picture_choice/picture_choice_screen.dart';
 import '../activities/robot/robot_screen.dart';
 import '../activities/picture_choice/picture_game.dart';
 import '../activities/noor/noor_activities.dart';
+import '../activities/story/story_activities.dart';
 import '../activities/values/values_activities.dart';
 import '../activities/tap_choice/letter_sounds_screen.dart';
 import '../characters/friends.dart';
@@ -412,6 +413,16 @@ final List<Island> worldIslands = [
     icon: Icons.volunteer_activism_rounded,
     color: valuesColor,
     activities: valuesActivities,
+  ),
+  Island(
+    id: 'stories',
+    // Salma the dove: "Let's be kind together" suits stories about kindness.
+    friend: Friend.salma,
+    nameKey: 'storyIslandName',
+    name: (l10n) => l10n.storyIslandName,
+    icon: Icons.park_rounded,
+    color: storyColor,
+    activities: storyActivities,
   ),
   Island(
     id: 'noor',

@@ -92,6 +92,7 @@ flutter:
     - assets/content/robot/
     - assets/content/noor/
     - assets/content/values/
+    - assets/content/stories/
     - assets/content/zoo/
     - assets/content/shapes/
     - assets/audio/

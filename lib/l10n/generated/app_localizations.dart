@@ -1524,6 +1524,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Jawhar'**
   String get animCousinJawhar;
+
+  /// Name of the island with picture stories about Yako's cousins, spoken when it is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Story Tree'**
+  String get storyIslandName;
+
+  /// Title of the story where Fati shares her apple, spoken when its card is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Fati\'s apple'**
+  String get storyFatiAppleTitle;
+
+  /// Title of the story where Jawhar takes turns with his football.
+  ///
+  /// In en, this message translates to:
+  /// **'Jawhar\'s ball'**
+  String get storyJawharBallTitle;
+
+  /// Title of the story where Jasmine tidies the toys and reads with Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'Jasmine tidies up'**
+  String get storyJasmineTidyTitle;
+
+  /// Title of the Ramadan evening story with all the cousins.
+  ///
+  /// In en, this message translates to:
+  /// **'Lantern night'**
+  String get storyRamadanTitle;
+
+  /// Spoken in a story after the child picks the kind choice.
+  ///
+  /// In en, this message translates to:
+  /// **'How kind!'**
+  String get storyKindPraise;
+
+  /// Gentle hint in a story (ages 4+) after a choice that is not the kind one. Never says 'wrong'.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm. Which is kinder?'**
+  String get storyThinkAgain;
+
+  /// Spoken for ages 2-4 after a choice that is not the kind one; the kind choice is then shown. Never a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s be kind, like this!'**
+  String get storyKindShown;
+
+  /// Spoken in a story after a choice where every answer is fine (which book to read).
+  ///
+  /// In en, this message translates to:
+  /// **'Good choice!'**
+  String get storyGoodChoice;
+
+  /// Spoken when the last page of a story is done.
+  ///
+  /// In en, this message translates to:
+  /// **'The end! What a lovely story.'**
+  String get storyTheEnd;
+
+  /// Picture choice in a story: share with the other child. Screen-reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get storyOptionShare;
+
+  /// Picture choice in a story: keep everything. Screen-reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it all'**
+  String get storyOptionKeep;
+
+  /// Picture choice in a story: walk away. Screen-reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk away'**
+  String get storyOptionWalkAway;
+
+  /// Picture choice in a story: let the other child have a turn with the ball. Screen-reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a turn'**
+  String get storyOptionGiveTurn;
+
+  /// Picture choice in a story: keep playing alone. Screen-reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep playing'**
+  String get storyOptionKeepPlaying;
+
+  /// Picture choice in a story: tidy the toys. Screen-reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Tidy up'**
+  String get storyOptionTidy;
+
+  /// Picture choice in a story: a red book. Screen-reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Red book'**
+  String get storyOptionRedBook;
+
+  /// Picture choice in a story: a blue book. Screen-reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue book'**
+  String get storyOptionBlueBook;
+
+  /// Picture choice in a story: a green book. Screen-reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Green book'**
+  String get storyOptionGreenBook;
+
+  /// Yako's name, read by screen readers on story characters the child can tap.
+  ///
+  /// In en, this message translates to:
+  /// **'Yako'**
+  String get storyNameYako;
+
+  /// Fati's name, read by screen readers on story characters the child can tap.
+  ///
+  /// In en, this message translates to:
+  /// **'Fati'**
+  String get storyNameFati;
+
+  /// Jasmine's name, read by screen readers on story characters the child can tap.
+  ///
+  /// In en, this message translates to:
+  /// **'Jasmine'**
+  String get storyNameJasmine;
+
+  /// Jawhar's name, read by screen readers on story characters the child can tap.
+  ///
+  /// In en, this message translates to:
+  /// **'Jawhar'**
+  String get storyNameJawhar;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Fati has a big red apple.'**
+  String get storyFatiApple1;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Yako is hungry. His tummy rumbles!'**
+  String get storyFatiApple2;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'What should Fati do?'**
+  String get storyFatiApple3;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s cut it. Count the pieces!'**
+  String get storyFatiApple4;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Yako and Fati eat together. Yum!'**
+  String get storyFatiApple5;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing makes everyone happy!'**
+  String get storyFatiApple6;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Jawhar loves to play football.'**
+  String get storyJawharBall1;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Fati wants a turn too.'**
+  String get storyJawharBall2;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'What should Jawhar do?'**
+  String get storyJawharBall3;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Kick, Fati! Then it is Jawhar\'s turn.'**
+  String get storyJawharBall4;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the goals with Jawhar!'**
+  String get storyJawharBall5;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking turns is more fun!'**
+  String get storyJawharBall6;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Oh no! Toys everywhere!'**
+  String get storyJasmineTidy1;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'What should Jasmine do?'**
+  String get storyJasmineTidy2;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Help Jasmine put the toys away!'**
+  String get storyJasmineTidy3;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'All tidy! Now it is story time.'**
+  String get storyJasmineTidy4;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Which book shall we read?'**
+  String get storyJasmineTidy5;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you, Jasmine! Reading together is cosy.'**
+  String get storyJasmineTidy6;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the moon. It is Ramadan!'**
+  String get storyRamadan1;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Light the lanterns! Count them.'**
+  String get storyRamadan2;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'The sun sets. Time for iftar!'**
+  String get storyRamadan3;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Jasmine has cookies. What should she do?'**
+  String get storyRamadan4;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Jawhar helps carry the food.'**
+  String get storyRamadan5;
+
+  /// One narrated line of a picture story (at most 8 words in English), spoken by the narrator.
+  ///
+  /// In en, this message translates to:
+  /// **'Together they make du\'a. Ramadan Kareem!'**
+  String get storyRamadan6;
 }
 
 class _AppLocalizationsDelegate

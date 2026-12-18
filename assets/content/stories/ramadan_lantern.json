@@ -1,0 +1,157 @@
+{
+  "id": "ramadan_lantern",
+  "titleKey": "storyRamadanTitle",
+  "cousin": "jasmine",
+  "review": "pending native-speaker review",
+  "pages": [
+    {
+      "id": "p1",
+      "scene": "night",
+      "line": "storyRamadan1",
+      "characters": [
+        {
+          "who": "jasmine",
+          "picture": "values_ramadan_lantern",
+          "tap": "pose_jumping"
+        },
+        {
+          "who": "yako",
+          "picture": "values_ramadan_lantern",
+          "tap": "pose_jumping"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "scene": "night",
+      "line": "storyRamadan2",
+      "characters": [
+        {
+          "who": "jasmine",
+          "picture": "values_ramadan_lantern",
+          "tap": "expression_laughing"
+        },
+        {
+          "who": "fati",
+          "picture": "expression_curious",
+          "tap": "pose_clapping"
+        }
+      ],
+      "interaction": {
+        "type": "count",
+        "objects": [
+          "obj:lantern",
+          "obj:lantern",
+          "obj:lantern",
+          "obj:lantern",
+          "obj:lantern"
+        ],
+        "little": 3
+      }
+    },
+    {
+      "id": "p3",
+      "scene": "dusk",
+      "line": "storyRamadan3",
+      "characters": [
+        {
+          "who": "jawhar",
+          "picture": "expression_happy",
+          "tap": "pose_clapping"
+        },
+        {
+          "who": "fati",
+          "picture": "expression_happy",
+          "tap": "pose_clapping"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "scene": "dusk",
+      "line": "storyRamadan4",
+      "characters": [
+        {
+          "who": "jasmine",
+          "picture": "expression_thinking",
+          "tap": "expression_curious"
+        },
+        {
+          "who": "jawhar",
+          "picture": "expression_curious",
+          "tap": "pose_waving"
+        },
+        {
+          "who": "fati",
+          "picture": "expression_curious",
+          "tap": "pose_waving"
+        }
+      ],
+      "interaction": {
+        "type": "choose",
+        "options": [
+          {
+            "id": "share",
+            "picture": "characters/jasmine/values_sharing_cookies",
+            "label": "storyOptionShare",
+            "kind": true,
+            "then": {
+              "jasmine": "values_sharing_cookies",
+              "jawhar": "expression_laughing",
+              "fati": "expression_laughing"
+            }
+          },
+          {
+            "id": "keep",
+            "picture": "pictures/noor/kind/keep",
+            "label": "storyOptionKeep"
+          },
+          {
+            "id": "walk_away",
+            "picture": "pictures/noor/kind/walk_away",
+            "label": "storyOptionWalkAway"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p5",
+      "scene": "dusk",
+      "line": "storyRamadan5",
+      "characters": [
+        {
+          "who": "jawhar",
+          "picture": "values_helping_basket",
+          "tap": "pose_thumbs_up"
+        },
+        {
+          "who": "yako",
+          "picture": "expression_happy",
+          "tap": "pose_clapping"
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "scene": "night",
+      "line": "storyRamadan6",
+      "characters": [
+        {
+          "who": "jasmine",
+          "picture": "values_dua",
+          "tap": "expression_happy"
+        },
+        {
+          "who": "yako",
+          "picture": "values_dua",
+          "tap": "expression_happy"
+        },
+        {
+          "who": "fati",
+          "picture": "expression_happy",
+          "tap": "pose_waving"
+        }
+      ]
+    }
+  ]
+}
