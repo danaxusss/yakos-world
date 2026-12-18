@@ -234,5 +234,8 @@
   "nextButton": "Suivant",
   "noorKindTitle": "Les gestes gentils",
   "kindPraise": "C'est gentil ! Machallah !",
-  "kindThinkAgain": "Hmm, qu'est-ce qu'il ressentirait ? Regarde encore."
+  "kindThinkAgain": "Hmm, qu'est-ce qu'il ressentirait ? Regarde encore.",
+  "animCousinFati": "Fati",
+  "animCousinJasmine": "Jasmine",
+  "animCousinJawhar": "Jawhar"
 }

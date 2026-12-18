@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/app_localizations.dart';
+import '../characters/cousin_life.dart';
+import '../characters/cousin_view.dart';
 import '../characters/friends.dart';
 import 'map_life.dart';
 import 'world.dart';
@@ -68,6 +70,23 @@ class WorldMap extends StatelessWidget {
                           onTap: () => onIslandTap(islands[i]),
                         ),
                       ),
+                    // Yako's cousins visit some islands and stroll on the
+                    // beach (in front of the island, on the start side).
+                    for (final (cousin, i) in _cousinVisits())
+                      PositionedDirectional(
+                        start:
+                            islandSize * 0.2 + spacing * i - islandSize * 0.06,
+                        top:
+                            _islandTop(i, height) +
+                            islandSize * 1.2 -
+                            _cousinHeight * 1.25 -
+                            2,
+                        child: WanderingCousin(
+                          cousin,
+                          height: _cousinHeight,
+                          range: islandSize * 0.22,
+                        ),
+                      ),
                   ],
                 ),
               ),
@@ -77,6 +96,15 @@ class WorldMap extends StatelessWidget {
       },
     );
   }
+
+  double get _cousinHeight => max(76, islandSize * 0.52);
+
+  /// Which island each cousin visits: every other island from the second,
+  /// so they spread over the map without crowding the friends.
+  List<(Cousin, int)> _cousinVisits() => [
+    for (var c = 0; c < Cousin.values.length; c++)
+      if (1 + c * 2 < islands.length) (Cousin.values[c], 1 + c * 2),
+  ];
 
   double _islandTop(int i, double height) {
     final free = height - islandSize * 1.2;

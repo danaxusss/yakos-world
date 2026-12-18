@@ -9,6 +9,7 @@ import '../characters/friends.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../rewards/activity_scope.dart';
 import '../widgets/big_round_button.dart';
+import '../widgets/micro_motion.dart';
 import '../widgets/yako_image.dart';
 import 'world.dart';
 
@@ -82,6 +83,11 @@ class _IslandScreenState extends State<IslandScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final language = Localizations.localeOf(context).languageCode;
+    final activities = [
+      for (final a in island.activities)
+        if (a.isFor(language)) a,
+    ];
     return Scaffold(
       backgroundColor: Color.lerp(YakoColors.sand, island.color, 0.15),
       body: SafeArea(
@@ -135,17 +141,16 @@ class _IslandScreenState extends State<IslandScreen> {
                           ),
                         ],
                       ),
-                      for (final activity in island.activities.where(
-                        (a) => a.isFor(
-                          Localizations.localeOf(context).languageCode,
-                        ),
-                      ))
-                        ActivityTile(
-                          label: activity.title(l10n),
-                          picture: activity.picture,
-                          icon: activity.icon,
-                          color: island.color,
-                          onTap: () => _open(context, activity),
+                      for (final (i, activity) in activities.indexed)
+                        PopIn(
+                          delay: PopIn.stagger(i, activities.length),
+                          child: ActivityTile(
+                            label: activity.title(l10n),
+                            picture: activity.picture,
+                            icon: activity.icon,
+                            color: island.color,
+                            onTap: () => _open(context, activity),
+                          ),
                         ),
                     ],
                   ),
@@ -180,32 +185,35 @@ class ActivityTile extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      child: Material(
-        color: color,
-        borderRadius: BorderRadius.circular(32),
-        elevation: 4,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: SizedBox.square(
-            dimension: 200,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  top: 12,
-                  child: Image.asset(
-                    picture,
-                    fit: BoxFit.contain,
-                    alignment: Alignment.bottomCenter,
-                    excludeFromSemantics: true,
+      child: Squishy(
+        depth: 0.06,
+        child: Material(
+          color: color,
+          borderRadius: BorderRadius.circular(32),
+          elevation: 4,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: SizedBox.square(
+              dimension: 200,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    top: 12,
+                    child: Image.asset(
+                      picture,
+                      fit: BoxFit.contain,
+                      alignment: Alignment.bottomCenter,
+                      excludeFromSemantics: true,
+                    ),
                   ),
-                ),
-                PositionedDirectional(
-                  top: 10,
-                  start: 10,
-                  child: Icon(icon, color: Colors.white, size: 44),
-                ),
-              ],
+                  PositionedDirectional(
+                    top: 10,
+                    start: 10,
+                    child: Icon(icon, color: Colors.white, size: 44),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

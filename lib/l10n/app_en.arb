@@ -1111,5 +1111,17 @@
   "kindThinkAgain": "Hmm, how would they feel? Look again.",
   "@kindThinkAgain": {
     "description": "Gentle hint after the other action. Never says 'wrong'."
+  },
+  "animCousinFati": "Fati",
+  "@animCousinFati": {
+    "description": "Name of Yako's little cousin Fati (about 3)."
+  },
+  "animCousinJasmine": "Jasmine",
+  "@animCousinJasmine": {
+    "description": "Name of Yako's cousin Jasmine."
+  },
+  "animCousinJawhar": "Jawhar",
+  "@animCousinJawhar": {
+    "description": "Name of Yako's cousin Jawhar."
   }
 }

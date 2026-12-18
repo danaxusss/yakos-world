@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app/app_services.dart';
 import '../app/theme.dart';
 import '../audio/sounds.dart';
+import 'micro_motion.dart';
 
 /// Minimum touch target for the youngest children (about 2 cm).
 const double minTouchTarget = 72;
@@ -31,19 +32,21 @@ class BigRoundButton extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      child: SizedBox.square(
-        dimension: size,
-        child: Material(
-          color: color,
-          shape: const CircleBorder(),
-          elevation: 3,
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: () {
-              AppServices.maybeOf(context)?.sounds.play(Sfx.tap);
-              onPressed();
-            },
-            child: Icon(icon, size: size * 0.5, color: Colors.white),
+      child: Squishy(
+        child: SizedBox.square(
+          dimension: size,
+          child: Material(
+            color: color,
+            shape: const CircleBorder(),
+            elevation: 3,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: () {
+                AppServices.maybeOf(context)?.sounds.play(Sfx.tap);
+                onPressed();
+              },
+              child: Icon(icon, size: size * 0.5, color: Colors.white),
+            ),
           ),
         ),
       ),

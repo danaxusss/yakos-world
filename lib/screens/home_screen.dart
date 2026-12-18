@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/app_services.dart';
 import '../audio/voice.dart';
+import '../characters/cousin_life.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../profiles/avatars.dart';
 import '../widgets/parent_gate.dart';
@@ -12,6 +13,7 @@ import '../world/world_map.dart';
 import 'parent_area_screen.dart';
 import '../rewards/sticker_book_screen.dart';
 import '../app/theme.dart';
+import '../app/transitions.dart';
 import '../widgets/big_round_button.dart';
 
 /// Yako's world: Yako, who talks when tapped, and the map of islands. No
@@ -35,7 +37,10 @@ class HomeScreen extends StatelessWidget {
     }
     _say(context, island.name(l10n), island.nameKey);
     Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => IslandScreen(island: island)),
+      IslandRoute<void>(
+        color: island.color,
+        builder: (_) => IslandScreen(island: island),
+      ),
     );
   }
 
@@ -142,6 +147,8 @@ class HomeScreen extends StatelessWidget {
                         child: const YakoImage(YakoPose.waving, height: 240),
                       ),
                     ),
+                    // His cousins take turns peeking in beside him.
+                    const PeekingCousins(height: 130),
                     const SizedBox(width: 12),
                     Expanded(
                       child: WorldMap(

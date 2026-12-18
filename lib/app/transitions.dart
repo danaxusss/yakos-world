@@ -68,3 +68,81 @@ class WhooshObserver extends NavigatorObserver {
     if (route is PageRoute) _whoosh();
   }
 }
+
+/// Opening an island: the island's colour washes over the screen in a
+/// growing circle and the island appears inside it, as if Yako sailed in.
+/// 550 ms; only a fade when the device asks for less motion.
+class IslandRoute<T> extends PageRouteBuilder<T> {
+  IslandRoute({required WidgetBuilder builder, required Color color})
+    : super(
+        transitionDuration: duration,
+        reverseTransitionDuration: const Duration(milliseconds: 320),
+        pageBuilder: (context, _, _) => builder(context),
+        transitionsBuilder: (context, animation, _, child) =>
+            IslandReveal(animation: animation, color: color, child: child),
+      );
+
+  static const Duration duration = Duration(milliseconds: 550);
+}
+
+/// The transition of [IslandRoute].
+class IslandReveal extends StatelessWidget {
+  const IslandReveal({
+    super.key,
+    required this.animation,
+    required this.color,
+    required this.child,
+  });
+
+  final Animation<double> animation;
+  final Color color;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      return FadeTransition(opacity: animation, child: child);
+    }
+    return AnimatedBuilder(
+      animation: animation,
+      child: child,
+      builder: (context, child) {
+        final t = animation.value;
+        if (t >= 1) return child!;
+        final grow = Curves.easeOutCubic.transform(t);
+        // The colour wash fades as the island shows through.
+        final wash = (1 - Curves.easeIn.transform(t)).clamp(0.0, 1.0);
+        return ClipPath(
+          clipper: _CircleClipper(grow),
+          child: Stack(
+            fit: StackFit.passthrough,
+            children: [
+              Transform.scale(scale: 0.92 + 0.08 * grow, child: child),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: ColoredBox(color: color.withValues(alpha: wash)),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _CircleClipper extends CustomClipper<Path> {
+  _CircleClipper(this.t);
+
+  final double t;
+
+  @override
+  Path getClip(Size size) {
+    final centre = size.center(Offset.zero);
+    final radius = size.longestSide * 0.75 * t;
+    return Path()..addOval(Rect.fromCircle(center: centre, radius: radius));
+  }
+
+  @override
+  bool shouldReclip(_CircleClipper old) => old.t != t;
+}

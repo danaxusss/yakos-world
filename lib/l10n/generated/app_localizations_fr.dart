@@ -850,4 +850,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get kindThinkAgain =>
       'Hmm, qu\'est-ce qu\'il ressentirait ? Regarde encore.';
+
+  @override
+  String get animCousinFati => 'Fati';
+
+  @override
+  String get animCousinJasmine => 'Jasmine';
+
+  @override
+  String get animCousinJawhar => 'Jawhar';
 }

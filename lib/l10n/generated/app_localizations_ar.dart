@@ -857,4 +857,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kindThinkAgain => 'هممم، بماذا سيشعر؟ انظر مرة أخرى.';
+
+  @override
+  String get animCousinFati => 'فَاطِي';
+
+  @override
+  String get animCousinJasmine => 'يَاسْمِين';
+
+  @override
+  String get animCousinJawhar => 'جَوْهَر';
 }

@@ -1506,6 +1506,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hmm, how would they feel? Look again.'**
   String get kindThinkAgain;
+
+  /// Name of Yako's little cousin Fati (about 3).
+  ///
+  /// In en, this message translates to:
+  /// **'Fati'**
+  String get animCousinFati;
+
+  /// Name of Yako's cousin Jasmine.
+  ///
+  /// In en, this message translates to:
+  /// **'Jasmine'**
+  String get animCousinJasmine;
+
+  /// Name of Yako's cousin Jawhar.
+  ///
+  /// In en, this message translates to:
+  /// **'Jawhar'**
+  String get animCousinJawhar;
 }
 
 class _AppLocalizationsDelegate
