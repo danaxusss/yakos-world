@@ -1264,4 +1264,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'أَرْجِعِ التَّمْرَة';
+
+  @override
+  String get balanceTitle => 'وازِنِ المِيزان';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'اِجْعَلِ المِيزانَ مُسْتَوِيًا! السَّلَّةُ تَزِنُ $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'ثَقيلٌ جِدًّا! أَنْزِلْ واحِدًا.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'هٰذا يُساوي $count!';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'وَزْنُ $count';
+  }
 }

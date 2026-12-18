@@ -91,6 +91,15 @@
       ]
     },
     {
+      "work": "OpenMoji – the open-source emoji and icon project (emoji pictures, version 17.0.0, resized to 256 px)",
+      "author": "OpenMoji contributors, HfG Schwäbisch Gmünd",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://openmoji.org",
+      "files": [
+        "assets/pictures/openmoji/"
+      ]
+    },
+    {
       "work": "Picture book “I like to read!” / « J’aime lire » / «أُحِبُّ أَنْ أَقْرَأَ!» (text and pictures)",
       "author": "Written by Letta Machoga; illustrated by Wiehan de Jager; Arabic translation by Hanadi Traifeh, Maaouia Haj Mabrouk; French translation by Lina Scarpellini, Translators without Borders; published by African Storybook (Saide), adapted by Global Storybooks",
       "title": "I like to read!",

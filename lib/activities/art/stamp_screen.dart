@@ -9,6 +9,7 @@ import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../profiles/age_band.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/emoji_picture.dart';
 import '../../widgets/prop_picture.dart';
 import '../../widgets/picture_art.dart';
 import 'stamps.dart';
@@ -207,12 +208,7 @@ class StampView extends StatelessWidget {
     if (picture != null) {
       return PictureArt(picture, size: size, fallback: Icons.star_rounded);
     }
-    return SizedBox.square(
-      dimension: size,
-      child: FittedBox(
-        child: Text(kind.emoji!, style: TextStyle(fontSize: size * 0.8)),
-      ),
-    );
+    return EmojiPicture(kind.emoji!, size: size);
   }
 }
 

@@ -360,5 +360,10 @@
   "fairShareFair": "هٰذا عَدْل!",
   "fairShareIsItFair": "هُمْ، هَلْ هٰذا عَدْل؟",
   "fairSharePlate": "أَعْطِ تَمْرَة",
-  "fairShareTakeBack": "أَرْجِعِ التَّمْرَة"
+  "fairShareTakeBack": "أَرْجِعِ التَّمْرَة",
+  "balanceTitle": "وازِنِ المِيزان",
+  "balanceInstruction": "اِجْعَلِ المِيزانَ مُسْتَوِيًا! السَّلَّةُ تَزِنُ {count}.",
+  "balanceTooHeavy": "ثَقيلٌ جِدًّا! أَنْزِلْ واحِدًا.",
+  "balanceThatMakes": "هٰذا يُساوي {count}!",
+  "balanceWeight": "وَزْنُ {count}"
 }

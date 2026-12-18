@@ -1256,4 +1256,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'Remets la datte';
+
+  @override
+  String get balanceTitle => 'Équilibre la balance';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'Équilibre la balance ! Le panier pèse $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'Trop lourd ! Enlève un poids.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'Ça fait $count !';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'Poids $count';
+  }
 }
