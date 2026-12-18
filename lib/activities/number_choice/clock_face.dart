@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
 import 'beach_scenes.dart';
+import '../../content/numerals.dart';
 
 /// A big analogue clock on the sand. Its hands sweep from 12 o'clock to
 /// [hour]:[minute] when the round starts, so the child sees them move.
@@ -19,7 +20,7 @@ class ClockScene extends StatelessWidget {
     final minutes = (hour % 12) * 60 + minute;
     return BeachBackdrop(
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(6),
         child: Center(
           child: AspectRatio(
             aspectRatio: 1,
@@ -84,7 +85,7 @@ class ClockPainter extends CustomPainter {
       final a = h / 12 * 2 * pi - pi / 2;
       final tp = TextPainter(
         text: TextSpan(
-          text: '$h',
+          text: formatNumber(h),
           style: TextStyle(
             fontFamily: 'Andika',
             fontWeight: FontWeight.w700,

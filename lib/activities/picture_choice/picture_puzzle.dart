@@ -184,8 +184,9 @@ PicturePuzzle comparePuzzle(int level, Random random) {
   final color = _pick(PictureColor.values, random);
   final more = level == 1 || random.nextBool();
   final groups = [
-    Picture(shape: PictureShape.star, color: color, count: a),
-    Picture(shape: PictureShape.star, color: color, count: b),
+    // Both groups share one star size, so size gives no hint.
+    Picture(shape: PictureShape.star, color: color, count: a, slots: max(a, b)),
+    Picture(shape: PictureShape.star, color: color, count: b, slots: max(a, b)),
   ];
   final right = (a > b) == more ? groups[0] : groups[1];
   final variant = more ? 'more' : 'fewer';
