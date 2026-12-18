@@ -65,6 +65,10 @@ class ActivityEntry {
   final WidgetBuilder builder;
 }
 
+/// The illustration of the island with [islandId] on the world map.
+String islandPicture(String islandId) =>
+    'assets/pictures/islands/$islandId.png';
+
 /// One island of the world map: a learning domain from the plan.
 class Island {
   const Island({

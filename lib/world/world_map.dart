@@ -235,38 +235,14 @@ class _IslandButtonState extends State<IslandButton>
                 clipBehavior: Clip.none,
                 alignment: Alignment.topCenter,
                 children: [
-                  Positioned(
-                    bottom: 0,
-                    child: Container(
-                      width: size,
-                      height: size * 0.45,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF2D9A0),
-                        borderRadius: BorderRadius.all(
-                          Radius.elliptical(size / 2, size * 0.225),
-                        ),
-                        border: Border.all(
-                          color: const Color(0xFFE6C47F),
-                          width: 4,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Container(
-                    width: size * 0.78,
-                    height: size * 0.78,
-                    decoration: BoxDecoration(
-                      color: widget.island.color,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: Colors.white, width: 5),
-                      boxShadow: const [
-                        BoxShadow(blurRadius: 6, color: Color(0x33000000)),
-                      ],
-                    ),
-                    child: Icon(
-                      widget.island.icon,
-                      color: Colors.white,
-                      size: size * 0.45,
+                  Positioned.fill(
+                    child: Image.asset(
+                      islandPicture(widget.island.id),
+                      fit: BoxFit.contain,
+                      alignment: Alignment.bottomCenter,
+                      excludeFromSemantics: true,
+                      errorBuilder: (_, _, _) =>
+                          _DrawnIsland(island: widget.island, size: size),
                     ),
                   ),
                   // The island's friend peeks out from the beach.
@@ -296,6 +272,59 @@ class _IslandButtonState extends State<IslandButton>
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The painted island used until its illustration is bundled: a sandy beach
+/// with a big coloured sign.
+class _DrawnIsland extends StatelessWidget {
+  const _DrawnIsland({required this.island, required this.size});
+
+  final Island island;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.topCenter,
+      children: [
+        Positioned(
+          bottom: 0,
+          child: Container(
+            width: size,
+            height: size * 0.45,
+            decoration: BoxDecoration(
+              color: const Color(0xFFF2D9A0),
+              borderRadius: BorderRadius.all(
+                Radius.elliptical(size / 2, size * 0.225),
+              ),
+              border: Border.all(
+                color: const Color(0xFFE6C47F),
+                width: 4,
+              ),
+            ),
+          ),
+        ),
+        Container(
+          width: size * 0.78,
+          height: size * 0.78,
+          decoration: BoxDecoration(
+            color: island.color,
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.white, width: 5),
+            boxShadow: const [
+              BoxShadow(blurRadius: 6, color: Color(0x33000000)),
+            ],
+          ),
+          child: Icon(
+            island.icon,
+            color: Colors.white,
+            size: size * 0.45,
+          ),
+        ),
+      ],
     );
   }
 }

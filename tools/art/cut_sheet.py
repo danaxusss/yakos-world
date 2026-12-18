@@ -13,7 +13,8 @@ rounded corners. Row titles in dark teal are removed. Names in "flip" are
 mirrored, and names starting with "-" are skipped (for example a pose drawn facing the wrong way). Optional
 "row_edges" (pixel rows) cuts each band separately when figures touch
 across rows; "max_px" shrinks each picture to fit that size (and runs pngquant if installed); "big_frac" sets how small a separate figure may be; "row_out" gives
-each row its own output folder.
+each row its own output folder; "circle" cuts round stickers as clean discs that
+keep their white die-cut rim.
 Needs Pillow, numpy and scipy.
 """
 
@@ -98,6 +99,27 @@ def rows_of(big, expected):
     return [sorted(r["items"], key=lambda b: b["bb"][0]) for r in rows]
 
 
+def save_circle(im, item, path, max_px=None, rim=0.035):
+    """A round sticker: the disc around the figure, white rim included."""
+    x0, y0, x1, y1 = item["bb"]
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    r = max(x1 - x0, y1 - y0) / 2 * (1 + rim)
+    h, w = im.shape[:2]
+    bx0, by0 = int(max(cx - r - 2, 0)), int(max(cy - r - 2, 0))
+    bx1, by1 = int(min(cx + r + 3, w)), int(min(cy + r + 3, h))
+    crop = im[by0:by1, bx0:bx1].astype(np.uint8)
+    yy, xx = np.mgrid[by0:by1, bx0:bx1]
+    d = np.hypot(xx + 0.5 - cx, yy + 0.5 - cy)
+    alpha = (np.clip(r - d + 0.5, 0, 1) * 255).astype(np.uint8)
+    out = Image.fromarray(np.dstack([crop, alpha]), "RGBA")
+    if max_px and max(out.size) > max_px:
+        out.thumbnail((max_px, max_px), Image.LANCZOS)
+    out.save(path, optimize=True)
+    if max_px and shutil.which("pngquant"):
+        subprocess.run(["pngquant", "256", "--speed", "1", "--force", "--ext", ".png", path],
+                       check=False)
+
+
 def save(im, lab, item, path, flip, max_px=None):
     h, w = im.shape[:2]
     pad = 6
@@ -153,6 +175,9 @@ def cut(name, spec):
         for item, pic in zip(items, names):
             if pic.startswith("-"):
                 continue  # a panel on the sheet that the app does not use
+            if spec.get("circle"):
+                save_circle(sub, item, os.path.join(out, f"{pic}.png"), spec.get("max_px"))
+                continue
             save(sub, lab, item, os.path.join(out, f"{pic}.png"),
                  pic in spec.get("flip", []), spec.get("max_px"))
     print(f"{name}: {sum(len(r) for r in spec['rows'])} pictures -> {spec['out']}")

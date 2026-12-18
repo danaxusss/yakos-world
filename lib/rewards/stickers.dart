@@ -25,6 +25,10 @@ Island? islandOfActivity(String id) {
 /// The sticker's illustrated frame.
 const String stickerFrame = 'assets/pictures/stickers/sticker_frame.png';
 
+/// The illustrated sticker of the activity with [activityId].
+String stickerPicture(String activityId) =>
+    'assets/pictures/stickers/games/$activityId.png';
+
 const ColorFilter _none = ColorFilter.mode(Color(0x00000000), BlendMode.dst);
 
 /// Greyscale for stickers not earned yet.
@@ -101,18 +105,32 @@ class StickerBadge extends StatelessWidget {
                     ),
                   ),
                 ),
-                Container(
-                  width: size * 0.62,
-                  height: size * 0.62,
-                  decoration: BoxDecoration(
-                    color: fill,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: Icon(
-                      activity.icon,
-                      size: size * 0.36,
-                      color: locked ? const Color(0xFFB5AE9F) : Colors.white,
+                // The game's own illustrated sticker, or its icon on a
+                // coloured disc if the picture is missing.
+                ColorFiltered(
+                  colorFilter: locked ? _grey : _none,
+                  child: Image.asset(
+                    stickerPicture(activity.id),
+                    width: size * 0.74,
+                    height: size * 0.74,
+                    fit: BoxFit.contain,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, _, _) => Container(
+                      width: size * 0.62,
+                      height: size * 0.62,
+                      decoration: BoxDecoration(
+                        color: fill,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: Icon(
+                          activity.icon,
+                          size: size * 0.36,
+                          color: locked
+                              ? const Color(0xFFB5AE9F)
+                              : Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                 ),
