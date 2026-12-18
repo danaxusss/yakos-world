@@ -1,5 +1,7 @@
 import 'package:flutter/rendering.dart';
 
+import '../../widgets/smooth_path.dart';
+
 /// One line drawn with a finger.
 class Stroke {
   Stroke({required this.color, required this.width, this.eraser = false});
@@ -97,12 +99,7 @@ class DrawingPainter extends CustomPainter {
         );
         continue;
       }
-      final path = Path()
-        ..moveTo(stroke.points.first.dx, stroke.points.first.dy);
-      for (final p in stroke.points.skip(1)) {
-        path.lineTo(p.dx, p.dy);
-      }
-      canvas.drawPath(path, paint);
+      canvas.drawPath(smoothPath(stroke.points), paint);
     }
     canvas.restore();
   }
