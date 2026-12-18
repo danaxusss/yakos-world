@@ -8,7 +8,9 @@ import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/answer_feedback.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/round_progress.dart';
 import '../../widgets/screen_fit.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart';
@@ -226,7 +228,8 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
       unawaited(celebrateFinish(context));
     } else {
       _tellFact(item);
-      _yako = isNew ? YakoPose.happy : YakoPose.curious;
+      // Seeing a friend again is still a happy moment, never a puzzled one.
+      _yako = YakoPose.happy;
     }
     _shown = item.yako == null ? null : item;
     _explored = item.id;
@@ -384,6 +387,7 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
         highlighted:
             (session.isSolved && item.id == session.current.target.id) ||
             _explored == item.id,
+        right: session.isSolved && item.id == session.current.target.id,
         wobble: _wobble == item.id ? _wobbles : 0,
         size: size,
         onTap: () => _tapQuiz(item),
@@ -398,6 +402,7 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
         label: item.nameText(_lang),
         hidden: !session.isFound(item),
         highlighted: _explored == item.id,
+        right: _explored == item.id,
         size: size,
         onTap: () => _tapDiscover(item),
       ),
@@ -417,11 +422,15 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
       );
     }
     if (pack.mode == NoorQuizMode.quiz && quiz!.isSolved) {
-      return BigRoundButton(
-        icon: Icons.arrow_forward_rounded,
-        label: l10n.nextButton,
-        color: noorGreen,
-        onPressed: _next,
+      // Toddlers have to find the way on by themselves: it breathes.
+      return Pulse(
+        active: _services.settings.ageBand.errorless,
+        child: BigRoundButton(
+          icon: Icons.arrow_forward_rounded,
+          label: l10n.nextButton,
+          color: noorGreen,
+          onPressed: _next,
+        ),
       );
     }
     return BigRoundButton(
@@ -450,25 +459,11 @@ class _FoundStars extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     label: label,
-    child: ExcludeSemantics(
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        children: [
-          for (var i = 0; i < total; i++)
-            AnimatedScale(
-              scale: i < found ? 1.2 : 1,
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.elasticOut,
-              child: Icon(
-                Icons.star_rounded,
-                size: 36,
-                color: i < found
-                    ? const Color(0xFFE8B931)
-                    : const Color(0x33000000),
-              ),
-            ),
-        ],
-      ),
+    child: RoundProgress(
+      total: total,
+      done: found,
+      size: 36,
+      color: const Color(0xFFE8B931),
     ),
   );
 }
@@ -483,6 +478,7 @@ class _PictureCard extends StatelessWidget {
     required this.highlighted,
     required this.onTap,
     this.hidden = false,
+    this.right = false,
     this.wobble = 0,
     this.size = maxSide,
   });
@@ -499,6 +495,9 @@ class _PictureCard extends StatelessWidget {
   final String label;
   final bool highlighted;
   final bool hidden;
+
+  /// The right answer (or a newly found picture): bounce and tick.
+  final bool right;
 
   /// Changes on every "try again" so the card wobbles each time.
   final int wobble;
@@ -533,14 +532,11 @@ class _PictureCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      child: TweenAnimationBuilder<double>(
-        key: ValueKey(wobble),
-        tween: Tween(begin: 0, end: wobble > 0 ? 1 : 0),
-        duration: const Duration(milliseconds: 400),
-        builder: (context, t, child) =>
-            Transform.rotate(angle: sin(t * pi * 4) * 0.06, child: child),
+      child: AnswerFeedback(
+        correct: right,
+        wrongs: wobble,
         child: AnimatedScale(
-          scale: highlighted ? 1.06 : 1,
+          scale: highlighted && !right ? 1.06 : 1,
           duration: const Duration(milliseconds: 250),
           child: Material(
             color: highlighted ? const Color(0xFFDDF0E3) : Colors.white,

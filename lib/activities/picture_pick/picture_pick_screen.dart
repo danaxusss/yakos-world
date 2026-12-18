@@ -10,6 +10,7 @@ import '../../audio/voice.dart';
 import '../../characters/friends.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/answer_feedback.dart';
 import '../../widgets/friend_game_bar.dart';
 import '../../widgets/picture_art.dart';
 import '../tap_choice/tap_choice_session.dart';
@@ -469,8 +470,8 @@ class _PromptCard extends StatelessWidget {
 /// Colour of a shadow.
 const Color shadowColor = Color(0xFF3D3227);
 
-/// A big tappable picture card, drawn as a shadow when [silhouette]. Shakes
-/// when [wobbles] goes up and bounces when [popped].
+/// A big tappable picture card, drawn as a shadow when [silhouette]. Wobbles
+/// gently when [wobbles] goes up and bounces with a tick when [popped].
 class PickCard extends StatefulWidget {
   const PickCard({
     super.key,
@@ -497,25 +498,7 @@ class PickCard extends StatefulWidget {
   State<PickCard> createState() => _PickCardState();
 }
 
-class _PickCardState extends State<PickCard>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _shake = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 400),
-  );
-
-  @override
-  void didUpdateWidget(PickCard old) {
-    super.didUpdateWidget(old);
-    if (widget.wobbles != old.wobbles) _shake.forward(from: 0);
-  }
-
-  @override
-  void dispose() {
-    _shake.dispose();
-    super.dispose();
-  }
-
+class _PickCardState extends State<PickCard> {
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -536,47 +519,39 @@ class _PickCardState extends State<PickCard>
           );
         }
         return Center(
-          child: AnimatedBuilder(
-            animation: _shake,
-            builder: (context, child) => Transform.rotate(
-              angle: sin(_shake.value * pi * 4) * 0.1 * (1 - _shake.value),
-              child: child,
-            ),
-            child: AnimatedScale(
-              scale: widget.popped ? 1.12 : 1,
-              duration: const Duration(milliseconds: 250),
-              curve: Curves.elasticOut,
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: Semantics(
-                  button: true,
-                  label: widget.label,
-                  child: Material(
-                    color: Colors.white,
-                    elevation: widget.popped ? 8 : 3,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: AnswerFeedback(
+              correct: widget.popped,
+              wrongs: widget.wobbles,
+              child: Semantics(
+                button: true,
+                label: widget.label,
+                child: Material(
+                  color: Colors.white,
+                  elevation: widget.popped ? 8 : 3,
+                  borderRadius: BorderRadius.circular(28),
+                  child: InkWell(
                     borderRadius: BorderRadius.circular(28),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(28),
-                      onTap: widget.onTap,
-                      child: Container(
-                        width: side - 16,
-                        height: side - 16,
-                        padding: const EdgeInsets.all(14),
-                        decoration: widget.popped
-                            ? BoxDecoration(
-                                borderRadius: BorderRadius.circular(28),
-                                border: Border.all(
-                                  color: YakoColors.olive,
-                                  width: 6,
-                                ),
-                              )
-                            : null,
-                        child: AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 400),
-                          child: KeyedSubtree(
-                            key: ValueKey(widget.silhouette),
-                            child: art,
-                          ),
+                    onTap: widget.onTap,
+                    child: Container(
+                      width: side - 16,
+                      height: side - 16,
+                      padding: const EdgeInsets.all(14),
+                      decoration: widget.popped
+                          ? BoxDecoration(
+                              borderRadius: BorderRadius.circular(28),
+                              border: Border.all(
+                                color: YakoColors.olive,
+                                width: 6,
+                              ),
+                            )
+                          : null,
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 400),
+                        child: KeyedSubtree(
+                          key: ValueKey(widget.silhouette),
+                          child: art,
                         ),
                       ),
                     ),
