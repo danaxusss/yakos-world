@@ -9,6 +9,7 @@ import '../../audio/sounds.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/answer_feedback.dart';
 import '../../widgets/big_round_button.dart';
 import 'scene_choice_pack.dart';
 import 'scene_choice_session.dart';
@@ -59,9 +60,8 @@ class SceneChoiceScreen extends StatefulWidget {
 class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
   SceneChoicePack? _pack;
   SceneChoiceSession? _session;
-  String? _wobble;
+  final Map<String, int> _wobbles = {};
   bool _hint = false;
-  Timer? _wobbleTimer;
 
   AppServices get _services => AppServices.of(context);
   String get _lang => Localizations.localeOf(context).languageCode;
@@ -84,12 +84,6 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
     }
   }
 
-  @override
-  void dispose() {
-    _wobbleTimer?.cancel();
-    super.dispose();
-  }
-
   void _say(String text, List<String> clips) =>
       _services.voice.say(Utterance(text, clips: clips), language: _lang);
 
@@ -106,7 +100,7 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
         random: widget.random,
       );
       _hint = false;
-      _wobble = null;
+      _wobbles.clear();
     });
     _askScene();
   }
@@ -140,7 +134,7 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
       case SceneOutcome.tryAgain:
         _say('$word? ${l10n.valuesLookAgain}', [clip, _ui('valuesLookAgain')]);
         _services.sounds.play(Sfx.tryAgain);
-        _wobbleCard(option.id);
+        _wobbles[option.id] = (_wobbles[option.id] ?? 0) + 1;
         _hint = session.wrongTaps >= 2;
       case SceneOutcome.explored:
         // Toddlers: name the card they chose, then show the right one.
@@ -154,19 +148,11 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
     setState(() {});
   }
 
-  void _wobbleCard(String id) {
-    _wobbleTimer?.cancel();
-    _wobble = id;
-    _wobbleTimer = Timer(const Duration(milliseconds: 500), () {
-      if (mounted) setState(() => _wobble = null);
-    });
-  }
-
   void _next() {
     setState(() {
       _session!.next();
       _hint = false;
-      _wobble = null;
+      _wobbles.clear();
     });
     _askScene();
   }
@@ -245,7 +231,7 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
                                     _hint &&
                                     !session.isSolved &&
                                     option.id == session.current.answer,
-                                wobble: option.id == _wobble,
+                                wobbles: _wobbles[option.id] ?? 0,
                                 onTap: () => _tap(option),
                               ),
                           ],
@@ -309,11 +295,15 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
       );
     }
     if (s.isSolved) {
-      return BigRoundButton(
-        icon: Icons.arrow_forward_rounded,
-        label: l10n.nextButton,
-        color: widget.color,
-        onPressed: _next,
+      // Toddlers have to find the way on by themselves: it breathes.
+      return Pulse(
+        active: _services.settings.ageBand.errorless,
+        child: BigRoundButton(
+          icon: Icons.arrow_forward_rounded,
+          label: l10n.nextButton,
+          color: widget.color,
+          onPressed: _next,
+        ),
       );
     }
     return BigRoundButton(
@@ -335,7 +325,7 @@ class SceneChoiceCard extends StatelessWidget {
     required this.color,
     required this.right,
     required this.glow,
-    required this.wobble,
+    this.wobbles = 0,
     required this.onTap,
   });
 
@@ -344,7 +334,9 @@ class SceneChoiceCard extends StatelessWidget {
   final Color color;
   final bool right;
   final bool glow;
-  final bool wobble;
+
+  /// Goes up on each "try again", to wobble the card.
+  final int wobbles;
   final VoidCallback onTap;
 
   @override
@@ -352,51 +344,42 @@ class SceneChoiceCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: wobble ? 1 : 0),
-        duration: const Duration(milliseconds: 400),
-        builder: (context, t, child) =>
-            Transform.rotate(angle: sin(t * pi * 4) * 0.07, child: child),
-        child: AnimatedScale(
-          scale: right ? 1.1 : 1,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.elasticOut,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(28),
-              border: Border.all(
-                color: right || glow ? const Color(0xFFD9A441) : Colors.white,
-                width: 5,
-              ),
+      child: AnswerFeedback(
+        correct: right,
+        wrongs: wobbles,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(
+              color: right || glow ? const Color(0xFFD9A441) : Colors.white,
+              width: 5,
             ),
-            child: Material(
-              color: right
-                  ? Color.lerp(Colors.white, color, 0.15)
-                  : Colors.white,
+          ),
+          child: Material(
+            color: right ? Color.lerp(Colors.white, color, 0.15) : Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            elevation: right || glow ? 10 : 3,
+            child: InkWell(
               borderRadius: BorderRadius.circular(24),
-              elevation: right || glow ? 10 : 3,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(24),
-                onTap: onTap,
-                child: Container(
-                  width: 170,
-                  constraints: const BoxConstraints(minHeight: 170),
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      picture,
-                      const SizedBox(height: 8),
-                      ExcludeSemantics(
-                        child: Text(
-                          label,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 20),
-                        ),
+              onTap: onTap,
+              child: Container(
+                width: 170,
+                constraints: const BoxConstraints(minHeight: 170),
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    picture,
+                    const SizedBox(height: 8),
+                    ExcludeSemantics(
+                      child: Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 20),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

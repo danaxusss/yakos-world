@@ -7,6 +7,7 @@ import '../../app/app_services.dart';
 import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../widgets/answer_feedback.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import 'drag_match.dart';
@@ -30,9 +31,10 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
   String? _language;
   String _sessionId = '';
   MatchPair? _selected;
-  String? _wobbling;
-  YakoPose _yako = YakoPose.curious;
-  Timer? _wobbleTimer;
+
+  /// Goes up on each wrong drop, per target, to wobble it.
+  final Map<String, int> _wobbles = {};
+  YakoPose _yako = YakoPose.listening;
 
   AppServices get _services => AppServices.of(context);
   bool get _tapOnly => _services.settings.ageBand.errorless;
@@ -51,12 +53,6 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
     });
   }
 
-  @override
-  void dispose() {
-    _wobbleTimer?.cancel();
-    super.dispose();
-  }
-
   void _start() {
     setState(() {
       _sessionId = DateTime.now().microsecondsSinceEpoch.toString();
@@ -66,7 +62,8 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
         random: widget.random,
       );
       _selected = null;
-      _yako = YakoPose.curious;
+      _wobbles.clear();
+      _yako = YakoPose.listening;
     });
     _instruct();
   }
@@ -117,11 +114,7 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
         // The letter floats back; Yako names it so the child can try again.
         _say(source.say, [clip]);
         _yako = YakoPose.thinking;
-        _wobbling = target.id;
-        _wobbleTimer?.cancel();
-        _wobbleTimer = Timer(const Duration(milliseconds: 400), () {
-          if (mounted) setState(() => _wobbling = null);
-        });
+        _wobbles[target.id] = (_wobbles[target.id] ?? 0) + 1;
       case DropOutcome.ignored:
         break;
     }
@@ -218,7 +211,7 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
                                     pair: t,
                                     size: size,
                                     done: session.matched.contains(t.id),
-                                    wobble: _wobbling == t.id,
+                                    wobbles: _wobbles[t.id] ?? 0,
                                     onDrop: (s) => _drop(s, t),
                                     onTap: () => _tapTarget(t),
                                   ),
@@ -302,10 +295,17 @@ class _Source extends StatelessWidget {
       color: YakoColors.sea,
       border: selected ? const Color(0xFFD9A441) : null,
     );
+    // A picked-up letter lifts, so the child sees what is in hand.
+    final lifted = AnimatedScale(
+      scale: selected ? 1.12 : 1,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOutBack,
+      child: card,
+    );
     final tappable = Semantics(
       button: true,
       label: pair.from,
-      child: GestureDetector(onTap: onTap, child: card),
+      child: GestureDetector(onTap: onTap, child: lifted),
     );
     if (!draggable) return tappable;
     return Draggable<MatchPair>(
@@ -325,7 +325,7 @@ class _Target extends StatelessWidget {
     required this.pair,
     required this.size,
     required this.done,
-    required this.wobble,
+    required this.wobbles,
     required this.onDrop,
     required this.onTap,
   });
@@ -333,7 +333,7 @@ class _Target extends StatelessWidget {
   final MatchPair pair;
   final double size;
   final bool done;
-  final bool wobble;
+  final int wobbles;
   final void Function(MatchPair source) onDrop;
   final VoidCallback onTap;
 
@@ -349,11 +349,12 @@ class _Target extends StatelessWidget {
           label: pair.to,
           child: GestureDetector(
             onTap: onTap,
-            child: AnimatedRotation(
-              turns: wobble ? 0.02 : 0,
-              duration: const Duration(milliseconds: 120),
+            child: AnswerFeedback(
+              correct: done,
+              wrongs: wobbles,
+              tickSize: max(32, size * 0.3),
               child: AnimatedScale(
-                scale: hovering || done ? 1.08 : 1,
+                scale: hovering ? 1.08 : 1,
                 duration: const Duration(milliseconds: 150),
                 child: _LetterCard(
                   text: pair.to,

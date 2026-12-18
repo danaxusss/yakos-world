@@ -8,6 +8,7 @@ import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../learning/adaptive_difficulty.dart';
+import '../../widgets/answer_feedback.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart';
@@ -37,7 +38,7 @@ class PictureChoiceScreen extends StatefulWidget {
 class _PictureChoiceScreenState extends State<PictureChoiceScreen> {
   PictureChoiceSession? _session;
   String _sessionId = '';
-  YakoPose _yako = YakoPose.curious;
+  YakoPose _yako = YakoPose.listening;
   bool _celebrating = false;
   Timer? _next;
 
@@ -83,7 +84,7 @@ class _PictureChoiceScreenState extends State<PictureChoiceScreen> {
       _celebrating = false;
       _popped = null;
       _wobbles.clear();
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
     });
     _ask();
   }
@@ -177,7 +178,7 @@ class _PictureChoiceScreenState extends State<PictureChoiceScreen> {
     setState(() {
       _popped = null;
       _wobbles.clear();
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
     });
     _ask();
   }
@@ -327,9 +328,9 @@ class _PromptRow extends StatelessWidget {
   }
 }
 
-/// A big tappable picture card. Shakes gently when [wobbles] goes up and
-/// bounces when [popped].
-class ChoiceCard extends StatefulWidget {
+/// A big tappable picture card. Wobbles gently when [wobbles] goes up and
+/// bounces with a tick when [popped].
+class ChoiceCard extends StatelessWidget {
   const ChoiceCard({
     super.key,
     required this.picture,
@@ -348,29 +349,6 @@ class ChoiceCard extends StatefulWidget {
   final bool popped;
 
   @override
-  State<ChoiceCard> createState() => _ChoiceCardState();
-}
-
-class _ChoiceCardState extends State<ChoiceCard>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _shake = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 400),
-  );
-
-  @override
-  void didUpdateWidget(ChoiceCard old) {
-    super.didUpdateWidget(old);
-    if (widget.wobbles != old.wobbles) _shake.forward(from: 0);
-  }
-
-  @override
-  void dispose() {
-    _shake.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
@@ -379,40 +357,31 @@ class _ChoiceCardState extends State<ChoiceCard>
           c.maxHeight,
         ).clamp(ChoiceCard.minSize, ChoiceCard.maxSize).toDouble();
         return Center(
-          child: AnimatedBuilder(
-            animation: _shake,
-            builder: (context, child) => Transform.rotate(
-              angle: sin(_shake.value * pi * 4) * 0.1 * (1 - _shake.value),
-              child: child,
-            ),
-            child: AnimatedScale(
-              scale: widget.popped ? 1.12 : 1,
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.elasticOut,
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: Material(
-                  color: Colors.white,
-                  elevation: widget.popped ? 8 : 3,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: AnswerFeedback(
+              correct: popped,
+              wrongs: wobbles,
+              child: Material(
+                color: Colors.white,
+                elevation: popped ? 8 : 3,
+                borderRadius: BorderRadius.circular(28),
+                child: InkWell(
                   borderRadius: BorderRadius.circular(28),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(28),
-                    onTap: widget.onTap,
-                    child: Container(
-                      width: side - 16,
-                      height: side - 16,
-                      padding: const EdgeInsets.all(14),
-                      decoration: widget.popped
-                          ? BoxDecoration(
-                              borderRadius: BorderRadius.circular(28),
-                              border: Border.all(
-                                color: YakoColors.olive,
-                                width: 6,
-                              ),
-                            )
-                          : null,
-                      child: PictureView(widget.picture),
+                  onTap: onTap,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    width: side - 16,
+                    height: side - 16,
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(28),
+                      border: Border.all(
+                        color: popped ? YakoColors.olive : Colors.transparent,
+                        width: 6,
+                      ),
                     ),
+                    child: PictureView(picture),
                   ),
                 ),
               ),

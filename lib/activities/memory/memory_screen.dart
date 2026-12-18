@@ -37,7 +37,7 @@ class MemoryScreen extends StatefulWidget {
 class _MemoryScreenState extends State<MemoryScreen> {
   MemoryPack? _pack;
   MemorySession? _session;
-  YakoPose _yako = YakoPose.curious;
+  YakoPose _yako = YakoPose.listening;
   Timer? _turnBack;
 
   AppServices get _services => AppServices.of(context);
@@ -71,7 +71,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
         pairs: pairsFor(_services.settings.ageBand),
         random: widget.random,
       );
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
     });
     _sayInstruction();
   }
@@ -108,7 +108,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
           if (!mounted) return;
           setState(() {
             session.turnBack();
-            _yako = YakoPose.curious;
+            _yako = YakoPose.listening;
           });
         });
       case FlipOutcome.ignored:

@@ -53,7 +53,7 @@ class SequenceScreen extends StatefulWidget {
 class _SequenceScreenState extends State<SequenceScreen> {
   SequencePack? _pack;
   SequenceSession? _session;
-  YakoPose _yako = YakoPose.curious;
+  YakoPose _yako = YakoPose.listening;
   int? _wobble;
   bool _showHint = false;
   Timer? _wobbleTimer;
@@ -100,7 +100,7 @@ class _SequenceScreenState extends State<SequenceScreen> {
         errorless: band.errorless,
         random: widget.random,
       );
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
       _showHint = false;
     });
     _sayInstruction();
@@ -135,7 +135,7 @@ class _SequenceScreenState extends State<SequenceScreen> {
         _showHint = session.wrongTaps >= 2;
       case PlaceOutcome.shown:
         _say(word, [clip]);
-        _yako = YakoPose.curious;
+        _yako = YakoPose.listening;
         _showHint = true;
       case PlaceOutcome.ignored:
         return;

@@ -13,6 +13,7 @@ import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
+import '../../widgets/round_progress.dart';
 import 'picture_sort.dart';
 
 /// Baskets, things and rounds for each age band: two baskets for little
@@ -58,7 +59,7 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
   PictureSortPack? _pack;
   PictureSortSession? _session;
   String _sessionId = '';
-  YakoPose _yako = YakoPose.curious;
+  YakoPose _yako = YakoPose.listening;
   bool _celebrating = false;
   SortThing? _selected;
   String? _hintBasket;
@@ -108,7 +109,7 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
     _selected = null;
     _hintBasket = null;
     _wobbles.clear();
-    _yako = YakoPose.curious;
+    _yako = YakoPose.listening;
     _ask();
   }
 
@@ -192,7 +193,7 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
           _selected = null;
           _wobbles[thing.id] = (_wobbles[thing.id] ?? 0) + 1;
           _hintBasket = thing.basket;
-          _yako = YakoPose.curious;
+          _yako = YakoPose.listening;
         });
       case SortOutcome.ignored:
         _services.sounds.play(Sfx.tap);
@@ -216,7 +217,7 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
     setState(() {
       _wobbles.clear();
       _hintBasket = null;
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
     });
     _ask();
   }
@@ -276,18 +277,12 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
                   ],
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        for (var i = 0; i < session.totalRounds; i++)
-                          Icon(
-                            i < session.finishedRounds
-                                ? Icons.pets_rounded
-                                : Icons.pets_outlined,
-                            size: 36,
-                            color: widget.color,
-                          ),
-                      ],
+                    child: RoundProgress(
+                      total: session.totalRounds,
+                      done: session.finishedRounds,
+                      icon: Icons.pets_rounded,
+                      size: 36,
+                      color: widget.color,
                     ),
                   ),
                 ],

@@ -7,6 +7,7 @@ import '../../app/app_services.dart';
 import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../widgets/answer_feedback.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
@@ -38,8 +39,8 @@ class KindChoiceScreen extends StatefulWidget {
 class _KindChoiceScreenState extends State<KindChoiceScreen> {
   KindPack? _pack;
   KindSession? _session;
-  YakoPose _yako = YakoPose.curious;
-  KindOption? _wobble;
+  YakoPose _yako = YakoPose.listening;
+  final Map<KindOption, int> _wobbles = {};
 
   AppServices get _services => AppServices.of(context);
   String get _lang => Localizations.localeOf(context).languageCode;
@@ -74,7 +75,7 @@ class _KindChoiceScreenState extends State<KindChoiceScreen> {
         errorless: _services.settings.ageBand.errorless,
         random: widget.random,
       );
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
     });
     _tellStory();
   }
@@ -104,7 +105,7 @@ class _KindChoiceScreenState extends State<KindChoiceScreen> {
       case KindOutcome.thinkAgain:
         _say('$word? ${l10n.kindThinkAgain}', [clip, _ui('kindThinkAgain')]);
         _yako = YakoPose.thinking;
-        _wobble = option;
+        _wobbles[option] = (_wobbles[option] ?? 0) + 1;
       case KindOutcome.shown:
         final kind = story.kind;
         _say('${kind.word(_lang)}. ${l10n.kindPraise}', [
@@ -121,8 +122,8 @@ class _KindChoiceScreenState extends State<KindChoiceScreen> {
   void _next() {
     setState(() {
       _session!.next();
-      _yako = YakoPose.curious;
-      _wobble = null;
+      _yako = YakoPose.listening;
+      _wobbles.clear();
     });
     _tellStory();
   }
@@ -203,7 +204,7 @@ class _KindChoiceScreenState extends State<KindChoiceScreen> {
                                 highlighted:
                                     session.isSolved &&
                                     identical(option, session.current.kind),
-                                wobble: identical(option, _wobble),
+                                wobbles: _wobbles[option] ?? 0,
                                 onTap: () => _choose(option),
                               ),
                           ],
@@ -227,11 +228,15 @@ class _KindChoiceScreenState extends State<KindChoiceScreen> {
       );
     }
     if (s.isSolved) {
-      return BigRoundButton(
-        icon: Icons.arrow_forward_rounded,
-        label: l10n.nextButton,
-        color: noorGreen,
-        onPressed: _next,
+      // Toddlers have to find the way on by themselves: it breathes.
+      return Pulse(
+        active: _services.settings.ageBand.errorless,
+        child: BigRoundButton(
+          icon: Icons.arrow_forward_rounded,
+          label: l10n.nextButton,
+          color: noorGreen,
+          onPressed: _next,
+        ),
       );
     }
     return BigRoundButton(
@@ -248,14 +253,14 @@ class _OptionCard extends StatelessWidget {
     required this.picture,
     required this.label,
     required this.highlighted,
-    required this.wobble,
+    required this.wobbles,
     required this.onTap,
   });
 
   final String? picture;
   final String label;
   final bool highlighted;
-  final bool wobble;
+  final int wobbles;
   final VoidCallback onTap;
 
   @override
@@ -263,11 +268,9 @@ class _OptionCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: wobble ? 1 : 0),
-        duration: const Duration(milliseconds: 400),
-        builder: (context, t, child) =>
-            Transform.rotate(angle: sin(t * pi * 4) * 0.06, child: child),
+      child: AnswerFeedback(
+        correct: highlighted,
+        wrongs: wobbles,
         child: Material(
           color: highlighted ? const Color(0xFFDDF0E3) : Colors.white,
           borderRadius: BorderRadius.circular(28),

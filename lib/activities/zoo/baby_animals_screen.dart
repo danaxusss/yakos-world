@@ -30,7 +30,7 @@ class _BabyAnimalsScreenState extends State<BabyAnimalsScreen> {
   BabyAnimalsPack? _pack;
   BabyAnimalsSession? _session;
   String _sessionId = '';
-  YakoPose _yako = YakoPose.curious;
+  YakoPose _yako = YakoPose.listening;
   bool _celebrating = false;
   Timer? _next;
   final Map<String, int> _wobbles = {};
@@ -74,7 +74,7 @@ class _BabyAnimalsScreenState extends State<BabyAnimalsScreen> {
       _celebrating = false;
       _found = null;
       _wobbles.clear();
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
     });
     _ask();
   }
@@ -152,7 +152,7 @@ class _BabyAnimalsScreenState extends State<BabyAnimalsScreen> {
     setState(() {
       _found = null;
       _wobbles.clear();
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
     });
     _ask();
   }

@@ -65,7 +65,8 @@ enum CelebrationGuest {
 
 /// A party effect, the sticker popping in, the friend cheering and Yako or a
 /// cousin jumping in. The effect and the guest change from game to game.
-/// Tapping anywhere closes it; it also closes by itself after [duration].
+/// Tapping anywhere closes it (after [tapGuard]); it also closes by itself
+/// after [duration].
 class CelebrationOverlay extends StatefulWidget {
   const CelebrationOverlay({
     super.key,
@@ -97,6 +98,15 @@ class CelebrationOverlay extends StatefulWidget {
 
   static const Duration duration = Duration(milliseconds: 3400);
 
+  /// Taps are ignored this long: toddlers tap fast, and the tap right after
+  /// the winning one must not skip the whole party.
+  static const Duration tapGuard = Duration(milliseconds: 1200);
+
+  /// The sticker's size on a screen whose shorter side is [shortestSide]:
+  /// 200 px, smaller on a phone so the friends stay in view.
+  static double stickerSize(double shortestSide) =>
+      min(200, max(96, shortestSide * 0.45)).toDouble();
+
   @override
   State<CelebrationOverlay> createState() => _CelebrationOverlayState();
 }
@@ -125,13 +135,19 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
         CelebrationGuest.values[random.nextInt(CelebrationGuest.values.length)];
     _seed = random.nextInt(1 << 20);
     _confetti = _style == CelebrationStyle.confetti
-        ? List.generate(90, (_) => Confetto.random(random))
+        ? List.generate(110, (_) => Confetto.random(random))
         : const [];
     _controller
       ..addStatusListener((status) {
         if (status == AnimationStatus.completed) _finish();
       })
       ..forward();
+  }
+
+  void _tapped() {
+    final elapsed = CelebrationOverlay.duration * _controller.value;
+    if (elapsed < CelebrationOverlay.tapGuard) return;
+    _finish();
   }
 
   void _finish() {
@@ -173,12 +189,17 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
   Widget build(BuildContext context) {
     final reduceMotion = reduceMotionOf(context);
     final contrast = highContrastOf(context);
+    final screen = MediaQuery.sizeOf(context);
+    final sticker = CelebrationOverlay.stickerSize(screen.shortestSide);
+    // The friends shrink with the screen too, so they don't cover the
+    // sticker on a phone held sideways.
+    final friendHeight = min(170.0, screen.height * 0.32);
     final guestCousin = _guest.cousin;
     final guest = guestCousin == null
-        ? const YakoImage(YakoPose.jumping, height: 170)
+        ? YakoImage(YakoPose.jumping, height: friendHeight)
         : CousinView(
             guestCousin,
-            height: 170,
+            height: friendHeight,
             motion: CousinMotion.jump,
             ambient: false,
           );
@@ -188,7 +209,7 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
     final island = islandOfActivity(widget.activity.id);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: _finish,
+      onTap: _tapped,
       child: AnimatedBuilder(
         animation: _controller,
         builder: (context, _) {
@@ -206,11 +227,23 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
             opacity: fade,
             child: Stack(
               children: [
+                // A warm glow behind the sticker, not a grey scrim: the
+                // child's picture underneath stays bright.
                 Positioned.fill(
-                  child: ColoredBox(
-                    color: contrast
-                        ? const Color(0xB3000000)
-                        : const Color(0x66000000),
+                  child: DecoratedBox(
+                    decoration: contrast
+                        ? const BoxDecoration(color: Color(0xB3000000))
+                        : const BoxDecoration(
+                            gradient: RadialGradient(
+                              radius: 0.75,
+                              colors: [
+                                Color(0xE6FFFBEA),
+                                Color(0x80FFF0C2),
+                                Color(0x14FFE7A3),
+                              ],
+                              stops: [0, 0.45, 1],
+                            ),
+                          ),
                   ),
                 ),
                 if (!reduceMotion)
@@ -227,7 +260,7 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
                       child: StickerBadge(
                         activity: widget.activity,
                         color: island?.color ?? widget.friend.color,
-                        size: 200,
+                        size: sticker,
                         stars: widget.stars,
                         shine: widget.isNew,
                       ),
@@ -259,7 +292,7 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
                   end: 24,
                   child: FriendView(
                     widget.friend,
-                    height: 170,
+                    height: friendHeight,
                     motion: YakoMotion.celebrate,
                   ),
                 ),
@@ -286,10 +319,10 @@ class Confetto {
 
   factory Confetto.random(Random r) => Confetto(
     0.3 + r.nextDouble() * 0.4,
-    (r.nextDouble() - 0.5) * 1.2,
-    -0.9 - r.nextDouble() * 0.7,
+    (r.nextDouble() - 0.5) * 1.6,
+    -1.0 - r.nextDouble() * 0.65,
     (r.nextDouble() - 0.5) * 20,
-    6 + r.nextDouble() * 8,
+    12 + r.nextDouble() * 12,
     confettiColors[r.nextInt(confettiColors.length)],
     r.nextBool(),
   );

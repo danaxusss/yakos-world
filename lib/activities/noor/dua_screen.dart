@@ -7,6 +7,7 @@ import '../../app/app_services.dart';
 import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../widgets/answer_feedback.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
@@ -41,6 +42,9 @@ class _DuaScreenState extends State<DuaScreen> {
   YakoPose _yako = YakoPose.listening;
   String? _explored;
 
+  /// Goes up on each "try again", per scene, to wobble its card.
+  final Map<String, int> _wobbles = {};
+
   AppServices get _services => AppServices.of(context);
   String get _lang => Localizations.localeOf(context).languageCode;
 
@@ -73,6 +77,7 @@ class _DuaScreenState extends State<DuaScreen> {
       );
       _yako = YakoPose.listening;
       _explored = null;
+      _wobbles.clear();
     });
     final l10n = AppLocalizations.of(context);
     _services.voice.say(
@@ -117,6 +122,7 @@ class _DuaScreenState extends State<DuaScreen> {
         _explored = null;
       case TapOutcome.tryAgain:
         _yako = YakoPose.thinking;
+        _wobbles[item.id] = (_wobbles[item.id] ?? 0) + 1;
         _sayDua();
       case TapOutcome.explored:
         // Toddler mode: the tapped scene tells its own du'a.
@@ -139,6 +145,7 @@ class _DuaScreenState extends State<DuaScreen> {
       _session!.next();
       _yako = YakoPose.listening;
       _explored = null;
+      _wobbles.clear();
     });
     _sayDua();
   }
@@ -218,6 +225,10 @@ class _DuaScreenState extends State<DuaScreen> {
                                     (session.isSolved &&
                                         item.id == session.current.target.id) ||
                                     _explored == item.id,
+                                right:
+                                    session.isSolved &&
+                                    item.id == session.current.target.id,
+                                wobbles: _wobbles[item.id] ?? 0,
                                 onTap: () => _tap(item),
                               ),
                           ],
@@ -241,11 +252,15 @@ class _DuaScreenState extends State<DuaScreen> {
       );
     }
     if (s.isSolved) {
-      return BigRoundButton(
-        icon: Icons.arrow_forward_rounded,
-        label: l10n.nextButton,
-        color: noorGreen,
-        onPressed: _next,
+      // Toddlers have to find the way on by themselves: it breathes.
+      return Pulse(
+        active: _services.settings.ageBand.errorless,
+        child: BigRoundButton(
+          icon: Icons.arrow_forward_rounded,
+          label: l10n.nextButton,
+          color: noorGreen,
+          onPressed: _next,
+        ),
       );
     }
     return BigRoundButton(
@@ -263,11 +278,15 @@ class _SceneCard extends StatelessWidget {
     required this.label,
     required this.highlighted,
     required this.onTap,
+    this.right = false,
+    this.wobbles = 0,
   });
 
   final String? picture;
   final String label;
   final bool highlighted;
+  final bool right;
+  final int wobbles;
   final VoidCallback onTap;
 
   @override
@@ -275,16 +294,20 @@ class _SceneCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      child: Material(
-        color: highlighted ? const Color(0xFFDDF0E3) : Colors.white,
-        borderRadius: BorderRadius.circular(28),
-        elevation: highlighted ? 8 : 3,
-        child: InkWell(
+      child: AnswerFeedback(
+        correct: right,
+        wrongs: wobbles,
+        child: Material(
+          color: highlighted ? const Color(0xFFDDF0E3) : Colors.white,
           borderRadius: BorderRadius.circular(28),
-          onTap: onTap,
-          child: SizedBox.square(
-            dimension: 160,
-            child: PictureArt(picture, size: 120, fallbackColor: noorGreen),
+          elevation: highlighted ? 8 : 3,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(28),
+            onTap: onTap,
+            child: SizedBox.square(
+              dimension: 160,
+              child: PictureArt(picture, size: 120, fallbackColor: noorGreen),
+            ),
           ),
         ),
       ),

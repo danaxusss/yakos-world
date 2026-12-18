@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flame/game.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_services.dart';
@@ -13,6 +12,7 @@ import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import '../counting/counting.dart';
 import '../tap_choice/tap_choice_game.dart';
+import '../tap_choice/tap_choice_view.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'number_game.dart';
 import '../../rewards/celebration.dart';
@@ -40,7 +40,7 @@ class _NumberChoiceScreenState extends State<NumberChoiceScreen> {
   late final TapChoiceGame<NumberItem> _game;
   late final int _seedBase = (widget.random ?? Random()).nextInt(1 << 20);
   String _sessionId = '';
-  YakoPose _yako = YakoPose.curious;
+  YakoPose _yako = YakoPose.listening;
   bool _busy = false;
   bool _celebrating = false;
   Timer? _next;
@@ -93,7 +93,7 @@ class _NumberChoiceScreenState extends State<NumberChoiceScreen> {
       );
       _celebrating = false;
       _busy = false;
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
     });
     _game.showChoices(_session!.current.choices);
     _ask();
@@ -160,7 +160,7 @@ class _NumberChoiceScreenState extends State<NumberChoiceScreen> {
     session.next();
     setState(() {
       _busy = false;
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
     });
     _game.showChoices(session.current.choices);
     _ask();
@@ -225,7 +225,7 @@ class _NumberChoiceScreenState extends State<NumberChoiceScreen> {
                         ),
                       ),
                     ),
-                    Expanded(flex: 3, child: GameWidget(game: _game)),
+                    Expanded(flex: 3, child: TapChoiceView(game: _game)),
                   ],
                 ],
               ),

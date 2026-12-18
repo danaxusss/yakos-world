@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flame/game.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_services.dart';
@@ -11,9 +10,11 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_game.dart';
+import '../tap_choice/tap_choice_view.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'animal_sounds_pack.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/round_progress.dart';
 
 /// Animal sounds on Discovery Zoo: Yako makes an animal's sound, the child
 /// pops the balloon with that animal. Built on the tap-choice template.
@@ -49,6 +50,7 @@ class _AnimalSoundsScreenState extends State<AnimalSoundsScreen> {
           onChoiceTapped: _onTap,
           fontFamily: fontFamilyFor(Locale(_lang)),
           textDirection: Directionality.of(context),
+          semanticLabel: (animal) => animal.word(_lang),
         );
         _start();
       });
@@ -201,22 +203,16 @@ class _AnimalSoundsScreenState extends State<AnimalSoundsScreen> {
                               onPressed: () => setState(_start),
                             ),
                           )
-                        : GameWidget(game: _game!),
+                        : TapChoiceView(game: _game!),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        for (var i = 0; i < session.totalRounds; i++)
-                          Icon(
-                            i < session.finishedRounds.length
-                                ? Icons.pets_rounded
-                                : Icons.pets_outlined,
-                            size: 44,
-                            color: const Color(0xFF4E9A8A),
-                          ),
-                      ],
+                    child: RoundProgress(
+                      total: session.totalRounds,
+                      done: session.finishedRounds.length,
+                      icon: Icons.pets_rounded,
+                      size: 44,
+                      color: const Color(0xFF4E9A8A),
                     ),
                   ),
                 ],

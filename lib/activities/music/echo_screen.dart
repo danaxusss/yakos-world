@@ -14,6 +14,7 @@ import 'echo_session.dart';
 import 'music_pad_screen.dart';
 import 'sound_pad_pack.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/round_progress.dart';
 
 /// Copy the tune (ages 2–8): Yako plays a few notes on the xylophone, the
 /// child plays them back. Toddlers see the next bar glow.
@@ -113,7 +114,7 @@ class _EchoScreenState extends State<EchoScreen> {
       setState(() {
         _listening = false;
         _playing = null;
-        _yako = YakoPose.curious;
+        _yako = YakoPose.listening;
       });
       _say(AppLocalizations.of(context).echoYourTurn, 'echoYourTurn');
     });
@@ -216,18 +217,12 @@ class _EchoScreenState extends State<EchoScreen> {
                   ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        for (var i = 0; i < session.totalRounds; i++)
-                          Icon(
-                            i < session.finishedRounds
-                                ? Icons.music_note_rounded
-                                : Icons.music_note_outlined,
-                            size: 44,
-                            color: const Color(0xFFC94F6D),
-                          ),
-                      ],
+                    child: RoundProgress(
+                      total: session.totalRounds,
+                      done: session.finishedRounds,
+                      icon: Icons.music_note_rounded,
+                      size: 44,
+                      color: const Color(0xFFC94F6D),
                     ),
                   ),
                 ],
