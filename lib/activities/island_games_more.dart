@@ -3,14 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import '../characters/cousins.dart';
 import '../profiles/age_band.dart';
 import '../world/world.dart';
+import 'balance/balance_screen.dart';
 import 'connect_dots/connect_dots_screen.dart';
 import 'copy_pattern/copy_pattern.dart';
 import 'copy_pattern/copy_pattern_screen.dart';
+import 'drag_match/letter_match_screen.dart';
 import 'fair_share/fair_share_screen.dart';
 import 'feed_camel/feed_camel_screen.dart';
 import 'letter_balloons/letter_balloons_screen.dart';
 import 'number_choice/number_choice_screen.dart';
 import 'number_choice/number_train.dart';
+
 import 'picture_pick/picture_pick_games.dart';
 import 'picture_pick/picture_pick_screen.dart';
 import 'positions/positions_screen.dart';
@@ -164,11 +167,45 @@ final ActivityEntry stackTheTower = ActivityEntry(
   builder: (_) => const TowerScreen(),
 );
 
-final List<ActivityEntry> moreLetterGames = [letterBalloons, firstSound];
+/// Put weights on a scale until it is level with the basket (idea from
+/// GCompris "Balance the scales", rebuilt from scratch).
+final ActivityEntry balanceTheScale = ActivityEntry(
+  id: 'balance',
+  titleKey: 'balanceTitle',
+  title: (l10n) => l10n.balanceTitle,
+  picture: Cousin.jasmine.asset('learning_counting'),
+  icon: Icons.scale_rounded,
+  minBand: AgeBand.youngLearners,
+  builder: (_) => const BalanceScreen(),
+);
+
+/// Tifinagh, the Amazigh alphabet taught in Moroccan schools (IRCAM):
+/// drag each letter to the letter of the app's language that sounds the same.
+/// Shown with Noto Sans Tifinagh (OFL).
+final ActivityEntry tifinaghLetters = ActivityEntry(
+  id: 'tifinagh',
+  titleKey: 'tifinaghTitle',
+  title: (l10n) => l10n.tifinaghTitle,
+  picture: Cousin.jasmine.asset('learning_reading'),
+  icon: Icons.translate_rounded,
+  minBand: AgeBand.curiousMinds,
+  builder: (_) => LetterMatchScreen(
+    folder: 'tifinagh',
+    instructionKey: 'tifinaghInstruction',
+    instruction: (l10n) => l10n.tifinaghInstruction,
+  ),
+);
+
+final List<ActivityEntry> moreLetterGames = [
+  letterBalloons,
+  firstSound,
+  tifinaghLetters,
+];
 final List<ActivityEntry> moreNumberGames = [
   feedJamal,
   numberTrain,
   fairShare,
+  balanceTheScale,
   connectTheDots,
 ];
 final List<ActivityEntry> moreLogicGames = [

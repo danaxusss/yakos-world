@@ -1,0 +1,70 @@
+{
+  "id": "what_are_you_doing",
+  "review": "pending native-speaker review",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "publisher": "African Storybook (Saide), adapted by Global Storybooks",
+  "cover": "assets/pictures/books/what_are_you_doing/01.jpg",
+  "pictures": [
+    "assets/pictures/books/what_are_you_doing/02.jpg",
+    "assets/pictures/books/what_are_you_doing/03.jpg",
+    "assets/pictures/books/what_are_you_doing/04.jpg",
+    "assets/pictures/books/what_are_you_doing/05.jpg",
+    "assets/pictures/books/what_are_you_doing/06.jpg",
+    "assets/pictures/books/what_are_you_doing/07.jpg",
+    "assets/pictures/books/what_are_you_doing/08.jpg",
+    "assets/pictures/books/what_are_you_doing/09.jpg"
+  ],
+  "languages": {
+    "en": {
+      "title": "What are you doing?",
+      "author": "Nina Orange",
+      "illustrator": "Wiehan de Jager",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0008/",
+      "pages": [
+        "I am singing.",
+        "She is waving.",
+        "I am clapping.",
+        "She is stretching.",
+        "He is calling.",
+        "I am answering.",
+        "She is listening.",
+        "What are you doing?"
+      ]
+    },
+    "ar": {
+      "title": "مَاذَا تَفْعَلُ؟",
+      "author": "Nina Orange",
+      "illustrator": "Wiehan de Jager",
+      "translator": "Heba Tesheh, Maaouia Haj Mabrouk",
+      "source": "https://global-asp.github.io/storybooks-arabic/stories/ar/0008/",
+      "pages": [
+        "أَنَا أُغَنِّي.",
+        "هِيَ تُؤَشَّرُ.",
+        "أَنَا أُصَفِّقُ.",
+        "هِيَ تَشُدُّ.",
+        "هُوَ يُنَادِي.",
+        "أَنَا أُجِيبُ.",
+        "هِيَ تَسْمَعُ.",
+        "مَاذَا تَفْعَلُ أَنْتَ؟"
+      ]
+    },
+    "fr": {
+      "title": "Qu’est-ce que tu fais ?",
+      "author": "Nina Orange",
+      "illustrator": "Wiehan de Jager",
+      "translator": "Hélène",
+      "source": "https://global-asp.github.io/storybooks-french/stories/fr/0008/",
+      "pages": [
+        "Je chante.",
+        "Elle fait un signe de la main.",
+        "Je tape des mains.",
+        "Elle s’étire.",
+        "Il appelle quelqu’un.",
+        "Je réponds.",
+        "Elle écoute.",
+        "Qu’est-ce que tu fais ?"
+      ]
+    }
+  }
+}

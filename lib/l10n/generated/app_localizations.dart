@@ -151,65 +151,89 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
-  /// Number Beach game: tap numbered dots in order to draw a hidden picture.
+  /// Noor Garden activity title: Asmaa Allah al-Husna (a few names, discover mode).
   ///
   /// In en, this message translates to:
-  /// **'Connect the dots'**
-  String get connectDotsTitle;
+  /// **'The beautiful names of Allah'**
+  String get noorNamesTitle;
 
-  /// Connect the dots, spoken instruction.
+  /// Spoken instruction of the beautiful names discover game.
   ///
   /// In en, this message translates to:
-  /// **'Tap the dots in order: one, two, three… What will you draw?'**
-  String get connectDotsInstruction;
+  /// **'Tap each gift to discover a beautiful name of Allah!'**
+  String get noorNamesInstruction;
 
-  /// Screen-reader label of a numbered dot.
+  /// Said when every name in the beautiful names game is discovered.
   ///
   /// In en, this message translates to:
-  /// **'Dot {number}'**
-  String connectDotsDot(String number);
+  /// **'Well done! You found every beautiful name.'**
+  String get noorNamesDone;
 
-  /// Logic Forest game: move coloured discs between three pegs (Tower of Hanoi).
+  /// Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools.
   ///
   /// In en, this message translates to:
-  /// **'Stack the tower'**
-  String get towerTitle;
+  /// **'Tifinagh letters'**
+  String get tifinaghTitle;
 
-  /// Stack the tower, ages 3-6: copy the small tower picture.
+  /// Spoken instruction of the Tifinagh letter match (ages 3+).
   ///
   /// In en, this message translates to:
-  /// **'Move the discs so the pegs look like the little picture.'**
-  String get towerCopyInstruction;
+  /// **'Drag each Tifinagh letter to the letter that sounds the same.'**
+  String get tifinaghInstruction;
 
-  /// Stack the tower, ages 6-8: classic Tower of Hanoi.
+  /// Music Studio: read-along nursery rhymes (tile title).
   ///
   /// In en, this message translates to:
-  /// **'Move the whole tower to the peg with the star. One disc at a time, and never a big disc on a small one.'**
-  String get towerMoveInstruction;
+  /// **'Rhymes'**
+  String get rhymesTitle;
 
-  /// Gentle hint when a big disc is put on a smaller one. Never a failure.
+  /// Rhymes: spoken when the rhyme cards are shown.
   ///
   /// In en, this message translates to:
-  /// **'Oops! A big disc can\'t go on a small one.'**
-  String get towerTooBig;
+  /// **'Pick a rhyme, and we\'ll read it together!'**
+  String get rhymesPick;
 
-  /// Praise when the pegs match the target.
+  /// Rhymes: spoken after the last line of a rhyme.
   ///
   /// In en, this message translates to:
-  /// **'You did it! Just like the picture!'**
-  String get towerBuilt;
+  /// **'Lovely! Tap a line to hear it again.'**
+  String get rhymesTapLine;
 
-  /// Screen-reader label of a peg.
+  /// Story Tree activity: a shelf of openly licensed picture books.
   ///
   /// In en, this message translates to:
-  /// **'Peg {number}'**
-  String towerPeg(String number);
+  /// **'Picture books'**
+  String get booksTitle;
 
-  /// Screen-reader label of the small target picture.
+  /// Spoken on the picture-book shelf.
   ///
   /// In en, this message translates to:
-  /// **'The tower to build'**
-  String get towerGoal;
+  /// **'Pick a book!'**
+  String get booksPick;
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by {names}'**
+  String bookWrittenBy(String names);
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures by {names}'**
+  String bookIllustratedBy(String names);
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated by {names}'**
+  String bookTranslatedBy(String names);
+
+  /// Publisher and licence on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'{publisher}. Licence: {licence}'**
+  String bookLicence(String publisher, String licence);
 
   /// Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ).
   ///
@@ -2286,6 +2310,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Put the date back'**
   String get fairShareTakeBack;
+
+  /// Title of the balance scale game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance the scale'**
+  String get balanceTitle;
+
+  /// Spoken instruction of the balance game; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the scale level! The basket weighs {count}.'**
+  String balanceInstruction(int count);
+
+  /// Jamal's hint when the weights are heavier than the basket. Never a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Too heavy! Take one off.'**
+  String get balanceTooHeavy;
+
+  /// Praise when the scale is level with three or more weights; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'That makes {count}!'**
+  String balanceThatMakes(int count);
+
+  /// Accessibility label of a numbered weight block.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {count}'**
+  String balanceWeight(int count);
+
+  /// Parent area: title of the page that shows the app's privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyTitle;
 }
 
 class _AppLocalizationsDelegate

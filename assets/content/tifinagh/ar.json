@@ -1,0 +1,185 @@
+{
+  "id": "tifinagh",
+  "language": "ar",
+  "template": "drag_match",
+  "status": "draft",
+  "source": "IRCAM Tifinagh (Institut Royal de la Culture Amazighe), Unicode block U+2D30-U+2D7F; letter names and Latin transcription as published by IRCAM (see https://en.wikipedia.org/wiki/Neo-Tifinagh). Letters are facts, not copyrighted text; shown with Noto Sans Tifinagh (OFL).",
+  "review": "pending review by an Amazigh (Tamazight) teacher",
+  "note": "Match each Tifinagh letter to the Arabic letter that sounds like it. Draft mapping: g is written ݣ as in Moroccan usage; ⵉ/ⵢ both map to ي and ⵓ/ⵡ to و (never on one board together); ẓ is shown as ظ. ⴳⵯ (gʷ), ⴽⵯ (kʷ), ⴻ (e) and ⵕ (ṛ) have no single Arabic letter and are left out until a teacher decides. Letter names are written in Arabic script for the voice.",
+  "pairs": [
+    {
+      "id": "ya",
+      "from": "ⴰ",
+      "to": "ا",
+      "say": "يَا"
+    },
+    {
+      "id": "yab",
+      "from": "ⴱ",
+      "to": "ب",
+      "say": "يَاب"
+    },
+    {
+      "id": "yag",
+      "from": "ⴳ",
+      "to": "ݣ",
+      "say": "يَاݣ"
+    },
+    {
+      "id": "yad",
+      "from": "ⴷ",
+      "to": "د",
+      "say": "يَاد"
+    },
+    {
+      "id": "yadd",
+      "from": "ⴹ",
+      "to": "ض",
+      "say": "يَاض"
+    },
+    {
+      "id": "yaf",
+      "from": "ⴼ",
+      "to": "ف",
+      "say": "يَاف"
+    },
+    {
+      "id": "yak",
+      "from": "ⴽ",
+      "to": "ك",
+      "say": "يَاك"
+    },
+    {
+      "id": "yah",
+      "from": "ⵀ",
+      "to": "ه",
+      "say": "يَاه"
+    },
+    {
+      "id": "yahh",
+      "from": "ⵃ",
+      "to": "ح",
+      "say": "يَاح"
+    },
+    {
+      "id": "yaa",
+      "from": "ⵄ",
+      "to": "ع",
+      "say": "يَاع"
+    },
+    {
+      "id": "yax",
+      "from": "ⵅ",
+      "to": "خ",
+      "say": "يَاخ"
+    },
+    {
+      "id": "yaq",
+      "from": "ⵇ",
+      "to": "ق",
+      "say": "يَاق"
+    },
+    {
+      "id": "yi",
+      "from": "ⵉ",
+      "to": "ي",
+      "say": "يِي"
+    },
+    {
+      "id": "yaj",
+      "from": "ⵊ",
+      "to": "ج",
+      "say": "يَاج"
+    },
+    {
+      "id": "yal",
+      "from": "ⵍ",
+      "to": "ل",
+      "say": "يَال"
+    },
+    {
+      "id": "yam",
+      "from": "ⵎ",
+      "to": "م",
+      "say": "يَام"
+    },
+    {
+      "id": "yan",
+      "from": "ⵏ",
+      "to": "ن",
+      "say": "يَان"
+    },
+    {
+      "id": "yu",
+      "from": "ⵓ",
+      "to": "و",
+      "say": "يُو"
+    },
+    {
+      "id": "yar",
+      "from": "ⵔ",
+      "to": "ر",
+      "say": "يَار"
+    },
+    {
+      "id": "yagh",
+      "from": "ⵖ",
+      "to": "غ",
+      "say": "يَاغ"
+    },
+    {
+      "id": "yas",
+      "from": "ⵙ",
+      "to": "س",
+      "say": "يَاس"
+    },
+    {
+      "id": "yass",
+      "from": "ⵚ",
+      "to": "ص",
+      "say": "يَاص"
+    },
+    {
+      "id": "yac",
+      "from": "ⵛ",
+      "to": "ش",
+      "say": "يَاش"
+    },
+    {
+      "id": "yat",
+      "from": "ⵜ",
+      "to": "ت",
+      "say": "يَات"
+    },
+    {
+      "id": "yatt",
+      "from": "ⵟ",
+      "to": "ط",
+      "say": "يَاط"
+    },
+    {
+      "id": "yaw",
+      "from": "ⵡ",
+      "to": "و",
+      "say": "يَاو"
+    },
+    {
+      "id": "yay",
+      "from": "ⵢ",
+      "to": "ي",
+      "say": "يَاي"
+    },
+    {
+      "id": "yaz",
+      "from": "ⵣ",
+      "to": "ز",
+      "say": "يَاز"
+    },
+    {
+      "id": "yazz",
+      "from": "ⵥ",
+      "to": "ظ",
+      "say": "يَاظ"
+    }
+  ]
+}

@@ -43,41 +43,57 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get connectDotsTitle => 'Relie les points';
+  String get noorNamesTitle => 'Les beaux noms d\'Allah';
 
   @override
-  String get connectDotsInstruction =>
-      'Touche les points dans l\'ordre : un, deux, trois… Que vas-tu dessiner ?';
+  String get noorNamesInstruction =>
+      'Touche chaque cadeau pour découvrir un beau nom d\'Allah !';
 
   @override
-  String connectDotsDot(String number) {
-    return 'Point $number';
+  String get noorNamesDone => 'Bravo ! Tu as découvert tous les noms.';
+
+  @override
+  String get tifinaghTitle => 'Les lettres tifinagh';
+
+  @override
+  String get tifinaghInstruction =>
+      'Glisse chaque lettre tifinagh sur la lettre qui se dit pareil.';
+
+  @override
+  String get rhymesTitle => 'Comptines';
+
+  @override
+  String get rhymesPick => 'Choisis une comptine, on la lit ensemble !';
+
+  @override
+  String get rhymesTapLine =>
+      'Bravo ! Touche une ligne pour l\'entendre encore.';
+
+  @override
+  String get booksTitle => 'Livres d\'images';
+
+  @override
+  String get booksPick => 'Choisis un livre !';
+
+  @override
+  String bookWrittenBy(String names) {
+    return 'Texte : $names';
   }
 
   @override
-  String get towerTitle => 'Empile la tour';
-
-  @override
-  String get towerCopyInstruction =>
-      'Déplace les disques pour que les bâtons ressemblent à la petite image.';
-
-  @override
-  String get towerMoveInstruction =>
-      'Déplace toute la tour sur le bâton à l\'étoile. Un disque à la fois, et jamais un grand disque sur un petit.';
-
-  @override
-  String get towerTooBig => 'Oups ! Un grand disque ne va pas sur un petit.';
-
-  @override
-  String get towerBuilt => 'Bravo ! Exactement comme l\'image !';
-
-  @override
-  String towerPeg(String number) {
-    return 'Bâton $number';
+  String bookIllustratedBy(String names) {
+    return 'Illustrations : $names';
   }
 
   @override
-  String get towerGoal => 'La tour à construire';
+  String bookTranslatedBy(String names) {
+    return 'Traduction : $names';
+  }
+
+  @override
+  String bookLicence(String publisher, String licence) {
+    return '$publisher. Licence : $licence';
+  }
 
   @override
   String get letterMatchMedialInstruction =>
@@ -1267,4 +1283,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'Remets la datte';
+
+  @override
+  String get balanceTitle => 'Équilibre la balance';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'Équilibre la balance ! Le panier pèse $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'Trop lourd ! Enlève un poids.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'Ça fait $count !';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'Poids $count';
+  }
+
+  @override
+  String get privacyTitle => 'Politique de confidentialité';
 }

@@ -43,41 +43,57 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get connectDotsTitle => 'صِلِ النِّقاط';
+  String get noorNamesTitle => 'أسماء الله الحسنى';
 
   @override
-  String get connectDotsInstruction =>
-      'اُنْقُرْ عَلى النِّقاطِ بِالتَّرْتيب: واحِد، اِثْنان، ثَلاثَة… ماذا سَتَرْسُم؟';
+  String get noorNamesInstruction =>
+      'اضغط على كل هدية لتكتشف اسما من أسماء الله الحسنى!';
 
   @override
-  String connectDotsDot(String number) {
-    return 'النُّقْطَة $number';
+  String get noorNamesDone => 'أحسنت! اكتشفت كل الأسماء.';
+
+  @override
+  String get tifinaghTitle => 'حروف تيفيناغ';
+
+  @override
+  String get tifinaghInstruction =>
+      'اسحب كل حرف من حروف تيفيناغ إلى الحرف الذي يُنطق مثله.';
+
+  @override
+  String get rhymesTitle => 'أناشيد';
+
+  @override
+  String get rhymesPick => 'اخْتَرْ أُنْشُودَةً وَلْنَقْرَأْهَا مَعًا!';
+
+  @override
+  String get rhymesTapLine =>
+      'أَحْسَنْتَ! اُنْقُرْ عَلَى سَطْرٍ لِتَسْمَعَهُ مَرَّةً أُخْرَى.';
+
+  @override
+  String get booksTitle => 'كُتُبٌ مُصَوَّرَةٌ';
+
+  @override
+  String get booksPick => 'اِخْتَرْ كِتَابًا!';
+
+  @override
+  String bookWrittenBy(String names) {
+    return 'تَأْلِيفُ: $names';
   }
 
   @override
-  String get towerTitle => 'اِبْنِ البُرْج';
-
-  @override
-  String get towerCopyInstruction =>
-      'حَرِّكِ الأَقْراصَ حَتّى تُصْبِحَ الأَعْمِدَةُ مِثْلَ الصّورَةِ الصَّغيرَة.';
-
-  @override
-  String get towerMoveInstruction =>
-      'اُنْقُلِ البُرْجَ كُلَّهُ إِلى العَمودِ الَّذي عَلَيْهِ النَّجْمَة. قُرْصٌ واحِدٌ في كُلِّ مَرَّة، وَلا تَضَعْ قُرْصًا كَبيرًا فَوْقَ قُرْصٍ صَغير.';
-
-  @override
-  String get towerTooBig => 'أوه! القُرْصُ الكَبيرُ لا يوضَعُ فَوْقَ الصَّغير.';
-
-  @override
-  String get towerBuilt => 'أَحْسَنْت! مِثْلَ الصّورَةِ تَمامًا!';
-
-  @override
-  String towerPeg(String number) {
-    return 'العَمود $number';
+  String bookIllustratedBy(String names) {
+    return 'رُسُومُ: $names';
   }
 
   @override
-  String get towerGoal => 'البُرْجُ المَطْلوب';
+  String bookTranslatedBy(String names) {
+    return 'تَرْجَمَةُ: $names';
+  }
+
+  @override
+  String bookLicence(String publisher, String licence) {
+    return '$publisher. الرُّخْصَةُ: $licence';
+  }
 
   @override
   String get letterMatchMedialInstruction =>
@@ -1275,4 +1291,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'أَرْجِعِ التَّمْرَة';
+
+  @override
+  String get balanceTitle => 'وازِنِ المِيزان';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'اِجْعَلِ المِيزانَ مُسْتَوِيًا! السَّلَّةُ تَزِنُ $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'ثَقيلٌ جِدًّا! أَنْزِلْ واحِدًا.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'هٰذا يُساوي $count!';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'وَزْنُ $count';
+  }
+
+  @override
+  String get privacyTitle => 'سياسة الخصوصية';
 }

@@ -11,9 +11,13 @@ abstract final class YakoColors {
   static const Color ink = Color(0xFF3D3227);
 }
 
-/// Andika for Latin scripts, Noto Naskh Arabic for Arabic.
+/// Andika for Latin scripts, Noto Naskh Arabic for Arabic. Noto Sans
+/// Tifinagh is always a fallback, so Amazigh letters show in every language.
 String fontFamilyFor(Locale locale) =>
     locale.languageCode == 'ar' ? 'NotoNaskhArabic' : 'Andika';
+
+/// Font for Tifinagh (Amazigh) letters.
+const String tifinaghFontFamily = 'NotoSansTifinagh';
 
 /// The app theme. [highContrast] (a parent setting, or the device's own
 /// accessibility setting) uses a white background, black text and stronger
@@ -31,7 +35,7 @@ ThemeData yakoTheme(Locale locale, {bool highContrast = false}) {
     ),
     scaffoldBackgroundColor: background,
     fontFamily: family,
-    fontFamilyFallback: [fallback],
+    fontFamilyFallback: [fallback, tifinaghFontFamily],
     pageTransitionsTheme: yakoPageTransitions,
   );
   return base.copyWith(
