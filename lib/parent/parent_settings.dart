@@ -10,12 +10,14 @@ class ParentSettings extends ChangeNotifier {
     this._noorGarden = true,
     this._sound = true,
     this._highContrast = false,
+    this._allGames = false,
     this._dailyLimitMinutes,
   });
 
   static const String noorGardenKey = 'parent.noorGarden';
   static const String soundKey = 'parent.sound';
   static const String highContrastKey = 'parent.highContrast';
+  static const String allGamesKey = 'parent.allGames';
   static const String dailyLimitKey = 'parent.dailyLimitMinutes';
 
   /// Daily limits a parent can pick, in minutes. 0 means no limit.
@@ -25,6 +27,7 @@ class ParentSettings extends ChangeNotifier {
   bool _noorGarden;
   bool _sound;
   bool _highContrast;
+  bool _allGames;
   int? _dailyLimitMinutes;
 
   /// The Noor Garden island (Islamic content). On by default; a parent can
@@ -36,6 +39,10 @@ class ParentSettings extends ChangeNotifier {
 
   /// Stronger colours and outlines for children who need them.
   bool get highContrast => _highContrast;
+
+  /// Show every game on each island, not only the ones that suit the
+  /// child's age band. Off by default.
+  bool get allGames => _allGames;
 
   /// The limit the parent picked, or null to follow the age band default.
   int? get dailyLimitChoice => _dailyLimitMinutes;
@@ -59,6 +66,7 @@ class ParentSettings extends ChangeNotifier {
       noorGarden: flag(await db.readSetting(noorGardenKey), true),
       sound: flag(await db.readSetting(soundKey), true),
       highContrast: flag(await db.readSetting(highContrastKey), false),
+      allGames: flag(await db.readSetting(allGamesKey), false),
       dailyLimitMinutes: int.tryParse(
         await db.readSetting(dailyLimitKey) ?? '',
       ),
@@ -81,6 +89,12 @@ class ParentSettings extends ChangeNotifier {
     _highContrast = value;
     notifyListeners();
     await _db.writeSetting(highContrastKey, '$value');
+  }
+
+  Future<void> setAllGames(bool value) async {
+    _allGames = value;
+    notifyListeners();
+    await _db.writeSetting(allGamesKey, '$value');
   }
 
   /// [minutes] from [limitChoices], or null for the age band default.

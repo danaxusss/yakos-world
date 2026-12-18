@@ -557,6 +557,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Histoires islamiques, du\'a et sourates courtes.';
 
   @override
+  String get allGamesSetting => 'Jeux de tous les âges';
+
+  @override
+  String get allGamesNote =>
+      'Montrer tous les jeux, pas seulement ceux de l\'âge de votre enfant.';
+
+  @override
   String get soundSetting => 'Voix et sons';
 
   @override

@@ -159,6 +159,7 @@ void main() {
     await tester.scrollUntilVisible(find.text('High contrast'), 200);
     expect(find.text('Daily play time'), findsOneWidget);
     expect(find.text('Voice and sounds'), findsOneWidget);
+    expect(find.text('Games for every age'), findsOneWidget);
   });
 
   testWidgets('Yako goes to sleep when the daily time is up', (tester) async {
@@ -398,6 +399,26 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.byType(LetterSoundsScreen), findsOneWidget);
     expect(voice.said, contains('Letter sounds'));
+  });
+
+  testWidgets('a toddler sees only toddler games unless a parent shows all', (
+    tester,
+  ) async {
+    final (_, _, settings) = await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await tester.tap(find.bySemanticsLabel('Alphabet Meadow'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Letter sounds'), findsOneWidget);
+    expect(find.bySemanticsLabel('Trace the letters'), findsNothing);
+    await tester.tap(find.byIcon(Icons.home_rounded));
+    await tester.pumpAndSettle();
+
+    await settings.parent.setAllGames(true);
+    await tester.tap(find.bySemanticsLabel('Alphabet Meadow'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Trace the letters'), findsOneWidget);
   });
 
   testWidgets('harakat is on the letters island in Arabic only', (

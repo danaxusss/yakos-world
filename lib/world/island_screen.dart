@@ -173,8 +173,11 @@ class _IslandScreenState extends State<IslandScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final language = Localizations.localeOf(context).languageCode;
-    // Only the games that suit the child's age band and language.
-    final band = AppServices.maybeOf(context)?.settings.ageBand;
+    // Only the games that suit the child's age band and language, unless a
+    // parent chose to show every game.
+    final settings = AppServices.maybeOf(context)?.settings;
+    final showAll = settings?.parent.allGames ?? false;
+    final band = showAll ? null : settings?.ageBand;
     final activities = [
       for (final a in island.activities)
         if (band == null ? a.isFor(language) : a.isAvailable(language, band)) a,

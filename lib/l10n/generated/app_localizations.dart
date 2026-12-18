@@ -991,6 +991,18 @@ abstract class AppLocalizations {
   /// **'Islamic stories, du\'a and short surahs.'**
   String get noorGardenNote;
 
+  /// Parent switch that shows every game to the child, not only the games for their age band.
+  ///
+  /// In en, this message translates to:
+  /// **'Games for every age'**
+  String get allGamesSetting;
+
+  /// Explains the 'games for every age' switch to the parent.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all games, not only the ones for your child\'s age.'**
+  String get allGamesNote;
+
   /// Switch that turns Yako's voice and sounds on or off.
   ///
   /// In en, this message translates to:
