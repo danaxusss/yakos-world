@@ -18,6 +18,11 @@ const Map<String, IconData> padIcons = {
   'shaker': Icons.grain_rounded,
 };
 
+/// Illustrated instruments, used on the pads that have one.
+const Map<String, String> padPictures = {
+  'drum': 'assets/pictures/props/drum_big.png',
+};
+
 /// Music pad (ages 2–8): free play on a xylophone, a drum, a bell and a
 /// shaker. Cause and effect: every tap makes a sound and a bounce. No rules,
 /// no score, no wrong taps.
@@ -96,61 +101,88 @@ class _MusicPadScreenState extends State<MusicPadScreen> {
       body: SafeArea(
         child: pack == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 130)),
-                        ),
-                        BigRoundButton(
-                          icon: Icons.volume_up_rounded,
-                          label: l10n.repeatButton,
-                          color: YakoColors.terracotta,
-                          onPressed: _sayInstruction,
-                        ),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    flex: 3,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Xylophone(
-                        bars: pack.bars,
-                        onTap: _play,
-                        labelOf: (i) => l10n.musicBarLabel(i + 1),
+            : LayoutBuilder(
+                builder: (context, screen) => Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          BigRoundButton(
+                            icon: Icons.home_rounded,
+                            label: l10n.homeButton,
+                            color: YakoColors.olive,
+                            onPressed: () {
+                              _services.voice.stop();
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                          Expanded(
+                            // Smaller on a phone held sideways, so the pads
+                            // keep their size.
+                            child: Center(
+                              child: YakoImage(
+                                _yako,
+                                height: screen.maxHeight < 500 ? 88 : 130,
+                              ),
+                            ),
+                          ),
+                          BigRoundButton(
+                            icon: Icons.volume_up_rounded,
+                            label: l10n.repeatButton,
+                            color: YakoColors.terracotta,
+                            onPressed: _sayInstruction,
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        for (final pad in pack.pads)
-                          SoundPadButton(
-                            label: _padLabel(l10n, pad),
-                            color: pad.color,
-                            icon: padIcons[pad.id] ?? Icons.music_note_rounded,
-                            onTap: () => _play(pad),
-                          ),
-                      ],
+                    Expanded(
+                      flex: 3,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Xylophone(
+                          bars: pack.bars,
+                          onTap: _play,
+                          labelOf: (i) => l10n.musicBarLabel(i + 1),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                    Expanded(
+                      flex: 2,
+                      child: LayoutBuilder(
+                        builder: (context, c) {
+                          final count = max(1, pack.pads.length);
+                          // As big as fits, never under the 88 px floor.
+                          final size = max(
+                            88.0,
+                            min(
+                              min(c.maxHeight - 16, 150.0),
+                              (c.maxWidth - 24.0 * (count + 1)) / count,
+                            ),
+                          );
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              for (final pad in pack.pads)
+                                SoundPadButton(
+                                  key: ValueKey('pad-${pad.id}'),
+                                  label: _padLabel(l10n, pad),
+                                  color: pad.color,
+                                  size: size,
+                                  picture: padPictures[pad.id],
+                                  icon:
+                                      padIcons[pad.id] ??
+                                      Icons.music_note_rounded,
+                                  onTap: () => _play(pad),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
               ),
       ),
     );
@@ -222,6 +254,7 @@ class SoundPadButton extends StatefulWidget {
     required this.color,
     required this.onTap,
     this.icon,
+    this.picture,
     this.round = true,
     this.glow = false,
     this.size = 120,
@@ -231,6 +264,9 @@ class SoundPadButton extends StatefulWidget {
   final Color color;
   final VoidCallback onTap;
   final IconData? icon;
+
+  /// An illustrated instrument, shown instead of [icon] on a light pad.
+  final String? picture;
   final bool round;
   final bool glow;
 
@@ -264,12 +300,14 @@ class _SoundPadButtonState extends State<SoundPadButton>
     final shape = widget.round
         ? const CircleBorder()
         : RoundedRectangleBorder(borderRadius: BorderRadius.circular(20));
+    final picture = widget.picture;
+    final base = picture == null
+        ? widget.color
+        : Color.lerp(widget.color, Colors.white, 0.7)!;
     Widget pad = AnimatedContainer(
       duration: const Duration(milliseconds: 150),
       decoration: ShapeDecoration(
-        color: widget.glow
-            ? Color.lerp(widget.color, Colors.white, 0.45)
-            : widget.color,
+        color: widget.glow ? Color.lerp(base, Colors.white, 0.45) : base,
         shape: shape,
         shadows: [
           BoxShadow(
@@ -279,7 +317,21 @@ class _SoundPadButtonState extends State<SoundPadButton>
           ),
         ],
       ),
-      child: widget.icon == null
+      child: picture != null
+          ? Padding(
+              padding: EdgeInsets.all(widget.size * 0.14),
+              child: Image.asset(
+                picture,
+                fit: BoxFit.contain,
+                excludeFromSemantics: true,
+                errorBuilder: (context, error, stack) => Icon(
+                  widget.icon ?? Icons.music_note_rounded,
+                  size: widget.size * 0.5,
+                  color: widget.color,
+                ),
+              ),
+            )
+          : widget.icon == null
           ? null
           : Icon(widget.icon, size: widget.size * 0.5, color: Colors.white),
     );

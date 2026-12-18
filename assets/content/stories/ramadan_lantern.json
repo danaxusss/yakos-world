@@ -138,18 +138,18 @@
       "characters": [
         {
           "who": "jasmine",
-          "picture": "values_dua",
-          "tap": "expression_happy"
+          "picture": "values_ramadan_lantern",
+          "tap": "values_dua"
         },
         {
           "who": "yako",
-          "picture": "values_dua",
-          "tap": "expression_happy"
+          "picture": "values_ramadan_lantern",
+          "tap": "values_dua"
         },
         {
           "who": "fati",
-          "picture": "expression_happy",
-          "tap": "pose_waving"
+          "picture": "turnaround_front",
+          "tap": "values_thank_you"
         }
       ]
     }

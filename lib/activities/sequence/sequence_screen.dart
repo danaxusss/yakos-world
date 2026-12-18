@@ -24,6 +24,7 @@ class SequenceScreen extends StatefulWidget {
     required this.instruction,
     required this.pictures,
     this.icons = const {},
+    this.scene,
     this.color = YakoColors.sea,
     this.pack,
     this.random,
@@ -40,6 +41,10 @@ class SequenceScreen extends StatefulWidget {
 
   /// Picture key of a step to the icon shown until its picture exists.
   final Map<String, IconData> icons;
+
+  /// A picture of the whole routine, shown beside Yako so the child sees
+  /// what the steps are for. Tapping it says the instruction again.
+  final String? scene;
   final Color color;
 
   /// Injected in tests; loaded from [assetPath] otherwise.
@@ -177,7 +182,25 @@ class _SequenceScreenState extends State<SequenceScreen> {
                           },
                         ),
                         Expanded(
-                          child: Center(child: YakoImage(_yako, height: 120)),
+                          child: Center(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (widget.scene case final scene?) ...[
+                                  GestureDetector(
+                                    onTap: _sayInstruction,
+                                    child: ClipRRect(
+                                      key: const ValueKey('sequenceScene'),
+                                      borderRadius: BorderRadius.circular(20),
+                                      child: PictureArt(scene, size: 120),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                ],
+                                Flexible(child: YakoImage(_yako, height: 120)),
+                              ],
+                            ),
+                          ),
                         ),
                         BigRoundButton(
                           icon: session.isFinished
