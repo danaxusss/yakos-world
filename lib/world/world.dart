@@ -320,6 +320,15 @@ final fixBipPath = ActivityEntry(
   builder: (_) => const RobotScreen(packName: 'fix'),
 );
 
+final collectBipStars = ActivityEntry(
+  id: 'robot_collect',
+  titleKey: 'gamesBRobotCollectTitle',
+  title: (l10n) => l10n.gamesBRobotCollectTitle,
+  picture: YakoPose.happy.assetPath,
+  icon: Icons.stars_rounded,
+  builder: (_) => const RobotScreen(packName: 'collect'),
+);
+
 /// The islands in map order (mirrored automatically in Arabic).
 final List<Island> worldIslands = [
   Island(
@@ -375,7 +384,7 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandRobots,
     icon: Icons.smart_toy_rounded,
     color: const Color(0xFF6B5CA5),
-    activities: [driveBip, planBipPath, fixBipPath],
+    activities: [driveBip, planBipPath, fixBipPath, collectBipStars],
   ),
   Island(
     id: 'zoo',

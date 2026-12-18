@@ -1,0 +1,158 @@
+{
+ "id": "stamps",
+ "review": "pending native-speaker review",
+ "note": "Stamps for 'Stamp a picture' on Art Corner. Emoji are placeholders: give a stamp a 'picture' (asset path) to replace its emoji. 'friend' stamps giggle when placed. Words are screen-reader labels only (not spoken).",
+ "stamps": [
+  {
+   "id": "star",
+   "emoji": "⭐",
+   "words": {
+    "en": "star",
+    "ar": "نَجْمَة",
+    "fr": "étoile"
+   }
+  },
+  {
+   "id": "flower",
+   "emoji": "🌸",
+   "words": {
+    "en": "flower",
+    "ar": "زَهْرَة",
+    "fr": "fleur"
+   }
+  },
+  {
+   "id": "sun",
+   "emoji": "☀️",
+   "words": {
+    "en": "sun",
+    "ar": "شَمْس",
+    "fr": "soleil"
+   }
+  },
+  {
+   "id": "tree",
+   "emoji": "🌳",
+   "words": {
+    "en": "tree",
+    "ar": "شَجَرَة",
+    "fr": "arbre"
+   }
+  },
+  {
+   "id": "heart",
+   "emoji": "❤️",
+   "words": {
+    "en": "heart",
+    "ar": "قَلْب",
+    "fr": "cœur"
+   }
+  },
+  {
+   "id": "butterfly",
+   "emoji": "🦋",
+   "words": {
+    "en": "butterfly",
+    "ar": "فَرَاشَة",
+    "fr": "papillon"
+   }
+  },
+  {
+   "id": "rainbow",
+   "emoji": "🌈",
+   "words": {
+    "en": "rainbow",
+    "ar": "قَوْسُ قُزَح",
+    "fr": "arc-en-ciel"
+   }
+  },
+  {
+   "id": "cloud",
+   "emoji": "☁️",
+   "words": {
+    "en": "cloud",
+    "ar": "غَيْمَة",
+    "fr": "nuage"
+   }
+  },
+  {
+   "id": "fish",
+   "emoji": "🐟",
+   "words": {
+    "en": "fish",
+    "ar": "سَمَكَة",
+    "fr": "poisson"
+   }
+  },
+  {
+   "id": "cat",
+   "picture": "assets/pictures/zoo/cat.png",
+   "words": {
+    "en": "cat",
+    "ar": "قِطَّة",
+    "fr": "chat"
+   },
+   "friend": true
+  },
+  {
+   "id": "duck",
+   "picture": "assets/pictures/zoo/duck.png",
+   "words": {
+    "en": "duck",
+    "ar": "بَطَّة",
+    "fr": "canard"
+   },
+   "friend": true
+  },
+  {
+   "id": "sheep",
+   "picture": "assets/pictures/zoo/sheep.png",
+   "words": {
+    "en": "sheep",
+    "ar": "خَرُوف",
+    "fr": "mouton"
+   },
+   "friend": true
+  },
+  {
+   "id": "yako",
+   "picture": "assets/characters/yako/app_avatar.png",
+   "words": {
+    "en": "Yako",
+    "ar": "يَاكُو",
+    "fr": "Yako"
+   },
+   "friend": true
+  },
+  {
+   "id": "fati",
+   "picture": "assets/characters/fati/app_avatar.png",
+   "words": {
+    "en": "Fati",
+    "ar": "فَاطِي",
+    "fr": "Fati"
+   },
+   "friend": true
+  },
+  {
+   "id": "jasmine",
+   "picture": "assets/characters/jasmine/app_avatar.png",
+   "words": {
+    "en": "Jasmine",
+    "ar": "يَاسَمِين",
+    "fr": "Jasmine"
+   },
+   "friend": true
+  },
+  {
+   "id": "jawhar",
+   "picture": "assets/characters/jawhar/app_avatar.png",
+   "words": {
+    "en": "Jawhar",
+    "ar": "جَوْهَر",
+    "fr": "Jawhar"
+   },
+   "friend": true
+  }
+ ]
+}

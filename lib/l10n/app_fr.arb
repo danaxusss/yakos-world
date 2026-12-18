@@ -234,5 +234,21 @@
   "nextButton": "Suivant",
   "noorKindTitle": "Les gestes gentils",
   "kindPraise": "C'est gentil ! Machallah !",
-  "kindThinkAgain": "Hmm, qu'est-ce qu'il ressentirait ? Regarde encore."
+  "kindThinkAgain": "Hmm, qu'est-ce qu'il ressentirait ? Regarde encore.",
+  "gamesBHomesTitle": "Où est-ce que je vis ?",
+  "gamesBHomesInstruction": "Où vit-il ?",
+  "gamesBHidingTitle": "Qui se cache ?",
+  "gamesBHidingInstruction": "Qui se cache ? Écoute !",
+  "gamesBLoudQuietTitle": "Fort et doux",
+  "gamesBLoud": "Fort !",
+  "gamesBQuiet": "Doucement !",
+  "gamesBLoudQuietListen": "Écoute, puis joue-le sur les tambours !",
+  "gamesBStampTitle": "Tampons magiques",
+  "gamesBStampInstruction": "Choisis un tampon, puis touche l'image !",
+  "gamesBStampBackground": "Changer le fond",
+  "gamesBRobotCollectTitle": "Ramasse les étoiles",
+  "gamesBRobotCollectInstruction": "Ramasse toutes les étoiles, puis appuie sur jouer.",
+  "gamesBDeedsTitle": "Les bonnes actions",
+  "gamesBDeedsQuestion": "Quelle bonne action vois-tu ?",
+  "gamesBDeedsPraise": "Oui ! C'est une bonne action !"
 }

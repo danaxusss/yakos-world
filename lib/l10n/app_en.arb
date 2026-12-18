@@ -1111,5 +1111,69 @@
   "kindThinkAgain": "Hmm, how would they feel? Look again.",
   "@kindThinkAgain": {
     "description": "Gentle hint after the other action. Never says 'wrong'."
+  },
+  "gamesBHomesTitle": "Where do I live?",
+  "@gamesBHomesTitle": {
+    "description": "Name of the 'Where do I live?' zoo game, spoken when its tile is tapped."
+  },
+  "gamesBHomesInstruction": "Where does it live?",
+  "@gamesBHomesInstruction": {
+    "description": "Spoken instruction: sort each animal into its home (farm, sea, jungle, sky)."
+  },
+  "gamesBHidingTitle": "Who's hiding?",
+  "@gamesBHidingTitle": {
+    "description": "Name of the 'Who's hiding?' zoo game, spoken when its tile is tapped."
+  },
+  "gamesBHidingInstruction": "Who is hiding? Listen!",
+  "@gamesBHidingInstruction": {
+    "description": "Spoken before the hiding animal's sound. Also the screen-reader label of the bush."
+  },
+  "gamesBLoudQuietTitle": "Loud and quiet",
+  "@gamesBLoudQuietTitle": {
+    "description": "Name of the loud and quiet drum game, spoken when its tile is tapped."
+  },
+  "gamesBLoud": "Loud!",
+  "@gamesBLoud": {
+    "description": "Mimi asks for a loud drum beat. Also the label of the big loud drum."
+  },
+  "gamesBQuiet": "Quiet!",
+  "@gamesBQuiet": {
+    "description": "Mimi asks for a quiet drum beat. Also the label of the small quiet drum."
+  },
+  "gamesBLoudQuietListen": "Listen, then play it on the drums!",
+  "@gamesBLoudQuietListen": {
+    "description": "Spoken before Mimi plays beats for older children to copy."
+  },
+  "gamesBStampTitle": "Stamp a picture",
+  "@gamesBStampTitle": {
+    "description": "Name of the stamping game on Art Corner, spoken when its tile is tapped."
+  },
+  "gamesBStampInstruction": "Pick a stamp, then tap the picture!",
+  "@gamesBStampInstruction": {
+    "description": "Spoken instruction of the stamping game."
+  },
+  "gamesBStampBackground": "Change the background",
+  "@gamesBStampBackground": {
+    "description": "Label of the button that changes the stamping game's background."
+  },
+  "gamesBRobotCollectTitle": "Collect the stars",
+  "@gamesBRobotCollectTitle": {
+    "description": "Name of the robot game where Bip collects every star."
+  },
+  "gamesBRobotCollectInstruction": "Pick up all the stars, then press play.",
+  "@gamesBRobotCollectInstruction": {
+    "description": "Spoken instruction of Collect the stars."
+  },
+  "gamesBDeedsTitle": "Good deeds",
+  "@gamesBDeedsTitle": {
+    "description": "Name of the cousins' good deeds game on Values House."
+  },
+  "gamesBDeedsQuestion": "What good deed do you see?",
+  "@gamesBDeedsQuestion": {
+    "description": "Asked while a cousin's picture is shown."
+  },
+  "gamesBDeedsPraise": "Yes! That's a good deed!",
+  "@gamesBDeedsPraise": {
+    "description": "Spoken after the right good deed is picked."
   }
 }

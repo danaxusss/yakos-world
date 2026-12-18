@@ -24,15 +24,19 @@ void main() {
     expect(letters.isOpen, isTrue);
     expect(letters.activities.map((a) => a.id), contains('letter_sounds'));
   });
-  test('Values House is open with feelings, manners and helping', () {
-    final values = worldIslands.firstWhere((i) => i.id == 'values');
-    expect(values.isOpen, isTrue);
-    expect(values.activities.map((a) => a.id), [
-      'values_feelings',
-      'values_manners',
-      'values_helping',
-    ]);
-  });
+  test(
+    'Values House is open with feelings, manners, helping and good deeds',
+    () {
+      final values = worldIslands.firstWhere((i) => i.id == 'values');
+      expect(values.isOpen, isTrue);
+      expect(values.activities.map((a) => a.id), [
+        'values_feelings',
+        'values_manners',
+        'values_helping',
+        'values_good_deeds',
+      ]);
+    },
+  );
 
   test('activities can be limited to some UI languages', () {
     expect(letterSounds.isFor('fr'), isTrue);

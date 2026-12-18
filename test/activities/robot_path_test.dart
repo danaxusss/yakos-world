@@ -81,7 +81,7 @@ void main() {
   });
 
   group('shipped packs', () {
-    for (final name in ['drive', 'plan', 'fix']) {
+    for (final name in ['drive', 'plan', 'fix', 'collect']) {
       test('$name loads, mode matches and levels grow', () {
         final p = pack(name);
         expect(p.mode.name, name);

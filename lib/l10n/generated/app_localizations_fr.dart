@@ -850,4 +850,54 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get kindThinkAgain =>
       'Hmm, qu\'est-ce qu\'il ressentirait ? Regarde encore.';
+
+  @override
+  String get gamesBHomesTitle => 'Où est-ce que je vis ?';
+
+  @override
+  String get gamesBHomesInstruction => 'Où vit-il ?';
+
+  @override
+  String get gamesBHidingTitle => 'Qui se cache ?';
+
+  @override
+  String get gamesBHidingInstruction => 'Qui se cache ? Écoute !';
+
+  @override
+  String get gamesBLoudQuietTitle => 'Fort et doux';
+
+  @override
+  String get gamesBLoud => 'Fort !';
+
+  @override
+  String get gamesBQuiet => 'Doucement !';
+
+  @override
+  String get gamesBLoudQuietListen => 'Écoute, puis joue-le sur les tambours !';
+
+  @override
+  String get gamesBStampTitle => 'Tampons magiques';
+
+  @override
+  String get gamesBStampInstruction =>
+      'Choisis un tampon, puis touche l\'image !';
+
+  @override
+  String get gamesBStampBackground => 'Changer le fond';
+
+  @override
+  String get gamesBRobotCollectTitle => 'Ramasse les étoiles';
+
+  @override
+  String get gamesBRobotCollectInstruction =>
+      'Ramasse toutes les étoiles, puis appuie sur jouer.';
+
+  @override
+  String get gamesBDeedsTitle => 'Les bonnes actions';
+
+  @override
+  String get gamesBDeedsQuestion => 'Quelle bonne action vois-tu ?';
+
+  @override
+  String get gamesBDeedsPraise => 'Oui ! C\'est une bonne action !';
 }

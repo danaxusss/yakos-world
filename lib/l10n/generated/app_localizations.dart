@@ -1506,6 +1506,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hmm, how would they feel? Look again.'**
   String get kindThinkAgain;
+
+  /// Name of the 'Where do I live?' zoo game, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do I live?'**
+  String get gamesBHomesTitle;
+
+  /// Spoken instruction: sort each animal into its home (farm, sea, jungle, sky).
+  ///
+  /// In en, this message translates to:
+  /// **'Where does it live?'**
+  String get gamesBHomesInstruction;
+
+  /// Name of the 'Who's hiding?' zoo game, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Who\'s hiding?'**
+  String get gamesBHidingTitle;
+
+  /// Spoken before the hiding animal's sound. Also the screen-reader label of the bush.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is hiding? Listen!'**
+  String get gamesBHidingInstruction;
+
+  /// Name of the loud and quiet drum game, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Loud and quiet'**
+  String get gamesBLoudQuietTitle;
+
+  /// Mimi asks for a loud drum beat. Also the label of the big loud drum.
+  ///
+  /// In en, this message translates to:
+  /// **'Loud!'**
+  String get gamesBLoud;
+
+  /// Mimi asks for a quiet drum beat. Also the label of the small quiet drum.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet!'**
+  String get gamesBQuiet;
+
+  /// Spoken before Mimi plays beats for older children to copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen, then play it on the drums!'**
+  String get gamesBLoudQuietListen;
+
+  /// Name of the stamping game on Art Corner, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stamp a picture'**
+  String get gamesBStampTitle;
+
+  /// Spoken instruction of the stamping game.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a stamp, then tap the picture!'**
+  String get gamesBStampInstruction;
+
+  /// Label of the button that changes the stamping game's background.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the background'**
+  String get gamesBStampBackground;
+
+  /// Name of the robot game where Bip collects every star.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect the stars'**
+  String get gamesBRobotCollectTitle;
+
+  /// Spoken instruction of Collect the stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up all the stars, then press play.'**
+  String get gamesBRobotCollectInstruction;
+
+  /// Name of the cousins' good deeds game on Values House.
+  ///
+  /// In en, this message translates to:
+  /// **'Good deeds'**
+  String get gamesBDeedsTitle;
+
+  /// Asked while a cousin's picture is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'What good deed do you see?'**
+  String get gamesBDeedsQuestion;
+
+  /// Spoken after the right good deed is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes! That\'s a good deed!'**
+  String get gamesBDeedsPraise;
 }
 
 class _AppLocalizationsDelegate

@@ -835,4 +835,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kindThinkAgain => 'Hmm, how would they feel? Look again.';
+
+  @override
+  String get gamesBHomesTitle => 'Where do I live?';
+
+  @override
+  String get gamesBHomesInstruction => 'Where does it live?';
+
+  @override
+  String get gamesBHidingTitle => 'Who\'s hiding?';
+
+  @override
+  String get gamesBHidingInstruction => 'Who is hiding? Listen!';
+
+  @override
+  String get gamesBLoudQuietTitle => 'Loud and quiet';
+
+  @override
+  String get gamesBLoud => 'Loud!';
+
+  @override
+  String get gamesBQuiet => 'Quiet!';
+
+  @override
+  String get gamesBLoudQuietListen => 'Listen, then play it on the drums!';
+
+  @override
+  String get gamesBStampTitle => 'Stamp a picture';
+
+  @override
+  String get gamesBStampInstruction => 'Pick a stamp, then tap the picture!';
+
+  @override
+  String get gamesBStampBackground => 'Change the background';
+
+  @override
+  String get gamesBRobotCollectTitle => 'Collect the stars';
+
+  @override
+  String get gamesBRobotCollectInstruction =>
+      'Pick up all the stars, then press play.';
+
+  @override
+  String get gamesBDeedsTitle => 'Good deeds';
+
+  @override
+  String get gamesBDeedsQuestion => 'What good deed do you see?';
+
+  @override
+  String get gamesBDeedsPraise => 'Yes! That\'s a good deed!';
 }
