@@ -200,8 +200,13 @@ def tap_choice_clips(lang):
 def letter_match_clips(lang):
     path = f"assets/content/letter_match/{lang}.json"
     if os.path.exists(path):
+        seen = set()
         for pair in load(path)["pairs"]:
-            yield audio(lang, "letter_match", pair["id"]), pair["say"]
+            # The forms of one Arabic letter share its name's recording.
+            clip = pair.get("clip", pair["id"])
+            if clip not in seen:
+                seen.add(clip)
+                yield audio(lang, "letter_match", clip), pair["say"]
 
 
 def tracing_clips(lang):

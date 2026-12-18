@@ -53,10 +53,52 @@ void main() {
     });
   }
 
-  test('Arabic targets are initial forms (with tatweel)', () async {
+  test('Arabic boards cover initial, medial and final forms', () async {
     final pack = await MatchPack.load('letter_match', 'ar');
+    expect(pack.forms, ['initial', 'medial', 'final']);
     for (final p in pack.pairs) {
-      expect(p.to, '${p.from}\u0640', reason: p.id);
+      final expected = switch (p.form) {
+        'initial' => '${p.from}\u0640',
+        'medial' => '\u0640${p.from}\u0640',
+        'final' => '\u0640${p.from}',
+        _ => fail('unknown form ${p.form} in ${p.id}'),
+      };
+      expect(p.to, expected, reason: p.id);
+    }
+    // The forms of a letter share its name and its recording.
+    final ba = pack.pairs.where((p) => p.from == 'ب').toList();
+    expect(ba.map((p) => p.form), ['initial', 'medial', 'final']);
+    expect(ba.map((p) => p.clip).toSet(), {'ba'});
+    expect(ba.map((p) => p.say).toSet(), hasLength(1));
+  });
+
+  test('a board takes one form and never shows a letter twice', () async {
+    final pack = await MatchPack.load('letter_match', 'ar');
+    for (final form in pack.forms) {
+      for (var seed = 0; seed < 20; seed++) {
+        final s = MatchSession(
+          pairs: pack.pairs,
+          count: 4,
+          form: form,
+          random: Random(seed),
+        );
+        expect(s.sources, hasLength(4));
+        expect(s.sources.every((p) => p.form == form), isTrue);
+        expect(s.sources.map((p) => p.from).toSet(), hasLength(4));
+      }
+    }
+    // Without a form, the same letter still never appears twice.
+    for (var seed = 0; seed < 20; seed++) {
+      final s = MatchSession(pairs: pack.pairs, count: 4, random: Random(seed));
+      expect(s.sources.map((p) => p.from).toSet(), hasLength(4));
+    }
+  });
+
+  test('English and French packs have a single board', () async {
+    for (final lang in ['en', 'fr']) {
+      final pack = await MatchPack.load('letter_match', lang);
+      expect(pack.forms, isEmpty);
+      expect(pack.pairs.first.clip, pack.pairs.first.id);
     }
   });
 }

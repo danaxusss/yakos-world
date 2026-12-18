@@ -12,7 +12,9 @@ class MatchPair {
     required this.from,
     required this.to,
     required this.say,
-  });
+    this.form,
+    String? clip,
+  }) : clip = clip ?? id;
 
   factory MatchPair.fromJson(Map<String, dynamic> json) {
     String field(String key) {
@@ -28,6 +30,8 @@ class MatchPair {
       from: field('from'),
       to: field('to'),
       say: field('say'),
+      form: json['form'] as String?,
+      clip: json['clip'] as String?,
     );
   }
 
@@ -37,6 +41,15 @@ class MatchPair {
 
   /// Spoken when the pair is matched (the letter's name).
   final String say;
+
+  /// Which board the pair belongs to, e.g. Arabic letter forms `initial`,
+  /// `medial` or `final`. A board only mixes pairs of one form, so the same
+  /// letter never appears twice on it. Null in packs with a single board.
+  final String? form;
+
+  /// Name of the recording of [say]: `letter_match/<clip>.mp3`. Defaults to
+  /// [id]; the forms of one Arabic letter share their letter's name.
+  final String clip;
 }
 
 /// A drag-to-match content pack, e.g. `assets/content/letter_match/ar.json`.
@@ -82,6 +95,15 @@ class MatchPack {
   final String language;
   final List<MatchPair> pairs;
 
+  /// The boards of the pack in content order, e.g. `[initial, medial,
+  /// final]`; empty when the pack has a single board.
+  List<String> get forms => [
+    ...{
+      for (final p in pairs)
+        if (p.form != null) p.form!,
+    },
+  ];
+
   String skillId(MatchPair pair) => '$language.$id.${pair.id}';
 }
 
@@ -100,10 +122,23 @@ class MatchSession {
   MatchSession({
     required List<MatchPair> pairs,
     required int count,
+    String? form,
     Random? random,
   }) {
     final rng = random ?? Random();
-    final chosen = ([...pairs]..shuffle(rng)).take(count).toList();
+    final board = form == null
+        ? pairs
+        : [
+            for (final p in pairs)
+              if (p.form == form) p,
+          ];
+    final chosen = <MatchPair>[];
+    for (final p in [...board]..shuffle(rng)) {
+      if (chosen.length == count) break;
+      // One card per letter, so a drop is never ambiguous.
+      if (chosen.any((c) => c.from == p.from || c.to == p.to)) continue;
+      chosen.add(p);
+    }
     sources = [...chosen]..shuffle(rng);
     targets = [...chosen]..shuffle(rng);
     // Avoid every item sitting straight across from its match.
