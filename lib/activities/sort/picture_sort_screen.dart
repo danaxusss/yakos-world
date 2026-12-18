@@ -504,12 +504,7 @@ class _BasketView extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   child: Column(
                     children: [
-                      ExcludeSemantics(
-                        child: Text(
-                          basket.emoji,
-                          style: const TextStyle(fontSize: 52),
-                        ),
-                      ),
+                      ExcludeSemantics(child: _BasketPicture(basket)),
                       Expanded(
                         child: SingleChildScrollView(
                           child: Wrap(
@@ -531,6 +526,27 @@ class _BasketView extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// A basket's badge: its picture, or its emoji if there is none.
+class _BasketPicture extends StatelessWidget {
+  const _BasketPicture(this.basket);
+
+  final SortBasket basket;
+
+  @override
+  Widget build(BuildContext context) {
+    final emoji = Text(basket.emoji, style: const TextStyle(fontSize: 52));
+    final picture = basket.picture;
+    if (picture == null) return emoji;
+    return Image.asset(
+      picture,
+      width: 64,
+      height: 64,
+      fit: BoxFit.contain,
+      errorBuilder: (_, _, _) => emoji,
     );
   }
 }

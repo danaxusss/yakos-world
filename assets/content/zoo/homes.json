@@ -10,6 +10,7 @@
   {
    "id": "farm",
    "emoji": "🏡",
+   "picture": "assets/pictures/homes/farm.png",
    "color": "#E9C46A",
    "words": {
     "en": "farm",
@@ -20,6 +21,7 @@
   {
    "id": "sea",
    "emoji": "🌊",
+   "picture": "assets/pictures/homes/sea.png",
    "color": "#8FC9E8",
    "words": {
     "en": "sea",
@@ -30,6 +32,7 @@
   {
    "id": "jungle",
    "emoji": "🌴",
+   "picture": "assets/pictures/homes/jungle.png",
    "color": "#8CC084",
    "words": {
     "en": "jungle",
@@ -40,6 +43,7 @@
   {
    "id": "sky",
    "emoji": "☁️",
+   "picture": "assets/pictures/homes/sky.png",
    "color": "#CFE3F7",
    "words": {
     "en": "sky",

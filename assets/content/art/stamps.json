@@ -5,7 +5,7 @@
  "stamps": [
   {
    "id": "star",
-   "emoji": "⭐",
+   "picture": "assets/pictures/art_stamps/star.png",
    "words": {
     "en": "star",
     "ar": "نَجْمَة",
@@ -14,7 +14,7 @@
   },
   {
    "id": "flower",
-   "emoji": "🌸",
+   "picture": "assets/pictures/art_stamps/flower.png",
    "words": {
     "en": "flower",
     "ar": "زَهْرَة",
@@ -23,7 +23,7 @@
   },
   {
    "id": "sun",
-   "emoji": "☀️",
+   "picture": "assets/pictures/art_stamps/sun.png",
    "words": {
     "en": "sun",
     "ar": "شَمْس",
@@ -32,7 +32,7 @@
   },
   {
    "id": "tree",
-   "emoji": "🌳",
+   "picture": "assets/pictures/art_stamps/tree.png",
    "words": {
     "en": "tree",
     "ar": "شَجَرَة",
@@ -41,7 +41,7 @@
   },
   {
    "id": "heart",
-   "emoji": "❤️",
+   "picture": "assets/pictures/art_stamps/heart.png",
    "words": {
     "en": "heart",
     "ar": "قَلْب",
@@ -50,7 +50,7 @@
   },
   {
    "id": "butterfly",
-   "emoji": "🦋",
+   "picture": "assets/pictures/art_stamps/butterfly.png",
    "words": {
     "en": "butterfly",
     "ar": "فَرَاشَة",
@@ -59,7 +59,7 @@
   },
   {
    "id": "rainbow",
-   "emoji": "🌈",
+   "picture": "assets/pictures/art_stamps/rainbow.png",
    "words": {
     "en": "rainbow",
     "ar": "قَوْسُ قُزَح",
@@ -68,7 +68,7 @@
   },
   {
    "id": "cloud",
-   "emoji": "☁️",
+   "picture": "assets/pictures/art_stamps/cloud.png",
    "words": {
     "en": "cloud",
     "ar": "غَيْمَة",
@@ -77,7 +77,7 @@
   },
   {
    "id": "fish",
-   "emoji": "🐟",
+   "picture": "assets/pictures/art_stamps/fish.png",
    "words": {
     "en": "fish",
     "ar": "سَمَكَة",

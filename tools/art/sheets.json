@@ -348,5 +348,31 @@
         "date"
       ]
     ]
+  },
+  "sheet_stamps": {
+    "out": "assets/pictures/art_stamps",
+    "rows": [
+      [
+        "star",
+        "flower",
+        "sun",
+        "tree"
+      ],
+      [
+        "heart",
+        "butterfly",
+        "rainbow",
+        "cloud"
+      ],
+      [
+        "fish",
+        "home_farm",
+        "home_sea",
+        "home_jungle"
+      ],
+      [
+        "home_sky"
+      ]
+    ]
   }
 }
