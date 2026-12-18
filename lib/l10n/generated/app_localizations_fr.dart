@@ -1199,4 +1199,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tictactoeEmpty => 'Case vide';
+
+  @override
+  String get fairShareTitle => 'Partage juste';
+
+  @override
+  String get fairShareInstruction =>
+      'Partage toutes les dattes. Chaque ami en a autant !';
+
+  @override
+  String fairShareEveryoneHas(int count) {
+    return 'Chacun en a $count !';
+  }
+
+  @override
+  String get fairShareFair => 'C\'est juste !';
+
+  @override
+  String get fairShareIsItFair => 'Hmm, est-ce juste ?';
+
+  @override
+  String get fairSharePlate => 'Donne une datte';
+
+  @override
+  String get fairShareTakeBack => 'Remets la datte';
 }

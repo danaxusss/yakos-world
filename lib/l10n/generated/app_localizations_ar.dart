@@ -1208,4 +1208,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tictactoeEmpty => 'مُرَبَّعٌ فارِغٌ';
+
+  @override
+  String get fairShareTitle => 'قِسْمَةٌ عادِلَة';
+
+  @override
+  String get fairShareInstruction =>
+      'وَزِّعْ كُلَّ التَّمْر. كُلُّ صَديقٍ يَأْخُذُ نَفْسَ العَدَد!';
+
+  @override
+  String fairShareEveryoneHas(int count) {
+    return 'لِكُلِّ واحِدٍ $count!';
+  }
+
+  @override
+  String get fairShareFair => 'هٰذا عَدْل!';
+
+  @override
+  String get fairShareIsItFair => 'هُمْ، هَلْ هٰذا عَدْل؟';
+
+  @override
+  String get fairSharePlate => 'أَعْطِ تَمْرَة';
+
+  @override
+  String get fairShareTakeBack => 'أَرْجِعِ التَّمْرَة';
 }

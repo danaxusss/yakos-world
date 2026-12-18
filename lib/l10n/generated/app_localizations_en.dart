@@ -1182,4 +1182,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tictactoeEmpty => 'Empty square';
+
+  @override
+  String get fairShareTitle => 'Fair share';
+
+  @override
+  String get fairShareInstruction =>
+      'Share all the dates. Every friend gets the same!';
+
+  @override
+  String fairShareEveryoneHas(int count) {
+    return 'Everyone has $count!';
+  }
+
+  @override
+  String get fairShareFair => 'That\'s fair!';
+
+  @override
+  String get fairShareIsItFair => 'Hmm, is it fair?';
+
+  @override
+  String get fairSharePlate => 'Give a date';
+
+  @override
+  String get fairShareTakeBack => 'Put the date back';
 }

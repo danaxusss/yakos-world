@@ -1570,5 +1570,38 @@
   "tictactoeEmpty": "Empty square",
   "@tictactoeEmpty": {
     "description": "Screen-reader label of an empty square on the tic-tac-toe board."
+  },
+  "fairShareTitle": "Fair share",
+  "@fairShareTitle": {
+    "description": "Name of the fair share activity (share dates equally between friends), spoken when its tile is tapped."
+  },
+  "fairShareInstruction": "Share all the dates. Every friend gets the same!",
+  "@fairShareInstruction": {
+    "description": "Spoken instruction of fair share: tap a friend's plate to give a date until the tray is empty."
+  },
+  "fairShareEveryoneHas": "Everyone has {count}!",
+  "@fairShareEveryoneHas": {
+    "description": "Said when the dates are shared equally; the number clip follows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fairShareFair": "That's fair!",
+  "@fairShareFair": {
+    "description": "Praise after a fair share, said after fairShareEveryoneHas."
+  },
+  "fairShareIsItFair": "Hmm, is it fair?",
+  "@fairShareIsItFair": {
+    "description": "Gentle hint when the tray is empty but the plates differ. Never says 'wrong'."
+  },
+  "fairSharePlate": "Give a date",
+  "@fairSharePlate": {
+    "description": "Accessibility label of a friend's plate: tapping it gives one date."
+  },
+  "fairShareTakeBack": "Put the date back",
+  "@fairShareTakeBack": {
+    "description": "Accessibility label of a date on a plate: tapping it puts it back on the tray."
   }
 }

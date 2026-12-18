@@ -2172,6 +2172,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Empty square'**
   String get tictactoeEmpty;
+
+  /// Name of the fair share activity (share dates equally between friends), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair share'**
+  String get fairShareTitle;
+
+  /// Spoken instruction of fair share: tap a friend's plate to give a date until the tray is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Share all the dates. Every friend gets the same!'**
+  String get fairShareInstruction;
+
+  /// Said when the dates are shared equally; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone has {count}!'**
+  String fairShareEveryoneHas(int count);
+
+  /// Praise after a fair share, said after fairShareEveryoneHas.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s fair!'**
+  String get fairShareFair;
+
+  /// Gentle hint when the tray is empty but the plates differ. Never says 'wrong'.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm, is it fair?'**
+  String get fairShareIsItFair;
+
+  /// Accessibility label of a friend's plate: tapping it gives one date.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a date'**
+  String get fairSharePlate;
+
+  /// Accessibility label of a date on a plate: tapping it puts it back on the tray.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the date back'**
+  String get fairShareTakeBack;
 }
 
 class _AppLocalizationsDelegate
