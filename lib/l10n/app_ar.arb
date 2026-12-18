@@ -284,5 +284,20 @@
   "storyRamadan3": "غَرَبَتِ الشَّمْسُ. حانَ وَقْتُ الإِفْطارِ!",
   "storyRamadan4": "مَعَ ياسمينَ حَلْوى. ماذا تَفْعَلُ؟",
   "storyRamadan5": "جَوْهَرُ يُساعِدُ في حَمْلِ الطَّعامِ.",
-  "storyRamadan6": "يَدْعونَ اللهَ مَعًا. رَمَضانُ كَريمٌ!"
+  "storyRamadan6": "يَدْعونَ اللهَ مَعًا. رَمَضانُ كَريمٌ!",
+  "gamesALetterBalloonsTitle": "بالوناتُ الحُروف",
+  "gamesABalloonsInstruction": "فَرْقِعِ البالوناتِ الَّتي تَقولُ: {sound}",
+  "gamesAFirstSoundTitle": "الصَّوْتُ الأَوَّل",
+  "gamesAFirstSoundInstruction": "ما الَّذي يَبْدَأُ بِـ {sound}؟",
+  "gamesAFeedCamelTitle": "أَطْعِمْ جَمال",
+  "gamesAFeedCamelInstruction": "جَمالٌ يُريدُ تَمْرًا! أَعْطِهِ {count}.",
+  "gamesAFeedCamelYum": "لَذيذ! شُكْرًا!",
+  "gamesAFeedCamelMore": "أُريدُ المَزيد!",
+  "gamesAFeedCamelLess": "أوه، هذا كَثير!",
+  "gamesAGiveButton": "أَعْطِ",
+  "gamesANumberTrainTitle": "قِطارُ الأَرْقام",
+  "gamesANumberTrainInstruction": "أَيُّ رَقْمٍ ناقِص؟",
+  "gamesAShadowTitle": "اِبْحَثْ عَنِ الظِّلّ",
+  "gamesAMissingTitle": "ماذا اخْتَفى؟",
+  "gamesAMissingLook": "اُنْظُرْ جَيِّدًا!"
 }

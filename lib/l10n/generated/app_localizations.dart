@@ -1806,6 +1806,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Together they make du\'a. Ramadan Kareem!'**
   String get storyRamadan6;
+
+  /// Name of the letter balloons activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter balloons'**
+  String get gamesALetterBalloonsTitle;
+
+  /// Spoken instruction of letter balloons; the letter's sound clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Pop the balloons that say: {sound}'**
+  String gamesABalloonsInstruction(String sound);
+
+  /// Name of the first sound activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'First sound'**
+  String get gamesAFirstSoundTitle;
+
+  /// Spoken question of first sound; the letter's sound clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'What starts with {sound}?'**
+  String gamesAFirstSoundInstruction(String sound);
+
+  /// Name of the feed the camel activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Feed Jamal'**
+  String get gamesAFeedCamelTitle;
+
+  /// Spoken instruction of feed the camel; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Jamal wants dates! Give him {count}.'**
+  String gamesAFeedCamelInstruction(int count);
+
+  /// Jamal thanks the child after the right number of dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Yum! Thank you!'**
+  String get gamesAFeedCamelYum;
+
+  /// Gentle hint when the bowl has too few dates. Never says 'wrong'.
+  ///
+  /// In en, this message translates to:
+  /// **'More, please!'**
+  String get gamesAFeedCamelMore;
+
+  /// Gentle hint when the bowl has too many dates. Never says 'wrong'.
+  ///
+  /// In en, this message translates to:
+  /// **'Oh, too many!'**
+  String get gamesAFeedCamelLess;
+
+  /// Label of the button that gives the dates to Jamal.
+  ///
+  /// In en, this message translates to:
+  /// **'Give'**
+  String get gamesAGiveButton;
+
+  /// Name of the number train activity, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Number train'**
+  String get gamesANumberTrainTitle;
+
+  /// Spoken question of the number train.
+  ///
+  /// In en, this message translates to:
+  /// **'Which number is missing?'**
+  String get gamesANumberTrainInstruction;
+
+  /// Name of the find the shadow activity, also its spoken instruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the shadow'**
+  String get gamesAShadowTitle;
+
+  /// Name of the what's missing activity, also its spoken question.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s missing?'**
+  String get gamesAMissingTitle;
+
+  /// Said while the pictures to remember are shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Look closely!'**
+  String get gamesAMissingLook;
 }
 
 class _AppLocalizationsDelegate

@@ -1009,4 +1009,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get storyRamadan6 => 'يَدْعونَ اللهَ مَعًا. رَمَضانُ كَريمٌ!';
+
+  @override
+  String get gamesALetterBalloonsTitle => 'بالوناتُ الحُروف';
+
+  @override
+  String gamesABalloonsInstruction(String sound) {
+    return 'فَرْقِعِ البالوناتِ الَّتي تَقولُ: $sound';
+  }
+
+  @override
+  String get gamesAFirstSoundTitle => 'الصَّوْتُ الأَوَّل';
+
+  @override
+  String gamesAFirstSoundInstruction(String sound) {
+    return 'ما الَّذي يَبْدَأُ بِـ $sound؟';
+  }
+
+  @override
+  String get gamesAFeedCamelTitle => 'أَطْعِمْ جَمال';
+
+  @override
+  String gamesAFeedCamelInstruction(int count) {
+    return 'جَمالٌ يُريدُ تَمْرًا! أَعْطِهِ $count.';
+  }
+
+  @override
+  String get gamesAFeedCamelYum => 'لَذيذ! شُكْرًا!';
+
+  @override
+  String get gamesAFeedCamelMore => 'أُريدُ المَزيد!';
+
+  @override
+  String get gamesAFeedCamelLess => 'أوه، هذا كَثير!';
+
+  @override
+  String get gamesAGiveButton => 'أَعْطِ';
+
+  @override
+  String get gamesANumberTrainTitle => 'قِطارُ الأَرْقام';
+
+  @override
+  String get gamesANumberTrainInstruction => 'أَيُّ رَقْمٍ ناقِص؟';
+
+  @override
+  String get gamesAShadowTitle => 'اِبْحَثْ عَنِ الظِّلّ';
+
+  @override
+  String get gamesAMissingTitle => 'ماذا اخْتَفى؟';
+
+  @override
+  String get gamesAMissingLook => 'اُنْظُرْ جَيِّدًا!';
 }
