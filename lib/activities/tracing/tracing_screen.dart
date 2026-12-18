@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +8,7 @@ import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/smooth_path.dart';
 import '../../widgets/yako_image.dart';
 import 'tracing.dart';
 import '../../rewards/celebration.dart';
@@ -239,9 +241,86 @@ class _TracingPadState extends State<TracingPad>
     duration: const Duration(milliseconds: 900),
   )..repeat(reverse: true);
 
+  /// The real letter in [TracingPad.fontFamily], drawn faintly under the
+  /// path and solid once the letter is finished.
+  TextPainter? _faintGlyph;
+  TextPainter? _solidGlyph;
+
+  /// Painted bounds of the glyph in its [TextPainter]'s coordinates.
+  Rect? _glyphInk;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_faintGlyph == null) unawaited(_prepareGlyph());
+  }
+
+  TextPainter _glyphPainter(Color color, TextDirection direction) =>
+      TextPainter(
+        text: TextSpan(
+          text: widget.session.item.glyph,
+          style: TextStyle(
+            fontFamily: widget.fontFamily,
+            fontSize: _glyphFontSize,
+            height: 1.4,
+            color: color,
+          ),
+        ),
+        textDirection: direction,
+      )..layout();
+
+  static const double _glyphFontSize = 200;
+
+  Future<void> _prepareGlyph() async {
+    final direction = Directionality.of(context);
+    final faint = _glyphPainter(const Color(0x66B49B72), direction);
+    final solid = _glyphPainter(
+      YakoColors.sea.withValues(alpha: 0.9),
+      direction,
+    );
+    _faintGlyph = faint;
+    _solidGlyph = solid;
+    final ink = await _measureInk(_glyphPainter(Colors.black, direction));
+    if (!mounted) return;
+    setState(() => _glyphInk = ink);
+  }
+
+  /// Renders [tp] off screen and finds the box of its painted pixels, so the
+  /// glyph can be lined up with the strokes whatever the font's metrics.
+  static Future<Rect?> _measureInk(TextPainter tp) async {
+    final w = tp.width.ceil() + 2;
+    final h = tp.height.ceil() + 2;
+    if (w <= 2 || h <= 2) return null;
+    final recorder = ui.PictureRecorder();
+    tp.paint(Canvas(recorder), const Offset(1, 1));
+    final picture = recorder.endRecording();
+    final image = await picture.toImage(w, h);
+    picture.dispose();
+    final data = await image.toByteData();
+    image.dispose();
+    tp.dispose();
+    if (data == null) return null;
+    var l = w, t = h, r = -1, b = -1;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        if (data.getUint8((y * w + x) * 4 + 3) > 24) {
+          if (x < l) l = x;
+          if (x > r) r = x;
+          if (y < t) t = y;
+          if (y > b) b = y;
+        }
+      }
+    }
+    if (r < 0) return null;
+    // Pixels l..r (inclusive) were painted 1 px in from the edge.
+    return Rect.fromLTRB(l - 1.0, t - 1.0, r.toDouble(), b.toDouble());
+  }
+
   @override
   void dispose() {
     _pulse.dispose();
+    _faintGlyph?.dispose();
+    _solidGlyph?.dispose();
     super.dispose();
   }
 
@@ -278,6 +357,9 @@ class _TracingPadState extends State<TracingPad>
                 painter: _TracePainter(
                   session: widget.session,
                   pulse: _pulse.value,
+                  glyph: _glyphInk == null ? null : _faintGlyph,
+                  solidGlyph: _glyphInk == null ? null : _solidGlyph,
+                  glyphInk: _glyphInk,
                 ),
               ),
             ),
@@ -289,10 +371,38 @@ class _TracingPadState extends State<TracingPad>
 }
 
 class _TracePainter extends CustomPainter {
-  _TracePainter({required this.session, required this.pulse});
+  _TracePainter({
+    required this.session,
+    required this.pulse,
+    this.glyph,
+    this.solidGlyph,
+    this.glyphInk,
+  });
 
   final TraceSession session;
   final double pulse;
+  final TextPainter? glyph;
+  final TextPainter? solidGlyph;
+  final Rect? glyphInk;
+
+  void _paintGlyph(Canvas canvas, Size size, TextPainter? tp) {
+    final ink = glyphInk;
+    if (tp == null || ink == null) return;
+    final b = strokeBounds(session.item);
+    final target = Rect.fromLTRB(
+      b.left * size.width,
+      b.top * size.height,
+      b.right * size.width,
+      b.bottom * size.height,
+    );
+    final fit = fitGlyphToStrokes(ink, target);
+    canvas
+      ..save()
+      ..translate(fit.offset.dx, fit.offset.dy)
+      ..scale(fit.scale);
+    tp.paint(canvas, Offset.zero);
+    canvas.restore();
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -300,9 +410,12 @@ class _TracePainter extends CustomPainter {
     final width = size.width * 0.07;
     final item = session.item;
 
+    // The real letter, faint, so the child sees what they are writing.
+    _paintGlyph(canvas, size, glyph);
+
     // Every stroke as a soft guide.
     final guide = Paint()
-      ..color = const Color(0xFFEDE3CF)
+      ..color = const Color(0x99EDE3CF)
       ..strokeWidth = width * 1.6
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
@@ -324,7 +437,11 @@ class _TracePainter extends CustomPainter {
     final traced = session.tracedPoints;
     if (traced.length > 1) canvas.drawPath(_path(traced, px), done);
 
-    if (session.isDone) return;
+    if (session.isDone) {
+      // Finished: the letter shows in full.
+      _paintGlyph(canvas, size, solidGlyph);
+      return;
+    }
 
     // Dots ahead on the current stroke.
     final dot = Paint()..color = const Color(0xFFC8A97A);
@@ -353,13 +470,8 @@ class _TracePainter extends CustomPainter {
     );
   }
 
-  Path _path(List<Offset> pts, Offset Function(Offset) px) {
-    final path = Path()..moveTo(px(pts.first).dx, px(pts.first).dy);
-    for (final p in pts.skip(1)) {
-      path.lineTo(px(p).dx, px(p).dy);
-    }
-    return path;
-  }
+  Path _path(List<Offset> pts, Offset Function(Offset) px) =>
+      smoothPath(pts, map: px);
 
   @override
   bool shouldRepaint(_TracePainter old) => true;
