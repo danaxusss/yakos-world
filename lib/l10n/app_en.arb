@@ -714,6 +714,14 @@
   "@noorGardenNote": {
     "description": "Explains what the Noor Garden island holds."
   },
+  "allGamesSetting": "Games for every age",
+  "@allGamesSetting": {
+    "description": "Parent switch that shows every game to the child, not only the games for their age band."
+  },
+  "allGamesNote": "Show all games, not only the ones for your child's age.",
+  "@allGamesNote": {
+    "description": "Explains the 'games for every age' switch to the parent."
+  },
   "soundSetting": "Voice and sounds",
   "@soundSetting": {
     "description": "Switch that turns Yako's voice and sounds on or off."

@@ -575,6 +575,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noorGardenNote => 'قصص إسلامية وأدعية وسور قصيرة.';
 
   @override
+  String get allGamesSetting => 'ألعاب كل الأعمار';
+
+  @override
+  String get allGamesNote => 'اعرض كل الألعاب، لا فقط ألعاب عمر طفلك.';
+
+  @override
   String get soundSetting => 'الصوت والمؤثرات';
 
   @override

@@ -4,8 +4,8 @@ import '../app/app_services.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'parent_settings.dart';
 
-/// Play settings in the parent area: daily time, Noor Garden, sound and
-/// contrast.
+/// Play settings in the parent area: daily time, Noor Garden, games for
+/// every age, sound and contrast.
 class ParentSettingsSection extends StatelessWidget {
   const ParentSettingsSection({super.key});
 
@@ -46,6 +46,13 @@ class ParentSettingsSection extends StatelessWidget {
             subtitle: Text(l10n.noorGardenNote),
             value: parent.noorGarden,
             onChanged: parent.setNoorGarden,
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.apps_rounded),
+            title: Text(l10n.allGamesSetting),
+            subtitle: Text(l10n.allGamesNote),
+            value: parent.allGames,
+            onChanged: parent.setAllGames,
           ),
           SwitchListTile(
             secondary: const Icon(Icons.volume_up_outlined),
