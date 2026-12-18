@@ -9,8 +9,12 @@ import 'package:yakos_world/activities/noor/surah_pack.dart';
 import 'package:yakos_world/activities/noor/surah_screens.dart';
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/audio/voice.dart';
+import 'package:yakos_world/characters/friends.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/l10n/generated/app_localizations.dart';
+import 'package:yakos_world/rewards/activity_scope.dart';
+import 'package:yakos_world/rewards/celebration.dart';
+import 'package:yakos_world/rewards/sticker_book.dart';
 
 SurahPack loadPack() => SurahPack.fromJson(
   jsonDecode(File(SurahPack.assetPath).readAsStringSync())
@@ -123,7 +127,11 @@ void main() {
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: SurahsScreen(pack: pack, hasClip: (_) async => false),
+          home: ActivityScope(
+            activityId: 'noor_surahs',
+            friend: Friend.kiki,
+            child: SurahsScreen(pack: pack, hasClip: (_) async => false),
+          ),
         ),
       ),
     );
@@ -139,12 +147,18 @@ void main() {
     await tester.pump();
     // Quran is never spoken by text-to-speech.
     expect(voice.said.where((t) => t.isEmpty), isEmpty);
+    var celebrated = false;
     for (var i = 0; i < 20; i++) {
       await tester.pump(const Duration(seconds: 2));
+      celebrated |= find.byType(CelebrationOverlay).evaluate().isNotEmpty;
     }
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pump();
     expect(voice.said.last, contains('whole surah'));
     expect(await db.readSetting(SurahProgress.key(profile.id, 112)), '1');
+    // Finishing a surah celebrates and earns the activity's sticker.
+    expect(celebrated, isTrue);
+    expect((await StickerBook.load(db, profile.id)).has('noor_surahs'), isTrue);
+    await tester.pump(const Duration(seconds: 5));
   });
 }

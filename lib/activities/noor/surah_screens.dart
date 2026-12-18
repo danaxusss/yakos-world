@@ -7,6 +7,8 @@ import '../../app/app_services.dart';
 import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../rewards/activity_scope.dart';
+import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import 'recitation_session.dart';
@@ -102,10 +104,25 @@ class _SurahsScreenState extends State<SurahsScreen> {
 
   Future<void> _open(Surah surah) async {
     final pack = _pack!;
+    // The recitation is a new route, so carry the activity over: finishing
+    // a surah earns this activity's sticker.
+    final scope = ActivityScope.maybeOf(context);
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) =>
-            RecitationScreen(pack: pack, surah: surah, hasClip: widget.hasClip),
+        builder: (_) {
+          final screen = RecitationScreen(
+            pack: pack,
+            surah: surah,
+            hasClip: widget.hasClip,
+          );
+          return scope == null
+              ? screen
+              : ActivityScope(
+                  activityId: scope.activityId,
+                  friend: scope.friend,
+                  child: screen,
+                );
+        },
       ),
     );
     if (mounted) await _loadProgress();
@@ -343,6 +360,7 @@ class _RecitationScreenState extends State<RecitationScreen> {
       ),
       language: _lang,
     );
+    unawaited(celebrateFinish(context));
     final db = _services.db;
     final key = SurahProgress.key(
       _services.settings.activeProfile?.id,
