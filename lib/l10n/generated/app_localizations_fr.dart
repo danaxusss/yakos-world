@@ -43,57 +43,144 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get trafficJamTitle => 'Embouteillage';
+  String get spotDiffTitle => 'Jeu des différences';
 
   @override
-  String get trafficJamInstruction =>
-      'Fais glisser les voitures et les camions pour faire sortir la voiture rouge !';
+  String get spotDiffInstruction =>
+      'Les deux images se ressemblent presque. Touche ce qui est différent !';
 
   @override
-  String get trafficJamPickLevel => 'Choisis un casse-tête !';
+  String get spotDiffFound => 'Bien vu !';
 
   @override
-  String get trafficJamLocked => 'Résous d\'abord le casse-tête d\'avant.';
+  String get spotDiffAllFound => 'Tu as trouvé toutes les différences !';
 
   @override
-  String get trafficJamSolved => 'La voiture rouge est sortie ! Bravo !';
+  String get spotDiffFirstGrid => 'Première image';
 
   @override
-  String trafficJamLevel(int number) {
-    return 'Casse-tête $number';
+  String get spotDiffSecondGrid => 'Deuxième image';
+
+  @override
+  String get spotDiffCell => 'Regarde ici';
+
+  @override
+  String get codeTitle => 'Code couleur';
+
+  @override
+  String get codeInstruction =>
+      'Yako a caché un code secret de couleurs. Choisis une couleur pour chaque place, puis touche la coche. Une étoile : bonne couleur, bonne place. Un rond : bonne couleur, mauvaise place.';
+
+  @override
+  String get codeKeepGoing =>
+      'Regarde les étoiles et les ronds, et essaie encore !';
+
+  @override
+  String get codeHint => 'Voici un indice ! Une couleur est déjà à sa place.';
+
+  @override
+  String get codeSolved => 'Tu as trouvé le code !';
+
+  @override
+  String get codeCheck => 'Vérifier mon code';
+
+  @override
+  String get codeEmptySlot => 'Place vide';
+
+  @override
+  String get codeStar => 'Bonne couleur, bonne place';
+
+  @override
+  String get codeCircle => 'Bonne couleur, mauvaise place';
+
+  @override
+  String get connectDotsTitle => 'Relie les points';
+
+  @override
+  String get connectDotsInstruction =>
+      'Touche les points dans l\'ordre : un, deux, trois… Que vas-tu dessiner ?';
+
+  @override
+  String connectDotsDot(String number) {
+    return 'Point $number';
   }
 
   @override
-  String get trafficJamUndo => 'Annuler';
+  String get towerTitle => 'Empile la tour';
 
   @override
-  String get trafficJamRestart => 'Recommencer';
+  String get towerCopyInstruction =>
+      'Déplace les disques pour que les bâtons ressemblent à la petite image.';
 
   @override
-  String get trafficJamHint => 'Montre-moi un coup';
+  String get towerMoveInstruction =>
+      'Déplace toute la tour sur le bâton à l\'étoile. Un disque à la fois, et jamais un grand disque sur un petit.';
 
   @override
-  String get trafficJamLevels => 'Tous les casse-têtes';
+  String get towerTooBig => 'Oups ! Un grand disque ne va pas sur un petit.';
 
   @override
-  String get trafficJamNext => 'Casse-tête suivant';
+  String get towerBuilt => 'Bravo ! Exactement comme l\'image !';
 
   @override
-  String get fourInARowTitle => 'Quatre à la suite';
+  String towerPeg(String number) {
+    return 'Bâton $number';
+  }
 
   @override
-  String get fourInARowInstruction =>
-      'Tu es l\'étoile, Yako est la lune. Touche une colonne pour lâcher un jeton. Aligne-en quatre !';
+  String get towerGoal => 'La tour à construire';
 
   @override
-  String get fourInARowYouWin => 'Quatre étoiles alignées ! Tu as gagné !';
+  String get noorNamesTitle => 'Les beaux noms d\'Allah';
 
   @override
-  String get fourInARowGoodGame => 'Belle partie ! On rejoue !';
+  String get noorNamesInstruction =>
+      'Touche chaque cadeau pour découvrir un beau nom d\'Allah !';
 
   @override
-  String fourInARowColumn(int number) {
-    return 'Colonne $number';
+  String get noorNamesDone => 'Bravo ! Tu as découvert tous les noms.';
+
+  @override
+  String get tifinaghTitle => 'Les lettres tifinagh';
+
+  @override
+  String get tifinaghInstruction =>
+      'Glisse chaque lettre tifinagh sur la lettre qui se dit pareil.';
+
+  @override
+  String get rhymesTitle => 'Comptines';
+
+  @override
+  String get rhymesPick => 'Choisis une comptine, on la lit ensemble !';
+
+  @override
+  String get rhymesTapLine =>
+      'Bravo ! Touche une ligne pour l\'entendre encore.';
+
+  @override
+  String get booksTitle => 'Livres d\'images';
+
+  @override
+  String get booksPick => 'Choisis un livre !';
+
+  @override
+  String bookWrittenBy(String names) {
+    return 'Texte : $names';
+  }
+
+  @override
+  String bookIllustratedBy(String names) {
+    return 'Illustrations : $names';
+  }
+
+  @override
+  String bookTranslatedBy(String names) {
+    return 'Traduction : $names';
+  }
+
+  @override
+  String bookLicence(String publisher, String licence) {
+    return '$publisher. Licence : $licence';
   }
 
   @override
@@ -1284,4 +1371,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'Remets la datte';
+
+  @override
+  String get balanceTitle => 'Équilibre la balance';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'Équilibre la balance ! Le panier pèse $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'Trop lourd ! Enlève un poids.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'Ça fait $count !';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'Poids $count';
+  }
+
+  @override
+  String get privacyTitle => 'Politique de confidentialité';
 }

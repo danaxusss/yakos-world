@@ -1,6 +1,6 @@
 # Politique de confidentialité de Yako's World
 
-_Brouillon, mis à jour le 17 décembre 2026. À faire relire par un juriste et un francophone natif avant la première publication._
+_Version 1.0, en vigueur le 18 décembre 2026._
 
 Yako's World est une application d'apprentissage gratuite et libre pour les enfants de 2 à 8 ans. Elle n'a ni publicité, ni pistage, ni compte. Cette page explique simplement ce que l'application garde et où.
 
@@ -37,6 +37,18 @@ Les enfants n'ont accès à aucun lien, achat, discussion ou réglage : tout cel
 
 Une version future pourra proposer un compte facultatif pour sauvegarder les progrès ou utiliser plusieurs appareils. Il restera désactivé tant qu'un parent ne l'active pas, et cette politique sera mise à jour avant.
 
+## Vie privée des enfants
+
+Le monde de Yako est fait pour les enfants. Comme l'application ne collecte aucune donnée personnelle, elle n'en collecte aucune auprès des enfants de moins de 13 ans (COPPA, États-Unis) ou de moins de 16 ans (RGPD, Union européenne), et aucun consentement parental n'est nécessaire pour une collecte. Il en va de même au regard de la loi marocaine 09-08 sur les données personnelles : rien n'est traité hors de l'appareil.
+
+## Vos droits
+
+Vous pouvez consulter, modifier ou supprimer tout ce que garde l'application depuis l'espace parent, ou en la désinstallant. Nous ne pouvons ni voir, ni exporter, ni supprimer vos données à votre place, car nous ne les recevons jamais.
+
+## Modifications de cette politique
+
+Si cette politique change, la nouvelle version sera publiée ici, avec une nouvelle date, avant que l'application ne change. Toute fonction qui enverrait des données hors de l'appareil devra toujours être activée par un parent.
+
 ## Contact
 
-Questions : ouvrez un ticket sur https://github.com/danaxusss/yakos-world.
+Le monde de Yako est un projet libre et indépendant. Pour toute question sur la vie privée : écrivez à l'adresse e-mail du développeur indiquée sur la page du store, ou ouvrez un ticket sur https://github.com/danaxusss/yakos-world.

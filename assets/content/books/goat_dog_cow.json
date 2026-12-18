@@ -1,0 +1,70 @@
+{
+  "id": "goat_dog_cow",
+  "review": "pending native-speaker review",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "publisher": "African Storybook (Saide), adapted by Global Storybooks",
+  "cover": "assets/pictures/books/goat_dog_cow/01.jpg",
+  "pictures": [
+    "assets/pictures/books/goat_dog_cow/02.jpg",
+    "assets/pictures/books/goat_dog_cow/03.jpg",
+    "assets/pictures/books/goat_dog_cow/04.jpg",
+    "assets/pictures/books/goat_dog_cow/05.jpg",
+    "assets/pictures/books/goat_dog_cow/06.jpg",
+    "assets/pictures/books/goat_dog_cow/07.jpg",
+    "assets/pictures/books/goat_dog_cow/08.jpg",
+    "assets/pictures/books/goat_dog_cow/09.jpg"
+  ],
+  "languages": {
+    "en": {
+      "title": "Goat, Dog, and Cow",
+      "author": "Fabian Wakholi",
+      "illustrator": "Marleen Visser, Ingrid Schechter",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0004/",
+      "pages": [
+        "Goat, Dog, and Cow were great friends. One day they went on a journey in a taxi.",
+        "When they reached the end of their journey, the driver asked them to pay their fares. Cow paid her fare.",
+        "Dog paid a bit extra, because he did not have the correct money.",
+        "The driver was about to give Dog his change when Goat ran away without paying anything.",
+        "The driver was very annoyed. He drove away without giving Dog his change.",
+        "That is why, even today, Dog runs towards a car to peep inside and find the driver who owes him his change.",
+        "Goat runs away from the sound of a car. She is afraid she will be arrested for not paying her fare.",
+        "And Cow is not bothered when a car is coming. Cow takes her time crossing the road because she knows she paid her fare in full."
+      ]
+    },
+    "ar": {
+      "title": "المَاعِزُ وَالكَلْبُ وَالبَقَرَةُ",
+      "author": "Fabian Wakholi",
+      "illustrator": "Marleen Visser, Ingrid Schechter",
+      "translator": "Heba Tesheh, Maaouia Haj Mabrouk",
+      "source": "https://global-asp.github.io/storybooks-arabic/stories/ar/0004/",
+      "pages": [
+        "المَاعِزُ والكَلْبُ والبَقَرَةُ كَانُوا أَصْدِقاءَ جِدًّا.\nفي أَحَدِ الأَيَّام ذَهَبُوا فِي رِحْلَةٍ بِسَيَّارةِ أُجْرَةٍ.",
+        "عِنْدَمَا وَصَلُوا إِلَى نِهايَةِ الرِّحْلَةِ، طَلَبَ مِنْهُمْ السائِقُ أُجْرَةَ رِحْلَتِهِمْ. دَفَعَتْ البَقَرَةُ مَا عَلَيْهَا.",
+        "دَفَعَ الكَلْبُ زِيَادَةً، لأِنَّهُ لَمْ يَكُنْ يَعْرِفُ المَبْلَغَ المَطْلُوبَ.",
+        "بَيْنَمَا كَانَ السَّائِقُ يُعْطِي الكَلْبَ بَاقِيَ النُقودَ، هَرَبَتْ المَاعِزُ بَعيداً.",
+        "غَضِبَ السَّائِقُ جِدّاً فَتَرَكَهُمْ وَرَحَلَ بِسَيَّارَتِهِ دُونَ أَنْ يُعْطِيَ الكَلْبَ بَاقِيَ نُقُودِهِ.",
+        "لِهَذا السَّبَبِ يَرْكُضُ الكَلْبُ حَتَّى اليَوْمِ، أَمَامَ كُلِّ سيَّارَةٍ، وَيَنْظُرُ إِلَيْهَا نَظْرَةً سَريعةً. لِلْبَحْثِ عَنْ السَّائِقِ الذِي أَخَذَ بَاقِيَ النُّقُودِ.",
+        "أَمَّا المَاعِزُ فَقَدْ كانَتْ تَهْرُبُ عِنْدَمَا تَسْمَعُ صَوْتَ أَيِّ سَيَّارَةٍ. فَهْيَ تَخَافُ أَنْ يُقْبَضَ عَلَيْهَا لِأَنَّهَا لَمْ تَدْفَعْ مَا عَلَيْهَا مِنَ النُقودِ.",
+        "أَمَّا البَقَرَةُ فَهْيَ لَا تَهْتَمُّ عِنْدَمَا تَأْتِي أَيُّ سَيَّارَةٍ. وَتَأْخُذُ كُلَّ وَقْتِهَا بِعُبُورِ الشَّارِعَ لِأَنَّها تَعْرِفُ أَنَّهَا دَفَعَتْ كُلَّ مَا عَلَيْهَا كَامِلاً."
+      ]
+    },
+    "fr": {
+      "title": "Chèvre, Chien et Vache",
+      "author": "Fabian Wakholi",
+      "illustrator": "Marleen Visser, Ingrid Schechter",
+      "translator": "Alexandra Danahy",
+      "source": "https://global-asp.github.io/storybooks-french/stories/fr/0004/",
+      "pages": [
+        "Chèvre, Chien et Vache étaient de très bons amis. Un jour ils firent un voyage en taxi.",
+        "Quand ils atteignirent la fin de leur voyage, le chauffeur leur demanda de payer leurs tarifs. Vache paya son tarif.",
+        "Chien paya un petit peu plus parce qu’il n’avait pas la monnaie exacte.",
+        "Le chauffeur était prêt à donner Chien sa monnaie quand Chèvre est partie sans payer du tout.",
+        "Le chauffeur était très contrarié. Il partit sans donner Chien sa monnaie.",
+        "Voilà pourquoi, même aujourd’hui, Chien court vers une voiture pour jeter un coup d’œil à l’intérieur et trouver le chauffeur qui lui doit sa monnaie.",
+        "Chèvre fuit le son d’une voiture. Elle a peur qu’elle soit arrêtée pour ne pas avoir payé son tarif.",
+        "Et Vache n’est pas gênée quand une voiture arrive. Vache prend son temps pour traverser la rue parce qu’elle sait qu’elle a payé son tarif en intégralité."
+      ]
+    }
+  }
+}

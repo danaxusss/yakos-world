@@ -43,57 +43,142 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get trafficJamTitle => 'Traffic jam';
+  String get spotDiffTitle => 'Spot the difference';
 
   @override
-  String get trafficJamInstruction =>
-      'Slide the cars and trucks to let the red car out!';
+  String get spotDiffInstruction =>
+      'The two pictures are almost the same. Tap what is different!';
 
   @override
-  String get trafficJamPickLevel => 'Pick a puzzle!';
+  String get spotDiffFound => 'Well spotted!';
 
   @override
-  String get trafficJamLocked => 'Solve the puzzle before this one first.';
+  String get spotDiffAllFound => 'You found every difference!';
 
   @override
-  String get trafficJamSolved => 'The red car is out! Well done!';
+  String get spotDiffFirstGrid => 'First picture';
 
   @override
-  String trafficJamLevel(int number) {
-    return 'Puzzle $number';
+  String get spotDiffSecondGrid => 'Second picture';
+
+  @override
+  String get spotDiffCell => 'Look here';
+
+  @override
+  String get codeTitle => 'Colour code';
+
+  @override
+  String get codeInstruction =>
+      'Yako hid a secret colour code. Pick a colour for each place, then press the tick. A star means right colour, right place. A circle means right colour, wrong place.';
+
+  @override
+  String get codeKeepGoing => 'Look at the stars and circles, and try again!';
+
+  @override
+  String get codeHint => 'Here is a clue! One colour is already in its place.';
+
+  @override
+  String get codeSolved => 'You cracked the code!';
+
+  @override
+  String get codeCheck => 'Check my code';
+
+  @override
+  String get codeEmptySlot => 'Empty place';
+
+  @override
+  String get codeStar => 'Right colour, right place';
+
+  @override
+  String get codeCircle => 'Right colour, wrong place';
+
+  @override
+  String get connectDotsTitle => 'Connect the dots';
+
+  @override
+  String get connectDotsInstruction =>
+      'Tap the dots in order: one, two, three… What will you draw?';
+
+  @override
+  String connectDotsDot(String number) {
+    return 'Dot $number';
   }
 
   @override
-  String get trafficJamUndo => 'Undo';
+  String get towerTitle => 'Stack the tower';
 
   @override
-  String get trafficJamRestart => 'Start again';
+  String get towerCopyInstruction =>
+      'Move the discs so the pegs look like the little picture.';
 
   @override
-  String get trafficJamHint => 'Show me a move';
+  String get towerMoveInstruction =>
+      'Move the whole tower to the peg with the star. One disc at a time, and never a big disc on a small one.';
 
   @override
-  String get trafficJamLevels => 'All puzzles';
+  String get towerTooBig => 'Oops! A big disc can\'t go on a small one.';
 
   @override
-  String get trafficJamNext => 'Next puzzle';
+  String get towerBuilt => 'You did it! Just like the picture!';
 
   @override
-  String get fourInARowTitle => 'Four in a row';
+  String towerPeg(String number) {
+    return 'Peg $number';
+  }
 
   @override
-  String get fourInARowInstruction =>
-      'You are the star, Yako is the moon. Tap a column to drop a disc. Make four in a row!';
+  String get towerGoal => 'The tower to build';
 
   @override
-  String get fourInARowYouWin => 'Four stars in a row! You win!';
+  String get noorNamesTitle => 'The beautiful names of Allah';
 
   @override
-  String get fourInARowGoodGame => 'Good game! Let\'s play again!';
+  String get noorNamesInstruction =>
+      'Tap each gift to discover a beautiful name of Allah!';
 
   @override
-  String fourInARowColumn(int number) {
-    return 'Column $number';
+  String get noorNamesDone => 'Well done! You found every beautiful name.';
+
+  @override
+  String get tifinaghTitle => 'Tifinagh letters';
+
+  @override
+  String get tifinaghInstruction =>
+      'Drag each Tifinagh letter to the letter that sounds the same.';
+
+  @override
+  String get rhymesTitle => 'Rhymes';
+
+  @override
+  String get rhymesPick => 'Pick a rhyme, and we\'ll read it together!';
+
+  @override
+  String get rhymesTapLine => 'Lovely! Tap a line to hear it again.';
+
+  @override
+  String get booksTitle => 'Picture books';
+
+  @override
+  String get booksPick => 'Pick a book!';
+
+  @override
+  String bookWrittenBy(String names) {
+    return 'Written by $names';
+  }
+
+  @override
+  String bookIllustratedBy(String names) {
+    return 'Pictures by $names';
+  }
+
+  @override
+  String bookTranslatedBy(String names) {
+    return 'Translated by $names';
+  }
+
+  @override
+  String bookLicence(String publisher, String licence) {
+    return '$publisher. Licence: $licence';
   }
 
   @override
@@ -1267,4 +1352,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'Put the date back';
+
+  @override
+  String get balanceTitle => 'Balance the scale';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'Make the scale level! The basket weighs $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'Too heavy! Take one off.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'That makes $count!';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'Weight $count';
+  }
+
+  @override
+  String get privacyTitle => 'Privacy policy';
 }

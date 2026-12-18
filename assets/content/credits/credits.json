@@ -45,6 +45,24 @@
       ]
     },
     {
+      "work": "Noto Sans Tifinagh font",
+      "author": "The Noto Project Authors",
+      "licence": "SIL Open Font License 1.1",
+      "source": "https://github.com/notofonts/tifinagh",
+      "files": [
+        "assets/fonts/NotoSansTifinagh"
+      ]
+    },
+    {
+      "work": "Tifinagh alphabet: the 33 letters, their names and their Latin transcription (IRCAM standard)",
+      "author": "Institut Royal de la Culture Amazighe (IRCAM), Morocco; pack written for Yako's World",
+      "licence": "Alphabet standard (facts, not copyrighted); pack CC BY-SA 4.0",
+      "source": "https://www.ircam.ma and Unicode Tifinagh block U+2D30-U+2D7F",
+      "files": [
+        "assets/content/tifinagh/"
+      ]
+    },
+    {
       "work": "KFGQPC Warsh Uthmanic font and Quran text (Warsh 'an Nafi')",
       "author": "King Fahd Glorious Quran Printing Complex",
       "licence": "Free to use and share unmodified, not for sale",
@@ -88,6 +106,187 @@
       "source": "https://datashare.is.ed.ac.uk/handle/10283/2353",
       "files": [
         "assets/audio/CREDITS.csv"
+      ]
+    },
+    {
+      "work": "OpenMoji – the open-source emoji and icon project (emoji pictures, version 17.0.0, resized to 256 px)",
+      "author": "OpenMoji contributors, HfG Schwäbisch Gmünd",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://openmoji.org",
+      "files": [
+        "assets/pictures/openmoji/"
+      ]
+    },
+    {
+      "work": "Picture book “I like to read!” / « J’aime lire » / «أُحِبُّ أَنْ أَقْرَأَ!» (text and pictures)",
+      "author": "Written by Letta Machoga; illustrated by Wiehan de Jager; Arabic translation by Hanadi Traifeh, Maaouia Haj Mabrouk; French translation by Lina Scarpellini, Translators without Borders; published by African Storybook (Saide), adapted by Global Storybooks",
+      "title": "I like to read!",
+      "writer": "Letta Machoga",
+      "illustrator": "Wiehan de Jager",
+      "translators": {
+        "ar": "Hanadi Traifeh, Maaouia Haj Mabrouk",
+        "fr": "Lina Scarpellini, Translators without Borders"
+      },
+      "publisher": "African Storybook (Saide); Global Storybooks (gsn-imagebank pictures)",
+      "licence": "CC BY 3.0",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0087/ (and storybooks-arabic, storybooks-french); pictures: https://github.com/global-asp/gsn-imagebank/tree/master/0087",
+      "files": [
+        "assets/pictures/books/i_like_to_read/",
+        "assets/content/books/i_like_to_read.json"
+      ]
+    },
+    {
+      "work": "Picture book “What are you doing?” / « Qu’est-ce que tu fais ? » / «مَاذَا تَفْعَلُ؟» (text and pictures)",
+      "author": "Written by Nina Orange; illustrated by Wiehan de Jager; Arabic translation by Heba Tesheh, Maaouia Haj Mabrouk; French translation by Hélène; published by African Storybook (Saide), adapted by Global Storybooks",
+      "title": "What are you doing?",
+      "writer": "Nina Orange",
+      "illustrator": "Wiehan de Jager",
+      "translators": {
+        "ar": "Heba Tesheh, Maaouia Haj Mabrouk",
+        "fr": "Hélène"
+      },
+      "publisher": "African Storybook (Saide); Global Storybooks (gsn-imagebank pictures)",
+      "licence": "CC BY 3.0",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0008/ (and storybooks-arabic, storybooks-french); pictures: https://github.com/global-asp/gsn-imagebank/tree/master/0008",
+      "files": [
+        "assets/pictures/books/what_are_you_doing/",
+        "assets/content/books/what_are_you_doing.json"
+      ]
+    },
+    {
+      "work": "Picture book “Counting animals” / « Compter les animaux » / «لِنَعُدَّ الحَيَوَانَاتِ» (text and pictures)",
+      "author": "Written by Zanele Buthelezi, Thembani Dladla, Clare Verbeek; illustrated by Rob Owen; Arabic translation by Maaouia Haj Mabrouk; French translation by Alexandra Danahy; published by African Storybook (Saide), adapted by Global Storybooks",
+      "title": "Counting animals",
+      "writer": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
+      "illustrator": "Rob Owen",
+      "translators": {
+        "ar": "Maaouia Haj Mabrouk",
+        "fr": "Alexandra Danahy"
+      },
+      "publisher": "African Storybook (Saide); Global Storybooks (gsn-imagebank pictures)",
+      "licence": "CC BY 3.0",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0327/ (and storybooks-arabic, storybooks-french); pictures: https://github.com/global-asp/gsn-imagebank/tree/master/0327",
+      "files": [
+        "assets/pictures/books/counting_animals/",
+        "assets/content/books/counting_animals.json"
+      ]
+    },
+    {
+      "work": "Picture book “Fire” / « Le feu » / «النَّارُ» (text and pictures)",
+      "author": "Written by Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano; illustrated by Rob Owen; Arabic translation by Hanadi Traifeh, Maaouia Haj Mabrouk; French translation by Alexandra Danahy; published by African Storybook (Saide), adapted by Global Storybooks",
+      "title": "Fire",
+      "writer": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano",
+      "illustrator": "Rob Owen",
+      "translators": {
+        "ar": "Hanadi Traifeh, Maaouia Haj Mabrouk",
+        "fr": "Alexandra Danahy"
+      },
+      "publisher": "African Storybook (Saide); Global Storybooks (gsn-imagebank pictures)",
+      "licence": "CC BY 3.0",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0302/ (and storybooks-arabic, storybooks-french); pictures: https://github.com/global-asp/gsn-imagebank/tree/master/0302",
+      "files": [
+        "assets/pictures/books/fire/",
+        "assets/content/books/fire.json"
+      ]
+    },
+    {
+      "work": "Picture book “A very tall man” / « Un homme très grand » / «الرَّجُلُ ذُو القَامَةِ الطَّويلَةِ» (text and pictures)",
+      "author": "Written by Cornelius Gulere; illustrated by Catherine Groenewald; Arabic translation by Hanadi Traifeh, Maaouia Haj Mabrouk; French translation by Isabelle Duston, Véronique Biddau; published by African Storybook (Saide), adapted by Global Storybooks",
+      "title": "A very tall man",
+      "writer": "Cornelius Gulere",
+      "illustrator": "Catherine Groenewald",
+      "translators": {
+        "ar": "Hanadi Traifeh, Maaouia Haj Mabrouk",
+        "fr": "Isabelle Duston, Véronique Biddau"
+      },
+      "publisher": "African Storybook (Saide); Global Storybooks (gsn-imagebank pictures)",
+      "licence": "CC BY 3.0",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0001/ (and storybooks-arabic, storybooks-french); pictures: https://github.com/global-asp/gsn-imagebank/tree/master/0001",
+      "files": [
+        "assets/pictures/books/a_very_tall_man/",
+        "assets/content/books/a_very_tall_man.json"
+      ]
+    },
+    {
+      "work": "Picture book “Zama is great!” / « Zama est formidable ! » / «زَامَا المُمَيَّزةْ!» (text and pictures)",
+      "author": "Written by Michael Oguttu; illustrated by Vusi Malindi; Arabic translation by Heba Tesheh, Maaouia Haj Mabrouk; French translation by Alexandra Danahy; published by African Storybook (Saide), adapted by Global Storybooks",
+      "title": "Zama is great!",
+      "writer": "Michael Oguttu",
+      "illustrator": "Vusi Malindi",
+      "translators": {
+        "ar": "Heba Tesheh, Maaouia Haj Mabrouk",
+        "fr": "Alexandra Danahy"
+      },
+      "publisher": "African Storybook (Saide); Global Storybooks (gsn-imagebank pictures)",
+      "licence": "CC BY 3.0",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0095/ (and storybooks-arabic, storybooks-french); pictures: https://github.com/global-asp/gsn-imagebank/tree/master/0095",
+      "files": [
+        "assets/pictures/books/zama_is_great/",
+        "assets/content/books/zama_is_great.json"
+      ]
+    },
+    {
+      "work": "Picture book “Khalai talks to plants” / « Khalai parle aux plantes » / «خَلَايْ تَتَحَدَّثُ إِلَى النَّبَاتَاتِ» (text and pictures)",
+      "author": "Written by Ursula Nafula; illustrated by Jesse Pietersen; Arabic translation by Heba Tesheh, Maaouia Haj Mabrouk; French translation by Alexandra Danahy; published by African Storybook (Saide), adapted by Global Storybooks",
+      "title": "Khalai talks to plants",
+      "writer": "Ursula Nafula",
+      "illustrator": "Jesse Pietersen",
+      "translators": {
+        "ar": "Heba Tesheh, Maaouia Haj Mabrouk",
+        "fr": "Alexandra Danahy"
+      },
+      "publisher": "African Storybook (Saide); Global Storybooks (gsn-imagebank pictures)",
+      "licence": "CC BY 4.0",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0089/ (and storybooks-arabic, storybooks-french); pictures: https://github.com/global-asp/gsn-imagebank/tree/master/0089",
+      "files": [
+        "assets/pictures/books/khalai_talks_to_plants/",
+        "assets/content/books/khalai_talks_to_plants.json"
+      ]
+    },
+    {
+      "work": "Picture book “Goat, Dog, and Cow” / « Chèvre, Chien et Vache » / «المَاعِزُ وَالكَلْبُ وَالبَقَرَةُ» (text and pictures)",
+      "author": "Written by Fabian Wakholi; illustrated by Marleen Visser, Ingrid Schechter; Arabic translation by Heba Tesheh, Maaouia Haj Mabrouk; French translation by Alexandra Danahy; published by African Storybook (Saide), adapted by Global Storybooks",
+      "title": "Goat, Dog, and Cow",
+      "writer": "Fabian Wakholi",
+      "illustrator": "Marleen Visser, Ingrid Schechter",
+      "translators": {
+        "ar": "Heba Tesheh, Maaouia Haj Mabrouk",
+        "fr": "Alexandra Danahy"
+      },
+      "publisher": "African Storybook (Saide); Global Storybooks (gsn-imagebank pictures)",
+      "licence": "CC BY 3.0",
+      "source": "https://global-asp.github.io/storybooks-uk/stories/en/0004/ (and storybooks-arabic, storybooks-french); pictures: https://github.com/global-asp/gsn-imagebank/tree/master/0004",
+      "files": [
+        "assets/pictures/books/goat_dog_cow/",
+        "assets/content/books/goat_dog_cow.json"
+      ]
+    },
+    {
+      "work": "Nursery rhymes and comptines (English Mother Goose rhymes, French traditional comptines, Arabic traditional children's chants)",
+      "author": "Traditional, public domain",
+      "licence": "Public domain",
+      "source": "Mother Goose collections printed before 1929; French and Arabic oral tradition",
+      "files": [
+        "assets/content/rhymes/en.json",
+        "assets/content/rhymes/fr.json"
+      ]
+    },
+    {
+      "work": "Arabic rhymes: Tala'a al-Badru 'Alayna and folk chants; \"The Fox and the Rooster\" by Ahmad Shawqi (1868-1932)",
+      "author": "Traditional, public domain; Ahmad Shawqi (public domain)",
+      "licence": "Public domain",
+      "source": "Arabic oral tradition; al-Shawqiyyat",
+      "files": [
+        "assets/content/rhymes/ar.json"
+      ]
+    },
+    {
+      "work": "Dolch sight words (pre-primer and primer lists)",
+      "author": "Edward William Dolch (1936, 1948), public domain word lists",
+      "licence": "Public domain",
+      "source": "Dolch, \"A Basic Sight Vocabulary\", Elementary School Journal (1936)",
+      "files": [
+        "assets/content/sight_words/en.json"
       ]
     }
   ]

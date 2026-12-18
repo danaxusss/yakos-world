@@ -21,7 +21,7 @@ NoorQuizPack loadPack(String name) => NoorQuizPack.fromJson(
 void main() {
   setUp(rootBundle.clear);
 
-  for (final name in ['pillars', 'ramadan_eid', 'creation']) {
+  for (final name in ['pillars', 'ramadan_eid', 'creation', 'names_of_allah']) {
     test('$name: pending review, three languages, a picture for each', () {
       final pack = loadPack(name);
       expect(pack.id, name);
@@ -79,6 +79,45 @@ void main() {
       expect(item.factText('fr'), contains('Allah'));
       expect(item.factText('ar'), contains('الله'));
     }
+  });
+
+  test('beautiful names: Arabic with tashkeel, discover mode', () {
+    final pack = loadPack('names_of_allah');
+    expect(pack.mode, NoorQuizMode.discover);
+    expect(pack.reviewed, isFalse, reason: 'pending scholar review');
+    expect(pack.items.length, inInclusiveRange(6, 12));
+    final tashkeel = RegExp('[\u064B-\u0652]');
+    for (final item in pack.items) {
+      final display = item.display!;
+      expect(display, startsWith('ال'), reason: item.id);
+      expect(tashkeel.hasMatch(display), isTrue, reason: item.id);
+      expect(item.nameText('ar'), display);
+      expect(item.factText('en'), contains('Allah'));
+      expect(item.factText('fr'), contains('Allah'));
+      expect(item.factText('ar'), contains('الله'));
+    }
+  });
+
+  test('any "pending..." review keeps a pack unreviewed', () {
+    Map<String, dynamic> pack(String? review) => {
+      'id': 'x',
+      'mode': 'discover',
+      'review': ?review,
+      'items': [
+        for (final id in ['a', 'b'])
+          {
+            'id': id,
+            'name': {'en': id},
+            'fact': {'en': id},
+          },
+      ],
+    };
+    expect(NoorQuizPack.fromJson(pack('pending')).reviewed, isFalse);
+    expect(
+      NoorQuizPack.fromJson(pack('pending scholar review')).reviewed,
+      isFalse,
+    );
+    expect(NoorQuizPack.fromJson(pack('approved')).reviewed, isTrue);
   });
 
   test('broken packs are rejected', () {
@@ -227,5 +266,30 @@ void main() {
     // Let the celebration finish.
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('beautiful names in Arabic: discover each name, right to left', (
+    tester,
+  ) async {
+    final pack = loadPack('names_of_allah');
+    final (_, voice, _) = await pumpApp(
+      tester,
+      language: 'ar',
+      children: const [('Yaakoub', AgeBand.curiousMinds)],
+    );
+    await open(tester, 'حديقة النور', 'أسماء الله الحسنى');
+    expect(find.byType(NoorQuizScreen), findsOneWidget);
+    final context = tester.element(find.byType(NoorQuizScreen));
+    expect(Directionality.of(context), TextDirection.rtl);
+    expect(voice.said.last, startsWith('اضغط على كل هدية'));
+    for (final item in pack.items) {
+      final card = find.bySemanticsLabel(item.nameText('ar'));
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+      await tester.pumpAndSettle();
+      expect(voice.said.last, startsWith(item.factText('ar')));
+      expect(find.text(item.display!), findsOneWidget);
+    }
+    expect(voice.said.last, endsWith('أحسنت! اكتشفت كل الأسماء.'));
   });
 }

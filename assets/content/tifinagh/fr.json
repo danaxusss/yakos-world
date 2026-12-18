@@ -1,0 +1,209 @@
+{
+  "id": "tifinagh",
+  "language": "fr",
+  "template": "drag_match",
+  "status": "draft",
+  "source": "IRCAM Tifinagh (Institut Royal de la Culture Amazighe), Unicode block U+2D30-U+2D7F; letter names and Latin transcription as published by IRCAM (see https://en.wikipedia.org/wiki/Neo-Tifinagh). Letters are facts, not copyrighted text; shown with Noto Sans Tifinagh (OFL).",
+  "review": "pending review by an Amazigh (Tamazight) teacher",
+  "note": "Associe chacune des 33 lettres tifinagh de l'IRCAM à sa lettre latine officielle (transcription IRCAM). Yako dit le nom tifinagh de la lettre (yab, yag...).",
+  "pairs": [
+    {
+      "id": "ya",
+      "from": "ⴰ",
+      "to": "a",
+      "say": "ya"
+    },
+    {
+      "id": "yab",
+      "from": "ⴱ",
+      "to": "b",
+      "say": "yab"
+    },
+    {
+      "id": "yag",
+      "from": "ⴳ",
+      "to": "g",
+      "say": "yag"
+    },
+    {
+      "id": "yagw",
+      "from": "ⴳⵯ",
+      "to": "gʷ",
+      "say": "yagw"
+    },
+    {
+      "id": "yad",
+      "from": "ⴷ",
+      "to": "d",
+      "say": "yad"
+    },
+    {
+      "id": "yadd",
+      "from": "ⴹ",
+      "to": "ḍ",
+      "say": "yaḍ"
+    },
+    {
+      "id": "yey",
+      "from": "ⴻ",
+      "to": "e",
+      "say": "yey"
+    },
+    {
+      "id": "yaf",
+      "from": "ⴼ",
+      "to": "f",
+      "say": "yaf"
+    },
+    {
+      "id": "yak",
+      "from": "ⴽ",
+      "to": "k",
+      "say": "yak"
+    },
+    {
+      "id": "yakw",
+      "from": "ⴽⵯ",
+      "to": "kʷ",
+      "say": "yakw"
+    },
+    {
+      "id": "yah",
+      "from": "ⵀ",
+      "to": "h",
+      "say": "yah"
+    },
+    {
+      "id": "yahh",
+      "from": "ⵃ",
+      "to": "ḥ",
+      "say": "yaḥ"
+    },
+    {
+      "id": "yaa",
+      "from": "ⵄ",
+      "to": "ɛ",
+      "say": "yaɛ"
+    },
+    {
+      "id": "yax",
+      "from": "ⵅ",
+      "to": "x",
+      "say": "yax"
+    },
+    {
+      "id": "yaq",
+      "from": "ⵇ",
+      "to": "q",
+      "say": "yaq"
+    },
+    {
+      "id": "yi",
+      "from": "ⵉ",
+      "to": "i",
+      "say": "yi"
+    },
+    {
+      "id": "yaj",
+      "from": "ⵊ",
+      "to": "j",
+      "say": "yaj"
+    },
+    {
+      "id": "yal",
+      "from": "ⵍ",
+      "to": "l",
+      "say": "yal"
+    },
+    {
+      "id": "yam",
+      "from": "ⵎ",
+      "to": "m",
+      "say": "yam"
+    },
+    {
+      "id": "yan",
+      "from": "ⵏ",
+      "to": "n",
+      "say": "yan"
+    },
+    {
+      "id": "yu",
+      "from": "ⵓ",
+      "to": "u",
+      "say": "yu"
+    },
+    {
+      "id": "yar",
+      "from": "ⵔ",
+      "to": "r",
+      "say": "yar"
+    },
+    {
+      "id": "yarr",
+      "from": "ⵕ",
+      "to": "ṛ",
+      "say": "yaṛ"
+    },
+    {
+      "id": "yagh",
+      "from": "ⵖ",
+      "to": "ɣ",
+      "say": "yaɣ"
+    },
+    {
+      "id": "yas",
+      "from": "ⵙ",
+      "to": "s",
+      "say": "yas"
+    },
+    {
+      "id": "yass",
+      "from": "ⵚ",
+      "to": "ṣ",
+      "say": "yaṣ"
+    },
+    {
+      "id": "yac",
+      "from": "ⵛ",
+      "to": "c",
+      "say": "yac"
+    },
+    {
+      "id": "yat",
+      "from": "ⵜ",
+      "to": "t",
+      "say": "yat"
+    },
+    {
+      "id": "yatt",
+      "from": "ⵟ",
+      "to": "ṭ",
+      "say": "yaṭ"
+    },
+    {
+      "id": "yaw",
+      "from": "ⵡ",
+      "to": "w",
+      "say": "yaw"
+    },
+    {
+      "id": "yay",
+      "from": "ⵢ",
+      "to": "y",
+      "say": "yay"
+    },
+    {
+      "id": "yaz",
+      "from": "ⵣ",
+      "to": "z",
+      "say": "yaz"
+    },
+    {
+      "id": "yazz",
+      "from": "ⵥ",
+      "to": "ẓ",
+      "say": "yaẓ"
+    }
+  ]
+}

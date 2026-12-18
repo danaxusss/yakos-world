@@ -8,6 +8,7 @@ import 'art/stamp_screen.dart';
 import 'music/echo_screen.dart';
 import 'music/loud_quiet_screen.dart';
 import 'music/music_pad_screen.dart';
+import 'rhymes/rhymes_screen.dart';
 import 'scratch/scratch_screen.dart';
 import 'shapes/color_shape_screen.dart';
 import 'sort/picture_sort_screen.dart';
@@ -46,10 +47,22 @@ final ActivityEntry loudAndQuiet = ActivityEntry(
   builder: (_) => const LoudQuietScreen(),
 );
 
+/// Traditional nursery rhymes, read along line by line (songs wait for
+/// recordings).
+final ActivityEntry rhymes = ActivityEntry(
+  id: 'rhymes',
+  titleKey: 'rhymesTitle',
+  title: (l10n) => l10n.rhymesTitle,
+  picture: YakoPose.reading.assetPath,
+  icon: Icons.menu_book_rounded,
+  builder: (_) => const RhymesScreen(),
+);
+
 final List<ActivityEntry> musicActivities = [
   musicPad,
   copyTheTune,
   loudAndQuiet,
+  rhymes,
 ];
 
 final ActivityEntry freeDrawing = ActivityEntry(

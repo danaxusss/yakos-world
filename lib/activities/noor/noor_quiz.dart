@@ -14,6 +14,7 @@ class NoorQuizItem implements ChoiceItem {
     required this.fact,
     this.question = const {},
     this.yako,
+    this.display,
   });
 
   factory NoorQuizItem.fromJson(Map<String, dynamic> json) {
@@ -25,7 +26,8 @@ class NoorQuizItem implements ChoiceItem {
         id.isEmpty ||
         name is! Map ||
         fact is! Map ||
-        (question != null && question is! Map)) {
+        (question != null && question is! Map) ||
+        (json['display'] != null && json['display'] is! String)) {
       throw const FormatException(
         'A picture needs an id, its name and what Yako says about it.',
       );
@@ -39,6 +41,7 @@ class NoorQuizItem implements ChoiceItem {
           ? const {}
           : Map<String, String>.from(question as Map),
       yako: json['yako'] as String?,
+      display: json['display'] as String?,
     );
   }
 
@@ -51,6 +54,10 @@ class NoorQuizItem implements ChoiceItem {
   /// Yako's values picture (for example `values_ramadan_lantern`), shown
   /// instead of the icon when set.
   final String? yako;
+
+  /// Arabic text shown big on the card instead of a picture, e.g. one of
+  /// the beautiful names of Allah with its tashkeel.
+  final String? display;
 
   /// The short label on the card.
   final Map<String, String> name;
@@ -128,7 +135,8 @@ class NoorQuizPack {
       mode: mode,
       items: items,
       rounds: rounds,
-      reviewed: json['review'] != 'pending',
+      // "pending", "pending scholar review"...
+      reviewed: !'${json['review'] ?? ''}'.startsWith('pending'),
     );
   }
 

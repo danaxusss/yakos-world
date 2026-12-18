@@ -39,7 +39,7 @@ void main() {
     },
   );
 
-  test('Story Tree is open with four cousin stories', () {
+  test('Story Tree is open with four cousin stories and picture books', () {
     final stories = worldIslands.firstWhere((i) => i.id == 'stories');
     expect(stories.nameKey, 'storyIslandName');
     expect(stories.activities.map((a) => a.id), [
@@ -47,6 +47,7 @@ void main() {
       'story_jawhar_ball',
       'story_jasmine_tidy',
       'story_ramadan_lantern',
+      'story_books',
     ]);
   });
 

@@ -43,59 +43,144 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get trafficJamTitle => 'زَحْمَةُ السَّيّاراتِ';
+  String get spotDiffTitle => 'اِبْحَثْ عَنِ الْفَرْقِ';
 
   @override
-  String get trafficJamInstruction =>
-      'حَرِّكِ السَّيّاراتِ وَالشّاحِناتِ لِتَخْرُجَ السَّيّارَةُ الْحَمْراءُ!';
+  String get spotDiffInstruction =>
+      'الصّورَتانِ مُتَشابِهَتانِ تَقْريبًا. اُنْقُرْ عَلى ما هُوَ مُخْتَلِفٌ!';
 
   @override
-  String get trafficJamPickLevel => 'اِخْتَرْ لُغْزًا!';
+  String get spotDiffFound => 'أَحْسَنْتَ، وَجَدْتَهُ!';
 
   @override
-  String get trafficJamLocked => 'حُلَّ اللُّغْزَ الَّذي قَبْلَهُ أَوَّلًا.';
+  String get spotDiffAllFound => 'وَجَدْتَ كُلَّ الْفُروقِ!';
 
   @override
-  String get trafficJamSolved =>
-      'خَرَجَتِ السَّيّارَةُ الْحَمْراءُ! أَحْسَنْتَ!';
+  String get spotDiffFirstGrid => 'الصّورَةُ الْأولى';
 
   @override
-  String trafficJamLevel(int number) {
-    return 'اللُّغْزُ $number';
+  String get spotDiffSecondGrid => 'الصّورَةُ الثّانِيَةُ';
+
+  @override
+  String get spotDiffCell => 'اُنْظُرْ هُنا';
+
+  @override
+  String get codeTitle => 'رَمْزُ الْأَلْوانِ';
+
+  @override
+  String get codeInstruction =>
+      'خَبَّأَ ياكو رَمْزًا سِرِّيًّا مِنَ الْأَلْوانِ. اِخْتَرْ لَوْنًا لِكُلِّ مَكانٍ، ثُمَّ اُنْقُرْ عَلى عَلامَةِ الصَّحِّ. النَّجْمَةُ تَعْني: لَوْنٌ صَحيحٌ في مَكانِهِ. الدّائِرَةُ تَعْني: لَوْنٌ صَحيحٌ في مَكانٍ آخَرَ.';
+
+  @override
+  String get codeKeepGoing =>
+      'اُنْظُرْ إِلى النُّجومِ وَالدَّوائِرِ، وَحاوِلْ مَرَّةً أُخْرى!';
+
+  @override
+  String get codeHint => 'إِلَيْكَ مُساعَدَةً! لَوْنٌ واحِدٌ صارَ في مَكانِهِ.';
+
+  @override
+  String get codeSolved => 'حَلَلْتَ الرَّمْزَ!';
+
+  @override
+  String get codeCheck => 'تَحَقَّقْ مِنْ رَمْزي';
+
+  @override
+  String get codeEmptySlot => 'مَكانٌ فارِغٌ';
+
+  @override
+  String get codeStar => 'لَوْنٌ صَحيحٌ في مَكانِهِ';
+
+  @override
+  String get codeCircle => 'لَوْنٌ صَحيحٌ في مَكانٍ آخَرَ';
+
+  @override
+  String get connectDotsTitle => 'صِلِ النِّقاط';
+
+  @override
+  String get connectDotsInstruction =>
+      'اُنْقُرْ عَلى النِّقاطِ بِالتَّرْتيب: واحِد، اِثْنان، ثَلاثَة… ماذا سَتَرْسُم؟';
+
+  @override
+  String connectDotsDot(String number) {
+    return 'النُّقْطَة $number';
   }
 
   @override
-  String get trafficJamUndo => 'تَراجُعٌ';
+  String get towerTitle => 'اِبْنِ البُرْج';
 
   @override
-  String get trafficJamRestart => 'مِنْ جَديدٍ';
+  String get towerCopyInstruction =>
+      'حَرِّكِ الأَقْراصَ حَتّى تُصْبِحَ الأَعْمِدَةُ مِثْلَ الصّورَةِ الصَّغيرَة.';
 
   @override
-  String get trafficJamHint => 'أَرِني حَرَكَةً';
+  String get towerMoveInstruction =>
+      'اُنْقُلِ البُرْجَ كُلَّهُ إِلى العَمودِ الَّذي عَلَيْهِ النَّجْمَة. قُرْصٌ واحِدٌ في كُلِّ مَرَّة، وَلا تَضَعْ قُرْصًا كَبيرًا فَوْقَ قُرْصٍ صَغير.';
 
   @override
-  String get trafficJamLevels => 'كُلُّ الْأَلْغازِ';
+  String get towerTooBig => 'أوه! القُرْصُ الكَبيرُ لا يوضَعُ فَوْقَ الصَّغير.';
 
   @override
-  String get trafficJamNext => 'اللُّغْزُ التّالي';
+  String get towerBuilt => 'أَحْسَنْت! مِثْلَ الصّورَةِ تَمامًا!';
 
   @override
-  String get fourInARowTitle => 'أَرْبَعَةٌ في صَفٍّ';
+  String towerPeg(String number) {
+    return 'العَمود $number';
+  }
 
   @override
-  String get fourInARowInstruction =>
-      'أَنْتَ النَّجْمَةُ، وَياكو الْقَمَرُ. اُنْقُرْ عَلى عَمودٍ لِتُسْقِطَ قُرْصًا. اِصْنَعْ أَرْبَعَةً في صَفٍّ!';
+  String get towerGoal => 'البُرْجُ المَطْلوب';
 
   @override
-  String get fourInARowYouWin => 'أَرْبَعُ نُجومٍ في صَفٍّ! فُزْتَ!';
+  String get noorNamesTitle => 'أسماء الله الحسنى';
 
   @override
-  String get fourInARowGoodGame =>
-      'لَعِبٌ رائِعٌ! هَيّا نَلْعَبْ مَرَّةً أُخْرى!';
+  String get noorNamesInstruction =>
+      'اضغط على كل هدية لتكتشف اسما من أسماء الله الحسنى!';
 
   @override
-  String fourInARowColumn(int number) {
-    return 'الْعَمودُ $number';
+  String get noorNamesDone => 'أحسنت! اكتشفت كل الأسماء.';
+
+  @override
+  String get tifinaghTitle => 'حروف تيفيناغ';
+
+  @override
+  String get tifinaghInstruction =>
+      'اسحب كل حرف من حروف تيفيناغ إلى الحرف الذي يُنطق مثله.';
+
+  @override
+  String get rhymesTitle => 'أناشيد';
+
+  @override
+  String get rhymesPick => 'اخْتَرْ أُنْشُودَةً وَلْنَقْرَأْهَا مَعًا!';
+
+  @override
+  String get rhymesTapLine =>
+      'أَحْسَنْتَ! اُنْقُرْ عَلَى سَطْرٍ لِتَسْمَعَهُ مَرَّةً أُخْرَى.';
+
+  @override
+  String get booksTitle => 'كُتُبٌ مُصَوَّرَةٌ';
+
+  @override
+  String get booksPick => 'اِخْتَرْ كِتَابًا!';
+
+  @override
+  String bookWrittenBy(String names) {
+    return 'تَأْلِيفُ: $names';
+  }
+
+  @override
+  String bookIllustratedBy(String names) {
+    return 'رُسُومُ: $names';
+  }
+
+  @override
+  String bookTranslatedBy(String names) {
+    return 'تَرْجَمَةُ: $names';
+  }
+
+  @override
+  String bookLicence(String publisher, String licence) {
+    return '$publisher. الرُّخْصَةُ: $licence';
   }
 
   @override
@@ -1294,4 +1379,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'أَرْجِعِ التَّمْرَة';
+
+  @override
+  String get balanceTitle => 'وازِنِ المِيزان';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'اِجْعَلِ المِيزانَ مُسْتَوِيًا! السَّلَّةُ تَزِنُ $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'ثَقيلٌ جِدًّا! أَنْزِلْ واحِدًا.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'هٰذا يُساوي $count!';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'وَزْنُ $count';
+  }
+
+  @override
+  String get privacyTitle => 'سياسة الخصوصية';
 }
