@@ -34,6 +34,7 @@ Future<(AppDatabase, RecordingVoice, AppSettings)> pumpApp(
   WidgetTester tester, {
   String language = 'en',
   List<(String, AgeBand)> children = const [('Yaakoub', AgeBand.curiousMinds)],
+  Size size = const Size(1280, 800),
 }) async {
   final db = AppDatabase(NativeDatabase.memory());
   addTearDown(db.close);
@@ -46,7 +47,7 @@ Future<(AppDatabase, RecordingVoice, AppSettings)> pumpApp(
     locale: Locale(language),
     profiles: await db.allProfiles(),
   );
-  tester.view.physicalSize = const Size(1280, 800);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -320,6 +321,52 @@ void main() {
     for (final b in buttons) {
       expect(b.size, greaterThanOrEqualTo(minTouchTarget));
     }
+  });
+
+  group('phone held sideways (844 x 390)', () {
+    const phone = Size(844, 390);
+    bool onScreen(Rect r) =>
+        r.left >= 0 && r.top >= 0 && r.right <= 844 && r.bottom <= 390;
+
+    testWidgets('welcome: the language choice and "Add a child" are visible', (
+      tester,
+    ) async {
+      await pumpApp(tester, children: const [], size: phone);
+      expect(find.byType(WelcomeScreen), findsOneWidget);
+      expect(onScreen(tester.getRect(find.text('Add a child'))), isTrue);
+      expect(onScreen(tester.getRect(find.text('Français'))), isTrue);
+    });
+
+    testWidgets('home: islands fit the sea without overlapping', (
+      tester,
+    ) async {
+      await pumpApp(tester, size: phone);
+      final rects = [
+        for (final e in find.byType(IslandButton).evaluate())
+          tester.getRect(find.byWidget(e.widget)),
+      ];
+      final sea = tester.getRect(find.byType(WorldMap));
+      for (final (i, a) in rects.indexed) {
+        expect(a.bottom, lessThanOrEqualTo(sea.bottom + 0.5));
+        expect(a.width, greaterThanOrEqualTo(WorldMap.minIslandSize));
+        for (final b in rects.skip(i + 1)) {
+          expect(a.overlaps(b), isFalse, reason: '$a overlaps $b');
+        }
+      }
+    });
+
+    testWidgets('island: the first tiles are fully on screen', (tester) async {
+      await pumpApp(tester, size: phone);
+      await tester.tap(find.bySemanticsLabel('Alphabet Meadow'));
+      await tester.pumpAndSettle();
+      final tiles = find.byType(ActivityTile);
+      expect(onScreen(tester.getRect(tiles.at(0))), isTrue);
+      expect(onScreen(tester.getRect(tiles.at(1))), isTrue);
+      expect(
+        tester.getSize(tiles.at(0)).height,
+        greaterThanOrEqualTo(ActivityTile.minSize),
+      );
+    });
   });
 
   testWidgets('a sleeping island says "coming soon" and stays on the map', (
