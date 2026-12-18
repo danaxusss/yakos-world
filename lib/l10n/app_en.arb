@@ -1111,5 +1111,193 @@
   "kindThinkAgain": "Hmm, how would they feel? Look again.",
   "@kindThinkAgain": {
     "description": "Gentle hint after the other action. Never says 'wrong'."
+  },
+  "storyIslandName": "Story Tree",
+  "@storyIslandName": {
+    "description": "Name of the island with picture stories about Yako's cousins, spoken when it is tapped."
+  },
+  "storyFatiAppleTitle": "Fati's apple",
+  "@storyFatiAppleTitle": {
+    "description": "Title of the story where Fati shares her apple, spoken when its card is tapped."
+  },
+  "storyJawharBallTitle": "Jawhar's ball",
+  "@storyJawharBallTitle": {
+    "description": "Title of the story where Jawhar takes turns with his football."
+  },
+  "storyJasmineTidyTitle": "Jasmine tidies up",
+  "@storyJasmineTidyTitle": {
+    "description": "Title of the story where Jasmine tidies the toys and reads with Yako."
+  },
+  "storyRamadanTitle": "Lantern night",
+  "@storyRamadanTitle": {
+    "description": "Title of the Ramadan evening story with all the cousins."
+  },
+  "storyKindPraise": "How kind!",
+  "@storyKindPraise": {
+    "description": "Spoken in a story after the child picks the kind choice."
+  },
+  "storyThinkAgain": "Hmm. Which is kinder?",
+  "@storyThinkAgain": {
+    "description": "Gentle hint in a story (ages 4+) after a choice that is not the kind one. Never says 'wrong'."
+  },
+  "storyKindShown": "Let's be kind, like this!",
+  "@storyKindShown": {
+    "description": "Spoken for ages 2-4 after a choice that is not the kind one; the kind choice is then shown. Never a failure."
+  },
+  "storyGoodChoice": "Good choice!",
+  "@storyGoodChoice": {
+    "description": "Spoken in a story after a choice where every answer is fine (which book to read)."
+  },
+  "storyTheEnd": "The end! What a lovely story.",
+  "@storyTheEnd": {
+    "description": "Spoken when the last page of a story is done."
+  },
+  "storyOptionShare": "Share",
+  "@storyOptionShare": {
+    "description": "Picture choice in a story: share with the other child. Screen-reader label."
+  },
+  "storyOptionKeep": "Keep it all",
+  "@storyOptionKeep": {
+    "description": "Picture choice in a story: keep everything. Screen-reader label."
+  },
+  "storyOptionWalkAway": "Walk away",
+  "@storyOptionWalkAway": {
+    "description": "Picture choice in a story: walk away. Screen-reader label."
+  },
+  "storyOptionGiveTurn": "Give a turn",
+  "@storyOptionGiveTurn": {
+    "description": "Picture choice in a story: let the other child have a turn with the ball. Screen-reader label."
+  },
+  "storyOptionKeepPlaying": "Keep playing",
+  "@storyOptionKeepPlaying": {
+    "description": "Picture choice in a story: keep playing alone. Screen-reader label."
+  },
+  "storyOptionTidy": "Tidy up",
+  "@storyOptionTidy": {
+    "description": "Picture choice in a story: tidy the toys. Screen-reader label."
+  },
+  "storyOptionRedBook": "Red book",
+  "@storyOptionRedBook": {
+    "description": "Picture choice in a story: a red book. Screen-reader label."
+  },
+  "storyOptionBlueBook": "Blue book",
+  "@storyOptionBlueBook": {
+    "description": "Picture choice in a story: a blue book. Screen-reader label."
+  },
+  "storyOptionGreenBook": "Green book",
+  "@storyOptionGreenBook": {
+    "description": "Picture choice in a story: a green book. Screen-reader label."
+  },
+  "storyNameYako": "Yako",
+  "@storyNameYako": {
+    "description": "Yako's name, read by screen readers on story characters the child can tap."
+  },
+  "storyNameFati": "Fati",
+  "@storyNameFati": {
+    "description": "Fati's name, read by screen readers on story characters the child can tap."
+  },
+  "storyNameJasmine": "Jasmine",
+  "@storyNameJasmine": {
+    "description": "Jasmine's name, read by screen readers on story characters the child can tap."
+  },
+  "storyNameJawhar": "Jawhar",
+  "@storyNameJawhar": {
+    "description": "Jawhar's name, read by screen readers on story characters the child can tap."
+  },
+  "storyFatiApple1": "Fati has a big red apple.",
+  "@storyFatiApple1": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyFatiApple2": "Yako is hungry. His tummy rumbles!",
+  "@storyFatiApple2": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyFatiApple3": "What should Fati do?",
+  "@storyFatiApple3": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyFatiApple4": "Let's cut it. Count the pieces!",
+  "@storyFatiApple4": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyFatiApple5": "Yako and Fati eat together. Yum!",
+  "@storyFatiApple5": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyFatiApple6": "Sharing makes everyone happy!",
+  "@storyFatiApple6": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJawharBall1": "Jawhar loves to play football.",
+  "@storyJawharBall1": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJawharBall2": "Fati wants a turn too.",
+  "@storyJawharBall2": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJawharBall3": "What should Jawhar do?",
+  "@storyJawharBall3": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJawharBall4": "Kick, Fati! Then it is Jawhar's turn.",
+  "@storyJawharBall4": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJawharBall5": "Count the goals with Jawhar!",
+  "@storyJawharBall5": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJawharBall6": "Taking turns is more fun!",
+  "@storyJawharBall6": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJasmineTidy1": "Oh no! Toys everywhere!",
+  "@storyJasmineTidy1": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJasmineTidy2": "What should Jasmine do?",
+  "@storyJasmineTidy2": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJasmineTidy3": "Help Jasmine put the toys away!",
+  "@storyJasmineTidy3": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJasmineTidy4": "All tidy! Now it is story time.",
+  "@storyJasmineTidy4": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJasmineTidy5": "Which book shall we read?",
+  "@storyJasmineTidy5": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyJasmineTidy6": "Thank you, Jasmine! Reading together is cosy.",
+  "@storyJasmineTidy6": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyRamadan1": "Look at the moon. It is Ramadan!",
+  "@storyRamadan1": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyRamadan2": "Light the lanterns! Count them.",
+  "@storyRamadan2": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyRamadan3": "The sun sets. Time for iftar!",
+  "@storyRamadan3": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyRamadan4": "Jasmine has cookies. What should she do?",
+  "@storyRamadan4": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyRamadan5": "Jawhar helps carry the food.",
+  "@storyRamadan5": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
+  },
+  "storyRamadan6": "Together they make du'a. Ramadan Kareem!",
+  "@storyRamadan6": {
+    "description": "One narrated line of a picture story (at most 8 words in English), spoken by the narrator."
   }
 }

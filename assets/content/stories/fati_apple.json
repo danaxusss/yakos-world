@@ -1,0 +1,140 @@
+{
+  "id": "fati_apple",
+  "titleKey": "storyFatiAppleTitle",
+  "cousin": "fati",
+  "review": "pending native-speaker review",
+  "pages": [
+    {
+      "id": "p1",
+      "scene": "garden",
+      "line": "storyFatiApple1",
+      "characters": [
+        {
+          "who": "fati",
+          "picture": "values_giving_apple",
+          "tap": "expression_laughing"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "scene": "garden",
+      "line": "storyFatiApple2",
+      "characters": [
+        {
+          "who": "yako",
+          "picture": "expression_sad",
+          "tap": "expression_surprised"
+        },
+        {
+          "who": "fati",
+          "picture": "expression_thinking",
+          "tap": "expression_curious"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "scene": "garden",
+      "line": "storyFatiApple3",
+      "characters": [
+        {
+          "who": "fati",
+          "picture": "expression_thinking",
+          "tap": "expression_curious"
+        },
+        {
+          "who": "yako",
+          "picture": "expression_sad",
+          "tap": "expression_curious"
+        }
+      ],
+      "interaction": {
+        "type": "choose",
+        "options": [
+          {
+            "id": "share",
+            "picture": "characters/fati/values_giving_apple",
+            "label": "storyOptionShare",
+            "kind": true,
+            "then": {
+              "fati": "values_giving_apple",
+              "yako": "expression_happy"
+            }
+          },
+          {
+            "id": "keep",
+            "picture": "pictures/noor/kind/keep",
+            "label": "storyOptionKeep"
+          },
+          {
+            "id": "walk_away",
+            "picture": "pictures/noor/kind/walk_away",
+            "label": "storyOptionWalkAway"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "scene": "garden",
+      "line": "storyFatiApple4",
+      "characters": [
+        {
+          "who": "fati",
+          "picture": "pose_pointing",
+          "tap": "pose_clapping"
+        },
+        {
+          "who": "yako",
+          "picture": "learning_counting",
+          "tap": "expression_laughing"
+        }
+      ],
+      "interaction": {
+        "type": "count",
+        "objects": [
+          "obj:apple_slice",
+          "obj:apple_slice",
+          "obj:apple_slice",
+          "obj:apple_slice"
+        ],
+        "little": 3
+      }
+    },
+    {
+      "id": "p5",
+      "scene": "garden",
+      "line": "storyFatiApple5",
+      "characters": [
+        {
+          "who": "yako",
+          "picture": "expression_happy",
+          "tap": "expression_laughing"
+        },
+        {
+          "who": "fati",
+          "picture": "expression_happy",
+          "tap": "expression_laughing"
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "scene": "garden",
+      "line": "storyFatiApple6",
+      "characters": [
+        {
+          "who": "fati",
+          "picture": "expression_proud",
+          "tap": "pose_high_five"
+        },
+        {
+          "who": "yako",
+          "picture": "expression_proud",
+          "tap": "pose_high_five"
+        }
+      ]
+    }
+  ]
+}

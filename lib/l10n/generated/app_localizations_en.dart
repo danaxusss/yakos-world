@@ -835,4 +835,146 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kindThinkAgain => 'Hmm, how would they feel? Look again.';
+
+  @override
+  String get storyIslandName => 'Story Tree';
+
+  @override
+  String get storyFatiAppleTitle => 'Fati\'s apple';
+
+  @override
+  String get storyJawharBallTitle => 'Jawhar\'s ball';
+
+  @override
+  String get storyJasmineTidyTitle => 'Jasmine tidies up';
+
+  @override
+  String get storyRamadanTitle => 'Lantern night';
+
+  @override
+  String get storyKindPraise => 'How kind!';
+
+  @override
+  String get storyThinkAgain => 'Hmm. Which is kinder?';
+
+  @override
+  String get storyKindShown => 'Let\'s be kind, like this!';
+
+  @override
+  String get storyGoodChoice => 'Good choice!';
+
+  @override
+  String get storyTheEnd => 'The end! What a lovely story.';
+
+  @override
+  String get storyOptionShare => 'Share';
+
+  @override
+  String get storyOptionKeep => 'Keep it all';
+
+  @override
+  String get storyOptionWalkAway => 'Walk away';
+
+  @override
+  String get storyOptionGiveTurn => 'Give a turn';
+
+  @override
+  String get storyOptionKeepPlaying => 'Keep playing';
+
+  @override
+  String get storyOptionTidy => 'Tidy up';
+
+  @override
+  String get storyOptionRedBook => 'Red book';
+
+  @override
+  String get storyOptionBlueBook => 'Blue book';
+
+  @override
+  String get storyOptionGreenBook => 'Green book';
+
+  @override
+  String get storyNameYako => 'Yako';
+
+  @override
+  String get storyNameFati => 'Fati';
+
+  @override
+  String get storyNameJasmine => 'Jasmine';
+
+  @override
+  String get storyNameJawhar => 'Jawhar';
+
+  @override
+  String get storyFatiApple1 => 'Fati has a big red apple.';
+
+  @override
+  String get storyFatiApple2 => 'Yako is hungry. His tummy rumbles!';
+
+  @override
+  String get storyFatiApple3 => 'What should Fati do?';
+
+  @override
+  String get storyFatiApple4 => 'Let\'s cut it. Count the pieces!';
+
+  @override
+  String get storyFatiApple5 => 'Yako and Fati eat together. Yum!';
+
+  @override
+  String get storyFatiApple6 => 'Sharing makes everyone happy!';
+
+  @override
+  String get storyJawharBall1 => 'Jawhar loves to play football.';
+
+  @override
+  String get storyJawharBall2 => 'Fati wants a turn too.';
+
+  @override
+  String get storyJawharBall3 => 'What should Jawhar do?';
+
+  @override
+  String get storyJawharBall4 => 'Kick, Fati! Then it is Jawhar\'s turn.';
+
+  @override
+  String get storyJawharBall5 => 'Count the goals with Jawhar!';
+
+  @override
+  String get storyJawharBall6 => 'Taking turns is more fun!';
+
+  @override
+  String get storyJasmineTidy1 => 'Oh no! Toys everywhere!';
+
+  @override
+  String get storyJasmineTidy2 => 'What should Jasmine do?';
+
+  @override
+  String get storyJasmineTidy3 => 'Help Jasmine put the toys away!';
+
+  @override
+  String get storyJasmineTidy4 => 'All tidy! Now it is story time.';
+
+  @override
+  String get storyJasmineTidy5 => 'Which book shall we read?';
+
+  @override
+  String get storyJasmineTidy6 =>
+      'Thank you, Jasmine! Reading together is cosy.';
+
+  @override
+  String get storyRamadan1 => 'Look at the moon. It is Ramadan!';
+
+  @override
+  String get storyRamadan2 => 'Light the lanterns! Count them.';
+
+  @override
+  String get storyRamadan3 => 'The sun sets. Time for iftar!';
+
+  @override
+  String get storyRamadan4 => 'Jasmine has cookies. What should she do?';
+
+  @override
+  String get storyRamadan5 => 'Jawhar helps carry the food.';
+
+  @override
+  String get storyRamadan6 => 'Together they make du\'a. Ramadan Kareem!';
 }

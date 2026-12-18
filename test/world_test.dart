@@ -34,6 +34,17 @@ void main() {
     ]);
   });
 
+  test('Story Tree is open with four cousin stories', () {
+    final stories = worldIslands.firstWhere((i) => i.id == 'stories');
+    expect(stories.nameKey, 'storyIslandName');
+    expect(stories.activities.map((a) => a.id), [
+      'story_fati_apple',
+      'story_jawhar_ball',
+      'story_jasmine_tidy',
+      'story_ramadan_lantern',
+    ]);
+  });
+
   test('activities can be limited to some UI languages', () {
     expect(letterSounds.isFor('fr'), isTrue);
     expect(harakat.isFor('ar'), isTrue);
