@@ -5,6 +5,7 @@ import 'beach_scenes.dart';
 import 'clock_face.dart';
 import 'dirham_coins.dart';
 import 'number_game.dart';
+import '../../content/numerals.dart';
 
 String _ui(String lang, String key) => 'assets/audio/$lang/ui/$key.mp3';
 String _number(String lang, int n) => 'assets/audio/$lang/numbers/$n.mp3';
@@ -114,8 +115,8 @@ final NumberGame clockGame = NumberGame(
   answer: (l10n, r) {
     final t = ClockTime(r.target);
     return t.isHalfPast
-        ? l10n.clockHalfPast('${t.hour}')
-        : l10n.clockOClock('${t.hour}');
+        ? l10n.clockHalfPast(formatNumber(t.hour))
+        : l10n.clockOClock(formatNumber(t.hour));
   },
   answerClips: (lang, r) => [_clockClip(lang, ClockTime(r.target))],
   itemClips: (lang, item) => [_clockClip(lang, item as ClockTime)],
