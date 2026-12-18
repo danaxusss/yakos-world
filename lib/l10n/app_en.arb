@@ -43,17 +43,6 @@
     "description": "Praise after a correct answer."
   },
   "letterSaysWord": "{letter} as in {word}",
-  "@letterSaysWord": {
-    "description": "Spoken after a correct answer, e.g. 's as in sun'.",
-    "placeholders": {
-      "letter": {
-        "type": "String"
-      },
-      "word": {
-        "type": "String"
-      }
-    }
-  },
   "rhymesTitle": "Rhymes",
   "@rhymesTitle": {
     "description": "Music Studio: read-along nursery rhymes (tile title)."
@@ -65,6 +54,64 @@
   "rhymesTapLine": "Lovely! Tap a line to hear it again.",
   "@rhymesTapLine": {
     "description": "Rhymes: spoken after the last line of a rhyme."
+  },
+  "@letterSaysWord": {
+    "description": "Spoken after a correct answer, e.g. 's as in sun'.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "booksTitle": "Picture books",
+  "@booksTitle": {
+    "description": "Story Tree activity: a shelf of openly licensed picture books."
+  },
+  "booksPick": "Pick a book!",
+  "@booksPick": {
+    "description": "Spoken on the picture-book shelf."
+  },
+  "bookWrittenBy": "Written by {names}",
+  "@bookWrittenBy": {
+    "description": "Credit line on a picture book's last page.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "bookIllustratedBy": "Pictures by {names}",
+  "@bookIllustratedBy": {
+    "description": "Credit line on a picture book's last page.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "bookTranslatedBy": "Translated by {names}",
+  "@bookTranslatedBy": {
+    "description": "Credit line on a picture book's last page.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "bookLicence": "{publisher}. Licence: {licence}",
+  "@bookLicence": {
+    "description": "Publisher and licence on a picture book's last page.",
+    "placeholders": {
+      "publisher": {
+        "type": "String"
+      },
+      "licence": {
+        "type": "String"
+      }
+    }
   },
   "letterMatchMedialInstruction": "Drag each letter to its shape in the middle of a word.",
   "@letterMatchMedialInstruction": {
@@ -1623,5 +1670,40 @@
   "fairShareTakeBack": "Put the date back",
   "@fairShareTakeBack": {
     "description": "Accessibility label of a date on a plate: tapping it puts it back on the tray."
+  },
+  "balanceTitle": "Balance the scale",
+  "@balanceTitle": {
+    "description": "Title of the balance scale game on Number Beach."
+  },
+  "balanceInstruction": "Make the scale level! The basket weighs {count}.",
+  "@balanceInstruction": {
+    "description": "Spoken instruction of the balance game; the number clip follows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceTooHeavy": "Too heavy! Take one off.",
+  "@balanceTooHeavy": {
+    "description": "Jamal's hint when the weights are heavier than the basket. Never a failure."
+  },
+  "balanceThatMakes": "That makes {count}!",
+  "@balanceThatMakes": {
+    "description": "Praise when the scale is level with three or more weights; the number clip follows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "balanceWeight": "Weight {count}",
+  "@balanceWeight": {
+    "description": "Accessibility label of a numbered weight block.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:yakos_world/activities/books/book_shelf_screen.dart';
 import 'package:yakos_world/activities/story/story_activities.dart';
 import 'package:yakos_world/activities/story/story_pack.dart';
 import 'package:yakos_world/activities/story/story_screen.dart';
@@ -106,13 +107,18 @@ void main() {
     final tiles = tester.widgetList<ActivityTile>(find.byType(ActivityTile));
     expect(tiles.map((t) => t.picture).toList(), [
       for (final info in storyInfos) info.picture ?? info.cousin.avatar,
+      // The picture-book shelf, with a book cover.
+      'assets/pictures/books/i_like_to_read/01.jpg',
     ]);
     for (final tile in tiles) {
       expect(File(tile.picture).existsSync(), isTrue);
     }
     // Lantern night has its own picture, not the same face as Jasmine's
     // other story.
-    expect(tiles.map((t) => t.picture).toSet(), hasLength(storyInfos.length));
+    expect(
+      tiles.map((t) => t.picture).toSet(),
+      hasLength(storyInfos.length + 1),
+    );
     await tester.pump(IslandScreen.helloDelay);
   });
 
@@ -140,6 +146,18 @@ void main() {
     expect(voice.said.last, 'Sharing makes everyone happy!');
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('Picture books opens a shelf of covers in French', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester, language: 'fr');
+    final fr = lookupAppLocalizations(const Locale('fr'));
+    await open(tester, fr.storyIslandName, fr.booksTitle);
+    expect(find.byType(BookShelfScreen), findsOneWidget);
+    expect(voice.said.last, fr.booksPick);
+    expect(find.text('J’aime lire'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
   });
 
   for (final info in storyInfos) {

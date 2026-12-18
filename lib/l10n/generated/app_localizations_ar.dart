@@ -43,14 +43,30 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get rhymesTitle => 'أناشيد';
+  String get booksTitle => 'كُتُبٌ مُصَوَّرَةٌ';
 
   @override
-  String get rhymesPick => 'اخْتَرْ أُنْشُودَةً وَلْنَقْرَأْهَا مَعًا!';
+  String get booksPick => 'اِخْتَرْ كِتَابًا!';
 
   @override
-  String get rhymesTapLine =>
-      'أَحْسَنْتَ! اُنْقُرْ عَلَى سَطْرٍ لِتَسْمَعَهُ مَرَّةً أُخْرَى.';
+  String bookWrittenBy(String names) {
+    return 'تَأْلِيفُ: $names';
+  }
+
+  @override
+  String bookIllustratedBy(String names) {
+    return 'رُسُومُ: $names';
+  }
+
+  @override
+  String bookTranslatedBy(String names) {
+    return 'تَرْجَمَةُ: $names';
+  }
+
+  @override
+  String bookLicence(String publisher, String licence) {
+    return '$publisher. الرُّخْصَةُ: $licence';
+  }
 
   @override
   String get letterMatchMedialInstruction =>
@@ -1248,4 +1264,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'أَرْجِعِ التَّمْرَة';
+
+  @override
+  String get balanceTitle => 'وازِنِ المِيزان';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'اِجْعَلِ المِيزانَ مُسْتَوِيًا! السَّلَّةُ تَزِنُ $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'ثَقيلٌ جِدًّا! أَنْزِلْ واحِدًا.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'هٰذا يُساوي $count!';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'وَزْنُ $count';
+  }
 }

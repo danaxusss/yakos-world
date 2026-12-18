@@ -43,13 +43,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rhymesTitle => 'Rhymes';
+  String get booksTitle => 'Picture books';
 
   @override
-  String get rhymesPick => 'Pick a rhyme, and we\'ll read it together!';
+  String get booksPick => 'Pick a book!';
 
   @override
-  String get rhymesTapLine => 'Lovely! Tap a line to hear it again.';
+  String bookWrittenBy(String names) {
+    return 'Written by $names';
+  }
+
+  @override
+  String bookIllustratedBy(String names) {
+    return 'Pictures by $names';
+  }
+
+  @override
+  String bookTranslatedBy(String names) {
+    return 'Translated by $names';
+  }
+
+  @override
+  String bookLicence(String publisher, String licence) {
+    return '$publisher. Licence: $licence';
+  }
 
   @override
   String get letterMatchMedialInstruction =>
@@ -1222,4 +1239,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fairShareTakeBack => 'Put the date back';
+
+  @override
+  String get balanceTitle => 'Balance the scale';
+
+  @override
+  String balanceInstruction(int count) {
+    return 'Make the scale level! The basket weighs $count.';
+  }
+
+  @override
+  String get balanceTooHeavy => 'Too heavy! Take one off.';
+
+  @override
+  String balanceThatMakes(int count) {
+    return 'That makes $count!';
+  }
+
+  @override
+  String balanceWeight(int count) {
+    return 'Weight $count';
+  }
 }

@@ -151,23 +151,41 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
-  /// Music Studio: read-along nursery rhymes (tile title).
+  /// Story Tree activity: a shelf of openly licensed picture books.
   ///
   /// In en, this message translates to:
-  /// **'Rhymes'**
-  String get rhymesTitle;
+  /// **'Picture books'**
+  String get booksTitle;
 
-  /// Rhymes: spoken when the rhyme cards are shown.
+  /// Spoken on the picture-book shelf.
   ///
   /// In en, this message translates to:
-  /// **'Pick a rhyme, and we\'ll read it together!'**
-  String get rhymesPick;
+  /// **'Pick a book!'**
+  String get booksPick;
 
-  /// Rhymes: spoken after the last line of a rhyme.
+  /// Credit line on a picture book's last page.
   ///
   /// In en, this message translates to:
-  /// **'Lovely! Tap a line to hear it again.'**
-  String get rhymesTapLine;
+  /// **'Written by {names}'**
+  String bookWrittenBy(String names);
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures by {names}'**
+  String bookIllustratedBy(String names);
+
+  /// Credit line on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated by {names}'**
+  String bookTranslatedBy(String names);
+
+  /// Publisher and licence on a picture book's last page.
+  ///
+  /// In en, this message translates to:
+  /// **'{publisher}. Licence: {licence}'**
+  String bookLicence(String publisher, String licence);
 
   /// Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ).
   ///
@@ -2244,6 +2262,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Put the date back'**
   String get fairShareTakeBack;
+
+  /// Title of the balance scale game on Number Beach.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance the scale'**
+  String get balanceTitle;
+
+  /// Spoken instruction of the balance game; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the scale level! The basket weighs {count}.'**
+  String balanceInstruction(int count);
+
+  /// Jamal's hint when the weights are heavier than the basket. Never a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Too heavy! Take one off.'**
+  String get balanceTooHeavy;
+
+  /// Praise when the scale is level with three or more weights; the number clip follows.
+  ///
+  /// In en, this message translates to:
+  /// **'That makes {count}!'**
+  String balanceThatMakes(int count);
+
+  /// Accessibility label of a numbered weight block.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {count}'**
+  String balanceWeight(int count);
 }
 
 class _AppLocalizationsDelegate
