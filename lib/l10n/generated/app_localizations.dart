@@ -2004,6 +2004,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes! That\'s a good deed!'**
   String get gamesBDeedsPraise;
+
+  /// Title of the scratch-to-reveal game on the Zoo island.
+  ///
+  /// In en, this message translates to:
+  /// **'Scratch and find'**
+  String get scratchTitle;
+
+  /// Spoken instruction of scratch to reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Rub the colours away to find the hidden animal!'**
+  String get scratchInstruction;
+
+  /// Title of the copy-the-mosaic game on Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the pattern'**
+  String get copyPatternTitle;
+
+  /// Spoken instruction of copy the pattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the same picture! Pick a colour, then tap a square.'**
+  String get copyPatternInstruction;
+
+  /// Accessibility label of the model pattern or train.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture to copy'**
+  String get copyPatternModel;
+
+  /// Said when a copied pattern has cells that differ; those cells are emptied.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost! Try the empty ones again.'**
+  String get copyPatternAlmost;
+
+  /// Title of the rebuild-the-train memory game on Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Train from memory'**
+  String get copyTrainTitle;
+
+  /// Said while the train to remember is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the train! Remember its colours.'**
+  String get copyTrainLook;
+
+  /// Spoken instruction once the train has gone.
+  ///
+  /// In en, this message translates to:
+  /// **'Now build the same train!'**
+  String get copyTrainInstruction;
+
+  /// Button that shows the train again.
+  ///
+  /// In en, this message translates to:
+  /// **'Look again'**
+  String get copyTrainLookAgain;
+
+  /// Title of the on/under/in/next-to game on Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is it?'**
+  String get placesTitle;
+
+  /// Question: tap the scene with the animal on the crate.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is on the crate?'**
+  String get placesAskOn;
+
+  /// Question: tap the scene with the animal under the crate.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is under the crate?'**
+  String get placesAskUnder;
+
+  /// Question: tap the scene with the animal in the crate.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is in the crate?'**
+  String get placesAskIn;
+
+  /// Question: tap the scene with the animal next to the crate.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is next to the crate?'**
+  String get placesAskNextTo;
+
+  /// Names the place in a scene.
+  ///
+  /// In en, this message translates to:
+  /// **'On the crate!'**
+  String get placesOn;
+
+  /// Names the place in a scene.
+  ///
+  /// In en, this message translates to:
+  /// **'Under the crate!'**
+  String get placesUnder;
+
+  /// Names the place in a scene.
+  ///
+  /// In en, this message translates to:
+  /// **'In the crate!'**
+  String get placesIn;
+
+  /// Names the place in a scene.
+  ///
+  /// In en, this message translates to:
+  /// **'Next to the crate!'**
+  String get placesNextTo;
+
+  /// Parent area: title of the page that credits third-party sounds, fonts and texts.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get creditsTitle;
+
+  /// Parent area: thank-you line at the top of the credits page.
+  ///
+  /// In en, this message translates to:
+  /// **'Yako\'s World is free and open. It uses these free sounds, fonts and texts. Thank you to everyone who shared them.'**
+  String get creditsNote;
 }
 
 class _AppLocalizationsDelegate

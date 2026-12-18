@@ -3,7 +3,7 @@
   "template": "tap_choice",
   "status": "draft",
   "rounds": 5,
-  "note": "Pictures are assets/pictures/zoo/<picture>.png, drawn by tools/art/make_pictures.py. Real animal recordings go in assets/audio/animals/<id>.mp3; until then the voice says the animal sound word. Words and sound words need native-speaker review.",
+  "note": "Pictures are assets/pictures/zoo/<picture>.png, drawn by tools/art/make_pictures.py. Real animal recordings (CC0, tools/audio/import_sounds.py) are in assets/audio/animals/<id>.mp3; where one is missing (lion) the voice says the animal sound word. Words and sound words need native-speaker review.",
   "items": [
     {"id": "cow", "picture": "cow", "words": {"en": "cow", "ar": "بَقَرَة", "fr": "vache"}, "sounds": {"en": "Moo", "ar": "مُووو", "fr": "Meuh"}},
     {"id": "sheep", "picture": "sheep", "words": {"en": "sheep", "ar": "خَرُوف", "fr": "mouton"}, "sounds": {"en": "Baa", "ar": "مَاااء", "fr": "Bêê"}},

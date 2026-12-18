@@ -91,6 +91,7 @@ flutter:
     - assets/pictures/money/
     - assets/pictures/stickers/
     - assets/content/colors/
+    - assets/content/credits/
     - assets/content/letter_sounds/
     - assets/content/harakat/
     - assets/content/blending/

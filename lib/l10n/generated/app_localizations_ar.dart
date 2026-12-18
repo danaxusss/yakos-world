@@ -1119,4 +1119,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gamesBDeedsPraise => 'نَعَمْ! هَذَا عَمَلٌ طَيِّبٌ!';
+
+  @override
+  String get scratchTitle => 'اِمْسَحْ وَاكْتَشِفْ';
+
+  @override
+  String get scratchInstruction =>
+      'اِمْسَحِ الأَلْوانَ لِتَجِدَ الحَيَوانَ المُخْتَبِئَ!';
+
+  @override
+  String get copyPatternTitle => 'اُنْسُخِ الرَّسْمَ';
+
+  @override
+  String get copyPatternInstruction =>
+      'اِصْنَعْ نَفْسَ الرَّسْمِ! اِخْتَرْ لَوْنًا، ثُمَّ اُنْقُرْ عَلى مُرَبَّعٍ.';
+
+  @override
+  String get copyPatternModel => 'الرَّسْمُ الَّذي نَنْسَخُهُ';
+
+  @override
+  String get copyPatternAlmost =>
+      'اِقْتَرَبْتَ! حاوِلْ مَرَّةً أُخْرى في الأَماكِنِ الفارِغَةِ.';
+
+  @override
+  String get copyTrainTitle => 'قِطارُ الذّاكِرَةِ';
+
+  @override
+  String get copyTrainLook => 'اُنْظُرْ إِلى القِطارِ! تَذَكَّرْ أَلْوانَهُ.';
+
+  @override
+  String get copyTrainInstruction => 'الآنَ اِبْنِ نَفْسَ القِطارِ!';
+
+  @override
+  String get copyTrainLookAgain => 'اُنْظُرْ مَرَّةً أُخْرى';
+
+  @override
+  String get placesTitle => 'أَيْنَ هُوَ؟';
+
+  @override
+  String get placesAskOn => 'أَيُّها فَوْقَ الصُّنْدوقِ؟';
+
+  @override
+  String get placesAskUnder => 'أَيُّها تَحْتَ الصُّنْدوقِ؟';
+
+  @override
+  String get placesAskIn => 'أَيُّها داخِلَ الصُّنْدوقِ؟';
+
+  @override
+  String get placesAskNextTo => 'أَيُّها بِجانِبِ الصُّنْدوقِ؟';
+
+  @override
+  String get placesOn => 'فَوْقَ الصُّنْدوقِ!';
+
+  @override
+  String get placesUnder => 'تَحْتَ الصُّنْدوقِ!';
+
+  @override
+  String get placesIn => 'داخِلَ الصُّنْدوقِ!';
+
+  @override
+  String get placesNextTo => 'بِجانِبِ الصُّنْدوقِ!';
+
+  @override
+  String get creditsTitle => 'شكر وتقدير';
+
+  @override
+  String get creditsNote =>
+      'عالم ياكو مجاني ومفتوح المصدر. يستخدم هذه الأصوات والخطوط والنصوص المجانية. شكرًا لكل من شاركها.';
 }

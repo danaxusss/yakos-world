@@ -1111,4 +1111,70 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gamesBDeedsPraise => 'Oui ! C\'est une bonne action !';
+
+  @override
+  String get scratchTitle => 'Gratte et trouve';
+
+  @override
+  String get scratchInstruction =>
+      'Frotte les couleurs pour trouver l\'animal caché !';
+
+  @override
+  String get copyPatternTitle => 'Copie le motif';
+
+  @override
+  String get copyPatternInstruction =>
+      'Fais le même dessin ! Choisis une couleur, puis touche une case.';
+
+  @override
+  String get copyPatternModel => 'Le modèle';
+
+  @override
+  String get copyPatternAlmost => 'Presque ! Essaie encore les cases vides.';
+
+  @override
+  String get copyTrainTitle => 'Le train de mémoire';
+
+  @override
+  String get copyTrainLook => 'Regarde le train ! Retiens ses couleurs.';
+
+  @override
+  String get copyTrainInstruction => 'Maintenant, construis le même train !';
+
+  @override
+  String get copyTrainLookAgain => 'Regarde encore';
+
+  @override
+  String get placesTitle => 'Où est-il ?';
+
+  @override
+  String get placesAskOn => 'Lequel est sur la caisse ?';
+
+  @override
+  String get placesAskUnder => 'Lequel est sous la caisse ?';
+
+  @override
+  String get placesAskIn => 'Lequel est dans la caisse ?';
+
+  @override
+  String get placesAskNextTo => 'Lequel est à côté de la caisse ?';
+
+  @override
+  String get placesOn => 'Sur la caisse !';
+
+  @override
+  String get placesUnder => 'Sous la caisse !';
+
+  @override
+  String get placesIn => 'Dans la caisse !';
+
+  @override
+  String get placesNextTo => 'À côté de la caisse !';
+
+  @override
+  String get creditsTitle => 'Remerciements';
+
+  @override
+  String get creditsNote =>
+      'Le monde de Yako est libre et gratuit. Il utilise ces sons, polices et textes libres. Merci à toutes les personnes qui les ont partagés.';
 }
