@@ -94,10 +94,10 @@
       "interaction": {
         "type": "count",
         "objects": [
-          "obj:apple_slice",
-          "obj:apple_slice",
-          "obj:apple_slice",
-          "obj:apple_slice"
+          "pictures/stories/apple_slice",
+          "pictures/stories/apple_slice",
+          "pictures/stories/apple_slice",
+          "pictures/stories/apple_slice"
         ],
         "little": 3
       }

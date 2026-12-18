@@ -111,11 +111,11 @@
       "interaction": {
         "type": "count",
         "objects": [
-          "obj:ball",
-          "obj:ball",
-          "obj:ball",
-          "obj:ball",
-          "obj:ball"
+          "pictures/stories/ball",
+          "pictures/stories/ball",
+          "pictures/stories/ball",
+          "pictures/stories/ball",
+          "pictures/stories/ball"
         ],
         "little": 3
       }

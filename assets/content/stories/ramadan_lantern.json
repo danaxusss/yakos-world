@@ -40,11 +40,11 @@
       "interaction": {
         "type": "count",
         "objects": [
-          "obj:lantern",
-          "obj:lantern",
-          "obj:lantern",
-          "obj:lantern",
-          "obj:lantern"
+          "pictures/stories/lantern",
+          "pictures/stories/lantern",
+          "pictures/stories/lantern",
+          "pictures/stories/lantern",
+          "pictures/stories/lantern"
         ],
         "little": 3
       }

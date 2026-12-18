@@ -92,62 +92,62 @@
   {
    "id": "horse",
    "basket": "farm",
-   "emoji": "🐴",
    "words": {
     "en": "horse",
     "ar": "حِصَان",
     "fr": "cheval"
-   }
+   },
+   "picture": "horse"
   },
   {
    "id": "fish",
    "basket": "sea",
-   "emoji": "🐟",
    "words": {
     "en": "fish",
     "ar": "سَمَكَة",
     "fr": "poisson"
-   }
+   },
+   "picture": "fish"
   },
   {
    "id": "octopus",
    "basket": "sea",
-   "emoji": "🐙",
    "words": {
     "en": "octopus",
     "ar": "أُخْطُبُوط",
     "fr": "pieuvre"
-   }
+   },
+   "picture": "octopus"
   },
   {
    "id": "whale",
    "basket": "sea",
-   "emoji": "🐳",
    "words": {
     "en": "whale",
     "ar": "حُوت",
     "fr": "baleine"
-   }
+   },
+   "picture": "whale"
   },
   {
    "id": "crab",
    "basket": "sea",
-   "emoji": "🦀",
    "words": {
     "en": "crab",
     "ar": "سَلْطَعُون",
     "fr": "crabe"
-   }
+   },
+   "picture": "crab"
   },
   {
    "id": "dolphin",
    "basket": "sea",
-   "emoji": "🐬",
    "words": {
     "en": "dolphin",
     "ar": "دُلْفِين",
     "fr": "dauphin"
-   }
+   },
+   "picture": "dolphin"
   },
   {
    "id": "lion",
@@ -162,42 +162,42 @@
   {
    "id": "monkey",
    "basket": "jungle",
-   "emoji": "🐒",
    "words": {
     "en": "monkey",
     "ar": "قِرْد",
     "fr": "singe"
-   }
+   },
+   "picture": "monkey"
   },
   {
    "id": "elephant",
    "basket": "jungle",
-   "emoji": "🐘",
    "words": {
     "en": "elephant",
     "ar": "فِيل",
     "fr": "éléphant"
-   }
+   },
+   "picture": "elephant"
   },
   {
    "id": "tiger",
    "basket": "jungle",
-   "emoji": "🐅",
    "words": {
     "en": "tiger",
     "ar": "نَمِر",
     "fr": "tigre"
-   }
+   },
+   "picture": "tiger"
   },
   {
    "id": "giraffe",
    "basket": "jungle",
-   "emoji": "🦒",
    "words": {
     "en": "giraffe",
     "ar": "زَرَافَة",
     "fr": "girafe"
-   }
+   },
+   "picture": "giraffe"
   },
   {
    "id": "owl",
@@ -222,22 +222,22 @@
   {
    "id": "eagle",
    "basket": "sky",
-   "emoji": "🦅",
    "words": {
     "en": "eagle",
     "ar": "نَسْر",
     "fr": "aigle"
-   }
+   },
+   "picture": "eagle"
   },
   {
    "id": "butterfly",
    "basket": "sky",
-   "emoji": "🦋",
    "words": {
     "en": "butterfly",
     "ar": "فَرَاشَة",
     "fr": "papillon"
-   }
+   },
+   "picture": "butterfly"
   }
  ]
 }

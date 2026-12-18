@@ -441,14 +441,21 @@ class _Tray extends StatelessWidget {
   }
 }
 
-/// A date, drawn in code until the illustrator's picture arrives
-/// (wishlist: `assets/pictures/numbers/date.png`).
+/// Picture of a date for the camel game.
+const String datePicture = 'assets/pictures/stories/date.png';
+
+/// A date: the illustrated picture, with the code drawing as a fallback.
 class DateFruit extends StatelessWidget {
   const DateFruit({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      const CustomPaint(painter: _DatePainter(), child: SizedBox.expand());
+  Widget build(BuildContext context) => Image.asset(
+    datePicture,
+    fit: BoxFit.contain,
+    excludeFromSemantics: true,
+    errorBuilder: (_, _, _) =>
+        const CustomPaint(painter: _DatePainter(), child: SizedBox.expand()),
+  );
 }
 
 class _DatePainter extends CustomPainter {
