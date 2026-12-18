@@ -149,6 +149,9 @@ PROMPT_KEYS = [
     "blendingInstruction",
     "sightWordsInstruction",
     "syllablesInstruction",
+    "gamesABalloonsInstruction",
+    "gamesAFirstSoundInstruction",
+    "gamesAFeedCamelInstruction",
 ]
 
 

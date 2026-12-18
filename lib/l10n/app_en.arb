@@ -1111,5 +1111,80 @@
   "kindThinkAgain": "Hmm, how would they feel? Look again.",
   "@kindThinkAgain": {
     "description": "Gentle hint after the other action. Never says 'wrong'."
+  },
+  "gamesALetterBalloonsTitle": "Letter balloons",
+  "@gamesALetterBalloonsTitle": {
+    "description": "Name of the letter balloons activity, spoken when its tile is tapped."
+  },
+  "gamesABalloonsInstruction": "Pop the balloons that say: {sound}",
+  "@gamesABalloonsInstruction": {
+    "description": "Spoken instruction of letter balloons; the letter's sound clip follows.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "gamesAFirstSoundTitle": "First sound",
+  "@gamesAFirstSoundTitle": {
+    "description": "Name of the first sound activity, spoken when its tile is tapped."
+  },
+  "gamesAFirstSoundInstruction": "What starts with {sound}?",
+  "@gamesAFirstSoundInstruction": {
+    "description": "Spoken question of first sound; the letter's sound clip follows.",
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "gamesAFeedCamelTitle": "Feed Jamal",
+  "@gamesAFeedCamelTitle": {
+    "description": "Name of the feed the camel activity, spoken when its tile is tapped."
+  },
+  "gamesAFeedCamelInstruction": "Jamal wants dates! Give him {count}.",
+  "@gamesAFeedCamelInstruction": {
+    "description": "Spoken instruction of feed the camel; the number clip follows.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gamesAFeedCamelYum": "Yum! Thank you!",
+  "@gamesAFeedCamelYum": {
+    "description": "Jamal thanks the child after the right number of dates."
+  },
+  "gamesAFeedCamelMore": "More, please!",
+  "@gamesAFeedCamelMore": {
+    "description": "Gentle hint when the bowl has too few dates. Never says 'wrong'."
+  },
+  "gamesAFeedCamelLess": "Oh, too many!",
+  "@gamesAFeedCamelLess": {
+    "description": "Gentle hint when the bowl has too many dates. Never says 'wrong'."
+  },
+  "gamesAGiveButton": "Give",
+  "@gamesAGiveButton": {
+    "description": "Label of the button that gives the dates to Jamal."
+  },
+  "gamesANumberTrainTitle": "Number train",
+  "@gamesANumberTrainTitle": {
+    "description": "Name of the number train activity, spoken when its tile is tapped."
+  },
+  "gamesANumberTrainInstruction": "Which number is missing?",
+  "@gamesANumberTrainInstruction": {
+    "description": "Spoken question of the number train."
+  },
+  "gamesAShadowTitle": "Find the shadow",
+  "@gamesAShadowTitle": {
+    "description": "Name of the find the shadow activity, also its spoken instruction."
+  },
+  "gamesAMissingTitle": "What's missing?",
+  "@gamesAMissingTitle": {
+    "description": "Name of the what's missing activity, also its spoken question."
+  },
+  "gamesAMissingLook": "Look closely!",
+  "@gamesAMissingLook": {
+    "description": "Said while the pictures to remember are shown."
   }
 }

@@ -234,5 +234,20 @@
   "nextButton": "Suivant",
   "noorKindTitle": "Les gestes gentils",
   "kindPraise": "C'est gentil ! Machallah !",
-  "kindThinkAgain": "Hmm, qu'est-ce qu'il ressentirait ? Regarde encore."
+  "kindThinkAgain": "Hmm, qu'est-ce qu'il ressentirait ? Regarde encore.",
+  "gamesALetterBalloonsTitle": "Les ballons des lettres",
+  "gamesABalloonsInstruction": "Éclate les ballons qui disent : {sound}",
+  "gamesAFirstSoundTitle": "Le premier son",
+  "gamesAFirstSoundInstruction": "Qu'est-ce qui commence par {sound} ?",
+  "gamesAFeedCamelTitle": "Nourris Jamal",
+  "gamesAFeedCamelInstruction": "Jamal veut des dattes ! Donne-lui {count}.",
+  "gamesAFeedCamelYum": "Miam ! Merci !",
+  "gamesAFeedCamelMore": "Encore, s'il te plaît !",
+  "gamesAFeedCamelLess": "Oh, c'est trop !",
+  "gamesAGiveButton": "Donner",
+  "gamesANumberTrainTitle": "Le train des nombres",
+  "gamesANumberTrainInstruction": "Quel nombre manque ?",
+  "gamesAShadowTitle": "Trouve l'ombre",
+  "gamesAMissingTitle": "Qu'est-ce qui manque ?",
+  "gamesAMissingLook": "Regarde bien !"
 }

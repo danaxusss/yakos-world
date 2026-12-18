@@ -1,0 +1,21 @@
+{
+  "id": "first_sound",
+  "template": "picture_pick",
+  "language": "ar",
+  "status": "draft",
+  "review": "pending native-speaker review",
+  "note": "Draft content. Pictures grouped by the first letter of their Arabic word; letters come from letter_sounds/ar.json, pictures and word clips from the memory and zoo packs.",
+  "letters": {
+    "shin": ["sun", "tree"],
+    "nun": ["star", "bee"],
+    "qaf": ["heart", "boat", "moon", "cat"],
+    "zay": ["flower"],
+    "sin": ["car"],
+    "kaf": ["cake", "dog"],
+    "ba": ["cow", "duck", "owl"],
+    "alif": ["lion"],
+    "dad": ["frog"],
+    "dal": ["rooster"],
+    "kha": ["sheep"]
+  }
+}

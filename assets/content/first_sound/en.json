@@ -1,0 +1,20 @@
+{
+  "id": "first_sound",
+  "template": "picture_pick",
+  "language": "en",
+  "status": "draft",
+  "review": "pending native-speaker review",
+  "note": "Draft content. Pictures grouped by the letter of their first sound; letter ids, sounds and sound clips come from letter_sounds/en.json, pictures and word clips from the memory and zoo packs. Pictures whose first sound is a digraph or not the letter's taught sound (sheep, owl) are left out, so every round has one right answer.",
+  "letters": {
+    "s": ["sun", "star"],
+    "h": ["heart"],
+    "f": ["flower", "frog"],
+    "c": ["car", "cake", "cat", "cow"],
+    "b": ["boat", "bee"],
+    "m": ["moon"],
+    "t": ["tree"],
+    "d": ["dog", "duck"],
+    "l": ["lion"],
+    "r": ["rooster"]
+  }
+}

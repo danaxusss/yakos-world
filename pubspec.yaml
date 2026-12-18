@@ -94,6 +94,7 @@ flutter:
     - assets/content/values/
     - assets/content/zoo/
     - assets/content/shapes/
+    - assets/content/first_sound/
     - assets/audio/
     - assets/audio/animals/
     - assets/audio/sfx/

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../activities/drag_match/letter_match_screen.dart';
 import '../activities/creative_activities.dart';
+import '../activities/island_games_more.dart';
 import '../activities/memory/memory_screen.dart';
 import '../activities/tracing/tracing_screen.dart';
 import '../activities/number_choice/number_beach_games.dart';
@@ -337,6 +338,7 @@ final List<Island> worldIslands = [
       blending,
       sightWords,
       syllables,
+      ...moreLetterGames,
     ],
   ),
   Island(
@@ -357,6 +359,7 @@ final List<Island> worldIslands = [
       shapesHunt,
       whatTimeIsIt,
       dirhamShop,
+      ...moreNumberGames,
     ],
   ),
   Island(
@@ -366,7 +369,14 @@ final List<Island> worldIslands = [
     name: (l10n) => l10n.islandLogic,
     icon: Icons.extension_rounded,
     color: const Color(0xFF7A8B3C),
-    activities: [memoryMatch, patterns, oddOneOut, bigAndSmall, sortIt],
+    activities: [
+      memoryMatch,
+      patterns,
+      oddOneOut,
+      bigAndSmall,
+      sortIt,
+      ...moreLogicGames,
+    ],
   ),
   Island(
     id: 'robots',

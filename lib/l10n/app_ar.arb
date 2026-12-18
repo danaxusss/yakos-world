@@ -234,5 +234,20 @@
   "nextButton": "التالي",
   "noorKindTitle": "اختيارات طيبة",
   "kindPraise": "هذا لطيف! ما شاء الله!",
-  "kindThinkAgain": "هممم، بماذا سيشعر؟ انظر مرة أخرى."
+  "kindThinkAgain": "هممم، بماذا سيشعر؟ انظر مرة أخرى.",
+  "gamesALetterBalloonsTitle": "بالوناتُ الحُروف",
+  "gamesABalloonsInstruction": "فَرْقِعِ البالوناتِ الَّتي تَقولُ: {sound}",
+  "gamesAFirstSoundTitle": "الصَّوْتُ الأَوَّل",
+  "gamesAFirstSoundInstruction": "ما الَّذي يَبْدَأُ بِـ {sound}؟",
+  "gamesAFeedCamelTitle": "أَطْعِمْ جَمال",
+  "gamesAFeedCamelInstruction": "جَمالٌ يُريدُ تَمْرًا! أَعْطِهِ {count}.",
+  "gamesAFeedCamelYum": "لَذيذ! شُكْرًا!",
+  "gamesAFeedCamelMore": "أُريدُ المَزيد!",
+  "gamesAFeedCamelLess": "أوه، هذا كَثير!",
+  "gamesAGiveButton": "أَعْطِ",
+  "gamesANumberTrainTitle": "قِطارُ الأَرْقام",
+  "gamesANumberTrainInstruction": "أَيُّ رَقْمٍ ناقِص؟",
+  "gamesAShadowTitle": "اِبْحَثْ عَنِ الظِّلّ",
+  "gamesAMissingTitle": "ماذا اخْتَفى؟",
+  "gamesAMissingLook": "اُنْظُرْ جَيِّدًا!"
 }
