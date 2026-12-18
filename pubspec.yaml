@@ -102,6 +102,7 @@ flutter:
     - assets/content/music/
     - assets/content/tracing/
     - assets/content/robot/
+    - assets/content/traffic_jam/
     - assets/content/noor/
     - assets/content/values/
     - assets/content/stories/
