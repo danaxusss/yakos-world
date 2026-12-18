@@ -36,13 +36,27 @@ placeholders. Voices: English "Teddy Twinkle", Arabic "Haris Al Asrar", French
 CC BY-SA. Replace them with reviewed recordings, or regenerate on a paid plan,
 before any release. Parent-area lines are not recorded yet (device voice is used).
 
+**Free fill-ins (Dec 2026):** French clips ElevenLabs could not make were filled
+by `tools/audio/fill_free.py` at no cost. `CREDITS.csv` lists each one and its
+source. Animal words come from the GCompris voice recordings (KDE, GPL-3.0 or
+later). The rest are read by the free Piper text-to-speech tool with the `fr_FR-siwis`
+voice, trained on the SIWIS dataset (CC BY 4.0). Run the script again after
+adding new lines: `python3 tools/audio/clip_list.py fr --missing`, then
+`python3 -I tools/audio/fill_free.py fr`.
+
 # Sound effects and music
 
-`sfx/` and `music/` are made by `tools/audio/make_sounds.py` from plain sine
-waves and noise (no samples), so they are original and CC BY-SA 4.0. Re-run the
-script to change them. `music/island_breeze.mp3` is a placeholder loop until the
-composer's songs arrive; it plays quietly on the world map only. Parents can
-turn effects and music off in the parent area.
+`sfx/` (taps, right answer, try again, celebrate, star, giggle, whoosh, card
+flip) and `animals/` (real animal sounds for the zoo game) are CC0 recordings by
+Kenney and BigSoundBank, fetched and trimmed by `tools/audio/import_sounds.py`.
+Every file there must be listed in `assets/content/credits/credits.json`
+(`test/credits_test.dart` checks), which the parent area's Credits page shows.
+`tools/audio/make_sounds.py --sfx` can still write the older synthesised effects.
+
+`music/island_breeze.mp3` is made by `tools/audio/make_sounds.py` from plain sine
+waves (CC BY-SA 4.0), a placeholder loop until the composer's songs arrive; it
+plays quietly on the world map only. Parents can turn effects and music off in
+the parent area.
 
 ## Adding a new audio folder
 

@@ -83,9 +83,21 @@ void main() {
 
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(overlay());
+    // A tap right after the winning tap doesn't skip the party.
+    await tester.tapAt(const Offset(20, 20));
+    expect(closed, 1);
+    await tester.pump(
+      CelebrationOverlay.tapGuard + const Duration(milliseconds: 50),
+    );
     await tester.tapAt(const Offset(20, 20));
     expect(closed, 2);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  test('the sticker fits a phone held sideways', () {
+    expect(CelebrationOverlay.stickerSize(800), 200);
+    expect(CelebrationOverlay.stickerSize(390), lessThan(180));
+    expect(CelebrationOverlay.stickerSize(100), 96);
   });
 
   testWidgets('the sticker book shows earned and waiting stickers', (

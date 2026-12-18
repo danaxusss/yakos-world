@@ -1101,4 +1101,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamesBDeedsPraise => 'Yes! That\'s a good deed!';
+
+  @override
+  String get scratchTitle => 'Scratch and find';
+
+  @override
+  String get scratchInstruction =>
+      'Rub the colours away to find the hidden animal!';
+
+  @override
+  String get copyPatternTitle => 'Copy the pattern';
+
+  @override
+  String get copyPatternInstruction =>
+      'Make the same picture! Pick a colour, then tap a square.';
+
+  @override
+  String get copyPatternModel => 'The picture to copy';
+
+  @override
+  String get copyPatternAlmost => 'Almost! Try the empty ones again.';
+
+  @override
+  String get copyTrainTitle => 'Train from memory';
+
+  @override
+  String get copyTrainLook => 'Look at the train! Remember its colours.';
+
+  @override
+  String get copyTrainInstruction => 'Now build the same train!';
+
+  @override
+  String get copyTrainLookAgain => 'Look again';
+
+  @override
+  String get placesTitle => 'Where is it?';
+
+  @override
+  String get placesAskOn => 'Which one is on the crate?';
+
+  @override
+  String get placesAskUnder => 'Which one is under the crate?';
+
+  @override
+  String get placesAskIn => 'Which one is in the crate?';
+
+  @override
+  String get placesAskNextTo => 'Which one is next to the crate?';
+
+  @override
+  String get placesOn => 'On the crate!';
+
+  @override
+  String get placesUnder => 'Under the crate!';
+
+  @override
+  String get placesIn => 'In the crate!';
+
+  @override
+  String get placesNextTo => 'Next to the crate!';
+
+  @override
+  String get creditsTitle => 'Credits';
+
+  @override
+  String get creditsNote =>
+      'Yako\'s World is free and open. It uses these free sounds, fonts and texts. Thank you to everyone who shared them.';
+
+  @override
+  String get tictactoeTitle => 'Play with Yako';
+
+  @override
+  String get tictactoeInstruction =>
+      'You are the star, Yako is the moon. Put three stars in a row!';
+
+  @override
+  String get tictactoeYouWin => 'Three stars in a row! You win!';
+
+  @override
+  String get tictactoeGoodGame => 'Good game! Again?';
+
+  @override
+  String get tictactoeStar => 'Star';
+
+  @override
+  String get tictactoeMoon => 'Moon';
+
+  @override
+  String get tictactoeEmpty => 'Empty square';
+
+  @override
+  String get fairShareTitle => 'Fair share';
+
+  @override
+  String get fairShareInstruction =>
+      'Share all the dates. Every friend gets the same!';
+
+  @override
+  String fairShareEveryoneHas(int count) {
+    return 'Everyone has $count!';
+  }
+
+  @override
+  String get fairShareFair => 'That\'s fair!';
+
+  @override
+  String get fairShareIsItFair => 'Hmm, is it fair?';
+
+  @override
+  String get fairSharePlate => 'Give a date';
+
+  @override
+  String get fairShareTakeBack => 'Put the date back';
 }

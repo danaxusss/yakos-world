@@ -9,6 +9,7 @@ import '../../audio/voice.dart';
 import '../../content/colors_pack.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../profiles/age_band.dart';
+import '../../widgets/answer_feedback.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart' show TapOutcome;
@@ -41,9 +42,11 @@ class _ColorShapeScreenState extends State<ColorShapeScreen> {
   ColorsPack? _colors;
   ShapesPack? _shapes;
   ColorShapeSession? _session;
-  YakoPose _yako = YakoPose.curious;
+  YakoPose _yako = YakoPose.listening;
   String? _popped;
-  String? _wobbling;
+
+  /// Goes up on each tap that isn't the answer, per shape, to wobble it.
+  final Map<String, int> _wobbles = {};
   Timer? _timer;
 
   AppServices get _services => AppServices.of(context);
@@ -83,8 +86,9 @@ class _ColorShapeScreenState extends State<ColorShapeScreen> {
         modes: const [QuizMode.color],
         random: widget.random,
       );
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
       _popped = null;
+      _wobbles.clear();
     });
     _sayQuestion();
   }
@@ -143,7 +147,8 @@ class _ColorShapeScreenState extends State<ColorShapeScreen> {
           session.next();
           setState(() {
             _popped = null;
-            _yako = YakoPose.curious;
+            _wobbles.clear();
+            _yako = YakoPose.listening;
           });
           _sayQuestion();
         });
@@ -162,10 +167,7 @@ class _ColorShapeScreenState extends State<ColorShapeScreen> {
   }
 
   void _wobble(ColorShape choice) {
-    setState(() => _wobbling = choice.id);
-    Timer(const Duration(milliseconds: 300), () {
-      if (mounted) setState(() => _wobbling = null);
-    });
+    setState(() => _wobbles[choice.id] = (_wobbles[choice.id] ?? 0) + 1);
   }
 
   @override
@@ -223,7 +225,7 @@ class _ColorShapeScreenState extends State<ColorShapeScreen> {
                                   '${choice.color.word(_lang)} '
                                   '${choice.shape.word(_lang)}',
                               popped: _popped == choice.id,
-                              wobbling: _wobbling == choice.id,
+                              wobbles: _wobbles[choice.id] ?? 0,
                               onTap: () => _tap(choice),
                             ),
                         ],
@@ -259,14 +261,14 @@ class _ShapeTile extends StatelessWidget {
     required this.choice,
     required this.label,
     required this.popped,
-    required this.wobbling,
+    required this.wobbles,
     required this.onTap,
   });
 
   final ColorShape choice;
   final String label;
   final bool popped;
-  final bool wobbling;
+  final int wobbles;
   final VoidCallback onTap;
 
   @override
@@ -277,18 +279,13 @@ class _ShapeTile extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: (_) => onTap(),
-        child: AnimatedRotation(
-          turns: wobbling ? 0.03 : 0,
-          duration: const Duration(milliseconds: 120),
-          child: AnimatedScale(
-            scale: popped ? 1.25 : 1,
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.elasticOut,
-            child: SizedBox.square(
-              dimension: 170,
-              child: CustomPaint(
-                painter: ShapePainter(choice.shape.kind, choice.color.color),
-              ),
+        child: AnswerFeedback(
+          correct: popped,
+          wrongs: wobbles,
+          child: SizedBox.square(
+            dimension: 170,
+            child: CustomPaint(
+              painter: ShapePainter(choice.shape.kind, choice.color.color),
             ),
           ),
         ),

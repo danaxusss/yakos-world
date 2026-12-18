@@ -4,13 +4,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/prop_picture.dart';
 import '../../content/numerals.dart';
 
-const List<Color> _shellColors = [
-  Color(0xFFE07A5F),
-  Color(0xFFD9A441),
-  Color(0xFFC94F6D),
-  Color(0xFF6B5CA5),
+/// Shell colours, each with its illustrated scallop in
+/// `assets/pictures/props/`.
+const List<(Color, String)> _shells = [
+  (Color(0xFFE07A5F), 'shell_pink'),
+  (Color(0xFFD9A441), 'shell_yellow'),
+  (Color(0xFF3F8FC4), 'shell_blue'),
 ];
 
 /// Wet sand behind every Number Beach picture.
@@ -78,10 +80,7 @@ class ShellGroup extends StatelessWidget {
             size: size,
             child: SizedBox.square(
               dimension: size,
-              child: Shell(
-                color:
-                    _shellColors[(index + colorOffset) % _shellColors.length],
-              ),
+              child: Shell.of(_shells[(index + colorOffset) % _shells.length]),
             ),
           );
         }
@@ -307,16 +306,24 @@ class ListenShell extends StatelessWidget {
             onTap: onTap,
             child: SizedBox.square(
               dimension: max(minTouchTarget * 2, 160),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  const Shell(color: Color(0xFFE07A5F)),
-                  Icon(
-                    Icons.hearing_rounded,
-                    size: 64,
-                    color: YakoColors.ink.withValues(alpha: 0.7),
-                  ),
-                ],
+              // A conch to hold to the ear; a painted shell with an ear if
+              // the picture is missing.
+              child: Image.asset(
+                propPath('conch'),
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.medium,
+                excludeFromSemantics: true,
+                errorBuilder: (_, _, _) => Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    const Shell(color: Color(0xFFE07A5F)),
+                    Icon(
+                      Icons.hearing_rounded,
+                      size: 64,
+                      color: YakoColors.ink.withValues(alpha: 0.7),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -326,17 +333,28 @@ class ListenShell extends StatelessWidget {
   }
 }
 
-/// A scallop shell drawn as a fan with ridges.
+/// A scallop shell: its picture when [asset] is given, else drawn as a fan
+/// with ridges (also when the picture is missing).
 class Shell extends StatelessWidget {
-  const Shell({super.key, required this.color});
+  const Shell({super.key, required this.color, this.asset});
+
+  Shell.of((Color, String) shell, {Key? key})
+    : this(key: key, color: shell.$1, asset: propPath(shell.$2));
 
   final Color color;
+  final String? asset;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    painter: _ShellPainter(color),
-    child: const SizedBox.expand(),
-  );
+  Widget build(BuildContext context) {
+    final path = asset;
+    if (path == null) {
+      return CustomPaint(
+        painter: _ShellPainter(color),
+        child: const SizedBox.expand(),
+      );
+    }
+    return PropPicture(asset: path, fallback: _ShellPainter(color));
+  }
 }
 
 class _ShellPainter extends CustomPainter {

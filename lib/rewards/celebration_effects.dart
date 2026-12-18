@@ -212,10 +212,22 @@ class FireworksPainter extends CustomPainter {
       final alpha = (1 - q).clamp(0.0, 1.0);
       final paint = Paint()..color = color.withValues(alpha: alpha);
       final dark = _outline(alpha);
+      final trail = Paint()
+        ..color = color.withValues(alpha: alpha * 0.55)
+        ..strokeCap = StrokeCap.round;
       for (var i = 0; i < sparks; i++) {
-        final a = i * 2 * pi / sparks;
-        final at = burst + Offset(cos(a), sin(a)) * spread + Offset(0, fall);
-        final r = 6 * (1 - q * 0.5);
+        final a = i * 2 * pi / sparks + (i.isEven ? 0 : 0.08);
+        // Two rings: the inner one slower and smaller, so it reads as a
+        // burst rather than a dotted circle.
+        final ring = i.isEven ? 1.0 : 0.62;
+        final dir = Offset(cos(a), sin(a));
+        final at = burst + dir * spread * ring + Offset(0, fall);
+        final r = (i.isEven ? 8 : 5) * (1 - q * 0.5);
+        canvas.drawLine(
+          burst + dir * spread * ring * 0.55 + Offset(0, fall * 0.5),
+          at,
+          trail..strokeWidth = r * 0.9,
+        );
         canvas.drawCircle(at, r, paint);
         if (highContrast) canvas.drawCircle(at, r, dark);
       }

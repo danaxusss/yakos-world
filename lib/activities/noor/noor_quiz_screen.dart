@@ -8,7 +8,11 @@ import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/answer_feedback.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/picture_art.dart';
+import '../../widgets/prop_picture.dart';
+import '../../widgets/round_progress.dart';
 import '../../widgets/screen_fit.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart';
@@ -59,6 +63,7 @@ const Map<String, String> noorQuizArt = {
   'giving': 'assets/pictures/noor/v2/zakat_al_fitr.png',
   'family': 'assets/pictures/noor/v2/eid_visit.png',
   'sweets': 'assets/pictures/noor/v2/eid_sweets.png',
+  'djellaba': 'assets/pictures/values/scene_djellaba.png',
   'sun': 'assets/pictures/noor/v2/creation_sun.png',
   'moon': 'assets/pictures/noor/v2/creation_moon.png',
   'stars': 'assets/pictures/noor/v2/creation_stars.png',
@@ -226,7 +231,8 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
       unawaited(celebrateFinish(context));
     } else {
       _tellFact(item);
-      _yako = isNew ? YakoPose.happy : YakoPose.curious;
+      // Seeing a friend again is still a happy moment, never a puzzled one.
+      _yako = YakoPose.happy;
     }
     _shown = item.yako == null ? null : item;
     _explored = item.id;
@@ -384,6 +390,7 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
         highlighted:
             (session.isSolved && item.id == session.current.target.id) ||
             _explored == item.id,
+        right: session.isSolved && item.id == session.current.target.id,
         wobble: _wobble == item.id ? _wobbles : 0,
         size: size,
         onTap: () => _tapQuiz(item),
@@ -398,6 +405,7 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
         label: item.nameText(_lang),
         hidden: !session.isFound(item),
         highlighted: _explored == item.id,
+        right: _explored == item.id,
         size: size,
         onTap: () => _tapDiscover(item),
       ),
@@ -417,11 +425,15 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
       );
     }
     if (pack.mode == NoorQuizMode.quiz && quiz!.isSolved) {
-      return BigRoundButton(
-        icon: Icons.arrow_forward_rounded,
-        label: l10n.nextButton,
-        color: noorGreen,
-        onPressed: _next,
+      // Toddlers have to find the way on by themselves: it breathes.
+      return Pulse(
+        active: _services.settings.ageBand.errorless,
+        child: BigRoundButton(
+          icon: Icons.arrow_forward_rounded,
+          label: l10n.nextButton,
+          color: noorGreen,
+          onPressed: _next,
+        ),
       );
     }
     return BigRoundButton(
@@ -450,25 +462,11 @@ class _FoundStars extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     label: label,
-    child: ExcludeSemantics(
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        children: [
-          for (var i = 0; i < total; i++)
-            AnimatedScale(
-              scale: i < found ? 1.2 : 1,
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.elasticOut,
-              child: Icon(
-                Icons.star_rounded,
-                size: 36,
-                color: i < found
-                    ? const Color(0xFFE8B931)
-                    : const Color(0x33000000),
-              ),
-            ),
-        ],
-      ),
+    child: RoundProgress(
+      total: total,
+      done: found,
+      size: 36,
+      color: const Color(0xFFE8B931),
     ),
   );
 }
@@ -483,6 +481,7 @@ class _PictureCard extends StatelessWidget {
     required this.highlighted,
     required this.onTap,
     this.hidden = false,
+    this.right = false,
     this.wobble = 0,
     this.size = maxSide,
   });
@@ -500,6 +499,9 @@ class _PictureCard extends StatelessWidget {
   final bool highlighted;
   final bool hidden;
 
+  /// The right answer (or a newly found picture): bounce and tick.
+  final bool right;
+
   /// Changes on every "try again" so the card wobbles each time.
   final int wobble;
   final VoidCallback onTap;
@@ -511,11 +513,12 @@ class _PictureCard extends StatelessWidget {
     // Room left for the picture: padding, and the name when shown.
     final art = withLabel ? size - 70 : size - 24;
     final picture = hidden
-        ? Icon(
-            Icons.card_giftcard_rounded,
+        ? PictureArt(
+            propPath('gift_box'),
             key: const ValueKey('hidden'),
-            size: art * 0.87,
-            color: YakoColors.terracotta,
+            size: art * 0.92,
+            fallback: Icons.card_giftcard_rounded,
+            fallbackColor: YakoColors.terracotta,
           )
         : yako != null
         ? Image.asset(
@@ -533,14 +536,11 @@ class _PictureCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      child: TweenAnimationBuilder<double>(
-        key: ValueKey(wobble),
-        tween: Tween(begin: 0, end: wobble > 0 ? 1 : 0),
-        duration: const Duration(milliseconds: 400),
-        builder: (context, t, child) =>
-            Transform.rotate(angle: sin(t * pi * 4) * 0.06, child: child),
+      child: AnswerFeedback(
+        correct: right,
+        wrongs: wobble,
         child: AnimatedScale(
-          scale: highlighted ? 1.06 : 1,
+          scale: highlighted && !right ? 1.06 : 1,
           duration: const Duration(milliseconds: 250),
           child: Material(
             color: highlighted ? const Color(0xFFDDF0E3) : Colors.white,

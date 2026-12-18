@@ -9,6 +9,7 @@ import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../profiles/age_band.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/prop_picture.dart';
 import '../../widgets/picture_art.dart';
 import 'stamps.dart';
 
@@ -141,6 +142,7 @@ class _StampScreenState extends State<StampScreen> {
                   const SizedBox(height: 16),
                   BigRoundButton(
                     icon: Icons.delete_sweep_rounded,
+                    picture: propPath('sponge'),
                     label: l10n.drawingClear,
                     color: YakoColors.terracotta,
                     onPressed: () => _changed(_scene.clear),
@@ -246,8 +248,20 @@ class _Paper extends StatelessWidget {
               child: Stack(
                 children: [
                   Positioned.fill(
-                    child: CustomPaint(
-                      painter: StampBackgroundPainter(scene.background),
+                    child: Image.asset(
+                      stampBackgroundPicture(scene.background),
+                      fit: BoxFit.cover,
+                      excludeFromSemantics: true,
+                      gaplessPlayback: true,
+                      frameBuilder: (context, child, frame, sync) =>
+                          frame == null && !sync
+                          ? CustomPaint(
+                              painter: StampBackgroundPainter(scene.background),
+                            )
+                          : child,
+                      errorBuilder: (context, error, stack) => CustomPaint(
+                        painter: StampBackgroundPainter(scene.background),
+                      ),
                     ),
                   ),
                   for (var i = 0; i < stamps.length; i++)
@@ -283,7 +297,16 @@ class _Paper extends StatelessWidget {
   }
 }
 
-/// Simple painted backgrounds: a meadow, the sea, a night sky.
+/// The illustrated background (`assets/pictures/scenes/`).
+String stampBackgroundPicture(StampBackground background) =>
+    'assets/pictures/scenes/${switch (background) {
+      StampBackground.meadow => 'meadow',
+      StampBackground.sea => 'sea',
+      StampBackground.night => 'night_sky',
+    }}.jpg';
+
+/// Simple painted backgrounds: a meadow, the sea, a night sky. Shown until
+/// the picture is decoded, or if it is missing.
 class StampBackgroundPainter extends CustomPainter {
   const StampBackgroundPainter(this.background);
 

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flame/game.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_services.dart';
@@ -11,8 +10,10 @@ import '../../content/letter_sounds_pack.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../learning/adaptive_difficulty.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/round_progress.dart';
 import '../../widgets/yako_image.dart';
 import 'tap_choice_game.dart';
+import 'tap_choice_view.dart';
 import 'tap_choice_session.dart';
 import '../../rewards/celebration.dart';
 
@@ -56,7 +57,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
   TapChoiceGame<LetterItem>? _game;
   String? _language;
   String _sessionId = '';
-  YakoPose _yako = YakoPose.curious;
+  YakoPose _yako = YakoPose.listening;
   bool _busy = false;
   bool _celebrating = false;
   Timer? _nextRound;
@@ -141,7 +142,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
     );
     _celebrating = false;
     _busy = false;
-    _yako = YakoPose.curious;
+    _yako = YakoPose.listening;
     _game!.showChoices(_session!.current.choices);
     _sayInstruction();
   }
@@ -238,7 +239,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
     session.next();
     setState(() {
       _busy = false;
-      _yako = YakoPose.curious;
+      _yako = YakoPose.listening;
     });
     _game!.showChoices(session.current.choices);
     _sayInstruction();
@@ -293,7 +294,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
                               onPressed: () => _playAgain(session.difficulty),
                             ),
                           )
-                        : GameWidget(game: _game!),
+                        : TapChoiceView(game: _game!),
                   ),
                   _Stars(
                     total: session.totalRounds,
@@ -314,24 +315,8 @@ class _Stars extends StatelessWidget {
   final int earned;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          for (var i = 0; i < total; i++)
-            AnimatedScale(
-              scale: i < earned ? 1.2 : 1,
-              duration: const Duration(milliseconds: 300),
-              child: Icon(
-                i < earned ? Icons.star_rounded : Icons.star_outline_rounded,
-                size: 44,
-                color: const Color(0xFFD9A441),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: RoundProgress(total: total, done: earned, size: 44),
+  );
 }
