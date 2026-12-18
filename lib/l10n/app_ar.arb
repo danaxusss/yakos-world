@@ -317,5 +317,7 @@
   "gamesBRobotCollectInstruction": "اِجْمَعْ كُلَّ النُّجُومِ، ثُمَّ اضْغَطْ عَلَى تَشْغِيلٍ.",
   "gamesBDeedsTitle": "أَعْمَالٌ طَيِّبَةٌ",
   "gamesBDeedsQuestion": "مَا الْعَمَلُ الطَّيِّبُ الَّذِي تَرَاهُ؟",
-  "gamesBDeedsPraise": "نَعَمْ! هَذَا عَمَلٌ طَيِّبٌ!"
+  "gamesBDeedsPraise": "نَعَمْ! هَذَا عَمَلٌ طَيِّبٌ!",
+  "scratchTitle": "اِمْسَحْ وَاكْتَشِفْ",
+  "scratchInstruction": "اِمْسَحِ الأَلْوانَ لِتَجِدَ الحَيَوانَ المُخْتَبِئَ!"
 }

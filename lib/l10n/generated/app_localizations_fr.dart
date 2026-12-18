@@ -1111,4 +1111,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gamesBDeedsPraise => 'Oui ! C\'est une bonne action !';
+
+  @override
+  String get scratchTitle => 'Gratte et trouve';
+
+  @override
+  String get scratchInstruction =>
+      'Frotte les couleurs pour trouver l\'animal caché !';
 }
