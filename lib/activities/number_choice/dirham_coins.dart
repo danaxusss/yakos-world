@@ -118,7 +118,7 @@ class DirhamCoin extends StatelessWidget {
       10 => (_silver, _gold),
       _ => (_silver, _silver),
     };
-    return SizedBox.square(
+    final painted = SizedBox.square(
       dimension: size,
       child: CustomPaint(
         painter: _CoinPainter(ring: ring, centre: centre),
@@ -152,6 +152,15 @@ class DirhamCoin extends StatelessWidget {
           ),
         ),
       ),
+    );
+    // The illustrated coin, with the painted one as a fallback.
+    return Image.asset(
+      'assets/pictures/money/coin_$value.png',
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      excludeFromSemantics: true,
+      errorBuilder: (_, _, _) => painted,
     );
   }
 }
