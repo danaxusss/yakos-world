@@ -43,6 +43,70 @@
     "description": "Praise after a correct answer."
   },
   "letterSaysWord": "{letter} as in {word}",
+  "spotDiffTitle": "Spot the difference",
+  "@spotDiffTitle": {
+    "description": "Logic Forest game title."
+  },
+  "spotDiffInstruction": "The two pictures are almost the same. Tap what is different!",
+  "@spotDiffInstruction": {
+    "description": "Spot the difference: spoken instruction."
+  },
+  "spotDiffFound": "Well spotted!",
+  "@spotDiffFound": {
+    "description": "Spot the difference: one difference found."
+  },
+  "spotDiffAllFound": "You found every difference!",
+  "@spotDiffAllFound": {
+    "description": "Spot the difference: all differences of a round found."
+  },
+  "spotDiffFirstGrid": "First picture",
+  "@spotDiffFirstGrid": {
+    "description": "Spot the difference: screen-reader label of the first grid."
+  },
+  "spotDiffSecondGrid": "Second picture",
+  "@spotDiffSecondGrid": {
+    "description": "Spot the difference: screen-reader label of the second grid."
+  },
+  "spotDiffCell": "Look here",
+  "@spotDiffCell": {
+    "description": "Spot the difference: screen-reader label of a grid cell."
+  },
+  "codeTitle": "Colour code",
+  "@codeTitle": {
+    "description": "Logic Forest game title (a gentle Mastermind)."
+  },
+  "codeInstruction": "Yako hid a secret colour code. Pick a colour for each place, then press the tick. A star means right colour, right place. A circle means right colour, wrong place.",
+  "@codeInstruction": {
+    "description": "Colour code: spoken instruction."
+  },
+  "codeKeepGoing": "Look at the stars and circles, and try again!",
+  "@codeKeepGoing": {
+    "description": "Colour code: after a guess that is not the code yet."
+  },
+  "codeHint": "Here is a clue! One colour is already in its place.",
+  "@codeHint": {
+    "description": "Colour code: a hint after five tries."
+  },
+  "codeSolved": "You cracked the code!",
+  "@codeSolved": {
+    "description": "Colour code: the code is found."
+  },
+  "codeCheck": "Check my code",
+  "@codeCheck": {
+    "description": "Colour code: label of the tick button."
+  },
+  "codeEmptySlot": "Empty place",
+  "@codeEmptySlot": {
+    "description": "Colour code: screen-reader label of an empty slot."
+  },
+  "codeStar": "Right colour, right place",
+  "@codeStar": {
+    "description": "Colour code: what a star means."
+  },
+  "codeCircle": "Right colour, wrong place",
+  "@codeCircle": {
+    "description": "Colour code: what a circle means."
+  },
   "connectDotsTitle": "Connect the dots",
   "@connectDotsTitle": {
     "description": "Number Beach game: tap numbered dots in order to draw a hidden picture."
