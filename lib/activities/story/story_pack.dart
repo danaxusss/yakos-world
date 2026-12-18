@@ -2,6 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+/// The illustrated background of a page's scene
+/// (`assets/pictures/scenes/<scene>.jpg`).
+String storyScenePicture(String scene) => 'assets/pictures/scenes/$scene.jpg';
+
 /// Characters who can appear in a story, by their folder in
 /// `assets/characters/`.
 const Set<String> storyCharacters = {'yako', 'fati', 'jasmine', 'jawhar'};
@@ -317,6 +321,7 @@ class Story {
           characterAsset(key, value),
       ],
       for (final object in page.interaction.objects) ?object.asset,
+      storyScenePicture(page.scene),
     ],
   };
 

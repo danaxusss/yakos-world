@@ -229,10 +229,26 @@ class StoryBackground extends StatelessWidget {
   final String scene;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    painter: _ScenePainter(storyScenes[scene] ?? storyScenes['garden']!),
-    child: const SizedBox.expand(),
-  );
+  Widget build(BuildContext context) {
+    final painted = CustomPaint(
+      painter: _ScenePainter(storyScenes[scene] ?? storyScenes['garden']!),
+      child: const SizedBox.expand(),
+    );
+    // The illustrated scene; the painted one is the fallback (and shows
+    // while the picture decodes).
+    return Image.asset(
+      storyScenePicture(scene),
+      fit: BoxFit.cover,
+      alignment: Alignment.bottomCenter,
+      width: double.infinity,
+      height: double.infinity,
+      excludeFromSemantics: true,
+      gaplessPlayback: true,
+      frameBuilder: (context, child, frame, sync) =>
+          frame == null && !sync ? painted : child,
+      errorBuilder: (context, error, stack) => painted,
+    );
+  }
 }
 
 class _ScenePainter extends CustomPainter {
