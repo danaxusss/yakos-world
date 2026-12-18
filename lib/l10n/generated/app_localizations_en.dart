@@ -43,6 +43,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get booksTitle => 'Picture books';
+
+  @override
+  String get booksPick => 'Pick a book!';
+
+  @override
+  String bookWrittenBy(String names) {
+    return 'Written by $names';
+  }
+
+  @override
+  String bookIllustratedBy(String names) {
+    return 'Pictures by $names';
+  }
+
+  @override
+  String bookTranslatedBy(String names) {
+    return 'Translated by $names';
+  }
+
+  @override
+  String bookLicence(String publisher, String licence) {
+    return '$publisher. Licence: $licence';
+  }
+
+  @override
   String get letterMatchMedialInstruction =>
       'Drag each letter to its shape in the middle of a word.';
 

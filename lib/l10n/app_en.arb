@@ -54,6 +54,53 @@
       }
     }
   },
+  "booksTitle": "Picture books",
+  "@booksTitle": {
+    "description": "Story Tree activity: a shelf of openly licensed picture books."
+  },
+  "booksPick": "Pick a book!",
+  "@booksPick": {
+    "description": "Spoken on the picture-book shelf."
+  },
+  "bookWrittenBy": "Written by {names}",
+  "@bookWrittenBy": {
+    "description": "Credit line on a picture book's last page.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "bookIllustratedBy": "Pictures by {names}",
+  "@bookIllustratedBy": {
+    "description": "Credit line on a picture book's last page.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "bookTranslatedBy": "Translated by {names}",
+  "@bookTranslatedBy": {
+    "description": "Credit line on a picture book's last page.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "bookLicence": "{publisher}. Licence: {licence}",
+  "@bookLicence": {
+    "description": "Publisher and licence on a picture book's last page.",
+    "placeholders": {
+      "publisher": {
+        "type": "String"
+      },
+      "licence": {
+        "type": "String"
+      }
+    }
+  },
   "letterMatchMedialInstruction": "Drag each letter to its shape in the middle of a word.",
   "@letterMatchMedialInstruction": {
     "description": "Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ)."
