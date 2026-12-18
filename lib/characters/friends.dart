@@ -11,8 +11,9 @@ import 'friend_painters.dart';
 
 export '../widgets/yako_motion.dart' show YakoMotion;
 
-/// Yako's friends. Each one hosts an island and cheers in its games. They are
-/// drawn in code (see `friend_painters.dart`) until an artist delivers art.
+/// Yako's friends. Each one hosts an island and cheers in its games. Their
+/// pictures are in `assets/characters/friends/`; the code drawings in
+/// `friend_painters.dart` are the fallback when a picture is missing.
 enum Friend {
   kiki(paintKiki, Color(0xFF3FAE5A)),
   jamal(paintJamal, Color(0xFFD9A35E)),
@@ -47,6 +48,10 @@ enum Friend {
     Friend.salma => l10n.friendSalma,
   };
 
+  /// Picture of this friend in [pose].
+  String asset(FriendPose pose) =>
+      'assets/characters/friends/${name}_${pose.name}.png';
+
   String hello(AppLocalizations l10n) => switch (this) {
     Friend.kiki => l10n.friendKikiHello,
     Friend.jamal => l10n.friendJamalHello,
@@ -58,6 +63,31 @@ enum Friend {
     Friend.salma => l10n.friendSalmaHello,
   };
 }
+
+/// Poses each friend has a picture for.
+enum FriendPose { standing, waving, laughing, cheering }
+
+/// Pose that matches a motion.
+FriendPose poseFor(YakoMotion motion) => switch (motion) {
+  YakoMotion.wave => FriendPose.waving,
+  YakoMotion.celebrate => FriendPose.cheering,
+  YakoMotion.giggle => FriendPose.laughing,
+  _ => FriendPose.standing,
+};
+
+/// Names of Tala's colour pictures, in [talaColors] order.
+const List<String> talaColorNames = [
+  'green',
+  'yellow',
+  'orange',
+  'red',
+  'purple',
+  'blue',
+];
+
+/// Picture of Tala in colour [index] of [talaColors].
+String talaColorAsset(int index) =>
+    'assets/characters/friends/tala_${talaColorNames[index]}.png';
 
 /// Colours Tala cycles through when tapped.
 const List<Color> talaColors = [
@@ -189,6 +219,18 @@ class _FriendViewState extends State<FriendView> with TickerProviderStateMixin {
     super.dispose();
   }
 
+  /// Picture for the running motion; the pose shows only mid-motion so a
+  /// friend settles back to standing.
+  String _pictureFor(YakoMotion motion, double t) {
+    final pose = t > 0 && t < 1 ? poseFor(motion) : FriendPose.standing;
+    if (widget.friend == Friend.tala &&
+        _hue != 0 &&
+        pose == FriendPose.standing) {
+      return talaColorAsset(_hue);
+    }
+    return widget.friend.asset(pose);
+  }
+
   @override
   Widget build(BuildContext context) {
     final mirror = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
@@ -220,9 +262,17 @@ class _FriendViewState extends State<FriendView> with TickerProviderStateMixin {
             transform: Matrix4.identity()
               ..rotateZ(frame.turn * mirror)
               ..scaleByDouble(frame.scaleX * mirror, frame.scaleY, 1, 1),
-            child: CustomPaint(
+            child: SizedBox.fromSize(
               size: size,
-              painter: FriendPainter(widget.friend, look),
+              child: Image.asset(
+                _pictureFor(_current, t),
+                fit: BoxFit.contain,
+                gaplessPlayback: true,
+                errorBuilder: (_, _, _) => CustomPaint(
+                  size: size,
+                  painter: FriendPainter(widget.friend, look),
+                ),
+              ),
             ),
           ),
         );

@@ -73,12 +73,18 @@ flutter:
     - assets/characters/fati/
     - assets/characters/jasmine/
     - assets/characters/jawhar/
+    - assets/characters/friends/
     - assets/pictures/zoo/
     - assets/pictures/memory/
     - assets/pictures/noor/wudu/
     - assets/pictures/noor/salah/
     - assets/pictures/noor/dua/
     - assets/pictures/noor/kind/
+    - assets/pictures/noor/v2/
+    - assets/pictures/values/
+    - assets/pictures/zoo_families/
+    - assets/pictures/money/
+    - assets/pictures/stickers/
     - assets/content/colors/
     - assets/content/letter_sounds/
     - assets/content/harakat/

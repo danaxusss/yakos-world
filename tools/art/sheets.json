@@ -1,0 +1,306 @@
+{
+  "sheet_animals": {
+    "out": "assets/pictures/zoo",
+    "rows": [
+      [
+        "cow",
+        "sheep",
+        "cat",
+        "dog",
+        "rooster"
+      ],
+      [
+        "duck",
+        "lion",
+        "frog",
+        "bee",
+        "owl"
+      ]
+    ]
+  },
+  "sheet_objects": {
+    "out": "assets/pictures/memory",
+    "rows": [
+      [
+        "sun",
+        "star",
+        "heart"
+      ],
+      [
+        "flower",
+        "car",
+        "boat"
+      ],
+      [
+        "cake",
+        "moon",
+        "tree"
+      ]
+    ]
+  },
+  "sheet_wudu": {
+    "out": "assets/pictures/noor/wudu",
+    "rows": [
+      [
+        "bismillah",
+        "hands",
+        "mouth"
+      ],
+      [
+        "nose",
+        "face",
+        "arms"
+      ],
+      [
+        "head",
+        "ears",
+        "feet"
+      ]
+    ]
+  },
+  "sheet_salah": {
+    "out": "assets/pictures/noor/salah",
+    "flip": [
+      "taslim"
+    ],
+    "rows": [
+      [
+        "takbir",
+        "qiyam",
+        "ruku"
+      ],
+      [
+        "sujud",
+        "jalsa",
+        "taslim"
+      ]
+    ]
+  },
+  "sheet_dua": {
+    "out": "assets/pictures/noor/dua",
+    "rows": [
+      [
+        "eating",
+        "sleeping"
+      ],
+      [
+        "waking",
+        "leaving_home"
+      ]
+    ]
+  },
+  "sheet_kind": {
+    "out": "assets/pictures/noor/kind",
+    "rows": [
+      [
+        "share",
+        "keep",
+        "help",
+        "walk_away"
+      ],
+      [
+        "carry",
+        "play",
+        "give",
+        "walk_past"
+      ],
+      [
+        "thanks",
+        "grab",
+        "wash",
+        "eat_dirty"
+      ]
+    ]
+  },
+  "sheet_noor_v2": {
+    "out": "assets/pictures/noor/v2",
+    "rows": [
+      [
+        "pillar_shahada",
+        "pillar_salah",
+        "pillar_zakat",
+        "pillar_sawm",
+        "pillar_hajj"
+      ],
+      [
+        "ramadan_suhoor",
+        "ramadan_iftar",
+        "ramadan_lantern",
+        "zakat_al_fitr",
+        "eid_sweets"
+      ],
+      [
+        "eid_visit",
+        "creation_sun",
+        "creation_moon",
+        "creation_stars",
+        "creation_rain"
+      ],
+      [
+        "creation_trees",
+        "creation_flowers",
+        "creation_animals",
+        "creation_water"
+      ]
+    ]
+  },
+  "sheet_values": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "word_please",
+        "word_thank_you",
+        "word_sorry"
+      ],
+      [
+        "word_hello",
+        "word_excuse_me",
+        "help_tidy_toys"
+      ],
+      [
+        "help_set_table",
+        "help_water_plant",
+        "help_share_snack"
+      ]
+    ]
+  },
+  "sheet_families": {
+    "out": "assets/pictures/zoo_families",
+    "rows": [
+      [
+        "cat_mother",
+        "cat_baby",
+        "dog_mother",
+        "dog_baby"
+      ],
+      [
+        "cow_mother",
+        "cow_baby",
+        "horse_mother",
+        "horse_baby"
+      ],
+      [
+        "rabbit_mother",
+        "rabbit_baby",
+        "hen_mother",
+        "hen_baby"
+      ],
+      [
+        "tiger_mother",
+        "tiger_baby",
+        "monkey_mother",
+        "monkey_baby"
+      ],
+      [
+        "home_hive",
+        "home_nest",
+        "home_sea",
+        "home_burrow",
+        "home_farm",
+        "home_desert",
+        "home_ice"
+      ],
+      [
+        "animal_bee",
+        "animal_bird",
+        "animal_fish",
+        "animal_rabbit",
+        "animal_cow",
+        "animal_camel",
+        "animal_penguin"
+      ]
+    ]
+  },
+  "sheet_friends": {
+    "out": "assets/characters/friends",
+    "rows": [
+      [
+        "kiki_standing",
+        "kiki_waving",
+        "kiki_laughing",
+        "kiki_cheering"
+      ],
+      [
+        "jamal_standing",
+        "jamal_waving",
+        "jamal_laughing",
+        "jamal_cheering"
+      ],
+      [
+        "qonfod_standing",
+        "qonfod_waving",
+        "qonfod_laughing",
+        "qonfod_cheering"
+      ],
+      [
+        "bip_standing",
+        "bip_waving",
+        "bip_laughing",
+        "bip_cheering"
+      ],
+      [
+        "bellarej_standing",
+        "bellarej_waving",
+        "bellarej_laughing",
+        "bellarej_cheering"
+      ],
+      [
+        "mimi_standing",
+        "mimi_waving",
+        "mimi_laughing",
+        "mimi_cheering"
+      ],
+      [
+        "tala_standing",
+        "tala_waving",
+        "tala_laughing",
+        "tala_cheering"
+      ],
+      [
+        "salma_standing",
+        "salma_waving",
+        "salma_laughing",
+        "salma_cheering"
+      ],
+      [
+        "tala_green",
+        "tala_yellow",
+        "tala_orange",
+        "tala_red",
+        "tala_purple",
+        "tala_blue"
+      ]
+    ],
+    "row_edges": [
+      0,
+      190,
+      386,
+      565,
+      752,
+      940,
+      1107,
+      1269,
+      1420,
+      1536
+    ],
+    "big_frac": 0.2
+  },
+  "sheet_coins": {
+    "out": "assets/pictures/money",
+    "row_out": [
+      "assets/pictures/money",
+      "assets/pictures/stickers"
+    ],
+    "rows": [
+      [
+        "coin_1",
+        "coin_2",
+        "coin_5",
+        "coin_10"
+      ],
+      [
+        "sticker_frame"
+      ]
+    ]
+  }
+}

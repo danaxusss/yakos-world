@@ -79,4 +79,27 @@ void main() {
     // No animation is running, so nothing is left to pump.
     expect(tester.hasRunningAnimations, isFalse);
   });
+
+  test('every friend has a picture for every pose', () {
+    for (final friend in Friend.values) {
+      for (final pose in FriendPose.values) {
+        expect(
+          File(friend.asset(pose)).existsSync(),
+          isTrue,
+          reason: friend.asset(pose),
+        );
+      }
+    }
+    for (var i = 0; i < talaColors.length; i++) {
+      expect(File(talaColorAsset(i)).existsSync(), isTrue);
+    }
+    expect(talaColorNames, hasLength(talaColors.length));
+  });
+
+  test('motions pick matching poses', () {
+    expect(poseFor(YakoMotion.wave), FriendPose.waving);
+    expect(poseFor(YakoMotion.celebrate), FriendPose.cheering);
+    expect(poseFor(YakoMotion.giggle), FriendPose.laughing);
+    expect(poseFor(YakoMotion.idle), FriendPose.standing);
+  });
 }
