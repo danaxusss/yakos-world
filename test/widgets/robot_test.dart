@@ -93,4 +93,90 @@ void main() {
       greaterThanOrEqualTo(72),
     );
   });
+
+  testWidgets('Bip is the illustrated robot, cheering at the star', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await open(tester, 'Robot Workshop', 'Drive Bip');
+    Iterable<String> shown() => tester
+        .widgetList<Image>(
+          find.descendant(
+            of: find.byKey(const ValueKey('bip')),
+            matching: find.byType(Image),
+          ),
+        )
+        .map((i) => (i.image as AssetImage).assetName);
+    expect(shown(), [BipSprite.asset(cheering: false)]);
+    expect(find.byIcon(Icons.smart_toy_rounded), findsNothing);
+    await tester.tap(palette('right'));
+    await wait(tester);
+    await tester.tap(palette('right'));
+    await wait(tester);
+    expect(shown(), [BipSprite.asset(cheering: true)]);
+    await wait(tester, 2000);
+  });
+
+  testWidgets('the arrow Bip bumped on stays lit after the run', (
+    tester,
+  ) async {
+    final (_, voice, _) = await pumpApp(tester);
+    await open(tester, 'Robot Workshop', "Plan Bip's path");
+    await tester.tap(palette('up'));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('robotPlay')));
+    await wait(tester, 1000);
+    expect(voice.said.last, "Almost! Let's try again.");
+    await wait(tester, 1500);
+    expect(find.byKey(const ValueKey('arrowFailed')), findsOneWidget);
+
+    // Changing the row clears it.
+    await tester.tap(find.byKey(const ValueKey('arrow-up')).first);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('arrowFailed')), findsNothing);
+  });
+
+  testWidgets('the arrow row reads left to right in Arabic too', (
+    tester,
+  ) async {
+    await pumpApp(tester, language: 'ar');
+    await open(tester, 'ورشة الروبوت', 'خطِّط طريق بيب');
+    await tester.tap(palette('up'));
+    await tester.tap(palette('right'));
+    await tester.pump();
+    final row = find.byKey(const ValueKey('robotProgram'));
+    final up = tester.getCenter(
+      find.descendant(
+        of: row,
+        matching: find.byKey(const ValueKey('arrow-up')),
+      ),
+    );
+    final right = tester.getCenter(
+      find.descendant(
+        of: row,
+        matching: find.byKey(const ValueKey('arrow-right')),
+      ),
+    );
+    expect(up.dx, lessThan(right.dx));
+  });
+
+  testWidgets('on a phone held sideways the board keeps big cells', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await open(tester, 'Robot Workshop', 'Collect the stars');
+    tester.view.physicalSize = const Size(844, 390);
+    await tester.pump();
+    // Move to a two-row level is not needed: even the first level must
+    // keep Bip big and nothing may overflow.
+    expect(tester.takeException(), isNull);
+    expect(
+      tester.getSize(find.byKey(const ValueKey('bip'))).width,
+      greaterThanOrEqualTo(90),
+    );
+    final board = tester.getRect(find.byType(RobotGrid));
+    final play = tester.getRect(find.byKey(const ValueKey('robotPlay')));
+    expect(play.left, greaterThan(board.right), reason: 'side by side');
+    expect(tester.getRect(find.bySemanticsLabel('Home')).top, lessThan(30));
+  });
 }
