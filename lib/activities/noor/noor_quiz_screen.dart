@@ -44,6 +44,30 @@ const Map<String, IconData> noorQuizPictures = {
   'water': Icons.waves_rounded,
 };
 
+/// Illustrated pictures by picture key (`assets/pictures/noor/v2/`); keys
+/// without one keep Yako's values picture or the icon above.
+const Map<String, String> noorQuizArt = {
+  'shahada': 'assets/pictures/noor/v2/pillar_shahada.png',
+  'salah': 'assets/pictures/noor/v2/pillar_salah.png',
+  'zakat': 'assets/pictures/noor/v2/pillar_zakat.png',
+  'sawm': 'assets/pictures/noor/v2/pillar_sawm.png',
+  'hajj': 'assets/pictures/noor/v2/pillar_hajj.png',
+  'suhoor': 'assets/pictures/noor/v2/ramadan_suhoor.png',
+  'iftar': 'assets/pictures/noor/v2/ramadan_iftar.png',
+  'lantern': 'assets/pictures/noor/v2/ramadan_lantern.png',
+  'giving': 'assets/pictures/noor/v2/zakat_al_fitr.png',
+  'family': 'assets/pictures/noor/v2/eid_visit.png',
+  'sweets': 'assets/pictures/noor/v2/eid_sweets.png',
+  'sun': 'assets/pictures/noor/v2/creation_sun.png',
+  'moon': 'assets/pictures/noor/v2/creation_moon.png',
+  'stars': 'assets/pictures/noor/v2/creation_stars.png',
+  'rain': 'assets/pictures/noor/v2/creation_rain.png',
+  'trees': 'assets/pictures/noor/v2/creation_trees.png',
+  'flowers': 'assets/pictures/noor/v2/creation_flowers.png',
+  'animals': 'assets/pictures/noor/v2/creation_animals.png',
+  'water': 'assets/pictures/noor/v2/creation_water.png',
+};
+
 /// A Noor Garden picture game filled from a JSON pack: in quiz mode Yako
 /// asks a question and the child taps the matching picture (the tap-choice
 /// session); in discover mode the child taps every picture to discover it.
@@ -437,7 +461,7 @@ class _PictureCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final yako = item.yakoAsset;
+    final yako = noorQuizArt[item.picture] ?? item.yakoAsset;
     final picture = hidden
         ? const Icon(
             Icons.card_giftcard_rounded,

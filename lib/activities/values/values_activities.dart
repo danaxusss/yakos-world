@@ -6,6 +6,7 @@ import '../../world/world.dart';
 import '../scene_choice/scene_choice_screen.dart';
 import '../sequence/sequence_screen.dart';
 import 'feeling_face.dart';
+import '../../widgets/picture_art.dart';
 
 // Activities of Values House (feelings, good manners, helping and sharing).
 // Kept here so world.dart only needs one line for the island.
@@ -62,10 +63,28 @@ const Map<String, IconData> helpingPictures = {
   'eat_together': Icons.diversity_3_rounded,
 };
 
-/// Draws a values picture: a feeling face, or an icon.
+/// Illustrated magic words (`assets/pictures/values/`).
+const Map<String, String> valuesArt = {
+  'please': 'assets/pictures/values/word_please.png',
+  'thank_you': 'assets/pictures/values/word_thank_you.png',
+  'sorry': 'assets/pictures/values/word_sorry.png',
+  'hello': 'assets/pictures/values/word_hello.png',
+  'excuse_me': 'assets/pictures/values/word_excuse_me.png',
+};
+
+/// Draws a values picture: a feeling face, a picture, or an icon.
 Widget valuesPicture(String key, double size) {
   final feeling = Feeling.byName(key);
   if (feeling != null) return FeelingFace(feeling, size: size);
+  final art = valuesArt[key];
+  if (art != null) {
+    return PictureArt(
+      art,
+      size: size,
+      fallback: valuesIcons[key] ?? Icons.help_rounded,
+      fallbackColor: valuesColor,
+    );
+  }
   return Icon(
     valuesIcons[key] ?? Icons.help_rounded,
     size: size,
