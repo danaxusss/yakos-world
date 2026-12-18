@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/app_services.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../parent/credits_screen.dart';
 import '../parent/dashboard_screen.dart';
 import '../parent/parent_settings_section.dart';
 import '../profiles/age_band.dart';
@@ -85,6 +86,14 @@ class ParentAreaScreen extends StatelessWidget {
             const SoundSwitches(),
             const SizedBox(height: 24),
             Text(l10n.draftContentNote),
+            ListTile(
+              leading: const Icon(Icons.favorite_outline),
+              title: Text(l10n.creditsTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const CreditsScreen()),
+              ),
+            ),
           ],
         ),
       ),

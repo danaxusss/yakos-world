@@ -1111,4 +1111,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gamesBDeedsPraise => 'Oui ! C\'est une bonne action !';
+
+  @override
+  String get creditsTitle => 'Remerciements';
+
+  @override
+  String get creditsNote =>
+      'Le monde de Yako est libre et gratuit. Il utilise ces sons, polices et textes libres. Merci à toutes les personnes qui les ont partagés.';
 }

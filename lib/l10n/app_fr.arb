@@ -317,5 +317,7 @@
   "gamesBRobotCollectInstruction": "Ramasse toutes les étoiles, puis appuie sur jouer.",
   "gamesBDeedsTitle": "Les bonnes actions",
   "gamesBDeedsQuestion": "Quelle bonne action vois-tu ?",
-  "gamesBDeedsPraise": "Oui ! C'est une bonne action !"
+  "gamesBDeedsPraise": "Oui ! C'est une bonne action !",
+  "creditsTitle": "Remerciements",
+  "creditsNote": "Le monde de Yako est libre et gratuit. Il utilise ces sons, polices et textes libres. Merci à toutes les personnes qui les ont partagés."
 }

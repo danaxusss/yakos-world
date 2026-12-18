@@ -1119,4 +1119,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gamesBDeedsPraise => 'نَعَمْ! هَذَا عَمَلٌ طَيِّبٌ!';
+
+  @override
+  String get creditsTitle => 'شكر وتقدير';
+
+  @override
+  String get creditsNote =>
+      'عالم ياكو مجاني ومفتوح المصدر. يستخدم هذه الأصوات والخطوط والنصوص المجانية. شكرًا لكل من شاركها.';
 }

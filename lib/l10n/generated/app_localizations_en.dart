@@ -1094,4 +1094,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamesBDeedsPraise => 'Yes! That\'s a good deed!';
+
+  @override
+  String get creditsTitle => 'Credits';
+
+  @override
+  String get creditsNote =>
+      'Yako\'s World is free and open. It uses these free sounds, fonts and texts. Thank you to everyone who shared them.';
 }

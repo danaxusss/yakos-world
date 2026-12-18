@@ -4,7 +4,8 @@
 Every sound is made from sine waves and noise in this script, so they are
 original works with no third-party samples. Run from the repository root:
 
-    python3 tools/audio/make_sounds.py
+    python3 tools/audio/make_sounds.py          # music only
+    python3 tools/audio/make_sounds.py --sfx    # also the synthesised effects
 
 Needs numpy, and ffmpeg for the music (MP3). Writes to assets/audio/sfx/ and
 assets/audio/music/. Content licence: CC BY-SA 4.0 (see LICENSE-CONTENT.md).
@@ -12,6 +13,7 @@ assets/audio/music/. Content licence: CC BY-SA 4.0 (see LICENSE-CONTENT.md).
 
 import os
 import subprocess
+import sys
 import wave
 
 import numpy as np
@@ -206,10 +208,14 @@ def island_breeze():
 
 
 def main():
-    os.makedirs(SFX_DIR, exist_ok=True)
     os.makedirs(MUSIC_DIR, exist_ok=True)
-    for name, make in SFX.items():
-        write_wav(f"{SFX_DIR}/{name}.wav", make())
+    # The shipped effects now come from CC0 recordings
+    # (tools/audio/import_sounds.py). Pass --sfx to write these synthesised
+    # ones over them instead.
+    if "--sfx" in sys.argv:
+        os.makedirs(SFX_DIR, exist_ok=True)
+        for name, make in SFX.items():
+            write_wav(f"{SFX_DIR}/{name}.wav", make())
     tmp = f"{MUSIC_DIR}/island_breeze.wav"
     write_wav(tmp, island_breeze())
     subprocess.run(
