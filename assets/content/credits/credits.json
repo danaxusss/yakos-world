@@ -31,28 +31,64 @@
       "author": "SIL International",
       "licence": "SIL Open Font License 1.1",
       "source": "https://software.sil.org/andika/",
-      "files": ["assets/fonts/Andika-"]
+      "files": [
+        "assets/fonts/Andika-"
+      ]
     },
     {
       "work": "Noto Naskh Arabic font",
       "author": "The Noto Project Authors",
       "licence": "SIL Open Font License 1.1",
       "source": "https://fonts.google.com/noto",
-      "files": ["assets/fonts/NotoNaskhArabic"]
+      "files": [
+        "assets/fonts/NotoNaskhArabic"
+      ]
     },
     {
       "work": "KFGQPC Warsh Uthmanic font and Quran text (Warsh 'an Nafi')",
       "author": "King Fahd Glorious Quran Printing Complex",
       "licence": "Free to use and share unmodified, not for sale",
       "source": "https://qurancomplex.gov.sa/en/techquran/dev/",
-      "files": ["assets/fonts/KFGQPC-Warsh", "assets/content/noor/surahs.json"]
+      "files": [
+        "assets/fonts/KFGQPC-Warsh",
+        "assets/content/noor/surahs.json"
+      ]
     },
     {
       "work": "Draft voice clips",
       "author": "Voice by ElevenLabs",
       "licence": "Non-commercial use, to be replaced",
       "source": "https://elevenlabs.io",
-      "files": ["assets/audio/en/", "assets/audio/ar/", "assets/audio/fr/"]
+      "files": [
+        "assets/audio/en/",
+        "assets/audio/ar/",
+        "assets/audio/fr/"
+      ]
+    },
+    {
+      "work": "French animal word recordings (GCompris voices)",
+      "author": "Zohra Coudoin and Bruno Coudoin, KDE GCompris",
+      "licence": "GPL-3.0-or-later",
+      "source": "https://invent.kde.org/education/gcompris-data",
+      "files": [
+        "assets/audio/fr/animals/horse.mp3",
+        "assets/audio/fr/animals/fish.mp3",
+        "assets/audio/fr/animals/whale.mp3",
+        "assets/audio/fr/animals/crab.mp3",
+        "assets/audio/fr/animals/dolphin.mp3",
+        "assets/audio/fr/animals/tiger.mp3",
+        "assets/audio/fr/animals/giraffe.mp3",
+        "assets/audio/fr/animals/eagle.mp3"
+      ]
+    },
+    {
+      "work": "French voice clips listed in assets/audio/CREDITS.csv (Piper TTS, fr_FR-siwis voice)",
+      "author": "SIWIS French Speech Synthesis Database, University of Edinburgh and partners",
+      "licence": "CC BY 4.0",
+      "source": "https://datashare.is.ed.ac.uk/handle/10283/2353",
+      "files": [
+        "assets/audio/CREDITS.csv"
+      ]
     }
   ]
 }

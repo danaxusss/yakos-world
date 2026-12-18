@@ -36,6 +36,14 @@ placeholders. Voices: English "Teddy Twinkle", Arabic "Haris Al Asrar", French
 CC BY-SA. Replace them with reviewed recordings, or regenerate on a paid plan,
 before any release. Parent-area lines are not recorded yet (device voice is used).
 
+**Free fill-ins (Dec 2026):** French clips ElevenLabs could not make were filled
+by `tools/audio/fill_free.py` at no cost. `CREDITS.csv` lists each one and its
+source. Animal words come from the GCompris voice recordings (KDE, GPL-3.0 or
+later). The rest are read by the free Piper text-to-speech tool with the `fr_FR-siwis`
+voice, trained on the SIWIS dataset (CC BY 4.0). Run the script again after
+adding new lines: `python3 tools/audio/clip_list.py fr --missing`, then
+`python3 -I tools/audio/fill_free.py fr`.
+
 # Sound effects and music
 
 `sfx/` (taps, right answer, try again, celebrate, star, giggle, whoosh, card
