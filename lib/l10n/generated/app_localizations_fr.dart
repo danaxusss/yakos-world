@@ -43,6 +43,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get letterMatchMedialInstruction =>
+      'Glisse chaque lettre sur sa forme au milieu du mot.';
+
+  @override
+  String get letterMatchFinalInstruction =>
+      'Glisse chaque lettre sur sa forme à la fin du mot.';
+
+  @override
   String get noorPillarsTitle => 'Les cinq piliers';
 
   @override

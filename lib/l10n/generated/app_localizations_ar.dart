@@ -43,6 +43,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get letterMatchMedialInstruction =>
+      'اسحب كل حرف إلى شكله في وسط الكلمة.';
+
+  @override
+  String get letterMatchFinalInstruction =>
+      'اسحب كل حرف إلى شكله في آخر الكلمة.';
+
+  @override
   String get noorPillarsTitle => 'أركان الإسلام الخمسة';
 
   @override
