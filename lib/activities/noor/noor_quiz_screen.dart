@@ -9,6 +9,8 @@ import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/picture_art.dart';
+import '../../widgets/prop_picture.dart';
 import '../../widgets/screen_fit.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart';
@@ -59,6 +61,7 @@ const Map<String, String> noorQuizArt = {
   'giving': 'assets/pictures/noor/v2/zakat_al_fitr.png',
   'family': 'assets/pictures/noor/v2/eid_visit.png',
   'sweets': 'assets/pictures/noor/v2/eid_sweets.png',
+  'djellaba': 'assets/pictures/values/scene_djellaba.png',
   'sun': 'assets/pictures/noor/v2/creation_sun.png',
   'moon': 'assets/pictures/noor/v2/creation_moon.png',
   'stars': 'assets/pictures/noor/v2/creation_stars.png',
@@ -511,11 +514,12 @@ class _PictureCard extends StatelessWidget {
     // Room left for the picture: padding, and the name when shown.
     final art = withLabel ? size - 70 : size - 24;
     final picture = hidden
-        ? Icon(
-            Icons.card_giftcard_rounded,
+        ? PictureArt(
+            propPath('gift_box'),
             key: const ValueKey('hidden'),
-            size: art * 0.87,
-            color: YakoColors.terracotta,
+            size: art * 0.92,
+            fallback: Icons.card_giftcard_rounded,
+            fallbackColor: YakoColors.terracotta,
           )
         : yako != null
         ? Image.asset(

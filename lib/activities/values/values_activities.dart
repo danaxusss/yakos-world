@@ -63,13 +63,34 @@ const Map<String, IconData> helpingPictures = {
   'eat_together': Icons.diversity_3_rounded,
 };
 
+/// Illustrated helping steps (`assets/pictures/values/step_<key>.png`).
+final Map<String, String> helpingStepArt = {
+  for (final key in helpingPictures.keys)
+    key: 'assets/pictures/values/step_$key.png',
+};
+
 /// Illustrated magic words (`assets/pictures/values/`), and existing
 /// pictures that fit a scene until its own vignette is drawn.
 const Map<String, String> valuesArt = {
-  'tower': 'assets/pictures/stories/blocks.png',
-  'puzzle': 'assets/pictures/stories/puzzle.png',
-  'drawing': 'assets/characters/yako/learning_drawing.png',
-  'toy': 'assets/pictures/stories/car.png',
+  // Feelings stories (sheet_feelings_deeds).
+  'tower': 'assets/pictures/values/feel_tower.png',
+  'present': 'assets/pictures/values/feel_present.png',
+  'bedtime': 'assets/pictures/values/feel_bedtime.png',
+  'drawing': 'assets/pictures/values/feel_drawing.png',
+  'park': 'assets/pictures/values/feel_park.png',
+  'balloon': 'assets/pictures/values/feel_balloon.png',
+  'puzzle': 'assets/pictures/values/feel_puzzle.png',
+  // Magic-words scenes (sheet_manners).
+  'bump': 'assets/pictures/values/scene_bump.png',
+  'toy': 'assets/pictures/values/scene_toy.png',
+  'school': 'assets/pictures/values/scene_school.png',
+  'talking': 'assets/pictures/values/scene_talking.png',
+  'water': 'assets/pictures/values/scene_water.png',
+  'coat': 'assets/pictures/values/scene_coat.png',
+  'spill': 'assets/pictures/values/scene_spill.png',
+  'new_friend': 'assets/pictures/values/scene_new_friend.png',
+  'market': 'assets/pictures/values/scene_market.png',
+  'neighbour': 'assets/pictures/values/scene_neighbour.png',
   'please': 'assets/pictures/values/word_please.png',
   'thank_you': 'assets/pictures/values/word_thank_you.png',
   'sorry': 'assets/pictures/values/word_sorry.png',
@@ -81,7 +102,6 @@ const Map<String, String> valuesArt = {
 Widget valuesPicture(String key, double size) {
   final feeling = Feeling.byName(key);
   if (feeling != null) return FeelingFace(feeling, size: size);
-  if (key == 'balloon') return BalloonAway(size: size);
   final art = valuesArt[key];
   if (art != null) {
     return PictureArt(
@@ -96,75 +116,6 @@ Widget valuesPicture(String key, double size) {
     size: size,
     color: valuesColor,
   );
-}
-
-/// A red balloon drifting up and away on its string, for "Yako's balloon
-/// flew away" until the scene is illustrated.
-class BalloonAway extends StatelessWidget {
-  const BalloonAway({super.key, required this.size});
-
-  final double size;
-
-  @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: size,
-    child: CustomPaint(painter: BalloonAwayPainter()),
-  );
-}
-
-class BalloonAwayPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    canvas.save();
-    // Tilted, as if the wind carries it off.
-    canvas.translate(w * 0.55, w * 0.4);
-    canvas.rotate(0.3);
-    final body = Rect.fromCenter(
-      center: Offset.zero,
-      width: w * 0.48,
-      height: w * 0.58,
-    );
-    final outline = Paint()
-      ..color = const Color(0xFF7A2A22)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.025
-      ..strokeCap = StrokeCap.round;
-    // String, waving down from the knot.
-    final top = Offset(0, body.bottom + w * 0.04);
-    final string = Path()..moveTo(top.dx, top.dy);
-    string.cubicTo(
-      -w * 0.12,
-      top.dy + w * 0.1,
-      w * 0.1,
-      top.dy + w * 0.18,
-      -w * 0.04,
-      top.dy + w * 0.3,
-    );
-    canvas.drawPath(string, outline..strokeWidth = w * 0.018);
-    // Knot.
-    final knot = Path()
-      ..moveTo(-w * 0.04, body.bottom + w * 0.05)
-      ..lineTo(w * 0.04, body.bottom + w * 0.05)
-      ..lineTo(0, body.bottom - w * 0.01)
-      ..close();
-    canvas.drawPath(knot, Paint()..color = const Color(0xFFD64541));
-    canvas.drawOval(body, Paint()..color = const Color(0xFFE5534B));
-    canvas.drawOval(body, outline..strokeWidth = w * 0.025);
-    // Shine.
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(-body.width * 0.2, -body.height * 0.22),
-        width: body.width * 0.18,
-        height: body.height * 0.28,
-      ),
-      Paint()..color = Colors.white.withValues(alpha: 0.7),
-    );
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(BalloonAwayPainter old) => false;
 }
 
 final ActivityEntry yakoFeelings = ActivityEntry(
@@ -274,7 +225,7 @@ class _HelpingHandsScreenState extends State<HelpingHandsScreen> {
     assetPath: _routine.assetPath,
     instructionKey: _routine.instructionKey,
     instruction: _routine.instruction,
-    pictures: const {},
+    pictures: helpingStepArt,
     icons: helpingPictures,
     scene: _routine.scene,
     color: valuesColor,
@@ -292,11 +243,15 @@ const Map<String, IconData> goodDeedIcons = {
   'clean': Icons.clean_hands_rounded,
 };
 
-/// Draws a good-deed answer card.
-Widget goodDeedPicture(String key, double size) => Icon(
-  goodDeedIcons[key] ?? Icons.help_rounded,
+/// Draws a good-deed answer card: Yako doing the deed
+/// (`assets/pictures/values/deed_<key>.png`), or its icon if missing.
+Widget goodDeedPicture(String key, double size) => PictureArt(
+  goodDeedIcons.containsKey(key)
+      ? 'assets/pictures/values/deed_$key.png'
+      : null,
   size: size,
-  color: valuesColor,
+  fallback: goodDeedIcons[key] ?? Icons.help_rounded,
+  fallbackColor: valuesColor,
 );
 
 /// Good deeds: a cousin (Fati, Jasmine or Jawhar) does something kind; the

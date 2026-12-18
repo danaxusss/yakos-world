@@ -389,5 +389,133 @@
         "train_carriage"
       ]
     ]
+  },
+  "sheet_feelings_deeds": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "feel_tower",
+        "feel_present",
+        "feel_bedtime",
+        "feel_drawing"
+      ],
+      [
+        "feel_park",
+        "feel_balloon",
+        "feel_puzzle",
+        "deed_share"
+      ],
+      [
+        "deed_help",
+        "deed_tidy",
+        "deed_plants",
+        "deed_animals"
+      ],
+      [
+        "deed_thanks",
+        "deed_clean"
+      ]
+    ],
+    "max_px": 640
+  },
+  "sheet_manners": {
+    "out": "assets/pictures/values",
+    "max_px": 640,
+    "rows": [
+      [
+        "scene_bump",
+        "scene_toy",
+        "scene_school",
+        "scene_talking"
+      ],
+      [
+        "scene_water",
+        "scene_coat",
+        "scene_spill",
+        "scene_new_friend"
+      ],
+      [
+        "scene_market",
+        "scene_neighbour",
+        "-family",
+        "scene_djellaba"
+      ]
+    ]
+  },
+  "sheet_helping": {
+    "out": "assets/pictures/values",
+    "max_px": 640,
+    "rows": [
+      [
+        "step_pick_up",
+        "step_in_box",
+        "step_close_lid",
+        "step_on_shelf"
+      ],
+      [
+        "step_tablecloth",
+        "step_plates",
+        "step_bread",
+        "step_call_family"
+      ],
+      [
+        "step_fill_can",
+        "step_carry_can",
+        "step_pour",
+        "step_bloom"
+      ],
+      [
+        "step_wash_hands",
+        "step_break_bread",
+        "step_give_piece",
+        "step_eat_together"
+      ]
+    ]
+  },
+  "sheet_props_v4": {
+    "out": "assets/pictures/props",
+    "max_px": 512,
+    "rows": [
+      [
+        "fish_orange",
+        "fish_blue",
+        "fish_green",
+        "fish_purple"
+      ],
+      [
+        "shell_pink",
+        "shell_yellow",
+        "shell_blue",
+        "conch"
+      ],
+      [
+        "starfish",
+        "bell",
+        "qraqeb",
+        "-xylophone"
+      ],
+      [
+        "eraser",
+        "sponge",
+        "gift_box",
+        "clock_face"
+      ]
+    ]
+  },
+  "sheet_board_v4": {
+    "out": "assets/pictures/props",
+    "max_px": 384,
+    "rows": [
+      [
+        "robot_floor",
+        "robot_crate",
+        "robot_goal"
+      ],
+      [
+        "card_back",
+        "-clock_hand_hour",
+        "-clock_hand_minute"
+      ]
+    ]
   }
 }

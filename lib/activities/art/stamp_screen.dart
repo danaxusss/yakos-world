@@ -9,6 +9,7 @@ import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../profiles/age_band.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/prop_picture.dart';
 import '../../widgets/picture_art.dart';
 import 'stamps.dart';
 
@@ -141,6 +142,7 @@ class _StampScreenState extends State<StampScreen> {
                   const SizedBox(height: 16),
                   BigRoundButton(
                     icon: Icons.delete_sweep_rounded,
+                    picture: propPath('sponge'),
                     label: l10n.drawingClear,
                     color: YakoColors.terracotta,
                     onPressed: () => _changed(_scene.clear),

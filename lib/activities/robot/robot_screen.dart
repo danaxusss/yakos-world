@@ -11,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/micro_motion.dart';
 import '../../widgets/motion_prefs.dart';
+import '../../widgets/prop_picture.dart';
 import '../../widgets/yako_image.dart';
 import 'robot_path.dart';
 import '../../rewards/celebration.dart';
@@ -643,44 +644,62 @@ class RobotGrid extends StatelessWidget {
             return Stack(
               clipBehavior: Clip.none,
               children: [
+                // Every cell is a wooden floor tile; rocks are crates on it.
                 for (var y = 0; y < level.rows; y++)
                   for (var x = 0; x < level.cols; x++)
                     at(
                       Point(x, y),
-                      DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: level.rocks.contains(Point(x, y))
-                              ? const Color(0xFF9C8466)
-                              : const Color(0xFFFFF8EA),
-                          borderRadius: BorderRadius.circular(cell * 0.18),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(cell * 0.18),
+                        child: _boardPicture(
+                          propPath('robot_floor'),
+                          fit: BoxFit.fill,
+                          fallback: const ColoredBox(color: Color(0xFFFFF8EA)),
                         ),
                       ),
                     ),
                 for (final r in level.rocks)
                   at(
                     r,
-                    Icon(
-                      Icons.landscape_rounded,
-                      color: const Color(0xFF6E5A44),
-                      size: cell * 0.6,
+                    _boardPicture(
+                      propPath('robot_crate'),
+                      fallback: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF9C8466),
+                          borderRadius: BorderRadius.circular(cell * 0.18),
+                        ),
+                        child: Center(
+                          child: Icon(
+                            Icons.landscape_rounded,
+                            color: const Color(0xFF6E5A44),
+                            size: cell * 0.6,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 if (level.goal case final goal?)
                   at(
                     goal,
-                    // When Bip arrives the star grows into a glow behind him
-                    // and sparkles.
+                    // When Bip arrives the charging pad grows into a glow
+                    // behind him and sparkles.
                     SparkleBurst(
                       trigger: atGoal ? 1 : 0,
                       child: AnimatedScale(
-                        scale: atGoal ? 1.3 : 1,
+                        scale: atGoal ? 1.2 : 1,
                         duration: const Duration(milliseconds: 500),
                         curve: Curves.elasticOut,
-                        child: Icon(
-                          Icons.star_rounded,
+                        child: SizedBox.square(
                           key: const ValueKey('robotStar'),
-                          color: const Color(0xFFD9A441),
-                          size: cell * 0.75,
+                          dimension: cell * 0.9,
+                          child: _boardPicture(
+                            propPath('robot_goal'),
+                            fallback: Icon(
+                              Icons.star_rounded,
+                              color: const Color(0xFFD9A441),
+                              size: cell * 0.75,
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -729,6 +748,22 @@ class RobotGrid extends StatelessWidget {
     );
   }
 }
+
+/// A board picture (floor, crate, charging pad) that falls back to its old
+/// code drawing if the picture is missing.
+Widget _boardPicture(
+  String asset, {
+  required Widget fallback,
+  BoxFit fit = BoxFit.contain,
+}) => Image.asset(
+  asset,
+  fit: fit,
+  width: double.infinity,
+  height: double.infinity,
+  filterQuality: FilterQuality.medium,
+  excludeFromSemantics: true,
+  errorBuilder: (_, _, _) => fallback,
+);
 
 /// Bip on the board: hops on each step, leans the way he moves, nudges
 /// toward a rock or wall and springs back on a bump, and cheers on a win.

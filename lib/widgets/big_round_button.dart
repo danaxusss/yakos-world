@@ -17,9 +17,14 @@ class BigRoundButton extends StatelessWidget {
     required this.onPressed,
     this.color = YakoColors.sea,
     this.size = 88,
+    this.picture,
   }) : assert(size >= minTouchTarget);
 
+  /// Shown when there is no [picture], or if it is missing.
   final IconData icon;
+
+  /// An illustration shown instead of [icon], such as a sponge.
+  final String? picture;
 
   /// Spoken by screen readers.
   final String label;
@@ -45,10 +50,26 @@ class BigRoundButton extends StatelessWidget {
                 AppServices.maybeOf(context)?.sounds.play(Sfx.tap);
                 onPressed();
               },
-              child: Icon(icon, size: size * 0.5, color: Colors.white),
+              child: _face(),
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _face() {
+    final iconView = Icon(icon, size: size * 0.5, color: Colors.white);
+    final path = picture;
+    if (path == null) return iconView;
+    return Padding(
+      padding: EdgeInsets.all(size * 0.16),
+      child: Image.asset(
+        path,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => Center(child: iconView),
       ),
     );
   }

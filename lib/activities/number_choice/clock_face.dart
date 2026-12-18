@@ -3,8 +3,15 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
+import '../../widgets/prop_picture.dart';
 import 'beach_scenes.dart';
 import '../../content/numerals.dart';
+
+/// The wooden clock face picture: where its dial's centre is and how big
+/// its rim is, in the picture's pixels, so the hands turn about the middle.
+const Size _facePicture = Size(495, 512);
+const Offset _faceCentre = Offset(247, 249.5);
+const double _faceRim = 246;
 
 /// A big analogue clock on the sand. Its hands sweep from 12 o'clock to
 /// [hour]:[minute] when the round starts, so the child sees them move.
@@ -32,10 +39,14 @@ class ClockScene extends StatelessWidget {
                   tween: Tween(begin: 0, end: minutes.toDouble()),
                   duration: const Duration(milliseconds: 1400),
                   curve: Curves.easeInOutCubic,
-                  builder: (context, m, _) => CustomPaint(
-                    painter: ClockPainter(minutes: m),
-                    child: const SizedBox.expand(),
+                  builder: (context, m, face) => Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      face!,
+                      CustomPaint(painter: ClockPainter(minutes: m)),
+                    ],
                   ),
+                  child: const _ClockFace(),
                 ),
               ),
             ),
@@ -46,16 +57,54 @@ class ClockScene extends StatelessWidget {
   }
 }
 
-/// Paints a clock face showing [minutes] after 12 o'clock.
-class ClockPainter extends CustomPainter {
-  ClockPainter({required this.minutes});
-
-  final double minutes;
+/// The clock's wooden face with its twelve hour dots. Drawn in code if the
+/// picture is missing.
+class _ClockFace extends StatelessWidget {
+  const _ClockFace();
 
   @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) {
+        final r = min(box.maxWidth, box.maxHeight) / 2;
+        // The rim sits where the painted clock's rim would be.
+        final scale = r * 0.96 / _faceRim;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: box.maxWidth / 2 - _faceCentre.dx * scale,
+              top: box.maxHeight / 2 - _faceCentre.dy * scale,
+              width: _facePicture.width * scale,
+              height: _facePicture.height * scale,
+              child: Image.asset(
+                propPath('clock_face'),
+                fit: BoxFit.fill,
+                filterQuality: FilterQuality.medium,
+                excludeFromSemantics: true,
+                errorBuilder: (_, _, _) => CustomPaint(
+                  painter: _ClockFacePainter(),
+                  child: const SizedBox.expand(),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// The clock face drawn in code: a blue rim, white dial and minute ticks.
+class _ClockFacePainter extends CustomPainter {
+  @override
   void paint(Canvas canvas, Size size) {
-    final r = min(size.width, size.height) / 2;
-    final c = Offset(size.width / 2, size.height / 2);
+    // Painted in the picture's box, about the picture's dial centre.
+    final c = Offset(
+      size.width * _faceCentre.dx / _facePicture.width,
+      size.height * _faceCentre.dy / _facePicture.height,
+    );
+    final r = size.width * _faceRim / _facePicture.width / 0.96;
 
     canvas.drawCircle(
       c + Offset(0, r * 0.04),
@@ -79,6 +128,23 @@ class ClockPainter extends CustomPainter {
           ..strokeCap = StrokeCap.round,
       );
     }
+  }
+
+  @override
+  bool shouldRepaint(_ClockFacePainter old) => false;
+}
+
+/// Paints the clock's numbers and its hands showing [minutes] after
+/// 12 o'clock, on top of the face.
+class ClockPainter extends CustomPainter {
+  ClockPainter({required this.minutes});
+
+  final double minutes;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = min(size.width, size.height) / 2;
+    final c = Offset(size.width / 2, size.height / 2);
 
     // Numbers 1 to 12, Western digits as in Moroccan schools.
     for (var h = 1; h <= 12; h++) {
@@ -89,13 +155,13 @@ class ClockPainter extends CustomPainter {
           style: TextStyle(
             fontFamily: 'Andika',
             fontWeight: FontWeight.w700,
-            fontSize: r * 0.17,
+            fontSize: r * 0.15,
             color: YakoColors.ink,
           ),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
-      final p = c + Offset(cos(a), sin(a)) * r * 0.6;
+      final p = c + Offset(cos(a), sin(a)) * r * 0.46;
       tp.paint(canvas, p - Offset(tp.width / 2, tp.height / 2));
       tp.dispose();
     }
@@ -105,7 +171,7 @@ class ClockPainter extends CustomPainter {
       canvas,
       c,
       angle: (minutes / 720) * 2 * pi,
-      length: r * 0.42,
+      length: r * 0.34,
       width: r * 0.09,
       color: YakoColors.terracotta,
     );
@@ -114,7 +180,7 @@ class ClockPainter extends CustomPainter {
       canvas,
       c,
       angle: ((minutes % 60) / 60) * 2 * pi,
-      length: r * 0.7,
+      length: r * 0.56,
       width: r * 0.05,
       color: YakoColors.ink,
     );

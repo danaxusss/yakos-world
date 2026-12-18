@@ -8,6 +8,8 @@ import '../../audio/voice.dart';
 import '../../content/colors_pack.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/picture_art.dart';
+import '../../widgets/prop_picture.dart';
 import 'drawing.dart';
 
 /// Brush widths in logical pixels.
@@ -117,6 +119,7 @@ class _DrawingScreenState extends State<DrawingScreen> {
                   const SizedBox(height: 16),
                   BigRoundButton(
                     icon: Icons.delete_sweep_rounded,
+                    picture: propPath('sponge'),
                     label: l10n.drawingClear,
                     color: YakoColors.terracotta,
                     onPressed: () => _changed(_drawing.clear),
@@ -183,10 +186,11 @@ class _DrawingScreenState extends State<DrawingScreen> {
                         label: l10n.drawingEraser,
                         selected: _eraser,
                         onTap: () => setState(() => _eraser = true),
-                        child: const Icon(
-                          Icons.auto_fix_normal_rounded,
-                          size: 40,
-                          color: YakoColors.ink,
+                        child: PictureArt(
+                          propPath('eraser'),
+                          size: 50,
+                          fallback: Icons.auto_fix_normal_rounded,
+                          fallbackColor: YakoColors.ink,
                         ),
                       ),
                     ],
