@@ -11,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../profiles/age_band.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/emoji_picture.dart';
 import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
 import '../../widgets/round_progress.dart';
@@ -345,12 +346,7 @@ class SortThingPicture extends StatelessWidget {
   Widget build(BuildContext context) {
     final emoji = thing.emoji;
     if (emoji != null) {
-      return SizedBox.square(
-        dimension: size,
-        child: FittedBox(
-          child: Text(emoji, style: TextStyle(fontSize: size * 0.8)),
-        ),
-      );
+      return EmojiPicture(emoji, size: size);
     }
     return PictureArt(thing.picture, size: size, fallback: Icons.pets_rounded);
   }
@@ -533,7 +529,7 @@ class _BasketPicture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final emoji = Text(basket.emoji, style: const TextStyle(fontSize: 52));
+    final emoji = EmojiPicture(basket.emoji, size: 64);
     final picture = basket.picture;
     if (picture == null) return emoji;
     return Image.asset(

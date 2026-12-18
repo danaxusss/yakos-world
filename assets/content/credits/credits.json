@@ -89,6 +89,15 @@
       "files": [
         "assets/audio/CREDITS.csv"
       ]
+    },
+    {
+      "work": "OpenMoji – the open-source emoji and icon project (emoji pictures, version 17.0.0, resized to 256 px)",
+      "author": "OpenMoji contributors, HfG Schwäbisch Gmünd",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://openmoji.org",
+      "files": [
+        "assets/pictures/openmoji/"
+      ]
     }
   ]
 }
