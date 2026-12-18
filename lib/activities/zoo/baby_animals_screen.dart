@@ -231,6 +231,7 @@ class _BabyAnimalsScreenState extends State<BabyAnimalsScreen> {
                                     '${session.finishedRounds}/${choice.id}',
                                   ),
                                   picture: choice.to,
+                                  art: choice.toArt,
                                   label: choice.answerWord(_lang),
                                   wobbles: _wobbles[choice.id] ?? 0,
                                   found: _found == choice.id,
@@ -330,8 +331,8 @@ class _SeekerCardState extends State<_SeekerCard>
                   ],
                 ),
                 padding: const EdgeInsets.all(16),
-                child: FittedBox(
-                  child: ExcludeSemantics(child: Text(widget.pair.from)),
+                child: ExcludeSemantics(
+                  child: AnimalArt(widget.pair.fromArt, widget.pair.from),
                 ),
               ),
             ),
@@ -348,6 +349,7 @@ class _PictureCard extends StatefulWidget {
   const _PictureCard({
     super.key,
     required this.picture,
+    this.art,
     required this.label,
     required this.onTap,
     this.wobbles = 0,
@@ -358,6 +360,7 @@ class _PictureCard extends StatefulWidget {
   static const double maxSize = 220;
 
   final String picture;
+  final String? art;
   final String label;
   final VoidCallback onTap;
   final int wobbles;
@@ -430,8 +433,8 @@ class _PictureCardState extends State<_PictureCard>
                                 ),
                               )
                             : null,
-                        child: FittedBox(
-                          child: ExcludeSemantics(child: Text(widget.picture)),
+                        child: ExcludeSemantics(
+                          child: AnimalArt(widget.art, widget.picture),
                         ),
                       ),
                     ),
@@ -442,6 +445,28 @@ class _PictureCardState extends State<_PictureCard>
           ),
         );
       },
+    );
+  }
+}
+
+/// An animal picture filling its box: the illustration, or the emoji if the
+/// picture is missing.
+class AnimalArt extends StatelessWidget {
+  const AnimalArt(this.asset, this.emoji, {super.key});
+
+  final String? asset;
+  final String emoji;
+
+  @override
+  Widget build(BuildContext context) {
+    final fallback = FittedBox(child: Text(emoji));
+    final path = asset;
+    if (path == null) return fallback;
+    return Image.asset(
+      path,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+      errorBuilder: (_, _, _) => fallback,
     );
   }
 }

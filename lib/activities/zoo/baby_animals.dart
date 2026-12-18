@@ -49,11 +49,50 @@ class AnimalPair {
   final String id;
   final PairKind kind;
 
-  /// The baby or the animal (an emoji for now).
+  /// The baby or the animal as an emoji, shown if [fromArt] is missing.
   final String from;
 
-  /// The mother or the home (an emoji for now).
+  /// The mother or the home as an emoji, shown if [toArt] is missing.
   final String to;
+
+  /// Illustrated baby or animal (`assets/pictures/zoo_families/`).
+  String? get fromArt => switch (kind) {
+    PairKind.mother => _art(_mothers[id], 'baby'),
+    PairKind.home => _art(_homes[id]?.$1, null),
+  };
+
+  /// Illustrated mother or home.
+  String? get toArt => switch (kind) {
+    PairKind.mother => _art(_mothers[id], 'mother'),
+    PairKind.home => _art(_homes[id]?.$2, null),
+  };
+
+  static String? _art(String? name, String? suffix) => name == null
+      ? null
+      : 'assets/pictures/zoo_families/$name${suffix == null ? '' : '_$suffix'}.png';
+
+  /// Baby id to the animal name used in the picture files.
+  static const Map<String, String> _mothers = {
+    'kitten': 'cat',
+    'puppy': 'dog',
+    'calf': 'cow',
+    'foal': 'horse',
+    'bunny': 'rabbit',
+    'chick': 'hen',
+    'cub': 'tiger',
+    'little_monkey': 'monkey',
+  };
+
+  /// Animal id to its animal and home picture names.
+  static const Map<String, (String, String)> _homes = {
+    'bee': ('animal_bee', 'home_hive'),
+    'bird': ('animal_bird', 'home_nest'),
+    'fish': ('animal_fish', 'home_sea'),
+    'rabbit': ('animal_rabbit', 'home_burrow'),
+    'cow': ('animal_cow', 'home_farm'),
+    'camel': ('animal_camel', 'home_desert'),
+    'penguin': ('animal_penguin', 'home_ice'),
+  };
 
   /// The baby or animal as said inside the instruction ("the kitten").
   final Map<String, String> definite;
