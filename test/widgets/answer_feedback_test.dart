@@ -48,9 +48,7 @@ void main() {
       _host(const Pulse(child: SizedBox.square(dimension: 80))),
     );
     await tester.pump(const Duration(milliseconds: 400));
-    final scale = tester.widget<ScaleTransition>(
-      find.byType(ScaleTransition),
-    );
+    final scale = tester.widget<ScaleTransition>(find.byType(ScaleTransition));
     expect(scale.scale.value, greaterThan(1));
     await tester.pumpAndSettle();
   });

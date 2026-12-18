@@ -153,9 +153,7 @@ class _Tick extends StatelessWidget {
           color: const Color(0xFF3E9B4F),
           shape: BoxShape.circle,
           border: Border.all(color: Colors.white, width: 3),
-          boxShadow: const [
-            BoxShadow(color: Color(0x33000000), blurRadius: 4),
-          ],
+          boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 4)],
         ),
         child: Icon(Icons.check_rounded, color: Colors.white, size: size * 0.7),
       ),
@@ -226,9 +224,10 @@ class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return ScaleTransition(
-      scale: Tween<double>(begin: 1, end: 1.14).animate(
-        CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-      ),
+      scale: Tween<double>(
+        begin: 1,
+        end: 1.14,
+      ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut)),
       child: widget.child,
     );
   }

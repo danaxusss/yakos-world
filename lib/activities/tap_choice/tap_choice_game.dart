@@ -70,10 +70,17 @@ class TapChoiceGame<T extends ChoiceItem> extends FlameGame {
     if (hasLayout) _layout();
   }
 
+  /// The size the balloons were last laid out for.
+  final Vector2 _laidOutFor = Vector2.zero();
+
   @override
   void onGameResize(Vector2 size) {
     super.onGameResize(size);
-    if (_pending.isNotEmpty) _layout();
+    // GameWidget calls this on every rebuild of the screen (e.g. when Yako's
+    // pose changes right after a tap), not only when the size changes.
+    // Laying out again then would replace a popping balloon by a fresh one,
+    // so the child never saw the pop.
+    if (_pending.isNotEmpty && size != _laidOutFor) _layout();
   }
 
   /// Label read by screen readers: the item's own label, else its glyph.
@@ -83,6 +90,7 @@ class TapChoiceGame<T extends ChoiceItem> extends FlameGame {
   void tapChoice(String id) => _balloons[id]?.tap();
 
   void _layout() {
+    _laidOutFor.setFrom(size);
     for (final balloon in _balloons.values) {
       balloon.removeFromParent();
     }
@@ -430,7 +438,7 @@ class PopBurst extends PositionComponent {
   ];
   late final List<_Bit> _stars = [
     for (var i = 0; i < starCount; i++)
-      _Bit.random(_random, _random.nextDouble() * 2 * pi, radius, 3.2, 8, 16),
+      _Bit.random(_random, _random.nextDouble() * 2 * pi, radius, 3.2, 10, 20),
   ];
 
   @override

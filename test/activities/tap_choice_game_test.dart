@@ -61,6 +61,28 @@ void main() {
     expect(game.children.whereType<PopBurst>(), isEmpty);
   });
 
+  test(
+    'a rebuild of the screen does not bring a popped balloon back',
+    () async {
+      final game = await _game([]);
+      final balloon = game.children.whereType<ChoiceBalloon>().first;
+      game.celebrate(_items.first);
+      // GameWidget calls this on every rebuild, with the same size.
+      game.onGameResize(Vector2(800, 400));
+      game.update(0);
+      expect(balloon.isMounted, isTrue);
+      expect(balloon.isPopping, isTrue);
+      expect(game.children.whereType<ChoiceBalloon>(), hasLength(2));
+      // A real new size lays the round out again.
+      game.onGameResize(Vector2(600, 400));
+      await game.ready();
+      expect(
+        game.children.whereType<ChoiceBalloon>().where((b) => !b.isPopping),
+        hasLength(2),
+      );
+    },
+  );
+
   test('a wobble squashes and turns, then settles', () async {
     final game = await _game([]);
     final balloon = game.children.whereType<ChoiceBalloon>().first;
