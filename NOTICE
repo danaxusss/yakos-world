@@ -12,3 +12,5 @@ Third-party files bundled in this repository:
 - web/sqlite3.wasm: SQLite (public domain) built by the sqlite3 Dart package (MIT).
 - web/drift_worker.js: from the drift package (MIT).
 - assets/audio/{en,ar,fr}/**/*.mp3 (draft voice clips): generated with ElevenLabs text-to-speech on a free plan; Voice by ElevenLabs, non-commercial use only, to be replaced (see assets/audio/README.md).
+- assets/audio/fr/animals/{horse,fish,whale,crab,dolphin,tiger,giraffe,eagle}.mp3: GCompris voices by Zohra Coudoin, processed by Bruno Coudoin (https://invent.kde.org/education/gcompris-data), GPL-3.0-or-later. They keep that licence and are not under CC BY-SA.
+- Other French clips listed in assets/audio/CREDITS.csv: made with the Piper TTS tool (https://github.com/OHF-Voice/piper1-gpl) using the fr_FR-siwis voice, trained on the SIWIS French Speech Synthesis Database (University of Edinburgh and partners, CC BY 4.0).
