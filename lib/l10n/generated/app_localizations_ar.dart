@@ -43,6 +43,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get rhymesTitle => 'أناشيد';
+
+  @override
+  String get rhymesPick => 'اخْتَرْ أُنْشُودَةً وَلْنَقْرَأْهَا مَعًا!';
+
+  @override
+  String get rhymesTapLine =>
+      'أَحْسَنْتَ! اُنْقُرْ عَلَى سَطْرٍ لِتَسْمَعَهُ مَرَّةً أُخْرَى.';
+
+  @override
   String get letterMatchMedialInstruction =>
       'اسحب كل حرف إلى شكله في وسط الكلمة.';
 

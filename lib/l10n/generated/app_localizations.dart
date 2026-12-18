@@ -151,6 +151,24 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Music Studio: read-along nursery rhymes (tile title).
+  ///
+  /// In en, this message translates to:
+  /// **'Rhymes'**
+  String get rhymesTitle;
+
+  /// Rhymes: spoken when the rhyme cards are shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a rhyme, and we\'ll read it together!'**
+  String get rhymesPick;
+
+  /// Rhymes: spoken after the last line of a rhyme.
+  ///
+  /// In en, this message translates to:
+  /// **'Lovely! Tap a line to hear it again.'**
+  String get rhymesTapLine;
+
   /// Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ).
   ///
   /// In en, this message translates to:

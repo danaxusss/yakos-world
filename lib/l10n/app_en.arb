@@ -54,6 +54,18 @@
       }
     }
   },
+  "rhymesTitle": "Rhymes",
+  "@rhymesTitle": {
+    "description": "Music Studio: read-along nursery rhymes (tile title)."
+  },
+  "rhymesPick": "Pick a rhyme, and we'll read it together!",
+  "@rhymesPick": {
+    "description": "Rhymes: spoken when the rhyme cards are shown."
+  },
+  "rhymesTapLine": "Lovely! Tap a line to hear it again.",
+  "@rhymesTapLine": {
+    "description": "Rhymes: spoken after the last line of a rhyme."
+  },
   "letterMatchMedialInstruction": "Drag each letter to its shape in the middle of a word.",
   "@letterMatchMedialInstruction": {
     "description": "Letter match, Arabic boards of medial letter forms (e.g. ب to ـبـ)."
