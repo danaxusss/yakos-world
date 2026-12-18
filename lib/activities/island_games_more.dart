@@ -12,6 +12,7 @@ import 'copy_pattern/copy_pattern_screen.dart';
 import 'drag_match/letter_match_screen.dart';
 import 'fair_share/fair_share_screen.dart';
 import 'feed_camel/feed_camel_screen.dart';
+import 'four_in_a_row/four_in_a_row_screen.dart';
 import 'letter_balloons/letter_balloons_screen.dart';
 import 'number_choice/number_choice_screen.dart';
 import 'number_choice/number_train.dart';
@@ -21,6 +22,7 @@ import 'positions/positions_screen.dart';
 import 'spot_difference/spot_difference_screen.dart';
 import 'tictactoe/tictactoe_screen.dart';
 import 'tower/tower_screen.dart';
+import 'traffic_jam/traffic_jam_screen.dart';
 
 // More games for Letter Garden, Number Beach and Logic Forest. Kept here so
 // world.dart only needs one line per island.
@@ -144,6 +146,30 @@ final ActivityEntry playWithYako = ActivityEntry(
   builder: (_) => const TicTacToeScreen(),
 );
 
+/// Four in a row against Yako on a 6x5 board (classic game, rebuilt from
+/// scratch in the look of "Play with Yako").
+final ActivityEntry fourInARow = ActivityEntry(
+  id: 'four_in_a_row',
+  titleKey: 'fourInARowTitle',
+  title: (l10n) => l10n.fourInARowTitle,
+  picture: Cousin.jawhar.asset('expression_thinking'),
+  icon: Icons.view_column_rounded,
+  minBand: AgeBand.youngLearners,
+  builder: (_) => const FourInARowScreen(),
+);
+
+/// Slide cars and trucks to free the red car (classic sliding-block
+/// puzzle; levels and code are our own).
+final ActivityEntry trafficJam = ActivityEntry(
+  id: 'traffic_jam',
+  titleKey: 'trafficJamTitle',
+  title: (l10n) => l10n.trafficJamTitle,
+  picture: Cousin.jasmine.asset('expression_curious'),
+  icon: Icons.directions_car_rounded,
+  minBand: AgeBand.brightStars,
+  builder: (_) => const TrafficJamScreen(),
+);
+
 /// Two pictures, a few differences: tap them to circle them. Rounds are
 /// generated, so they never run out (classic puzzle, written from scratch).
 final ActivityEntry spotTheDifference = ActivityEntry(
@@ -244,4 +270,6 @@ final List<ActivityEntry> moreLogicGames = [
   stackTheTower,
   spotTheDifference,
   colourCode,
+  fourInARow,
+  trafficJam,
 ];

@@ -43,6 +43,62 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get trafficJamTitle => 'زَحْمَةُ السَّيّاراتِ';
+
+  @override
+  String get trafficJamInstruction =>
+      'حَرِّكِ السَّيّاراتِ وَالشّاحِناتِ لِتَخْرُجَ السَّيّارَةُ الْحَمْراءُ!';
+
+  @override
+  String get trafficJamPickLevel => 'اِخْتَرْ لُغْزًا!';
+
+  @override
+  String get trafficJamLocked => 'حُلَّ اللُّغْزَ الَّذي قَبْلَهُ أَوَّلًا.';
+
+  @override
+  String get trafficJamSolved =>
+      'خَرَجَتِ السَّيّارَةُ الْحَمْراءُ! أَحْسَنْتَ!';
+
+  @override
+  String trafficJamLevel(int number) {
+    return 'اللُّغْزُ $number';
+  }
+
+  @override
+  String get trafficJamUndo => 'تَراجُعٌ';
+
+  @override
+  String get trafficJamRestart => 'مِنْ جَديدٍ';
+
+  @override
+  String get trafficJamHint => 'أَرِني حَرَكَةً';
+
+  @override
+  String get trafficJamLevels => 'كُلُّ الْأَلْغازِ';
+
+  @override
+  String get trafficJamNext => 'اللُّغْزُ التّالي';
+
+  @override
+  String get fourInARowTitle => 'أَرْبَعَةٌ في صَفٍّ';
+
+  @override
+  String get fourInARowInstruction =>
+      'أَنْتَ النَّجْمَةُ، وَياكو الْقَمَرُ. اُنْقُرْ عَلى عَمودٍ لِتُسْقِطَ قُرْصًا. اِصْنَعْ أَرْبَعَةً في صَفٍّ!';
+
+  @override
+  String get fourInARowYouWin => 'أَرْبَعُ نُجومٍ في صَفٍّ! فُزْتَ!';
+
+  @override
+  String get fourInARowGoodGame =>
+      'لَعِبٌ رائِعٌ! هَيّا نَلْعَبْ مَرَّةً أُخْرى!';
+
+  @override
+  String fourInARowColumn(int number) {
+    return 'الْعَمودُ $number';
+  }
+
+  @override
   String get spotDiffTitle => 'اِبْحَثْ عَنِ الْفَرْقِ';
 
   @override

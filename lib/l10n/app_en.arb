@@ -43,6 +43,80 @@
     "description": "Praise after a correct answer."
   },
   "letterSaysWord": "{letter} as in {word}",
+  "trafficJamTitle": "Traffic jam",
+  "@trafficJamTitle": {
+    "description": "Name of the traffic jam puzzle on Logic Forest (slide cars to free the red car)."
+  },
+  "trafficJamInstruction": "Slide the cars and trucks to let the red car out!",
+  "@trafficJamInstruction": {
+    "description": "Spoken instruction of the traffic jam puzzle."
+  },
+  "trafficJamPickLevel": "Pick a puzzle!",
+  "@trafficJamPickLevel": {
+    "description": "Spoken on the traffic jam puzzle list."
+  },
+  "trafficJamLocked": "Solve the puzzle before this one first.",
+  "@trafficJamLocked": {
+    "description": "Said when a child taps a puzzle that is not open yet."
+  },
+  "trafficJamSolved": "The red car is out! Well done!",
+  "@trafficJamSolved": {
+    "description": "Said when the red car leaves the board."
+  },
+  "trafficJamLevel": "Puzzle {number}",
+  "@trafficJamLevel": {
+    "description": "Screen-reader label of a puzzle button on the traffic jam list.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "trafficJamUndo": "Undo",
+  "@trafficJamUndo": {
+    "description": "Screen-reader label of the undo button in traffic jam."
+  },
+  "trafficJamRestart": "Start again",
+  "@trafficJamRestart": {
+    "description": "Screen-reader label of the start-again button in traffic jam."
+  },
+  "trafficJamHint": "Show me a move",
+  "@trafficJamHint": {
+    "description": "Screen-reader label of the hint button: it shows the next move."
+  },
+  "trafficJamLevels": "All puzzles",
+  "@trafficJamLevels": {
+    "description": "Screen-reader label of the button back to the puzzle list."
+  },
+  "trafficJamNext": "Next puzzle",
+  "@trafficJamNext": {
+    "description": "Screen-reader label of the next-puzzle button."
+  },
+  "fourInARowTitle": "Four in a row",
+  "@fourInARowTitle": {
+    "description": "Name of the four-in-a-row game against Yako on Logic Forest."
+  },
+  "fourInARowInstruction": "You are the star, Yako is the moon. Tap a column to drop a disc. Make four in a row!",
+  "@fourInARowInstruction": {
+    "description": "Spoken instruction of four in a row: the child drops stars, Yako drops moons."
+  },
+  "fourInARowYouWin": "Four stars in a row! You win!",
+  "@fourInARowYouWin": {
+    "description": "Said when the child makes four in a row."
+  },
+  "fourInARowGoodGame": "Good game! Let's play again!",
+  "@fourInARowGoodGame": {
+    "description": "Friendly line after a draw or a Yako win in four in a row; a new board follows. Never a failure message."
+  },
+  "fourInARowColumn": "Column {number}",
+  "@fourInARowColumn": {
+    "description": "Screen-reader label of a column button in four in a row.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "spotDiffTitle": "Spot the difference",
   "@spotDiffTitle": {
     "description": "Logic Forest game title."

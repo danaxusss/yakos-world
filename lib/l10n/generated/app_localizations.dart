@@ -151,6 +151,102 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Name of the traffic jam puzzle on Logic Forest (slide cars to free the red car).
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic jam'**
+  String get trafficJamTitle;
+
+  /// Spoken instruction of the traffic jam puzzle.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide the cars and trucks to let the red car out!'**
+  String get trafficJamInstruction;
+
+  /// Spoken on the traffic jam puzzle list.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a puzzle!'**
+  String get trafficJamPickLevel;
+
+  /// Said when a child taps a puzzle that is not open yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve the puzzle before this one first.'**
+  String get trafficJamLocked;
+
+  /// Said when the red car leaves the board.
+  ///
+  /// In en, this message translates to:
+  /// **'The red car is out! Well done!'**
+  String get trafficJamSolved;
+
+  /// Screen-reader label of a puzzle button on the traffic jam list.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle {number}'**
+  String trafficJamLevel(int number);
+
+  /// Screen-reader label of the undo button in traffic jam.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get trafficJamUndo;
+
+  /// Screen-reader label of the start-again button in traffic jam.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get trafficJamRestart;
+
+  /// Screen-reader label of the hint button: it shows the next move.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me a move'**
+  String get trafficJamHint;
+
+  /// Screen-reader label of the button back to the puzzle list.
+  ///
+  /// In en, this message translates to:
+  /// **'All puzzles'**
+  String get trafficJamLevels;
+
+  /// Screen-reader label of the next-puzzle button.
+  ///
+  /// In en, this message translates to:
+  /// **'Next puzzle'**
+  String get trafficJamNext;
+
+  /// Name of the four-in-a-row game against Yako on Logic Forest.
+  ///
+  /// In en, this message translates to:
+  /// **'Four in a row'**
+  String get fourInARowTitle;
+
+  /// Spoken instruction of four in a row: the child drops stars, Yako drops moons.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the star, Yako is the moon. Tap a column to drop a disc. Make four in a row!'**
+  String get fourInARowInstruction;
+
+  /// Said when the child makes four in a row.
+  ///
+  /// In en, this message translates to:
+  /// **'Four stars in a row! You win!'**
+  String get fourInARowYouWin;
+
+  /// Friendly line after a draw or a Yako win in four in a row; a new board follows. Never a failure message.
+  ///
+  /// In en, this message translates to:
+  /// **'Good game! Let\'s play again!'**
+  String get fourInARowGoodGame;
+
+  /// Screen-reader label of a column button in four in a row.
+  ///
+  /// In en, this message translates to:
+  /// **'Column {number}'**
+  String fourInARowColumn(int number);
+
   /// Logic Forest game title.
   ///
   /// In en, this message translates to:
