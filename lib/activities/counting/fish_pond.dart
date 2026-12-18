@@ -2,13 +2,24 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-const List<Color> _fishColors = [
+const List<Color> fishPalette = [
   Color(0xFFE08A2E),
   Color(0xFFC94F6D),
   Color(0xFFD9A441),
   Color(0xFF6B5CA5),
   Color(0xFFC8643B),
 ];
+
+/// The colour of each of [count] fish for a round with [seed]. Picked once
+/// per round so the fish keep their colours while they swim.
+List<Color> fishColorsFor(int count, int seed) {
+  final random = Random(seed);
+  return [
+    for (var i = 0; i < count; i++)
+      fishPalette[(i + random.nextInt(fishPalette.length)) %
+          fishPalette.length],
+  ];
+}
 
 /// A pond with [count] fish swimming gently, laid out so they are easy to
 /// count (no overlap). Fish face the reading direction.
@@ -28,6 +39,16 @@ class _FishPondState extends State<FishPond>
     vsync: this,
     duration: const Duration(seconds: 2),
   )..repeat(reverse: true);
+
+  late List<Color> _colors = fishColorsFor(widget.count, widget.seed);
+
+  @override
+  void didUpdateWidget(FishPond old) {
+    super.didUpdateWidget(old);
+    if (old.count != widget.count || old.seed != widget.seed) {
+      _colors = fishColorsFor(widget.count, widget.seed);
+    }
+  }
 
   @override
   void dispose() {
@@ -56,7 +77,6 @@ class _FishPondState extends State<FishPond>
             final cellW = c.maxWidth / max(columns, 1);
             final cellH = c.maxHeight / max(rows, 1);
             final fishW = min(cellW * 0.7, cellH * 1.2).clamp(40.0, 160.0);
-            final random = Random(widget.seed);
             return AnimatedBuilder(
               animation: _swim,
               builder: (context, _) => Stack(
@@ -73,9 +93,7 @@ class _FishPondState extends State<FishPond>
                           cos(_swim.value * pi + i * 2) * 4,
                       child: Fish(
                         width: fishW,
-                        color:
-                            _fishColors[(i + random.nextInt(5)) %
-                                _fishColors.length],
+                        color: _colors[i],
                         facingLeft: rtl,
                       ),
                     ),
