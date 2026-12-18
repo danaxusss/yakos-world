@@ -5,6 +5,7 @@ import '../app/theme.dart';
 import '../characters/friends.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'big_round_button.dart';
+import 'screen_fit.dart';
 
 /// How the island friend reacts during a game. Bump [count] to replay the
 /// same motion (for example two right answers in a row).
@@ -38,10 +39,17 @@ class FriendGameBar extends StatelessWidget {
   final VoidCallback? onRepeat;
   final double friendHeight;
 
+  /// The friend's height on a short screen: no taller than the buttons, so
+  /// the game keeps the room.
+  static const double shortFriendHeight = 88;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final repeat = onRepeat;
+    final height = isShortScreen(context)
+        ? (friendHeight < shortFriendHeight ? friendHeight : shortFriendHeight)
+        : friendHeight;
     return Padding(
       padding: const EdgeInsets.all(12),
       child: Row(
@@ -63,7 +71,7 @@ class FriendGameBar extends StatelessWidget {
                 // A new key replays the motion from the start.
                 key: ValueKey(reaction.count),
                 motion: reaction.motion,
-                height: friendHeight,
+                height: height,
               ),
             ),
           ),

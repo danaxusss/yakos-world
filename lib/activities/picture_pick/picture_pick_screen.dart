@@ -264,26 +264,43 @@ class _PicturePickScreenState extends State<PicturePickScreen> {
                   ),
                   if (_celebrating)
                     Expanded(child: PlayAgainButton(onPressed: _start))
-                  else ...[
+                  else
                     Expanded(
-                      flex: 2,
-                      child: KeyedSubtree(
-                        key: ValueKey('prompt${session.roundIndex}'),
-                        child: _prompt(session.current),
+                      child: LayoutBuilder(
+                        builder: (context, box) {
+                          final prompt = KeyedSubtree(
+                            key: ValueKey('prompt${session.roundIndex}'),
+                            child: _prompt(session.current),
+                          );
+                          final choices = AnimatedOpacity(
+                            opacity: _looking ? 0 : 1,
+                            duration: const Duration(milliseconds: 300),
+                            child: IgnorePointer(
+                              ignoring: _looking,
+                              child: _choices(session),
+                            ),
+                          );
+                          // A phone held sideways: prompt beside the cards,
+                          // so both get the full height.
+                          if (box.maxHeight < 360 &&
+                              box.maxWidth > box.maxHeight * 1.8) {
+                            final group = session.current.prompt is GroupPrompt;
+                            return Row(
+                              children: [
+                                Expanded(flex: group ? 1 : 2, child: prompt),
+                                Expanded(flex: group ? 1 : 3, child: choices),
+                              ],
+                            );
+                          }
+                          return Column(
+                            children: [
+                              Expanded(flex: 2, child: prompt),
+                              Expanded(flex: 3, child: choices),
+                            ],
+                          );
+                        },
                       ),
                     ),
-                    Expanded(
-                      flex: 3,
-                      child: AnimatedOpacity(
-                        opacity: _looking ? 0 : 1,
-                        duration: const Duration(milliseconds: 300),
-                        child: IgnorePointer(
-                          ignoring: _looking,
-                          child: _choices(session),
-                        ),
-                      ),
-                    ),
-                  ],
                   RoundStars(
                     total: session.totalRounds,
                     earned: session.finishedRounds,
@@ -324,7 +341,10 @@ class _PicturePickScreenState extends State<PicturePickScreen> {
               _services.sounds.play(Sfx.tap);
               _say(picture.word(_lang), [picture.wordClip(_lang)]);
             },
-            child: PictureArt(picture.asset, size: 200),
+            child: LayoutBuilder(
+              builder: (context, c) =>
+                  PictureArt(picture.asset, size: c.biggest.shortestSide),
+            ),
           ),
         );
       case GroupPrompt(:final group, :final after):
@@ -417,19 +437,32 @@ class _PromptCard extends StatelessWidget {
   final Widget child;
   final VoidCallback onTap;
 
+  /// The card's inside is this big when there is room.
+  static const double maxSide = 180;
+
   @override
-  Widget build(BuildContext context) => Material(
-    color: Colors.white,
-    elevation: 3,
-    borderRadius: BorderRadius.circular(28),
-    child: InkWell(
-      borderRadius: BorderRadius.circular(28),
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: SizedBox.square(dimension: 180, child: child),
-      ),
-    ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      // Fit the space (padding 12 inside, 8 around), so a short screen
+      // gets a smaller square instead of a squashed pill.
+      final side = (box.biggest.shortestSide - 40).clamp(48.0, maxSide);
+      return Padding(
+        padding: const EdgeInsets.all(8),
+        child: Material(
+          color: Colors.white,
+          elevation: 3,
+          borderRadius: BorderRadius.circular(28),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(28),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: SizedBox.square(dimension: side, child: child),
+            ),
+          ),
+        ),
+      );
+    },
   );
 }
 

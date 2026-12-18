@@ -12,6 +12,7 @@ import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/picture_art.dart';
 import '../../widgets/prop_picture.dart';
+import '../../widgets/screen_fit.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'animal_sounds_pack.dart';
@@ -186,6 +187,45 @@ class _HidingScreenState extends State<HidingScreen> {
     setState(_newRound);
   }
 
+  /// The answer cards, as big as fits in [area] (no card is cut off).
+  Widget _cards(TapChoiceSession<AnimalItem> session, Size area) {
+    const gap = 16.0;
+    const pad = 8.0;
+    final choices = session.current.choices;
+    final grid = fitCardGrid(
+      count: choices.length,
+      area: Size(area.width - 2 * pad, area.height - 2 * pad),
+      gap: gap,
+      maxSide: _AnimalCard.maxSide,
+    );
+    final side = max(grid.side, minTouchTarget);
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(pad),
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final item in choices)
+              _AnimalCard(
+                key: ValueKey(
+                  '${session.roundIndex}/${item.id}/'
+                  '${_wobble == item.id ? _rustles : 0}',
+                ),
+                item: item,
+                label: item.word(_lang),
+                size: side,
+                wobble: _wobble == item.id,
+                right: session.isSolved && item.id == session.current.target.id,
+                onTap: () => _choose(item),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -230,41 +270,40 @@ class _HidingScreenState extends State<HidingScreen> {
                     ),
                   ),
                   Expanded(
-                    flex: 3,
-                    child: Bush(
-                      key: ValueKey('bush-${session.roundIndex}'),
-                      animal: session.current.target.pictureAsset,
-                      shown: _peek.shown,
-                      out: _peek.isOut,
-                      rustles: _rustles,
-                      label: l10n.gamesBHidingInstruction,
-                      onTap: _rustle,
-                    ),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: Center(
-                      child: Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 20,
-                        runSpacing: 16,
-                        children: [
-                          for (final item in session.current.choices)
-                            _AnimalCard(
-                              key: ValueKey(
-                                '${session.roundIndex}/${item.id}/'
-                                '${_wobble == item.id ? _rustles : 0}',
-                              ),
-                              item: item,
-                              label: item.word(_lang),
-                              wobble: _wobble == item.id,
-                              right:
-                                  session.isSolved &&
-                                  item.id == session.current.target.id,
-                              onTap: () => _choose(item),
-                            ),
-                        ],
-                      ),
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        final bush = Bush(
+                          key: ValueKey('bush-${session.roundIndex}'),
+                          animal: session.current.target.pictureAsset,
+                          shown: _peek.shown,
+                          out: _peek.isOut,
+                          rustles: _rustles,
+                          label: l10n.gamesBHidingInstruction,
+                          onTap: _rustle,
+                        );
+                        // A phone held sideways: the bush beside the cards,
+                        // so both get the full height.
+                        final wide =
+                            box.maxHeight < 360 &&
+                            box.maxWidth > box.maxHeight * 1.8;
+                        final cards = LayoutBuilder(
+                          builder: (context, area) =>
+                              _cards(session, area.biggest),
+                        );
+                        return wide
+                            ? Row(
+                                children: [
+                                  Expanded(flex: 3, child: bush),
+                                  Expanded(flex: 2, child: cards),
+                                ],
+                              )
+                            : Column(
+                                children: [
+                                  Expanded(flex: 3, child: bush),
+                                  Expanded(flex: 2, child: cards),
+                                ],
+                              );
+                      },
                     ),
                   ),
                   Padding(
@@ -434,8 +473,13 @@ class _AnimalCard extends StatelessWidget {
     required this.wobble,
     required this.right,
     required this.onTap,
+    this.size = maxSide,
   });
 
+  /// Card size when there is room (a 96 px picture inside).
+  static const double maxSide = 116;
+
+  final double size;
   final AnimalItem item;
   final String label;
   final bool wobble;
@@ -469,7 +513,7 @@ class _AnimalCard extends StatelessWidget {
                 padding: const EdgeInsets.all(10),
                 child: PictureArt(
                   item.pictureAsset,
-                  size: 96,
+                  size: size - 20,
                   fallback: Icons.pets_rounded,
                 ),
               ),

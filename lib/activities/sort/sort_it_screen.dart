@@ -460,28 +460,55 @@ class _BasketView extends StatelessWidget {
                   ),
                 ),
                 padding: const EdgeInsets.all(10),
-                child: Column(
-                  children: [
-                    SizedBox.square(
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    final sign = SizedBox.square(
                       dimension: 64,
                       child: CustomPaint(painter: _BasketSign(basket)),
-                    ),
-                    const SizedBox(height: 6),
-                    Expanded(
-                      child: Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 4,
-                        runSpacing: 4,
+                    );
+                    final sorted = [
+                      for (final item in items)
+                        SizedBox.square(
+                          dimension: 44,
+                          child: PictureView(item.picture),
+                        ),
+                    ];
+                    // A short basket (a phone held sideways): the sign at
+                    // the start and the sorted things beside it, scaled
+                    // down to stay inside the basket.
+                    if (box.maxHeight < 64 + 6 + 44) {
+                      return Row(
                         children: [
-                          for (final item in items)
-                            SizedBox.square(
-                              dimension: 44,
-                              child: PictureView(item.picture),
+                          FittedBox(child: sign),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                spacing: 4,
+                                children: sorted,
+                              ),
                             ),
+                          ),
                         ],
-                      ),
-                    ),
-                  ],
+                      );
+                    }
+                    return Column(
+                      children: [
+                        sign,
+                        const SizedBox(height: 6),
+                        Expanded(
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 4,
+                            runSpacing: 4,
+                            children: sorted,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
             ),
