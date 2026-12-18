@@ -43,6 +43,60 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get trafficJamTitle => 'Embouteillage';
+
+  @override
+  String get trafficJamInstruction =>
+      'Fais glisser les voitures et les camions pour faire sortir la voiture rouge !';
+
+  @override
+  String get trafficJamPickLevel => 'Choisis un casse-tête !';
+
+  @override
+  String get trafficJamLocked => 'Résous d\'abord le casse-tête d\'avant.';
+
+  @override
+  String get trafficJamSolved => 'La voiture rouge est sortie ! Bravo !';
+
+  @override
+  String trafficJamLevel(int number) {
+    return 'Casse-tête $number';
+  }
+
+  @override
+  String get trafficJamUndo => 'Annuler';
+
+  @override
+  String get trafficJamRestart => 'Recommencer';
+
+  @override
+  String get trafficJamHint => 'Montre-moi un coup';
+
+  @override
+  String get trafficJamLevels => 'Tous les casse-têtes';
+
+  @override
+  String get trafficJamNext => 'Casse-tête suivant';
+
+  @override
+  String get fourInARowTitle => 'Quatre à la suite';
+
+  @override
+  String get fourInARowInstruction =>
+      'Tu es l\'étoile, Yako est la lune. Touche une colonne pour lâcher un jeton. Aligne-en quatre !';
+
+  @override
+  String get fourInARowYouWin => 'Quatre étoiles alignées ! Tu as gagné !';
+
+  @override
+  String get fourInARowGoodGame => 'Belle partie ! On rejoue !';
+
+  @override
+  String fourInARowColumn(int number) {
+    return 'Colonne $number';
+  }
+
+  @override
   String get spotDiffTitle => 'Jeu des différences';
 
   @override

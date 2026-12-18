@@ -43,6 +43,60 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get trafficJamTitle => 'Traffic jam';
+
+  @override
+  String get trafficJamInstruction =>
+      'Slide the cars and trucks to let the red car out!';
+
+  @override
+  String get trafficJamPickLevel => 'Pick a puzzle!';
+
+  @override
+  String get trafficJamLocked => 'Solve the puzzle before this one first.';
+
+  @override
+  String get trafficJamSolved => 'The red car is out! Well done!';
+
+  @override
+  String trafficJamLevel(int number) {
+    return 'Puzzle $number';
+  }
+
+  @override
+  String get trafficJamUndo => 'Undo';
+
+  @override
+  String get trafficJamRestart => 'Start again';
+
+  @override
+  String get trafficJamHint => 'Show me a move';
+
+  @override
+  String get trafficJamLevels => 'All puzzles';
+
+  @override
+  String get trafficJamNext => 'Next puzzle';
+
+  @override
+  String get fourInARowTitle => 'Four in a row';
+
+  @override
+  String get fourInARowInstruction =>
+      'You are the star, Yako is the moon. Tap a column to drop a disc. Make four in a row!';
+
+  @override
+  String get fourInARowYouWin => 'Four stars in a row! You win!';
+
+  @override
+  String get fourInARowGoodGame => 'Good game! Let\'s play again!';
+
+  @override
+  String fourInARowColumn(int number) {
+    return 'Column $number';
+  }
+
+  @override
   String get spotDiffTitle => 'Spot the difference';
 
   @override
