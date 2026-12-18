@@ -300,10 +300,7 @@ class _DrawnIsland extends StatelessWidget {
               borderRadius: BorderRadius.all(
                 Radius.elliptical(size / 2, size * 0.225),
               ),
-              border: Border.all(
-                color: const Color(0xFFE6C47F),
-                width: 4,
-              ),
+              border: Border.all(color: const Color(0xFFE6C47F), width: 4),
             ),
           ),
         ),
@@ -318,11 +315,7 @@ class _DrawnIsland extends StatelessWidget {
               BoxShadow(blurRadius: 6, color: Color(0x33000000)),
             ],
           ),
-          child: Icon(
-            island.icon,
-            color: Colors.white,
-            size: size * 0.45,
-          ),
+          child: Icon(island.icon, color: Colors.white, size: size * 0.45),
         ),
       ],
     );
