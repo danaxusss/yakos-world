@@ -43,6 +43,43 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get connectDotsTitle => 'Connect the dots';
+
+  @override
+  String get connectDotsInstruction =>
+      'Tap the dots in order: one, two, three… What will you draw?';
+
+  @override
+  String connectDotsDot(String number) {
+    return 'Dot $number';
+  }
+
+  @override
+  String get towerTitle => 'Stack the tower';
+
+  @override
+  String get towerCopyInstruction =>
+      'Move the discs so the pegs look like the little picture.';
+
+  @override
+  String get towerMoveInstruction =>
+      'Move the whole tower to the peg with the star. One disc at a time, and never a big disc on a small one.';
+
+  @override
+  String get towerTooBig => 'Oops! A big disc can\'t go on a small one.';
+
+  @override
+  String get towerBuilt => 'You did it! Just like the picture!';
+
+  @override
+  String towerPeg(String number) {
+    return 'Peg $number';
+  }
+
+  @override
+  String get towerGoal => 'The tower to build';
+
+  @override
   String get noorNamesTitle => 'The beautiful names of Allah';
 
   @override

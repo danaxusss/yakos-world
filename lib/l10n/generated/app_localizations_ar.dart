@@ -43,6 +43,43 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get connectDotsTitle => 'صِلِ النِّقاط';
+
+  @override
+  String get connectDotsInstruction =>
+      'اُنْقُرْ عَلى النِّقاطِ بِالتَّرْتيب: واحِد، اِثْنان، ثَلاثَة… ماذا سَتَرْسُم؟';
+
+  @override
+  String connectDotsDot(String number) {
+    return 'النُّقْطَة $number';
+  }
+
+  @override
+  String get towerTitle => 'اِبْنِ البُرْج';
+
+  @override
+  String get towerCopyInstruction =>
+      'حَرِّكِ الأَقْراصَ حَتّى تُصْبِحَ الأَعْمِدَةُ مِثْلَ الصّورَةِ الصَّغيرَة.';
+
+  @override
+  String get towerMoveInstruction =>
+      'اُنْقُلِ البُرْجَ كُلَّهُ إِلى العَمودِ الَّذي عَلَيْهِ النَّجْمَة. قُرْصٌ واحِدٌ في كُلِّ مَرَّة، وَلا تَضَعْ قُرْصًا كَبيرًا فَوْقَ قُرْصٍ صَغير.';
+
+  @override
+  String get towerTooBig => 'أوه! القُرْصُ الكَبيرُ لا يوضَعُ فَوْقَ الصَّغير.';
+
+  @override
+  String get towerBuilt => 'أَحْسَنْت! مِثْلَ الصّورَةِ تَمامًا!';
+
+  @override
+  String towerPeg(String number) {
+    return 'العَمود $number';
+  }
+
+  @override
+  String get towerGoal => 'البُرْجُ المَطْلوب';
+
+  @override
   String get noorNamesTitle => 'أسماء الله الحسنى';
 
   @override

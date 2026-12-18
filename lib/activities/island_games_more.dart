@@ -4,6 +4,7 @@ import '../characters/cousins.dart';
 import '../profiles/age_band.dart';
 import '../world/world.dart';
 import 'balance/balance_screen.dart';
+import 'connect_dots/connect_dots_screen.dart';
 import 'copy_pattern/copy_pattern.dart';
 import 'copy_pattern/copy_pattern_screen.dart';
 import 'drag_match/letter_match_screen.dart';
@@ -12,10 +13,12 @@ import 'feed_camel/feed_camel_screen.dart';
 import 'letter_balloons/letter_balloons_screen.dart';
 import 'number_choice/number_choice_screen.dart';
 import 'number_choice/number_train.dart';
+
 import 'picture_pick/picture_pick_games.dart';
 import 'picture_pick/picture_pick_screen.dart';
 import 'positions/positions_screen.dart';
 import 'tictactoe/tictactoe_screen.dart';
+import 'tower/tower_screen.dart';
 
 // More games for Letter Garden, Number Beach and Logic Forest. Kept here so
 // world.dart only needs one line per island.
@@ -139,6 +142,31 @@ final ActivityEntry playWithYako = ActivityEntry(
   builder: (_) => const TicTacToeScreen(),
 );
 
+/// Tap 1, 2, 3… in order to draw a hidden picture (idea from GCompris
+/// "Click on the dots", rebuilt from scratch). Pictures are JSON content.
+final ActivityEntry connectTheDots = ActivityEntry(
+  id: 'connect_dots',
+  titleKey: 'connectDotsTitle',
+  title: (l10n) => l10n.connectDotsTitle,
+  picture: Cousin.jawhar.asset('learning_drawing'),
+  icon: Icons.timeline_rounded,
+  minBand: AgeBand.curiousMinds,
+  builder: (_) => const ConnectDotsScreen(),
+);
+
+/// Move coloured discs between three pegs: copy a small tower (3–6) or
+/// move a whole tower to the star peg (6–8). Idea from the Tower of Hanoi
+/// and GCompris "Simplified Tower of Hanoi", rebuilt from scratch.
+final ActivityEntry stackTheTower = ActivityEntry(
+  id: 'tower',
+  titleKey: 'towerTitle',
+  title: (l10n) => l10n.towerTitle,
+  picture: Cousin.fati.asset('expression_thinking'),
+  icon: Icons.stacked_bar_chart_rounded,
+  minBand: AgeBand.curiousMinds,
+  builder: (_) => const TowerScreen(),
+);
+
 /// Put weights on a scale until it is level with the basket (idea from
 /// GCompris "Balance the scales", rebuilt from scratch).
 final ActivityEntry balanceTheScale = ActivityEntry(
@@ -178,6 +206,7 @@ final List<ActivityEntry> moreNumberGames = [
   numberTrain,
   fairShare,
   balanceTheScale,
+  connectTheDots,
 ];
 final List<ActivityEntry> moreLogicGames = [
   findTheShadow,
@@ -186,4 +215,5 @@ final List<ActivityEntry> moreLogicGames = [
   trainFromMemory,
   whereIsIt,
   playWithYako,
+  stackTheTower,
 ];

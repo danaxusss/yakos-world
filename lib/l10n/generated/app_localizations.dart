@@ -151,6 +151,66 @@ abstract class AppLocalizations {
   /// **'{letter} as in {word}'**
   String letterSaysWord(String letter, String word);
 
+  /// Number Beach game: tap numbered dots in order to draw a hidden picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the dots'**
+  String get connectDotsTitle;
+
+  /// Connect the dots, spoken instruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the dots in order: one, two, three… What will you draw?'**
+  String get connectDotsInstruction;
+
+  /// Screen-reader label of a numbered dot.
+  ///
+  /// In en, this message translates to:
+  /// **'Dot {number}'**
+  String connectDotsDot(String number);
+
+  /// Logic Forest game: move coloured discs between three pegs (Tower of Hanoi).
+  ///
+  /// In en, this message translates to:
+  /// **'Stack the tower'**
+  String get towerTitle;
+
+  /// Stack the tower, ages 3-6: copy the small tower picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the discs so the pegs look like the little picture.'**
+  String get towerCopyInstruction;
+
+  /// Stack the tower, ages 6-8: classic Tower of Hanoi.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the whole tower to the peg with the star. One disc at a time, and never a big disc on a small one.'**
+  String get towerMoveInstruction;
+
+  /// Gentle hint when a big disc is put on a smaller one. Never a failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Oops! A big disc can\'t go on a small one.'**
+  String get towerTooBig;
+
+  /// Praise when the pegs match the target.
+  ///
+  /// In en, this message translates to:
+  /// **'You did it! Just like the picture!'**
+  String get towerBuilt;
+
+  /// Screen-reader label of a peg.
+  ///
+  /// In en, this message translates to:
+  /// **'Peg {number}'**
+  String towerPeg(String number);
+
+  /// Screen-reader label of the small target picture.
+  ///
+  /// In en, this message translates to:
+  /// **'The tower to build'**
+  String get towerGoal;
+
   /// Noor Garden activity title: Asmaa Allah al-Husna (a few names, discover mode).
   ///
   /// In en, this message translates to:
