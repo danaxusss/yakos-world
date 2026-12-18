@@ -319,5 +319,13 @@
   "gamesBDeedsQuestion": "Quelle bonne action vois-tu ?",
   "gamesBDeedsPraise": "Oui ! C'est une bonne action !",
   "scratchTitle": "Gratte et trouve",
-  "scratchInstruction": "Frotte les couleurs pour trouver l'animal caché !"
+  "scratchInstruction": "Frotte les couleurs pour trouver l'animal caché !",
+  "copyPatternTitle": "Copie le motif",
+  "copyPatternInstruction": "Fais le même dessin ! Choisis une couleur, puis touche une case.",
+  "copyPatternModel": "Le modèle",
+  "copyPatternAlmost": "Presque ! Essaie encore les cases vides.",
+  "copyTrainTitle": "Le train de mémoire",
+  "copyTrainLook": "Regarde le train ! Retiens ses couleurs.",
+  "copyTrainInstruction": "Maintenant, construis le même train !",
+  "copyTrainLookAgain": "Regarde encore"
 }
