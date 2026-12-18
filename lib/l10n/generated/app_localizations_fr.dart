@@ -43,6 +43,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get noorNamesTitle => 'Les beaux noms d\'Allah';
+
+  @override
+  String get noorNamesInstruction =>
+      'Touche chaque cadeau pour découvrir un beau nom d\'Allah !';
+
+  @override
+  String get noorNamesDone => 'Bravo ! Tu as découvert tous les noms.';
+
+  @override
+  String get tifinaghTitle => 'Les lettres tifinagh';
+
+  @override
+  String get tifinaghInstruction =>
+      'Glisse chaque lettre tifinagh sur la lettre qui se dit pareil.';
+
+  @override
   String get rhymesTitle => 'Comptines';
 
   @override

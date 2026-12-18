@@ -102,6 +102,7 @@ flutter:
     - assets/content/sight_words/
     - assets/content/memory/
     - assets/content/letter_match/
+    - assets/content/tifinagh/
     - assets/content/music/
     - assets/content/tracing/
     - assets/content/robot/
@@ -210,6 +211,10 @@ flutter:
     - family: NotoNaskhArabic
       fonts:
         - asset: assets/fonts/NotoNaskhArabic.ttf
+    # Noto Sans Tifinagh (OFL): the IRCAM Tifinagh letters taught in Morocco.
+    - family: NotoSansTifinagh
+      fonts:
+        - asset: assets/fonts/NotoSansTifinagh-Regular.ttf
     # KFGQPC Uthmanic Warsh: Quran text only, unmodified, under its own
     # licence (assets/fonts/KFGQPC-Warsh-LICENSE.txt).
     - family: KFGQPCWarsh
