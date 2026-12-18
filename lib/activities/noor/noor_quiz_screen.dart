@@ -9,6 +9,7 @@ import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/screen_fit.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'noor_quiz.dart';
@@ -288,18 +289,46 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
                       ),
                     ),
                   Expanded(
-                    child: Center(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(16),
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          spacing: 20,
-                          runSpacing: 20,
-                          children: pack.mode == NoorQuizMode.quiz
-                              ? _quizCards(_quiz!)
-                              : _discoverCards(_discover!),
-                        ),
-                      ),
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        // Every card fits on screen, so a toddler can find
+                        // them all without discovering that it scrolls.
+                        const gap = 20.0;
+                        const pad = 16.0;
+                        final grid = fitCardGrid(
+                          count: pack.mode == NoorQuizMode.quiz
+                              ? _quiz!.current.choices.length
+                              : _discover!.items.length,
+                          area: Size(
+                            box.maxWidth - 2 * pad,
+                            box.maxHeight - 2 * pad,
+                          ),
+                          gap: gap,
+                          maxSide: _PictureCard.maxSide,
+                        );
+                        final side = max(grid.side, minTouchTarget);
+                        return Center(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.all(pad),
+                            child: SizedBox(
+                              // Keeps the grid's columns, so 8 cards make
+                              // two even rows.
+                              width:
+                                  grid.columns * side +
+                                  (grid.columns - 1) * gap +
+                                  1,
+                              child: Wrap(
+                                alignment: WrapAlignment.center,
+                                spacing: gap,
+                                runSpacing: gap,
+                                children: pack.mode == NoorQuizMode.quiz
+                                    ? _quizCards(_quiz!, side)
+                                    : _discoverCards(_discover!, side),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -310,15 +339,17 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
 
   Widget _yakoView() {
     final shown = _shown;
+    // On a short screen Yako is no taller than the buttons beside him.
+    final short = isShortScreen(context);
     if (shown != null) {
       return Image.asset(
         shown.yakoAsset!,
         key: ValueKey(shown.id),
-        height: 140,
+        height: short ? 88 : 140,
         excludeFromSemantics: true,
       );
     }
-    return YakoImage(_yako, height: 130);
+    return YakoImage(_yako, height: short ? 88 : 130);
   }
 
   Widget _questionCard(TapChoiceSession<NoorQuizItem> session) => Padding(
@@ -341,7 +372,10 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
     ),
   );
 
-  List<Widget> _quizCards(TapChoiceSession<NoorQuizItem> session) => [
+  List<Widget> _quizCards(
+    TapChoiceSession<NoorQuizItem> session,
+    double size,
+  ) => [
     for (final item in session.current.choices)
       _PictureCard(
         key: ValueKey('${session.roundIndex}-${item.id}'),
@@ -351,11 +385,12 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
             (session.isSolved && item.id == session.current.target.id) ||
             _explored == item.id,
         wobble: _wobble == item.id ? _wobbles : 0,
+        size: size,
         onTap: () => _tapQuiz(item),
       ),
   ];
 
-  List<Widget> _discoverCards(DiscoverSession session) => [
+  List<Widget> _discoverCards(DiscoverSession session, double size) => [
     for (final item in session.items)
       _PictureCard(
         key: ValueKey(item.id),
@@ -363,6 +398,7 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
         label: item.nameText(_lang),
         hidden: !session.isFound(item),
         highlighted: _explored == item.id,
+        size: size,
         onTap: () => _tapDiscover(item),
       ),
   ];
@@ -448,8 +484,17 @@ class _PictureCard extends StatelessWidget {
     required this.onTap,
     this.hidden = false,
     this.wobble = 0,
+    this.size = maxSide,
   });
 
+  /// Card size when there is room.
+  static const double maxSide = 180;
+
+  /// Below this size the name is left out so the picture stays big (it is
+  /// still read out and given to screen readers).
+  static const double labelMinSide = 130;
+
+  final double size;
   final NoorQuizItem item;
   final String label;
   final bool highlighted;
@@ -462,24 +507,27 @@ class _PictureCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final yako = noorQuizArt[item.picture] ?? item.yakoAsset;
+    final withLabel = size >= labelMinSide;
+    // Room left for the picture: padding, and the name when shown.
+    final art = withLabel ? size - 70 : size - 24;
     final picture = hidden
-        ? const Icon(
+        ? Icon(
             Icons.card_giftcard_rounded,
-            key: ValueKey('hidden'),
-            size: 96,
+            key: const ValueKey('hidden'),
+            size: art * 0.87,
             color: YakoColors.terracotta,
           )
         : yako != null
         ? Image.asset(
             yako,
             key: const ValueKey('yako'),
-            height: 110,
+            height: art,
             excludeFromSemantics: true,
           )
         : Icon(
             noorQuizPictures[item.picture] ?? Icons.help_rounded,
             key: const ValueKey('icon'),
-            size: 96,
+            size: art * 0.87,
             color: noorGreen,
           );
     return Semantics(
@@ -502,11 +550,12 @@ class _PictureCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(28),
               onTap: onTap,
               child: Container(
-                width: 180,
-                constraints: const BoxConstraints(minHeight: 180),
+                width: size,
+                constraints: BoxConstraints(minHeight: size),
                 padding: const EdgeInsets.all(12),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     AnimatedSwitcher(
                       duration: const Duration(milliseconds: 350),
@@ -514,14 +563,16 @@ class _PictureCard extends StatelessWidget {
                           ScaleTransition(scale: animation, child: child),
                       child: picture,
                     ),
-                    const SizedBox(height: 8),
-                    ExcludeSemantics(
-                      child: Text(
-                        hidden ? '?' : label,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 18),
+                    if (withLabel) ...[
+                      const SizedBox(height: 8),
+                      ExcludeSemantics(
+                        child: Text(
+                          hidden ? '?' : label,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 18),
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
               ),

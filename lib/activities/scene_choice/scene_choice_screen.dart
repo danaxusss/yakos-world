@@ -10,6 +10,7 @@ import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/screen_fit.dart';
 import 'scene_choice_pack.dart';
 import 'scene_choice_session.dart';
 
@@ -175,6 +176,7 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final session = _session;
+    final short = isShortScreen(context);
     return Scaffold(
       backgroundColor: Color.lerp(YakoColors.sand, widget.color, 0.1),
       body: SafeArea(
@@ -212,45 +214,67 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
                         borderRadius: BorderRadius.circular(24),
                         onTap: _askScene,
                         child: Padding(
-                          padding: const EdgeInsets.all(14),
+                          padding: EdgeInsets.all(short ? 8 : 14),
                           child: Text(
                             session.current.promptText(_lang) ??
                                 widget.question(l10n),
                             textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 24),
+                            style: TextStyle(fontSize: short ? 20 : 24),
                           ),
                         ),
                       ),
                     ),
                   ),
                   Expanded(
-                    child: Center(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(16),
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          spacing: 20,
-                          runSpacing: 20,
-                          children: [
-                            for (final option in session.options)
-                              SceneChoiceCard(
-                                key: ValueKey(option.id),
-                                picture: widget.picture(option.picture, 96),
-                                label: option.word(_lang),
-                                color: widget.color,
-                                right:
-                                    session.isSolved &&
-                                    option.id == session.current.answer,
-                                glow:
-                                    _hint &&
-                                    !session.isSolved &&
-                                    option.id == session.current.answer,
-                                wobble: option.id == _wobble,
-                                onTap: () => _tap(option),
-                              ),
-                          ],
-                        ),
-                      ),
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        // All cards fit on screen, even on a phone held
+                        // sideways: no answer is cut off.
+                        const gap = 20.0;
+                        const pad = 16.0;
+                        final grid = fitCardGrid(
+                          count: session.options.length,
+                          area: Size(
+                            box.maxWidth - 2 * pad,
+                            box.maxHeight - 2 * pad,
+                          ),
+                          gap: gap,
+                          maxSide: SceneChoiceCard.maxSide,
+                        );
+                        final side = max(grid.side, minTouchTarget);
+                        return Center(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.all(pad),
+                            child: Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: gap,
+                              runSpacing: gap,
+                              children: [
+                                for (final option in session.options)
+                                  SceneChoiceCard(
+                                    key: ValueKey(option.id),
+                                    size: side,
+                                    picture: widget.picture(
+                                      option.picture,
+                                      SceneChoiceCard.pictureSizeFor(side),
+                                    ),
+                                    label: option.word(_lang),
+                                    color: widget.color,
+                                    right:
+                                        session.isSolved &&
+                                        option.id == session.current.answer,
+                                    glow:
+                                        _hint &&
+                                        !session.isSolved &&
+                                        option.id == session.current.answer,
+                                    wobble: option.id == _wobble,
+                                    onTap: () => _tap(option),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -264,26 +288,28 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
   Widget _scenePicture(AppLocalizations l10n, SceneChoiceSession session) {
     final scene = session.current;
     final asset = session.isSolved ? scene.revealAsset : scene.yakoAsset;
+    // On a short screen the scene is no taller than the buttons beside it.
+    final size = isShortScreen(context) ? 100.0 : 150.0;
     final Widget child;
     if (asset != null) {
       child = Image.asset(
         asset,
         key: ValueKey('${scene.id}:$asset'),
-        height: 150,
+        height: size,
         excludeFromSemantics: true,
       );
     } else {
       child = Container(
         key: ValueKey('${scene.id}:icon'),
-        width: 150,
-        height: 150,
+        width: size,
+        height: size,
         decoration: BoxDecoration(
           color: Colors.white,
           shape: BoxShape.circle,
           border: Border.all(color: widget.color, width: 4),
         ),
         alignment: Alignment.center,
-        child: widget.picture(scene.icon!, 96),
+        child: widget.picture(scene.icon!, size * 0.64),
       );
     }
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -337,8 +363,21 @@ class SceneChoiceCard extends StatelessWidget {
     required this.glow,
     required this.wobble,
     required this.onTap,
+    this.size = maxSide,
   });
 
+  /// Card size when there is room.
+  static const double maxSide = 170;
+
+  /// Below this size the word is left out, so the picture stays big (the
+  /// word is still read out and given to screen readers).
+  static const double labelMinSide = 130;
+
+  /// Picture size inside a card [side] wide.
+  static double pictureSizeFor(double side) =>
+      side >= labelMinSide ? side - 74 : side - 40;
+
+  final double size;
   final Widget picture;
   final String label;
   final Color color;
@@ -380,21 +419,26 @@ class SceneChoiceCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(24),
                 onTap: onTap,
                 child: Container(
-                  width: 170,
-                  constraints: const BoxConstraints(minHeight: 170),
-                  padding: const EdgeInsets.all(12),
+                  width: size - 10,
+                  constraints: BoxConstraints(minHeight: size - 10),
+                  padding: EdgeInsets.all(size >= labelMinSide ? 12 : 10),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       picture,
-                      const SizedBox(height: 8),
-                      ExcludeSemantics(
-                        child: Text(
-                          label,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 20),
+                      if (size >= labelMinSide) ...[
+                        const SizedBox(height: 8),
+                        ExcludeSemantics(
+                          child: Text(
+                            label,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 20),
+                          ),
                         ),
-                      ),
+                      ],
                     ],
                   ),
                 ),
