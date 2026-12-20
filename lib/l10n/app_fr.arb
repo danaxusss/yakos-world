@@ -418,5 +418,8 @@
   "balanceWeight": "Poids {count}",
   "privacyTitle": "Politique de confidentialité",
   "songBoxTitle": "Boîte à chansons",
-  "songBoxInstruction": "Touche une image pour écouter une chanson ! Touche-la encore pour arrêter."
+  "songBoxInstruction": "Touche une image pour écouter une chanson ! Touche-la encore pour arrêter.",
+  "kidLockSetting": "Verrou enfant sur cet ordinateur",
+  "kidLockNote": "Plein écran. La touche Windows, Alt+Tab et le Gestionnaire des tâches sont bloqués. Alt+F4 ferme toujours l'application.",
+  "closeAppButton": "Fermer le monde de Yako"
 }

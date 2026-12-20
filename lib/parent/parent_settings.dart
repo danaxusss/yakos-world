@@ -11,6 +11,7 @@ class ParentSettings extends ChangeNotifier {
     this._sound = true,
     this._highContrast = false,
     this._allGames = false,
+    this._kidLock = true,
     this._dailyLimitMinutes,
   });
 
@@ -18,6 +19,7 @@ class ParentSettings extends ChangeNotifier {
   static const String soundKey = 'parent.sound';
   static const String highContrastKey = 'parent.highContrast';
   static const String allGamesKey = 'parent.allGames';
+  static const String kidLockKey = 'parent.kidLock';
   static const String dailyLimitKey = 'parent.dailyLimitMinutes';
 
   /// Daily limits a parent can pick, in minutes. 0 means no limit.
@@ -28,6 +30,7 @@ class ParentSettings extends ChangeNotifier {
   bool _sound;
   bool _highContrast;
   bool _allGames;
+  bool _kidLock;
   int? _dailyLimitMinutes;
 
   /// The Noor Garden island (Islamic content). On by default; a parent can
@@ -43,6 +46,10 @@ class ParentSettings extends ChangeNotifier {
   /// Show every game on each island, not only the ones that suit the
   /// child's age band. Off by default.
   bool get allGames => _allGames;
+
+  /// On a computer: keep the app fullscreen and block the keys that switch
+  /// to other apps. On by default.
+  bool get kidLock => _kidLock;
 
   /// The limit the parent picked, or null to follow the age band default.
   int? get dailyLimitChoice => _dailyLimitMinutes;
@@ -67,6 +74,7 @@ class ParentSettings extends ChangeNotifier {
       sound: flag(await db.readSetting(soundKey), true),
       highContrast: flag(await db.readSetting(highContrastKey), false),
       allGames: flag(await db.readSetting(allGamesKey), false),
+      kidLock: flag(await db.readSetting(kidLockKey), true),
       dailyLimitMinutes: int.tryParse(
         await db.readSetting(dailyLimitKey) ?? '',
       ),
@@ -95,6 +103,12 @@ class ParentSettings extends ChangeNotifier {
     _allGames = value;
     notifyListeners();
     await _db.writeSetting(allGamesKey, '$value');
+  }
+
+  Future<void> setKidLock(bool value) async {
+    _kidLock = value;
+    notifyListeners();
+    await _db.writeSetting(kidLockKey, '$value');
   }
 
   /// [minutes] from [limitChoices], or null for the age band default.

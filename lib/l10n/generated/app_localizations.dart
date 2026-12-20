@@ -2610,6 +2610,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap a picture to hear a song! Tap it again to stop.'**
   String get songBoxInstruction;
+
+  /// Switch that keeps the app fullscreen on a computer and blocks keys that open other apps.
+  ///
+  /// In en, this message translates to:
+  /// **'Kid lock on this computer'**
+  String get kidLockSetting;
+
+  /// Explains the kid lock switch to the parent.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen. The Windows key, Alt+Tab and Task Manager are blocked. Alt+F4 still closes the app.'**
+  String get kidLockNote;
+
+  /// Button in the parent area that closes the app on a computer.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Yako\'s World'**
+  String get closeAppButton;
 }
 
 class _AppLocalizationsDelegate

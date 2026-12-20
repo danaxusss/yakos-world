@@ -1925,5 +1925,17 @@
   "songBoxInstruction": "Tap a picture to hear a song! Tap it again to stop.",
   "@songBoxInstruction": {
     "description": "Spoken instruction of the song box."
+  },
+  "kidLockSetting": "Kid lock on this computer",
+  "@kidLockSetting": {
+    "description": "Switch that keeps the app fullscreen on a computer and blocks keys that open other apps."
+  },
+  "kidLockNote": "Full screen. The Windows key, Alt+Tab and Task Manager are blocked. Alt+F4 still closes the app.",
+  "@kidLockNote": {
+    "description": "Explains the kid lock switch to the parent."
+  },
+  "closeAppButton": "Close Yako's World",
+  "@closeAppButton": {
+    "description": "Button in the parent area that closes the app on a computer."
   }
 }

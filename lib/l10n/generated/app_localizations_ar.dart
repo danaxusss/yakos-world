@@ -1466,4 +1466,14 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get songBoxInstruction =>
       'اُنْقُرْ عَلَى صُورَةٍ لِتَسْمَعَ أُغْنِيَةً! اُنْقُرْ مَرَّةً أُخْرَى لِلتَّوَقُّفِ.';
+
+  @override
+  String get kidLockSetting => 'قفل الطفل على هذا الحاسوب';
+
+  @override
+  String get kidLockNote =>
+      'ملء الشاشة. زر ويندوز وAlt+Tab ومدير المهام معطّلة. يبقى Alt+F4 يغلق التطبيق.';
+
+  @override
+  String get closeAppButton => 'إغلاق عالم ياكو';
 }

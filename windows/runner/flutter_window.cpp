@@ -3,6 +3,7 @@
 #include <optional>
 
 #include "flutter/generated_plugin_registrant.h"
+#include "kid_lock.h"
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
@@ -27,6 +28,12 @@ bool FlutterWindow::OnCreate() {
   RegisterPlugins(flutter_controller_->engine());
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
+  kid_lock::Attach(GetHandle(), flutter_controller_->engine()->messenger());
+#ifndef _DEBUG
+  // Release builds open locked; Dart turns it off if a parent chose so.
+  kid_lock::SetLocked(true);
+#endif
+
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
     this->Show();
   });
@@ -40,6 +47,7 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  kid_lock::Release();
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
   }
@@ -64,6 +72,10 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
   switch (message) {
     case WM_FONTCHANGE:
       flutter_controller_->engine()->ReloadSystemFonts();
+      break;
+    case WM_ENDSESSION:
+      // Windows is shutting down or signing out: give Task Manager back.
+      if (wparam) kid_lock::Release();
       break;
   }
 
