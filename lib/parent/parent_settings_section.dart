@@ -2,17 +2,22 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/app_services.dart';
 import '../l10n/generated/app_localizations.dart';
+import 'kid_lock.dart';
 import 'parent_settings.dart';
 
 /// Play settings in the parent area: daily time, Noor Garden, games for
 /// every age, sound and contrast.
 class ParentSettingsSection extends StatelessWidget {
-  const ParentSettingsSection({super.key});
+  const ParentSettingsSection({super.key, this.kidLock});
+
+  /// The computer kid lock; defaults to [KidLock.instance].
+  final KidLock? kidLock;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final parent = AppServices.of(context).settings.parent;
+    final lock = kidLock ?? KidLock.instance;
     return ListenableBuilder(
       listenable: parent,
       builder: (context, _) => Column(
@@ -66,6 +71,20 @@ class ParentSettingsSection extends StatelessWidget {
             value: parent.highContrast,
             onChanged: parent.setHighContrast,
           ),
+          if (lock.supported) ...[
+            SwitchListTile(
+              secondary: const Icon(Icons.lock_outline),
+              title: Text(l10n.kidLockSetting),
+              subtitle: Text(l10n.kidLockNote),
+              value: parent.kidLock,
+              onChanged: parent.setKidLock,
+            ),
+            ListTile(
+              leading: const Icon(Icons.power_settings_new),
+              title: Text(l10n.closeAppButton),
+              onTap: lock.quit,
+            ),
+          ],
         ],
       ),
     );

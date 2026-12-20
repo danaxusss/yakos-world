@@ -17,6 +17,7 @@ void main() {
     expect(s.sound, isTrue);
     expect(s.highContrast, isFalse);
     expect(s.allGames, isFalse);
+    expect(s.kidLock, isTrue);
     expect(s.dailyLimitFor(AgeBand.littleExplorers), Duration(minutes: 20));
     expect(s.dailyLimitFor(AgeBand.curiousMinds), Duration(minutes: 20));
     expect(s.dailyLimitFor(AgeBand.youngLearners), Duration(minutes: 30));
@@ -29,12 +30,14 @@ void main() {
     await s.setSound(false);
     await s.setHighContrast(true);
     await s.setAllGames(true);
+    await s.setKidLock(false);
     await s.setDailyLimit(45);
     final again = await ParentSettings.load(db);
     expect(again.noorGarden, isFalse);
     expect(again.sound, isFalse);
     expect(again.highContrast, isTrue);
     expect(again.allGames, isTrue);
+    expect(again.kidLock, isFalse);
     expect(again.dailyLimitFor(AgeBand.littleExplorers), Duration(minutes: 45));
 
     await again.setDailyLimit(0);

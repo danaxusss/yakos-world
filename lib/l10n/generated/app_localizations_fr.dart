@@ -1456,4 +1456,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get songBoxInstruction =>
       'Touche une image pour écouter une chanson ! Touche-la encore pour arrêter.';
+
+  @override
+  String get kidLockSetting => 'Verrou enfant sur cet ordinateur';
+
+  @override
+  String get kidLockNote =>
+      'Plein écran. La touche Windows, Alt+Tab et le Gestionnaire des tâches sont bloqués. Alt+F4 ferme toujours l\'application.';
+
+  @override
+  String get closeAppButton => 'Fermer le monde de Yako';
 }

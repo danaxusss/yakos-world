@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app_services.dart';
@@ -6,6 +7,7 @@ import 'audio/settings_voice.dart';
 import 'audio/sounds.dart';
 import 'audio/voice.dart';
 import 'data/app_database.dart';
+import 'parent/kid_lock.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +22,11 @@ Future<void> main() async {
   void followParent() => sounds.allowed = settings.parent.sound;
   followParent();
   settings.parent.addListener(followParent);
+  // Kid lock on computers. Debug runs stay unlocked so developers can work.
+  void followKidLock() =>
+      KidLock.instance.setLocked(settings.parent.kidLock && !kDebugMode);
+  followKidLock();
+  settings.parent.addListener(followKidLock);
   runApp(
     AppServices(
       db: db,
