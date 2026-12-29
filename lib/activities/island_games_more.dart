@@ -20,6 +20,7 @@ import 'number_choice/number_train.dart';
 import 'picture_pick/picture_pick_games.dart';
 import 'picture_pick/picture_pick_screen.dart';
 import 'positions/positions_screen.dart';
+import 'spell_it/spell_it_screen.dart';
 import 'spot_difference/spot_difference_screen.dart';
 import 'tictactoe/tictactoe_screen.dart';
 import 'tower/tower_screen.dart';
@@ -262,10 +263,23 @@ final ActivityEntry buildTheWord = ActivityEntry(
   builder: (_) => const BuildWordScreen(),
 );
 
+/// See a picture, hear its word and put the letters in order. English only.
+final ActivityEntry spellIt = ActivityEntry(
+  id: 'spell_it',
+  titleKey: 'spellItTitle',
+  title: (l10n) => l10n.spellItTitle,
+  picture: Cousin.jasmine.asset('expression_thinking'),
+  icon: Icons.spellcheck_rounded,
+  languages: const {'en'},
+  minBand: AgeBand.youngLearners,
+  builder: (_) => const SpellItScreen(),
+);
+
 final List<ActivityEntry> moreLetterGames = [
   buildTheWord,
   letterBalloons,
   firstSound,
+  spellIt,
   tifinaghLetters,
 ];
 final List<ActivityEntry> moreNumberGames = [

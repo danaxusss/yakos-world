@@ -828,6 +828,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get spellItTitle => 'Épelle le mot';
+
+  @override
+  String get spellItInstruction =>
+      'Remets les lettres dans l\'ordre pour écrire le mot.';
+
+  @override
   String get letterMatchTitle => 'Majuscules et minuscules';
 
   @override
