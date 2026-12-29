@@ -28,6 +28,7 @@ assets/audio/ar/ui/codeStar.mp3
 assets/audio/ar/ui/codeTitle.mp3
 assets/audio/ar/ui/colouringInstruction.mp3
 assets/audio/ar/ui/colouringNext.mp3
+assets/audio/ar/ui/colouringPick.mp3
 assets/audio/ar/ui/colouringPicture.mp3
 assets/audio/ar/ui/colouringTitle.mp3
 assets/audio/ar/ui/connectDotsInstruction.mp3
@@ -311,6 +312,7 @@ assets/audio/en/ui/codeStar.mp3
 assets/audio/en/ui/codeTitle.mp3
 assets/audio/en/ui/colouringInstruction.mp3
 assets/audio/en/ui/colouringNext.mp3
+assets/audio/en/ui/colouringPick.mp3
 assets/audio/en/ui/colouringPicture.mp3
 assets/audio/en/ui/colouringTitle.mp3
 assets/audio/en/ui/connectDotsInstruction.mp3
@@ -469,6 +471,7 @@ assets/audio/fr/ui/codeStar.mp3
 assets/audio/fr/ui/codeTitle.mp3
 assets/audio/fr/ui/colouringInstruction.mp3
 assets/audio/fr/ui/colouringNext.mp3
+assets/audio/fr/ui/colouringPick.mp3
 assets/audio/fr/ui/colouringPicture.mp3
 assets/audio/fr/ui/colouringTitle.mp3
 assets/audio/fr/ui/connectDotsInstruction.mp3
