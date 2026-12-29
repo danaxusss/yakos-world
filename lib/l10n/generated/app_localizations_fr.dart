@@ -483,6 +483,36 @@ class AppLocalizationsFr extends AppLocalizations {
       'Salam ! Je suis Salma la colombe. Soyons gentils ensemble.';
 
   @override
+  String get dotsGameTitle => 'Le jeu des points';
+
+  @override
+  String dotsGameInstruction(String letter) {
+    return 'Mets les points pour faire $letter';
+  }
+
+  @override
+  String dotsGameMadeOther(String letter) {
+    return 'C\'est la lettre $letter';
+  }
+
+  @override
+  String dotsGameChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count points',
+      one: 'Un point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dotsGameAbove => 'Au-dessus de la lettre';
+
+  @override
+  String get dotsGameBelow => 'Au-dessous de la lettre';
+
+  @override
   String get harakatTitle => 'Les voyelles courtes';
 
   @override

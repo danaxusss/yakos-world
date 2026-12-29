@@ -423,6 +423,11 @@ assets/audio/ar/ui/creditsTitle.mp3
 assets/audio/ar/ui/dirhamInstruction.mp3
 assets/audio/ar/ui/dirhamSymbol.mp3
 assets/audio/ar/ui/dirhamTitle.mp3
+assets/audio/ar/ui/dotsGameAbove.mp3
+assets/audio/ar/ui/dotsGameBelow.mp3
+assets/audio/ar/ui/dotsGameInstruction.mp3
+assets/audio/ar/ui/dotsGameMadeOther.mp3
+assets/audio/ar/ui/dotsGameTitle.mp3
 assets/audio/ar/ui/fairShareEveryoneHas.mp3
 assets/audio/ar/ui/fairShareFair.mp3
 assets/audio/ar/ui/fairShareInstruction.mp3
@@ -1080,6 +1085,11 @@ assets/audio/en/ui/creditsTitle.mp3
 assets/audio/en/ui/dirhamInstruction.mp3
 assets/audio/en/ui/dirhamSymbol.mp3
 assets/audio/en/ui/dirhamTitle.mp3
+assets/audio/en/ui/dotsGameAbove.mp3
+assets/audio/en/ui/dotsGameBelow.mp3
+assets/audio/en/ui/dotsGameInstruction.mp3
+assets/audio/en/ui/dotsGameMadeOther.mp3
+assets/audio/en/ui/dotsGameTitle.mp3
 assets/audio/en/ui/fairShareEveryoneHas.mp3
 assets/audio/en/ui/fairShareFair.mp3
 assets/audio/en/ui/fairShareInstruction.mp3
@@ -1608,6 +1618,11 @@ assets/audio/fr/ui/creditsTitle.mp3
 assets/audio/fr/ui/dirhamInstruction.mp3
 assets/audio/fr/ui/dirhamSymbol.mp3
 assets/audio/fr/ui/dirhamTitle.mp3
+assets/audio/fr/ui/dotsGameAbove.mp3
+assets/audio/fr/ui/dotsGameBelow.mp3
+assets/audio/fr/ui/dotsGameInstruction.mp3
+assets/audio/fr/ui/dotsGameMadeOther.mp3
+assets/audio/fr/ui/dotsGameTitle.mp3
 assets/audio/fr/ui/fairShareEveryoneHas.mp3
 assets/audio/fr/ui/fairShareFair.mp3
 assets/audio/fr/ui/fairShareInstruction.mp3

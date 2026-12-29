@@ -10,6 +10,7 @@ import 'code_breaker/code_breaker_screen.dart';
 import 'connect_dots/connect_dots_screen.dart';
 import 'copy_pattern/copy_pattern.dart';
 import 'copy_pattern/copy_pattern_screen.dart';
+import 'dots/dots_screen.dart';
 import 'drag_match/letter_match_screen.dart';
 import 'fair_share/fair_share_screen.dart';
 import 'feed_camel/feed_camel_screen.dart';
@@ -251,6 +252,20 @@ final ActivityEntry tifinaghLetters = ActivityEntry(
   ),
 );
 
+/// Put one, two or three dots above or below a bare letter to make the
+/// letter Kiki asks for: ب ت ث, ج خ... Arabic only.
+final ActivityEntry dotsGame = ActivityEntry(
+  id: 'dots',
+  titleKey: 'dotsGameTitle',
+  title: (l10n) => l10n.dotsGameTitle,
+  picture: Cousin.fati.asset('learning_drawing'),
+  icon: Icons.more_horiz_rounded,
+  languages: const {'ar'},
+  minBand: AgeBand.curiousMinds,
+  maxBand: AgeBand.youngLearners,
+  builder: (_) => const DotsScreen(),
+);
+
 /// Sort words by how their الـ sounds: silent lam with the sun (الشمس),
 /// heard lam with the moon (القمر).
 final ActivityEntry sunMoonLetters = ActivityEntry(
@@ -290,6 +305,7 @@ final List<ActivityEntry> moreLetterGames = [
   firstSound,
   spellIt,
   tifinaghLetters,
+  dotsGame,
   sunMoonLetters,
 ];
 final List<ActivityEntry> moreNumberGames = [

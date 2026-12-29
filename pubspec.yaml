@@ -103,6 +103,7 @@ flutter:
     - assets/content/colouring/
     - assets/content/credits/
     - assets/content/letter_sounds/
+    - assets/content/dots/
     - assets/content/harakat/
     - assets/content/sun_moon/
     - assets/content/blending/

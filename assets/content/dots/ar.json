@@ -1,0 +1,50 @@
+{
+  "id": "dots",
+  "template": "dots",
+  "language": "ar",
+  "status": "draft",
+  "review": "pending native-speaker review",
+  "note": "Each shape is a letter without its dots, with the letters that dots turn it into. 'above' and 'below' are where the middle of the dots sits, in thousandths of the font size from the glyph's origin on the baseline (y up), measured in Noto Naskh Arabic; a place no letter uses has a sensible spot too. 'start' shapes make several letters and open a game; 'easy' shapes are the ones ages 3-4 meet. Names are the ones of the letter_match pack, whose recordings (letter_match/<id>.mp3) are reused. Dots follow the standard school script, not the Maghrebi fa and qaf.",
+  "rounds": 6,
+  "shapes": [
+    {"base": "ٮ", "start": true, "easy": true, "above": [365, 414], "below": [376, -160], "letters": [
+      {"id": "ba", "glyph": "ب", "name": "بَاء", "dots": 1, "place": "below"},
+      {"id": "ta", "glyph": "ت", "name": "تَاء", "dots": 2, "place": "above"},
+      {"id": "tha", "glyph": "ث", "name": "ثَاء", "dots": 3, "place": "above"}
+    ]},
+    {"base": "ح", "start": true, "easy": true, "above": [336, 530], "below": [372, -5], "letters": [
+      {"id": "jim", "glyph": "ج", "name": "جِيم", "dots": 1, "place": "below"},
+      {"id": "kha", "glyph": "خ", "name": "خَاء", "dots": 1, "place": "above"}
+    ]},
+    {"base": "ں", "easy": true, "above": [285, 310], "below": [285, -400], "letters": [
+      {"id": "nun", "glyph": "ن", "name": "نُون", "dots": 1, "place": "above"}
+    ]},
+    {"base": "د", "easy": true, "above": [214, 540], "below": [200, -170], "letters": [
+      {"id": "dhal", "glyph": "ذ", "name": "ذَال", "dots": 1, "place": "above"}
+    ]},
+    {"base": "ر", "easy": true, "above": [199, 480], "below": [180, -330], "letters": [
+      {"id": "zay", "glyph": "ز", "name": "زَاي", "dots": 1, "place": "above"}
+    ]},
+    {"base": "س", "easy": true, "above": [719, 430], "below": [719, -170], "letters": [
+      {"id": "shin", "glyph": "ش", "name": "شِين", "dots": 3, "place": "above"}
+    ]},
+    {"base": "ڡ", "easy": true, "above": [613, 620], "below": [430, -170], "letters": [
+      {"id": "fa", "glyph": "ف", "name": "فَاء", "dots": 1, "place": "above"}
+    ]},
+    {"base": "ٯ", "above": [400, 470], "below": [330, -400], "letters": [
+      {"id": "qaf", "glyph": "ق", "name": "قَاف", "dots": 2, "place": "above"}
+    ]},
+    {"base": "ص", "above": [723, 530], "below": [723, -170], "letters": [
+      {"id": "dad", "glyph": "ض", "name": "ضَاد", "dots": 1, "place": "above"}
+    ]},
+    {"base": "ط", "above": [513, 530], "below": [380, -170], "letters": [
+      {"id": "za_emph", "glyph": "ظ", "name": "ظَاء", "dots": 1, "place": "above"}
+    ]},
+    {"base": "ع", "above": [280, 620], "below": [330, -430], "letters": [
+      {"id": "ghayn", "glyph": "غ", "name": "غَيْن", "dots": 1, "place": "above"}
+    ]},
+    {"base": "ى", "above": [320, 480], "below": [276, -390], "letters": [
+      {"id": "ya", "glyph": "ي", "name": "يَاء", "dots": 2, "place": "below"}
+    ]}
+  ]
+}
