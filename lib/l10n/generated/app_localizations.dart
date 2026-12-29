@@ -673,11 +673,23 @@ abstract class AppLocalizations {
   /// **'Pick a colour, then tap the picture to colour it in!'**
   String get colouringInstruction;
 
+  /// Spoken when the child opens the picture chooser of the colouring book; also the label of the button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a picture!'**
+  String get colouringPick;
+
   /// Button that shows the next colouring page.
   ///
   /// In en, this message translates to:
   /// **'Next picture'**
   String get colouringNext;
+
+  /// Screen-reader label of one picture in the colouring chooser.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture {number}'**
+  String colouringPictureNumber(int number);
 
   /// Screen-reader label of the colouring page.
   ///

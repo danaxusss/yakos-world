@@ -353,7 +353,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'اخْتَرْ لَوْنًا، ثُمَّ انْقُرْ عَلى الصّورَةِ لِتُلَوِّنَها!';
 
   @override
+  String get colouringPick => 'اخْتَرْ صورَةً!';
+
+  @override
   String get colouringNext => 'الصّورَةُ التّالِيَة';
+
+  @override
+  String colouringPictureNumber(int number) {
+    return 'الصّورَةُ $number';
+  }
 
   @override
   String get colouringPicture => 'صورَةٌ لِلتَّلْوين';

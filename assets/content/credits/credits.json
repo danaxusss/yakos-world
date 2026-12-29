@@ -77,37 +77,12 @@
     {
       "work": "Draft voice clips",
       "author": "Voice by ElevenLabs",
-      "licence": "Non-commercial use, to be replaced",
+      "licence": "ElevenLabs terms; older clips non-commercial use only, to be replaced",
       "source": "https://elevenlabs.io",
       "files": [
         "assets/audio/en/",
         "assets/audio/ar/",
         "assets/audio/fr/"
-      ]
-    },
-    {
-      "work": "French animal word recordings (GCompris voices)",
-      "author": "Zohra Coudoin and Bruno Coudoin, KDE GCompris",
-      "licence": "GPL-3.0-or-later",
-      "source": "https://invent.kde.org/education/gcompris-data",
-      "files": [
-        "assets/audio/fr/animals/horse.mp3",
-        "assets/audio/fr/animals/fish.mp3",
-        "assets/audio/fr/animals/whale.mp3",
-        "assets/audio/fr/animals/crab.mp3",
-        "assets/audio/fr/animals/dolphin.mp3",
-        "assets/audio/fr/animals/tiger.mp3",
-        "assets/audio/fr/animals/giraffe.mp3",
-        "assets/audio/fr/animals/eagle.mp3"
-      ]
-    },
-    {
-      "work": "French voice clips listed in assets/audio/CREDITS.csv (Piper TTS, fr_FR-siwis voice)",
-      "author": "SIWIS French Speech Synthesis Database, University of Edinburgh and partners",
-      "licence": "CC BY 4.0",
-      "source": "https://datashare.is.ed.ac.uk/handle/10283/2353",
-      "files": [
-        "assets/audio/CREDITS.csv"
       ]
     },
     {

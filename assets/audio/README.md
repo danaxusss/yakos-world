@@ -30,19 +30,18 @@ Clips are content (CC BY-SA 4.0) and must be recorded by native speakers.
 
 **Draft clips (Dec 2026):** the files in `en/`, `ar/` and `fr/` were generated
 with ElevenLabs text-to-speech (model eleven_v4) from the unreviewed scripts, as
-placeholders. Voices: English "Teddy Twinkle", Arabic "Haris Al Asrar", French
-"Liloule". They were made on a free ElevenLabs plan, which requires attribution
-("Voice by ElevenLabs") and allows non-commercial use only, so they are not
-CC BY-SA. Replace them with reviewed recordings, or regenerate on a paid plan,
-before any release. Parent-area lines are not recorded yet (device voice is used).
+placeholders ("Voice by ElevenLabs", not CC BY-SA). Voices: English "Teddy
+Twinkle", Arabic "Haris Al Asrar", French "Liloule". The clips listed in
+`PAID_PLAN_CLIPS.txt` were made on a paid plan. All others were made on a free
+plan, which allows non-commercial use only: replace or regenerate them before
+any commercial release.
 
-**Free fill-ins (Dec 2026):** French clips ElevenLabs could not make were filled
-by `tools/audio/fill_free.py` at no cost. `CREDITS.csv` lists each one and its
-source. Animal words come from the GCompris voice recordings (KDE, GPL-3.0 or
-later). The rest are read by the free Piper text-to-speech tool with the `fr_FR-siwis`
-voice, trained on the SIWIS dataset (CC BY 4.0). Run the script again after
-adding new lines: `python3 tools/audio/clip_list.py fr --missing`, then
-`python3 -I tools/audio/fill_free.py fr`.
+**Adding clips:** `python3 tools/audio/clip_list.py <lang> --missing` lists what
+is missing. Read about 25 lines per take, one clip per line, then cut the takes
+with `python3 tools/audio/cut_elevenlabs.py`. Without credits,
+`python3 -I tools/audio/fill_free.py <lang>` fills gaps with free voices and
+lists them in `CREDITS.csv`, which then need a credit in `NOTICE` and
+`credits.json`.
 
 # Sound effects and music
 

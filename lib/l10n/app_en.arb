@@ -471,9 +471,18 @@
   "@colouringInstruction": {
     "description": "Spoken instruction of the colouring pages."
   },
+  "colouringPick": "Choose a picture!",
+  "@colouringPick": {
+    "description": "Spoken when the child opens the picture chooser of the colouring book; also the label of the button that opens it."
+  },
   "colouringNext": "Next picture",
   "@colouringNext": {
     "description": "Button that shows the next colouring page."
+  },
+  "colouringPictureNumber": "Picture {number}",
+  "@colouringPictureNumber": {
+    "description": "Screen-reader label of one picture in the colouring chooser.",
+    "placeholders": {"number": {"type": "int"}}
   },
   "colouringPicture": "Picture to colour",
   "@colouringPicture": {

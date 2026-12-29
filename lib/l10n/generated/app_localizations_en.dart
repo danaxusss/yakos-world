@@ -349,7 +349,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick a colour, then tap the picture to colour it in!';
 
   @override
+  String get colouringPick => 'Choose a picture!';
+
+  @override
   String get colouringNext => 'Next picture';
+
+  @override
+  String colouringPictureNumber(int number) {
+    return 'Picture $number';
+  }
 
   @override
   String get colouringPicture => 'Picture to colour';

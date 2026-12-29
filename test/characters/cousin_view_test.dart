@@ -201,8 +201,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CousinView), findsNWidgets(2));
     await tester.tap(find.byType(CousinView).first);
-    // Both cousins may pick the giggle, which rests between two plays.
-    await tester.pump(SfxLimiter.pauses[Sfx.giggle]);
+    // Reactions are random: two giggles in the same moment count as one tap.
+    await tester.pump(SfxLimiter.sameMoment);
     await tester.tap(find.byType(CousinView).last);
     expect(sounds.played, hasLength(2));
     await tester.pumpAndSettle();
