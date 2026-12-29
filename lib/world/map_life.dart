@@ -165,9 +165,9 @@ class _MapLifeState extends State<MapLife> with SingleTickerProviderStateMixin {
       ..add(MapReaction(thing, index, t, d.localPosition));
     final sounds = AppServices.maybeOf(context)?.sounds;
     sounds?.play(switch (thing) {
-      MapThing.sun => Sfx.star,
+      MapThing.sun => Sfx.tap,
       MapThing.cloud => Sfx.whoosh,
-      MapThing.boat => Sfx.correct,
+      MapThing.boat => Sfx.whoosh,
       MapThing.bird => Sfx.giggle,
       MapThing.fish => Sfx.flip,
     });

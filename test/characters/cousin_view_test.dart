@@ -5,6 +5,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yakos_world/app/app_services.dart';
+import 'package:yakos_world/audio/sfx_limiter.dart';
 import 'package:yakos_world/audio/sounds.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/characters/cousin_life.dart';
@@ -200,6 +201,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(CousinView), findsNWidgets(2));
     await tester.tap(find.byType(CousinView).first);
+    // Reactions are random: two giggles in the same moment count as one tap.
+    await tester.pump(SfxLimiter.sameMoment);
     await tester.tap(find.byType(CousinView).last);
     expect(sounds.played, hasLength(2));
     await tester.pumpAndSettle();
