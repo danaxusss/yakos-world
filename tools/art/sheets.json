@@ -38,80 +38,6 @@
       ]
     ]
   },
-  "sheet_wudu": {
-    "out": "assets/pictures/noor/wudu",
-    "rows": [
-      [
-        "bismillah",
-        "hands",
-        "mouth"
-      ],
-      [
-        "nose",
-        "face",
-        "arms"
-      ],
-      [
-        "head",
-        "ears",
-        "feet"
-      ]
-    ]
-  },
-  "sheet_salah": {
-    "out": "assets/pictures/noor/salah",
-    "flip": [
-      "taslim"
-    ],
-    "rows": [
-      [
-        "takbir",
-        "qiyam",
-        "ruku"
-      ],
-      [
-        "sujud",
-        "jalsa",
-        "taslim"
-      ]
-    ]
-  },
-  "sheet_dua": {
-    "out": "assets/pictures/noor/dua",
-    "rows": [
-      [
-        "eating",
-        "sleeping"
-      ],
-      [
-        "waking",
-        "leaving_home"
-      ]
-    ]
-  },
-  "sheet_kind": {
-    "out": "assets/pictures/noor/kind",
-    "rows": [
-      [
-        "share",
-        "keep",
-        "help",
-        "walk_away"
-      ],
-      [
-        "carry",
-        "play",
-        "give",
-        "walk_past"
-      ],
-      [
-        "thanks",
-        "grab",
-        "wash",
-        "eat_dirty"
-      ]
-    ]
-  },
   "sheet_noor_v2": {
     "out": "assets/pictures/noor/v2",
     "rows": [
@@ -141,26 +67,6 @@
         "creation_flowers",
         "creation_animals",
         "creation_water"
-      ]
-    ]
-  },
-  "sheet_values": {
-    "out": "assets/pictures/values",
-    "rows": [
-      [
-        "word_please",
-        "word_thank_you",
-        "word_sorry"
-      ],
-      [
-        "word_hello",
-        "word_excuse_me",
-        "help_tidy_toys"
-      ],
-      [
-        "help_set_table",
-        "help_water_plant",
-        "help_share_snack"
       ]
     ]
   },
@@ -1368,5 +1274,233 @@
     "titles": false,
     "circle": true,
     "rim": -0.01
+  },
+  "yako_scenes_01": {
+    "out": "assets/pictures/noor/wudu",
+    "rows": [
+      [
+        "bismillah",
+        "hands"
+      ],
+      [
+        "mouth",
+        "nose"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_02": {
+    "out": "assets/pictures/noor/wudu",
+    "rows": [
+      [
+        "face",
+        "arms"
+      ],
+      [
+        "head",
+        "ears"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_03": {
+    "out": "assets/pictures/noor/wudu",
+    "rows": [
+      [
+        "feet",
+        "-eating"
+      ],
+      [
+        "-sleeping",
+        "-waking"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_03_dua": {
+    "sheet": "yako_scenes_03",
+    "out": "assets/pictures/noor/dua",
+    "rows": [
+      [
+        "-feet",
+        "eating"
+      ],
+      [
+        "sleeping",
+        "waking"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_04": {
+    "out": "assets/pictures/noor/dua",
+    "rows": [
+      [
+        "leaving_home",
+        "-share"
+      ],
+      [
+        "-keep",
+        "-help"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_04_kind": {
+    "sheet": "yako_scenes_04",
+    "out": "assets/pictures/noor/kind",
+    "rows": [
+      [
+        "-leaving_home",
+        "share"
+      ],
+      [
+        "keep",
+        "help"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_05": {
+    "out": "assets/pictures/noor/kind",
+    "rows": [
+      [
+        "walk_away",
+        "carry"
+      ],
+      [
+        "play",
+        "give"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_06": {
+    "out": "assets/pictures/noor/kind",
+    "rows": [
+      [
+        "walk_past",
+        "thanks"
+      ],
+      [
+        "grab",
+        "wash"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_07": {
+    "out": "assets/pictures/noor/kind",
+    "rows": [
+      [
+        "eat_dirty",
+        "-word_please"
+      ],
+      [
+        "-word_thank_you",
+        "-word_sorry"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_07_values": {
+    "sheet": "yako_scenes_07",
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "-eat_dirty",
+        "word_please"
+      ],
+      [
+        "word_thank_you",
+        "word_sorry"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_08": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "word_hello",
+        "word_excuse_me"
+      ],
+      [
+        "help_tidy_toys",
+        "help_set_table"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_09": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "help_water_plant",
+        "help_share_snack"
+      ],
+      [
+        "feel_tower",
+        "feel_present"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_10": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "feel_bedtime",
+        "feel_drawing"
+      ],
+      [
+        "feel_park",
+        "feel_balloon"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_salah": {
+    "out": "assets/pictures/noor/salah",
+    "rows": [
+      [
+        "takbir",
+        "qiyam",
+        "ruku"
+      ],
+      [
+        "sujud",
+        "jalsa",
+        "taslim"
+      ]
+    ],
+    "max_px": 512,
+    "titles": false
   }
 }
