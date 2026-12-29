@@ -295,8 +295,9 @@ class SurahTile extends StatelessWidget {
   }
 }
 
-/// Listen and repeat: the qari recites one ayah, then a quiet pause lets the
-/// child repeat it. The current ayah is highlighted.
+/// Listen and repeat: the qari recites one ayah, then a recorded child says it
+/// back or, without that clip, a quiet pause lets the listener repeat it. The
+/// current ayah is highlighted.
 class RecitationScreen extends StatefulWidget {
   const RecitationScreen({
     super.key,
@@ -368,7 +369,18 @@ class _RecitationScreenState extends State<RecitationScreen> {
         if (!live()) return;
         setState(_session.recited);
       } else {
-        await Future<void>.delayed(_session.repeatTime);
+        // A recorded child says the ayah back and the listener joins in;
+        // without that clip, a quiet pause leaves room to repeat.
+        final echo = widget.pack.echoClip(widget.surah, _session.current);
+        if (await _hasClip(echo)) {
+          if (!live()) return;
+          await _services.voice.say(
+            Utterance('', clips: [echo]),
+            language: 'ar',
+          );
+        } else {
+          await Future<void>.delayed(_session.repeatTime);
+        }
         if (!live()) return;
         var finished = false;
         setState(() => finished = _session.repeated());

@@ -12,6 +12,7 @@ assets/audio/ar/dua/<duaId>.mp3                          e.g. ar/dua/eating.mp3 
 assets/audio/<lang>/dua/<duaId>_scene.mp3                e.g. fr/dua/sleeping_scene.mp3
 assets/audio/<lang>/kind/<storyId>.mp3 and <storyId>_<picture>.mp3
 assets/audio/quran/warsh/<sss><aaa>.mp3                   e.g. quran/warsh/112001.mp3 (surah 112, ayah 1)
+assets/audio/quran/warsh/<sss><aaa>_echo.mp3              optional: a child repeating that ayah, played right after it
 ```
 
 Quran recitation is recorded by a qualified qari (Warsh 'an Nafi' by default)

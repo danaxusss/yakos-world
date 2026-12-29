@@ -99,4 +99,9 @@ class SurahPack {
       'assets/audio/quran/$riwaya/'
       '${surah.number.toString().padLeft(3, '0')}'
       '${ayah.number.toString().padLeft(3, '0')}.mp3';
+
+  /// Optional: a child saying the ayah back after the qari, for example
+  /// `assets/audio/quran/warsh/001001_echo.mp3`.
+  String echoClip(Surah surah, Ayah ayah) =>
+      ayahClip(surah, ayah).replaceFirst(RegExp(r'\.mp3$'), '_echo.mp3');
 }

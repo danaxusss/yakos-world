@@ -21,6 +21,17 @@ SurahPack loadPack() => SurahPack.fromJson(
       as Map<String, dynamic>,
 );
 
+/// Keeps the clips it was asked to play, in order.
+class ClipVoice extends RecordingVoice {
+  final List<String> clips = [];
+
+  @override
+  Future<void> say(Utterance utterance, {required String language}) async {
+    clips.addAll(utterance.clips);
+    await Future<void>.delayed(const Duration(seconds: 1));
+  }
+}
+
 void main() {
   group('surah pack', () {
     final pack = loadPack();
@@ -55,6 +66,10 @@ void main() {
       expect(
         pack.ayahClip(ikhlas, ikhlas.ayat.first),
         'assets/audio/quran/warsh/112001.mp3',
+      );
+      expect(
+        pack.echoClip(ikhlas, ikhlas.ayat.first),
+        'assets/audio/quran/warsh/112001_echo.mp3',
       );
     });
 
@@ -160,5 +175,48 @@ void main() {
     expect(celebrated, isTrue);
     expect((await StickerBook.load(db, profile.id)).has('noor_surahs'), isTrue);
     await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('each ayah is followed by the child echo when it is recorded', (
+    tester,
+  ) async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final profile = await db.addProfile(name: 'Y', ageBand: 'curiousMinds');
+    final voice = ClipVoice();
+    final pack = loadPack();
+
+    await tester.pumpWidget(
+      AppServices(
+        db: db,
+        voice: voice,
+        settings: AppSettings(db, profiles: [profile]),
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: RecitationScreen(
+            pack: pack,
+            surah: pack.surahs[1],
+            hasClip: (_) async => true,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.play_arrow_rounded));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    const base = 'assets/audio/quran/warsh';
+    expect(voice.clips.take(4), [
+      '$base/112001.mp3',
+      '$base/112001_echo.mp3',
+      '$base/112002.mp3',
+      '$base/112002_echo.mp3',
+    ]);
+
+    // Stop before the end, and let the clip that is playing run out.
+    await tester.tap(find.byIcon(Icons.pause_rounded));
+    await tester.pump(const Duration(seconds: 2));
   });
 }
