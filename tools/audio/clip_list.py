@@ -123,8 +123,11 @@ def ui_clips(lang):
     for key, text in arb.items():
         if key.startswith("@") or "{" in text:
             continue
-        # Games shown in one language only need no recording in the others.
-        if lang != "en" and key.startswith("rhymePairs"):
+        # The sun and moon letters game is only shown in Arabic.
+        if key.startswith("sunMoon") and lang != "ar":
+            continue
+        # Rhyme pairs is only shown in English.
+        if key.startswith("rhymePairs") and lang != "en":
             continue
         yield audio(lang, "ui", key), text
 
@@ -215,6 +218,15 @@ def letter_match_clips(lang):
                 yield audio(lang, "letter_match", clip), pair["say"]
 
 
+def spell_it_clips(lang):
+    """Spell it: the words; most clips are shared with other packs."""
+    path = f"assets/content/spell_it/{lang}.json"
+    if os.path.exists(path):
+        for item in load(path)["words"]:
+            folder, name = item["clip"].split("/")
+            yield audio(lang, folder, name), item["word"]
+
+
 def tracing_clips(lang):
     paths = [f"assets/content/tracing/{lang}.json", "assets/content/tracing/numbers.json"]
     for path in paths:
@@ -277,6 +289,15 @@ def homes_clips(lang):
         yield audio(lang, pack["item_audio"], item["id"]), item["words"][lang]
     for basket in pack["baskets"]:
         yield audio(lang, pack["basket_audio"], basket["id"]), basket["words"][lang]
+
+
+def sun_moon_clips(lang):
+    """Sun and moon letters (Arabic only): the words and the two baskets."""
+    if lang != "ar":
+        return
+    pack = load("assets/content/sun_moon/ar.json")
+    for thing in [*pack["baskets"], *pack["items"]]:
+        yield audio(lang, "sun_moon", thing["id"]), thing["words"][lang]
 
 
 def scene_choice_clips(lang):
@@ -379,6 +400,7 @@ SOURCES = [
     word_pack_clips,
     animal_clips,
     homes_clips,
+    sun_moon_clips,
     scene_choice_clips,
     sequence_clips,
     kind_clips,
@@ -388,6 +410,7 @@ SOURCES = [
     adding_clips,
     tap_choice_clips,
     letter_match_clips,
+    spell_it_clips,
     tracing_clips,
     memory_clips,
     noor_quiz_clips,

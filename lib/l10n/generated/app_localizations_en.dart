@@ -806,6 +806,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get spellItTitle => 'Spell it';
+
+  @override
+  String get spellItInstruction =>
+      'Put the letters in order to spell the word.';
+
+  @override
   String get letterMatchTitle => 'Big and small letters';
 
   @override
@@ -1271,6 +1278,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamesAMissingLook => 'Look closely!';
+
+  @override
+  String get sunMoonTitle => 'Sun and moon letters';
+
+  @override
+  String get sunMoonInstruction =>
+      'Can you hear the lam? Put the word with the moon. You can\'t hear it? Put it with the sun.';
+
+  @override
+  String get sunMoonHint => 'Listen carefully! Can you hear the lam?';
 
   @override
   String get gamesBHomesTitle => 'Where do I live?';

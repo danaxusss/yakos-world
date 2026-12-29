@@ -836,6 +836,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get spellItTitle => 'تَهَجَّ الكَلِمَة';
+
+  @override
+  String get spellItInstruction => 'رَتِّبِ الحُروفَ لِتَكْتُبَ الكَلِمَة.';
+
+  @override
   String get letterMatchTitle => 'أشكال الحروف';
 
   @override
@@ -1299,6 +1305,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gamesAMissingLook => 'اُنْظُرْ جَيِّدًا!';
+
+  @override
+  String get sunMoonTitle => 'شَمْسِيَّة أَمْ قَمَرِيَّة؟';
+
+  @override
+  String get sunMoonInstruction =>
+      'هَلْ تَسْمَعُ اللَّام؟ ضَعِ الْكَلِمَةَ مَعَ الْقَمَر. لَا تَسْمَعُهَا؟ ضَعْهَا مَعَ الشَّمْس.';
+
+  @override
+  String get sunMoonHint => 'اِسْمَعْ جَيِّدًا! هَلْ تَسْمَعُ اللَّام؟';
 
   @override
   String get gamesBHomesTitle => 'أَيْنَ أَعِيشُ؟';

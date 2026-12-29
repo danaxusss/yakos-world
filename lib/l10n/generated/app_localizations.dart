@@ -1423,6 +1423,18 @@ abstract class AppLocalizations {
   /// **'{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}'**
   String skillKind(String kind);
 
+  /// Name of the English spelling game in Letter Garden.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell it'**
+  String get spellItTitle;
+
+  /// Spoken instruction of the spelling game; the word is said after it.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the letters in order to spell the word.'**
+  String get spellItInstruction;
+
   /// Name of the letter matching game (English: capital to small letter).
   ///
   /// In en, this message translates to:
@@ -2304,6 +2316,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Look closely!'**
   String get gamesAMissingLook;
+
+  /// Name of the Arabic sun and moon letters game (sort words by how the lam of al- sounds), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun and moon letters'**
+  String get sunMoonTitle;
+
+  /// Spoken instruction of the sun and moon letters game.
+  ///
+  /// In en, this message translates to:
+  /// **'Can you hear the lam? Put the word with the moon. You can\'t hear it? Put it with the sun.'**
+  String get sunMoonInstruction;
+
+  /// Spoken after a word goes to the wrong side in the sun and moon letters game.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen carefully! Can you hear the lam?'**
+  String get sunMoonHint;
 
   /// Name of the 'Where do I live?' zoo game, spoken when its tile is tapped.
   ///
