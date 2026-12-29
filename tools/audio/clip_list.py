@@ -126,6 +126,9 @@ def ui_clips(lang):
         # The sun and moon letters game is only shown in Arabic.
         if key.startswith("sunMoon") and lang != "ar":
             continue
+        # Rhyme pairs is only shown in English.
+        if key.startswith("rhymePairs") and lang != "en":
+            continue
         yield audio(lang, "ui", key), text
 
 
@@ -385,6 +388,15 @@ def rhyme_clips(lang):
             yield audio(lang, "rhymes", f"{rhyme['id']}_{i}"), line.strip()
 
 
+def rhyme_pair_clips(lang):
+    """Rhyme pairs (English only): one clip per word, some shared with other games."""
+    path = f"assets/content/rhyme_pairs/{lang}.json"
+    if os.path.exists(path):
+        for pair in load(path)["pairs"]:
+            for word in pair["words"]:
+                yield f"assets/audio/{lang}/{word['clip']}.mp3", word["word"]
+
+
 def book_clips(lang):
     """books/<id>_0.mp3 is the title on the cover, then one clip per page."""
     for name in load("assets/content/books/shelf.json")["books"]:
@@ -422,6 +434,7 @@ SOURCES = [
     tifinagh_clips,
     build_word_clips,
     rhyme_clips,
+    rhyme_pair_clips,
     book_clips,
 ]
 

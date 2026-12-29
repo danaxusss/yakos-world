@@ -99,6 +99,7 @@ flutter:
     - assets/pictures/stickers/games/
     - assets/pictures/islands/
     - assets/pictures/songs/
+    - assets/pictures/rhyme_pairs/
     - assets/pictures/traffic/
     - assets/pictures/train/
     - assets/pictures/openmoji/
@@ -123,6 +124,7 @@ flutter:
     - assets/content/noor/
     - assets/content/values/
     - assets/content/stories/
+    - assets/content/rhyme_pairs/
     - assets/content/rhymes/
     - assets/pictures/books/i_like_to_read/
     - assets/pictures/books/what_are_you_doing/
@@ -238,6 +240,7 @@ flutter:
     - assets/audio/en/dirhams/
     - assets/audio/en/connect_dots/
     - assets/audio/en/tifinagh/
+    - assets/audio/en/rhyme_pairs/
     - assets/audio/en/rhymes/
     - assets/audio/en/books/
     - assets/audio/fr/names_of_allah/
