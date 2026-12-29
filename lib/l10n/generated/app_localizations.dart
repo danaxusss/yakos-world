@@ -2293,6 +2293,24 @@ abstract class AppLocalizations {
   /// **'Look closely!'**
   String get gamesAMissingLook;
 
+  /// Name of the Arabic sun and moon letters game (sort words by how the lam of al- sounds), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun and moon letters'**
+  String get sunMoonTitle;
+
+  /// Spoken instruction of the sun and moon letters game.
+  ///
+  /// In en, this message translates to:
+  /// **'Can you hear the lam? Put the word with the moon. You can\'t hear it? Put it with the sun.'**
+  String get sunMoonInstruction;
+
+  /// Spoken after a word goes to the wrong side in the sun and moon letters game.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen carefully! Can you hear the lam?'**
+  String get sunMoonHint;
+
   /// Name of the 'Where do I live?' zoo game, spoken when its tile is tapped.
   ///
   /// In en, this message translates to:

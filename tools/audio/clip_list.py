@@ -123,6 +123,9 @@ def ui_clips(lang):
     for key, text in arb.items():
         if key.startswith("@") or "{" in text:
             continue
+        # The sun and moon letters game is only shown in Arabic.
+        if key.startswith("sunMoon") and lang != "ar":
+            continue
         yield audio(lang, "ui", key), text
 
 
@@ -285,6 +288,15 @@ def homes_clips(lang):
         yield audio(lang, pack["basket_audio"], basket["id"]), basket["words"][lang]
 
 
+def sun_moon_clips(lang):
+    """Sun and moon letters (Arabic only): the words and the two baskets."""
+    if lang != "ar":
+        return
+    pack = load("assets/content/sun_moon/ar.json")
+    for thing in [*pack["baskets"], *pack["items"]]:
+        yield audio(lang, "sun_moon", thing["id"]), thing["words"][lang]
+
+
 def scene_choice_clips(lang):
     """Scene-choice packs: <pack id>/choice_<id>.mp3 and story scenes."""
     for name in ["good_deeds", "feelings", "manners"]:
@@ -376,6 +388,7 @@ SOURCES = [
     word_pack_clips,
     animal_clips,
     homes_clips,
+    sun_moon_clips,
     scene_choice_clips,
     sequence_clips,
     kind_clips,
