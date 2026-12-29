@@ -11,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
 import 'tictactoe.dart';
+import '../../widgets/game_frame.dart';
 
 /// How long Yako "thinks" before placing its moon.
 const Duration yakoThinkTime = Duration(milliseconds: 700);
@@ -175,14 +176,14 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFEAF0FA),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.qonfod,
+            reaction: _reaction,
+            friendHeight: 100,
+            onRepeat: _celebrating ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.qonfod,
-              reaction: _reaction,
-              friendHeight: 100,
-              onRepeat: _celebrating ? null : _ask,
-            ),
             if (!_celebrating) _Players(yakoTurn: session.isYakoTurn),
             body,
             RoundStars(

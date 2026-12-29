@@ -58,7 +58,7 @@ class _RobotScreenState extends State<RobotScreen> {
   bool _finished = false;
   bool _solved = false;
   String _sessionId = '';
-  YakoPose _yako = YakoPose.curious;
+  YakoPose _yako = YakoPose.pointing;
   Timer? _timer;
 
   AppServices get _services => AppServices.of(context);

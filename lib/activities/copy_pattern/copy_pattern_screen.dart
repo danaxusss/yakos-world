@@ -15,6 +15,7 @@ import '../../widgets/picture_art.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/friend_game_bar.dart';
 import 'copy_pattern.dart';
+import '../../widgets/game_frame.dart';
 
 /// How long the train stays in view before it drives into the tunnel.
 const Duration trainLookTime = Duration(milliseconds: 3500);
@@ -226,14 +227,14 @@ class _CopyPatternScreenState extends State<CopyPatternScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFEFF3E0),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.qonfod,
+            reaction: _reaction,
+            friendHeight: 100,
+            onRepeat: _celebrating ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.qonfod,
-              reaction: _reaction,
-              friendHeight: 100,
-              onRepeat: _celebrating ? null : _ask,
-            ),
             body,
             if (session != null)
               RoundStars(

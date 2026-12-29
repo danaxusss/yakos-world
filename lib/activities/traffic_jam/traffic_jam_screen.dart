@@ -13,6 +13,9 @@ import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/friend_game_bar.dart';
 import 'traffic_jam.dart';
+import '../../content/numerals.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 /// How long a dropped vehicle takes to snap into its cell.
 const Duration jamSnapTime = Duration(milliseconds: 200);
@@ -271,16 +274,14 @@ class _TrafficJamScreenState extends State<TrafficJamScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFE8F3E0),
       body: SafeArea(
-        child: Column(
-          children: [
-            FriendGameBar(
-              friend: Friend.qonfod,
-              reaction: _reaction,
-              friendHeight: 100,
-              onRepeat: pack == null ? null : _ask,
-            ),
-            body,
-          ],
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.qonfod,
+            reaction: _reaction,
+            friendHeight: 100,
+            onRepeat: pack == null ? null : _ask,
+          ),
+          children: [body],
         ),
       ),
     );
@@ -472,7 +473,7 @@ class _LevelList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return SingleChildScrollView(
+    return GrowToFit(
       padding: const EdgeInsets.all(16),
       child: Wrap(
         alignment: WrapAlignment.center,
@@ -488,30 +489,31 @@ class _LevelList extends StatelessWidget {
                   key: ValueKey('level$i'),
                   onTap: () => onTap(i),
                   child: Container(
-                    width: 88,
-                    height: 88,
+                    width: 96,
+                    height: 96,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: i < unlocked
-                          ? (i < unlocked - 1 ? YakoColors.olive : _redCar)
-                          : const Color(0xFFBDBDBD),
+                      borderRadius: BorderRadius.circular(28),
+                      // Played levels are green, the next one is red like the
+                      // car, and the ones to come wait in a soft tone.
+                      color: i < unlocked - 1
+                          ? YakoColors.olive
+                          : i < unlocked
+                          ? _redCar
+                          : const Color(0x99FFFFFF),
                       border: Border.all(color: Colors.white, width: 4),
                     ),
-                    child: i < unlocked
-                        ? Text(
-                            '${i + 1}',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 34,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          )
-                        : const Icon(
-                            Icons.lock_rounded,
-                            color: Colors.white,
-                            size: 36,
-                          ),
+                    child: Text(
+                      formatNumber(i + 1),
+                      style: TextStyle(
+                        fontFamily: 'Andika',
+                        color: i < unlocked
+                            ? Colors.white
+                            : const Color(0x663D3227),
+                        fontSize: 38,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ),
               ),

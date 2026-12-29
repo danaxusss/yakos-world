@@ -12,6 +12,7 @@ import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
 import '../../widgets/prop_picture.dart';
 import 'four_in_a_row.dart';
+import '../../widgets/game_frame.dart';
 
 /// How long Yako "thinks" before dropping its disc.
 const Duration fourThinkTime = Duration(milliseconds: 800);
@@ -171,14 +172,14 @@ class _FourInARowScreenState extends State<FourInARowScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFEAF0FA),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.qonfod,
+            reaction: _reaction,
+            friendHeight: 100,
+            onRepeat: _celebrating ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.qonfod,
-              reaction: _reaction,
-              friendHeight: 100,
-              onRepeat: _celebrating ? null : _ask,
-            ),
             if (!_celebrating) _Players(yakoTurn: session.isYakoTurn),
             Expanded(
               child: _celebrating

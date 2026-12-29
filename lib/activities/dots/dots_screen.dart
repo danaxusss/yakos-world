@@ -14,6 +14,7 @@ import '../../widgets/friend_game_bar.dart';
 import '../../widgets/motion_prefs.dart';
 import '../../widgets/screen_fit.dart';
 import 'dots.dart';
+import '../../widgets/game_frame.dart';
 
 const Color _dotColor = YakoColors.terracotta;
 
@@ -220,13 +221,13 @@ class _DotsScreenState extends State<DotsScreen> {
           ),
         ),
         child: SafeArea(
-          child: Column(
+          child: GameFrame.friend(
+            friendBar: FriendGameBar(
+              friend: Friend.kiki,
+              reaction: _reaction,
+              onRepeat: _celebrating || session == null ? null : _ask,
+            ),
             children: [
-              FriendGameBar(
-                friend: Friend.kiki,
-                reaction: _reaction,
-                onRepeat: _celebrating || session == null ? null : _ask,
-              ),
               Expanded(
                 child: session == null
                     ? const SizedBox.shrink()

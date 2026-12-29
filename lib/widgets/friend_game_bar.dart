@@ -5,6 +5,7 @@ import '../app/theme.dart';
 import '../characters/friends.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'big_round_button.dart';
+import 'game_frame.dart';
 import 'screen_fit.dart';
 
 /// How the island friend reacts during a game. Bump [count] to replay the
@@ -44,49 +45,53 @@ class FriendGameBar extends StatelessWidget {
   static const double shortFriendHeight = 88;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(12),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: pieces(context),
+    ),
+  );
+
+  /// The home button, the friend and "say it again", for [GameFrame] to
+  /// place where the screen has room.
+  List<Widget> pieces(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final repeat = onRepeat;
     final height = isShortScreen(context)
         ? (friendHeight < shortFriendHeight ? friendHeight : shortFriendHeight)
         : friendHeight;
-    return Padding(
-      padding: const EdgeInsets.all(12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          BigRoundButton(
-            icon: Icons.home_rounded,
-            label: l10n.homeButton,
-            color: YakoColors.olive,
-            onPressed: () {
-              AppServices.of(context).voice.stop();
-              Navigator.of(context).pop();
-            },
-          ),
-          Expanded(
-            child: Center(
-              child: FriendView(
-                friend,
-                // A new key replays the motion from the start.
-                key: ValueKey(reaction.count),
-                motion: reaction.motion,
-                height: height,
-              ),
-            ),
-          ),
-          if (repeat != null)
-            BigRoundButton(
-              icon: Icons.volume_up_rounded,
-              label: l10n.repeatButton,
-              color: YakoColors.terracotta,
-              onPressed: repeat,
-            )
-          else
-            const SizedBox(width: 88),
-        ],
+    return [
+      BigRoundButton(
+        icon: Icons.home_rounded,
+        label: l10n.homeButton,
+        color: YakoColors.olive,
+        onPressed: () {
+          AppServices.of(context).voice.stop();
+          Navigator.of(context).pop();
+        },
       ),
-    );
+      Expanded(
+        child: Center(
+          child: FriendView(
+            friend,
+            // A new key replays the motion from the start.
+            key: ValueKey(reaction.count),
+            motion: reaction.motion,
+            height: height,
+          ),
+        ),
+      ),
+      if (repeat != null)
+        BigRoundButton(
+          icon: Icons.volume_up_rounded,
+          label: l10n.repeatButton,
+          color: YakoColors.terracotta,
+          onPressed: repeat,
+        )
+      else
+        const SizedBox(width: 88),
+    ];
   }
 }
 

@@ -16,6 +16,7 @@ import '../../widgets/yako_image.dart';
 import '../picture_choice/picture.dart';
 import '../picture_choice/picture_game.dart' show colorName, shapeName;
 import 'sort_it.dart';
+import '../../widgets/game_frame.dart';
 
 /// "Sort it" on Logic Forest (ages 3–6): drag each thing into the basket of
 /// the same colour or the same shape. Tapping a thing, then a basket, works
@@ -215,33 +216,27 @@ class _SortItScreenState extends State<SortItScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFEFF3E0),
       body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  BigRoundButton(
-                    icon: Icons.home_rounded,
-                    label: l10n.homeButton,
-                    color: YakoColors.olive,
-                    onPressed: () {
-                      _services.voice.stop();
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                  Expanded(child: Center(child: YakoImage(_yako, height: 100))),
-                  if (!_celebrating)
-                    BigRoundButton(
-                      icon: Icons.volume_up_rounded,
-                      label: l10n.repeatButton,
-                      color: YakoColors.terracotta,
-                      onPressed: _ask,
-                    ),
-                ],
-              ),
+        child: GameFrame(
+          topBar: [
+            BigRoundButton(
+              icon: Icons.home_rounded,
+              label: l10n.homeButton,
+              color: YakoColors.olive,
+              onPressed: () {
+                _services.voice.stop();
+                Navigator.of(context).pop();
+              },
             ),
+            Expanded(child: Center(child: YakoImage(_yako, height: 100))),
+            if (!_celebrating)
+              BigRoundButton(
+                icon: Icons.volume_up_rounded,
+                label: l10n.repeatButton,
+                color: YakoColors.terracotta,
+                onPressed: _ask,
+              ),
+          ],
+          children: [
             if (_celebrating)
               Expanded(
                 child: Center(

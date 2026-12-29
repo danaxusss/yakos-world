@@ -13,6 +13,7 @@ import '../../widgets/friend_game_bar.dart';
 import '../../widgets/picture_art.dart';
 import '../picture_pick/picture_catalog.dart';
 import 'scratch_reveal.dart';
+import '../../widgets/game_frame.dart';
 
 /// Colours of the cover tiles, in a cheerful repeating order.
 const List<Color> scratchTileColors = [
@@ -180,13 +181,13 @@ class _ScratchScreenState extends State<ScratchScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFE3F1EC),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.bellarej,
+            reaction: _reaction,
+            onRepeat: _celebrating ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.bellarej,
-              reaction: _reaction,
-              onRepeat: _celebrating ? null : _ask,
-            ),
             if (session == null)
               const Expanded(child: SizedBox())
             else if (_celebrating)

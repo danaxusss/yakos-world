@@ -17,6 +17,8 @@ import '../../widgets/yako_image.dart';
 import '../../widgets/round_progress.dart';
 import 'lam_word.dart';
 import 'picture_sort.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 /// Baskets, things and rounds for each age band: two baskets for little
 /// ones, all four for the oldest.
@@ -246,35 +248,27 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 100)),
-                        ),
-                        if (!_celebrating)
-                          BigRoundButton(
-                            icon: Icons.volume_up_rounded,
-                            label: l10n.repeatButton,
-                            color: YakoColors.terracotta,
-                            onPressed: _ask,
-                          ),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 100))),
+                  if (!_celebrating)
+                    BigRoundButton(
+                      icon: Icons.volume_up_rounded,
+                      label: l10n.repeatButton,
+                      color: YakoColors.terracotta,
+                      onPressed: _ask,
+                    ),
+                ],
+                children: [
                   if (_celebrating)
                     Expanded(
                       child: Center(
@@ -334,29 +328,27 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
     },
   );
 
-  Widget _things(PictureSortSession session) => Center(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 12,
-        runSpacing: 12,
-        children: [
-          for (final thing in session.current.waiting)
-            SortThingCard(
-              key: ValueKey('${session.roundIndex}/${thing.id}'),
-              thing: thing,
-              label: thing.word(_lang),
-              written: _pack!.showsWords
-                  ? withoutTashkeel(thing.word(_lang))
-                  : null,
-              selected: _selected?.id == thing.id,
-              wobbles: _wobbles[thing.id] ?? 0,
-              onTap: () => _pickUp(thing),
-              onDragStarted: () => _pickUp(thing),
-            ),
-        ],
-      ),
+  Widget _things(PictureSortSession session) => GrowToFit(
+    padding: const EdgeInsets.symmetric(horizontal: 12),
+    child: Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 12,
+      runSpacing: 12,
+      children: [
+        for (final thing in session.current.waiting)
+          SortThingCard(
+            key: ValueKey('${session.roundIndex}/${thing.id}'),
+            thing: thing,
+            label: thing.word(_lang),
+            written: _pack!.showsWords
+                ? withoutTashkeel(thing.word(_lang))
+                : null,
+            selected: _selected?.id == thing.id,
+            wobbles: _wobbles[thing.id] ?? 0,
+            onTap: () => _pickUp(thing),
+            onDragStarted: () => _pickUp(thing),
+          ),
+      ],
     ),
   );
 
@@ -562,31 +554,42 @@ class _BasketView extends StatelessWidget {
                     ),
                   ),
                   padding: const EdgeInsets.all(8),
-                  child: Column(
-                    children: [
-                      ExcludeSemantics(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: _BasketPicture(basket),
-                        ),
-                      ),
-                      Expanded(
-                        child: SingleChildScrollView(
-                          child: Wrap(
-                            alignment: WrapAlignment.center,
-                            spacing: 4,
-                            runSpacing: 4,
-                            children: [
-                              for (final t in things)
-                                if (basket.lam case final lam?)
-                                  _SortedWord(t.word(language), lam)
-                                else
-                                  SortThingPicture(t, size: 44),
-                            ],
+                  child: LayoutBuilder(
+                    builder: (context, box) => Column(
+                      children: [
+                        ExcludeSemantics(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: _BasketPicture(
+                              basket,
+                              size: (box.maxHeight * 0.42).clamp(56.0, 130.0),
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 4,
+                              runSpacing: 4,
+                              children: [
+                                for (final t in things)
+                                  if (basket.lam case final lam?)
+                                    _SortedWord(t.word(language), lam)
+                                  else
+                                    SortThingPicture(
+                                      t,
+                                      size: (box.maxHeight * 0.26).clamp(
+                                        44.0,
+                                        76.0,
+                                      ),
+                                    ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -619,19 +622,20 @@ class _SortedWord extends StatelessWidget {
 
 /// A basket's badge: its picture, or its emoji if there is none.
 class _BasketPicture extends StatelessWidget {
-  const _BasketPicture(this.basket);
+  const _BasketPicture(this.basket, {required this.size});
 
   final SortBasket basket;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    final emoji = EmojiPicture(basket.emoji, size: 64);
+    final emoji = EmojiPicture(basket.emoji, size: size);
     final picture = basket.picture;
     if (picture == null) return emoji;
     return Image.asset(
       picture,
-      width: 64,
-      height: 64,
+      width: size,
+      height: size,
       fit: BoxFit.contain,
       errorBuilder: (_, _, _) => emoji,
     );

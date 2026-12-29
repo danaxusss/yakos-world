@@ -14,6 +14,8 @@ import '../../widgets/big_round_button.dart';
 import '../../widgets/screen_fit.dart';
 import 'scene_choice_pack.dart';
 import 'scene_choice_session.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 /// Draws the picture of a choice or a scene from its key.
 typedef ScenePictureBuilder = Widget Function(String key, double size);
@@ -168,29 +170,21 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: _scenePicture(l10n, session)),
-                        ),
-                        _actionButton(l10n, session),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: _scenePicture(l10n, session))),
+                  _actionButton(l10n, session),
+                ],
+                children: [
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Material(
@@ -228,36 +222,34 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
                           maxSide: SceneChoiceCard.maxSide,
                         );
                         final side = max(grid.side, minTouchTarget);
-                        return Center(
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.all(pad),
-                            child: Wrap(
-                              alignment: WrapAlignment.center,
-                              spacing: gap,
-                              runSpacing: gap,
-                              children: [
-                                for (final option in session.options)
-                                  SceneChoiceCard(
-                                    key: ValueKey(option.id),
-                                    size: side,
-                                    picture: widget.picture(
-                                      option.picture,
-                                      SceneChoiceCard.pictureSizeFor(side),
-                                    ),
-                                    label: option.word(_lang),
-                                    color: widget.color,
-                                    right:
-                                        session.isSolved &&
-                                        option.id == session.current.answer,
-                                    glow:
-                                        _hint &&
-                                        !session.isSolved &&
-                                        option.id == session.current.answer,
-                                    wobbles: _wobbles[option.id] ?? 0,
-                                    onTap: () => _tap(option),
+                        return GrowToFit(
+                          padding: const EdgeInsets.all(pad),
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: gap,
+                            runSpacing: gap,
+                            children: [
+                              for (final option in session.options)
+                                SceneChoiceCard(
+                                  key: ValueKey(option.id),
+                                  size: side,
+                                  picture: widget.picture(
+                                    option.picture,
+                                    SceneChoiceCard.pictureSizeFor(side),
                                   ),
-                              ],
-                            ),
+                                  label: option.word(_lang),
+                                  color: widget.color,
+                                  right:
+                                      session.isSolved &&
+                                      option.id == session.current.answer,
+                                  glow:
+                                      _hint &&
+                                      !session.isSolved &&
+                                      option.id == session.current.answer,
+                                  wobbles: _wobbles[option.id] ?? 0,
+                                  onTap: () => _tap(option),
+                                ),
+                            ],
                           ),
                         );
                       },

@@ -17,6 +17,7 @@ import 'tap_choice_game.dart';
 import 'tap_choice_view.dart';
 import 'tap_choice_session.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/game_frame.dart';
 
 /// Spoken instruction for one round, built from the target's sound.
 typedef SoundInstruction = String Function(AppLocalizations l10n, String sound);
@@ -252,32 +253,24 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: _goHome,
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 150)),
-                        ),
-                        if (!_celebrating)
-                          BigRoundButton(
-                            icon: Icons.volume_up_rounded,
-                            label: l10n.repeatButton,
-                            color: YakoColors.terracotta,
-                            onPressed: _sayInstruction,
-                          ),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: _goHome,
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 150))),
+                  if (!_celebrating)
+                    BigRoundButton(
+                      icon: Icons.volume_up_rounded,
+                      label: l10n.repeatButton,
+                      color: YakoColors.terracotta,
+                      onPressed: _sayInstruction,
+                    ),
+                ],
+                children: [
                   Expanded(
                     child: _celebrating
                         ? Center(

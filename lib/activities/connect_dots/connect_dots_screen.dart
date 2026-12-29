@@ -12,6 +12,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
 import 'connect_dots.dart';
+import '../../widgets/game_frame.dart';
 
 /// Dot size per level: never below 72 px for the youngest players.
 double dotSizeFor(DotsLevel level) => switch (level) {
@@ -175,14 +176,14 @@ class _ConnectDotsScreenState extends State<ConnectDotsScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFBEFD5),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.jamal,
+            reaction: _reaction,
+            friendHeight: short ? 72 : 120,
+            onRepeat: _celebrating || session == null ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.jamal,
-              reaction: _reaction,
-              friendHeight: short ? 72 : 120,
-              onRepeat: _celebrating || session == null ? null : _ask,
-            ),
             Expanded(
               child: session == null
                   ? const Center(child: CircularProgressIndicator())

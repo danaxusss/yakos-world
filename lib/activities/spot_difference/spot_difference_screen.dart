@@ -13,6 +13,7 @@ import '../../widgets/friend_game_bar.dart';
 import '../../widgets/picture_art.dart';
 import '../../widgets/shape_symbol.dart';
 import 'spot_difference.dart';
+import '../../widgets/game_frame.dart';
 
 /// How long a finished round stays in view before the next one.
 const Duration spotRoundPause = Duration(milliseconds: 2000);
@@ -185,14 +186,14 @@ class _SpotDifferenceScreenState extends State<SpotDifferenceScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFEFF6E8),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.qonfod,
+            reaction: _reaction,
+            friendHeight: 100,
+            onRepeat: _celebrating ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.qonfod,
-              reaction: _reaction,
-              friendHeight: 100,
-              onRepeat: _celebrating ? null : _ask,
-            ),
             if (!_celebrating)
               _FoundDots(
                 total: session.round.changes.length,

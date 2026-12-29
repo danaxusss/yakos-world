@@ -7,6 +7,7 @@ import '../parent/sleep_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/welcome_screen.dart';
 import '../widgets/big_pointer.dart';
+import '../widgets/ui_scale.dart';
 import 'app_services.dart';
 import 'theme.dart';
 import 'transitions.dart';
@@ -46,7 +47,7 @@ class _YakosAppState extends State<YakosApp> {
           highContrastTheme: yakoTheme(locale, highContrast: true),
           builder: (context, child) => BigPointer(
             size: settings.parent.pointerSize,
-            child: PlayTimeGate(child: child!),
+            child: UiScale(child: PlayTimeGate(child: child!)),
           ),
           home: AnimatedSwitcher(
             duration: const Duration(milliseconds: 400),

@@ -23,8 +23,8 @@ enum Feeling {
   }
 }
 
-/// A simple round face showing a [Feeling]: easy to read for toddlers and
-/// clearly different from one feeling to the next.
+/// Yako's face showing a [Feeling] on its own colour, so it is easy to read
+/// for toddlers and clearly different from one feeling to the next.
 class FeelingFace extends StatelessWidget {
   const FeelingFace(this.feeling, {super.key, this.size = 96});
 
@@ -34,7 +34,23 @@ class FeelingFace extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox.square(
     dimension: size,
-    child: CustomPaint(painter: FeelingFacePainter(feeling)),
+    child: DecoratedBox(
+      decoration: BoxDecoration(shape: BoxShape.circle, color: feeling.color),
+      child: ClipOval(
+        child: Padding(
+          padding: EdgeInsets.only(top: size * 0.06),
+          child: Image.asset(
+            'assets/characters/yako/expression_${feeling.name}.png',
+            fit: BoxFit.cover,
+            alignment: Alignment.topCenter,
+            filterQuality: FilterQuality.medium,
+            excludeFromSemantics: true,
+            errorBuilder: (_, _, _) =>
+                CustomPaint(painter: FeelingFacePainter(feeling)),
+          ),
+        ),
+      ),
+    ),
   );
 }
 

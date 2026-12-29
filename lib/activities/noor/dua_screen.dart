@@ -15,6 +15,8 @@ import '../tap_choice/tap_choice_session.dart';
 import 'dua_pack.dart';
 import 'surah_screens.dart' show noorGreen;
 import '../../rewards/celebration.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 /// Scenes of Yako's day (tools/art/make_pictures.py).
 final Map<String, String> duaScenes = {
@@ -159,29 +161,21 @@ class _DuaScreenState extends State<DuaScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 130)),
-                        ),
-                        _actionButton(l10n, session),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 130))),
+                  _actionButton(l10n, session),
+                ],
+                children: [
                   // The du'a, with tashkeel, in a calm card.
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -209,30 +203,28 @@ class _DuaScreenState extends State<DuaScreen> {
                     ),
                   ),
                   Expanded(
-                    child: Center(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(16),
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          spacing: 20,
-                          runSpacing: 20,
-                          children: [
-                            for (final item in session.current.choices)
-                              _SceneCard(
-                                picture: duaScenes[item.picture],
-                                label: item.sceneText(_lang),
-                                highlighted:
-                                    (session.isSolved &&
-                                        item.id == session.current.target.id) ||
-                                    _explored == item.id,
-                                right:
-                                    session.isSolved &&
-                                    item.id == session.current.target.id,
-                                wobbles: _wobbles[item.id] ?? 0,
-                                onTap: () => _tap(item),
-                              ),
-                          ],
-                        ),
+                    child: GrowToFit(
+                      padding: const EdgeInsets.all(16),
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 20,
+                        runSpacing: 20,
+                        children: [
+                          for (final item in session.current.choices)
+                            _SceneCard(
+                              picture: duaScenes[item.picture],
+                              label: item.sceneText(_lang),
+                              highlighted:
+                                  (session.isSolved &&
+                                      item.id == session.current.target.id) ||
+                                  _explored == item.id,
+                              right:
+                                  session.isSolved &&
+                                  item.id == session.current.target.id,
+                              wobbles: _wobbles[item.id] ?? 0,
+                              onTap: () => _tap(item),
+                            ),
+                        ],
                       ),
                     ),
                   ),

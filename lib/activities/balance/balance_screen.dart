@@ -12,6 +12,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
 import 'balance.dart';
+import '../../widgets/game_frame.dart';
 
 /// "Balance the scale" on Number Beach: a basket with a number sits on one
 /// pan; the child puts numbered weights on the other pan until the beam is
@@ -214,14 +215,14 @@ class _BalanceScreenState extends State<BalanceScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF6E7C8),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.jamal,
+            reaction: _reaction,
+            friendHeight: short ? 88 : 130,
+            onRepeat: _celebrating ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.jamal,
-              reaction: _reaction,
-              friendHeight: short ? 88 : 130,
-              onRepeat: _celebrating ? null : _ask,
-            ),
             ...play,
             Padding(
               padding: EdgeInsets.only(top: short ? 4 : 0),

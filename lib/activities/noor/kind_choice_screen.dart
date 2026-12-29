@@ -14,6 +14,8 @@ import '../../widgets/yako_image.dart';
 import 'kind_choice.dart';
 import 'surah_screens.dart' show noorGreen;
 import '../../rewards/celebration.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 /// Pictures of the actions (tools/art/make_pictures.py).
 final Map<String, String> kindPictures = {
@@ -137,38 +139,32 @@ class _KindChoiceScreenState extends State<KindChoiceScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(
-                            child: session.isSolved
-                                // Yako doing the kind action.
-                                ? Image.asset(
-                                    session.current.yakoAsset,
-                                    height: 150,
-                                    excludeFromSemantics: true,
-                                  )
-                                : YakoImage(_yako, height: 150),
-                          ),
-                        ),
-                        _actionButton(l10n, session),
-                      ],
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                  Expanded(
+                    child: Center(
+                      child: session.isSolved
+                          // Yako doing the kind action.
+                          ? Image.asset(
+                              session.current.yakoAsset,
+                              height: 150,
+                              excludeFromSemantics: true,
+                            )
+                          : YakoImage(_yako, height: 150),
                     ),
                   ),
+                  _actionButton(l10n, session),
+                ],
+                children: [
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Material(
@@ -189,26 +185,24 @@ class _KindChoiceScreenState extends State<KindChoiceScreen> {
                     ),
                   ),
                   Expanded(
-                    child: Center(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(16),
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          spacing: 32,
-                          runSpacing: 24,
-                          children: [
-                            for (final option in session.options)
-                              _OptionCard(
-                                picture: kindPictures[option.picture],
-                                label: option.word(_lang),
-                                highlighted:
-                                    session.isSolved &&
-                                    identical(option, session.current.kind),
-                                wobbles: _wobbles[option] ?? 0,
-                                onTap: () => _choose(option),
-                              ),
-                          ],
-                        ),
+                    child: GrowToFit(
+                      padding: const EdgeInsets.all(16),
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 32,
+                        runSpacing: 24,
+                        children: [
+                          for (final option in session.options)
+                            _OptionCard(
+                              picture: kindPictures[option.picture],
+                              label: option.word(_lang),
+                              highlighted:
+                                  session.isSolved &&
+                                  identical(option, session.current.kind),
+                              wobbles: _wobbles[option] ?? 0,
+                              onTap: () => _choose(option),
+                            ),
+                        ],
                       ),
                     ),
                   ),

@@ -15,6 +15,7 @@ import '../tap_choice/tap_choice_session.dart';
 import 'animal_sounds_pack.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/round_progress.dart';
+import '../../widgets/game_frame.dart';
 
 /// Animal sounds on Discovery Zoo: Yako makes an animal's sound, the child
 /// pops the balloon with that animal. Built on the tap-choice template.
@@ -164,35 +165,27 @@ class _AnimalSoundsScreenState extends State<AnimalSoundsScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 150)),
-                        ),
-                        if (!_celebrating)
-                          BigRoundButton(
-                            icon: Icons.volume_up_rounded,
-                            label: l10n.repeatButton,
-                            color: YakoColors.terracotta,
-                            onPressed: _sayInstruction,
-                          ),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 150))),
+                  if (!_celebrating)
+                    BigRoundButton(
+                      icon: Icons.volume_up_rounded,
+                      label: l10n.repeatButton,
+                      color: YakoColors.terracotta,
+                      onPressed: _sayInstruction,
+                    ),
+                ],
+                children: [
                   Expanded(
                     child: _celebrating
                         ? Center(

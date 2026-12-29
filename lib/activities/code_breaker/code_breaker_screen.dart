@@ -13,6 +13,9 @@ import '../../widgets/friend_game_bar.dart';
 import '../../widgets/shape_symbol.dart';
 import '../spot_difference/spot_difference.dart';
 import 'code_breaker.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/screen_fit.dart';
+import '../../widgets/game_frame.dart';
 
 /// How long a cracked code stays in view before the next one.
 const Duration codeRoundPause = Duration(milliseconds: 2200);
@@ -178,90 +181,110 @@ class _CodeBreakerScreenState extends State<CodeBreakerScreen> {
       final guesses = session.guesses.reversed.toList();
       // The guesses and the controls sit together in the middle of the
       // screen; the list of guesses grows upwards and scrolls once full.
-      body = [
-        Expanded(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Flexible(
-                child: ListView(
-                  // Newest guess sits just above the guess being built.
-                  reverse: true,
-                  shrinkWrap: true,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  children: [for (final g in guesses) _GuessRow(guess: g)],
+      final controls = <Widget>[
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            for (var i = 0; i < session.slots; i++)
+              _Slot(
+                key: ValueKey('slot$i'),
+                colour: session.current[i],
+                hinted: session.hinted.contains(i),
+                onTap: () => _clear(i),
+              ),
+            const SizedBox(width: 12),
+            Semantics(
+              button: true,
+              label: l10n.codeCheck,
+              child: GestureDetector(
+                key: const ValueKey('check'),
+                onTap: _check,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  width: 76,
+                  height: 76,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: session.isFull
+                        ? const Color(0xFF3FAE5A)
+                        : const Color(0xFFB8C7B0),
+                  ),
+                  child: const Icon(
+                    Icons.check_rounded,
+                    color: Colors.white,
+                    size: 52,
+                  ),
                 ),
               ),
-              const SizedBox(height: 8),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (var i = 0; i < session.slots; i++)
-                    _Slot(
-                      key: ValueKey('slot$i'),
-                      colour: session.current[i],
-                      hinted: session.hinted.contains(i),
-                      onTap: () => _clear(i),
-                    ),
-                  const SizedBox(width: 12),
-                  Semantics(
-                    button: true,
-                    label: l10n.codeCheck,
-                    child: GestureDetector(
-                      key: const ValueKey('check'),
-                      onTap: _check,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        width: 76,
-                        height: 76,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: session.isFull
-                              ? const Color(0xFF3FAE5A)
-                              : const Color(0xFFB8C7B0),
-                        ),
-                        child: const Icon(
-                          Icons.check_rounded,
-                          color: Colors.white,
-                          size: 52,
-                        ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            for (final c in session.palette)
+              Semantics(
+                button: true,
+                label: c.label(l10n),
+                child: GestureDetector(
+                  key: ValueKey('colour_${c.name}'),
+                  onTap: () => _pick(c),
+                  child: Container(
+                    width: 80,
+                    height: 80,
+                    margin: const EdgeInsets.all(6),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: const Color(0x33000000),
+                        width: 2,
                       ),
                     ),
+                    child: ShapeSymbol(shape: c.shape, color: c.color),
                   ),
-                ],
+                ),
               ),
-              const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (final c in session.palette)
-                    Semantics(
-                      button: true,
-                      label: c.label(l10n),
-                      child: GestureDetector(
-                        key: ValueKey('colour_${c.name}'),
-                        onTap: () => _pick(c),
-                        child: Container(
-                          width: 80,
-                          height: 80,
-                          margin: const EdgeInsets.all(6),
-                          padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: const Color(0x33000000),
-                              width: 2,
-                            ),
-                          ),
-                          child: ShapeSymbol(shape: c.shape, color: c.color),
-                        ),
+          ],
+        ),
+      ];
+      body = [
+        Expanded(
+          child: isShortScreen(context)
+              ? Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: ListView(
+                        // Newest guess sits just above the guess being built.
+                        reverse: true,
+                        shrinkWrap: true,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        children: [
+                          for (final g in guesses) _GuessRow(guess: g),
+                        ],
                       ),
                     ),
-                ],
-              ),
-            ],
-          ),
+                    ...controls,
+                  ],
+                )
+              // Roomy screens: everything grows together, with the last five
+              // guesses in view.
+              : GrowToFit(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  maxScale: 1.7,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final g in guesses.take(5).toList().reversed)
+                        _GuessRow(guess: g),
+                      ...controls,
+                    ],
+                  ),
+                ),
         ),
         const SizedBox(height: 8),
       ];
@@ -269,14 +292,14 @@ class _CodeBreakerScreenState extends State<CodeBreakerScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFEFF2FA),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.qonfod,
+            reaction: _reaction,
+            friendHeight: 100,
+            onRepeat: _celebrating ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.qonfod,
-              reaction: _reaction,
-              friendHeight: 100,
-              onRepeat: _celebrating ? null : _ask,
-            ),
             ...body,
             RoundStars(
               total: session.totalRounds,

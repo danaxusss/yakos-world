@@ -16,6 +16,7 @@ import '../../widgets/big_round_button.dart';
 import '../../widgets/prop_picture.dart';
 import '../../widgets/round_progress.dart';
 import 'loud_quiet.dart';
+import '../../widgets/game_frame.dart';
 
 const Color _musicColor = Color(0xFFC94F6D);
 
@@ -184,44 +185,32 @@ class _LoudQuietScreenState extends State<LoudQuietScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFBEAF0),
       body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  BigRoundButton(
-                    icon: Icons.home_rounded,
-                    label: l10n.homeButton,
-                    color: YakoColors.olive,
-                    onPressed: () {
-                      _services.voice.stop();
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                  Expanded(
-                    child: Center(
-                      child: FriendView(
-                        Friend.mimi,
-                        height: 120,
-                        motion: _mimi,
-                      ),
-                    ),
-                  ),
-                  BigRoundButton(
-                    icon: _celebrating
-                        ? Icons.replay_rounded
-                        : Icons.volume_up_rounded,
-                    label: _celebrating
-                        ? l10n.playAgainButton
-                        : l10n.repeatButton,
-                    color: YakoColors.terracotta,
-                    onPressed: _celebrating ? _start : _ask,
-                  ),
-                ],
+        child: GameFrame(
+          topBar: [
+            BigRoundButton(
+              icon: Icons.home_rounded,
+              label: l10n.homeButton,
+              color: YakoColors.olive,
+              onPressed: () {
+                _services.voice.stop();
+                Navigator.of(context).pop();
+              },
+            ),
+            Expanded(
+              child: Center(
+                child: FriendView(Friend.mimi, height: 120, motion: _mimi),
               ),
             ),
+            BigRoundButton(
+              icon: _celebrating
+                  ? Icons.replay_rounded
+                  : Icons.volume_up_rounded,
+              label: _celebrating ? l10n.playAgainButton : l10n.repeatButton,
+              color: YakoColors.terracotta,
+              onPressed: _celebrating ? _start : _ask,
+            ),
+          ],
+          children: [
             if (session != null && session.pattern.length > 1)
               _PatternDots(
                 pattern: session.pattern,

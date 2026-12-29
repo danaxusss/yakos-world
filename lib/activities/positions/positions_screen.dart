@@ -15,6 +15,7 @@ import '../../widgets/prop_picture.dart';
 import '../picture_pick/picture_catalog.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'positions.dart';
+import '../../widgets/game_frame.dart';
 
 /// ARB key and text of the question for [place], e.g. "Which one is on the
 /// crate?".
@@ -224,14 +225,14 @@ class _PlacesScreenState extends State<PlacesScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFEFF3E0),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.qonfod,
+            reaction: _reaction,
+            friendHeight: 100,
+            onRepeat: _celebrating ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.qonfod,
-              reaction: _reaction,
-              friendHeight: 100,
-              onRepeat: _celebrating ? null : _ask,
-            ),
             body,
             if (session != null)
               RoundStars(

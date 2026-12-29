@@ -72,22 +72,29 @@ class _ParentGateButtonState extends State<ParentGateButton>
           onPointerUp: (_) => _cancel(),
           onPointerCancel: (_) => _cancel(),
           child: SizedBox.square(
-            dimension: 56,
+            dimension: 72,
             child: AnimatedBuilder(
               animation: _progress,
               builder: (context, child) => Stack(
                 alignment: Alignment.center,
                 children: [
-                  CircularProgressIndicator(
-                    value: _progress.value,
-                    strokeWidth: 4,
-                    color: YakoColors.terracotta,
-                    backgroundColor: Colors.black12,
+                  SizedBox.square(
+                    dimension: 60,
+                    child: CircularProgressIndicator(
+                      value: _progress.value,
+                      strokeWidth: 4,
+                      color: YakoColors.terracotta,
+                      backgroundColor: Colors.black12,
+                    ),
                   ),
                   child!,
                 ],
               ),
-              child: const Icon(Icons.lock_outline, color: Colors.black45),
+              child: const Icon(
+                Icons.lock_outline_rounded,
+                size: 32,
+                color: Colors.black54,
+              ),
             ),
           ),
         ),

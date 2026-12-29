@@ -12,6 +12,7 @@ import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import 'drag_match.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/game_frame.dart';
 
 /// Letter match: drag each letter onto its partner (capital to small letter
 /// in English and French; isolated to initial form in Arabic). Ages 2–3 tap
@@ -187,38 +188,30 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
         child: session == null
             // Content loads from the app bundle in a blink: no spinner.
             ? const SizedBox.expand()
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 120)),
-                        ),
-                        BigRoundButton(
-                          icon: session.isFinished
-                              ? Icons.replay_rounded
-                              : Icons.volume_up_rounded,
-                          label: session.isFinished
-                              ? l10n.playAgainButton
-                              : l10n.repeatButton,
-                          color: YakoColors.terracotta,
-                          onPressed: session.isFinished ? _start : _instruct,
-                        ),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 120))),
+                  BigRoundButton(
+                    icon: session.isFinished
+                        ? Icons.replay_rounded
+                        : Icons.volume_up_rounded,
+                    label: session.isFinished
+                        ? l10n.playAgainButton
+                        : l10n.repeatButton,
+                    color: YakoColors.terracotta,
+                    onPressed: session.isFinished ? _start : _instruct,
+                  ),
+                ],
+                children: [
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, c) {

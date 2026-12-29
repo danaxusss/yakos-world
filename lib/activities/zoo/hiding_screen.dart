@@ -18,6 +18,8 @@ import '../../widgets/round_progress.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'animal_sounds_pack.dart';
 import 'hiding.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 const Color _zooColor = Color(0xFF4E9A8A);
 
@@ -200,29 +202,27 @@ class _HidingScreenState extends State<HidingScreen> {
       maxSide: _AnimalCard.maxSide,
     );
     final side = max(grid.side, minTouchTarget);
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(pad),
-        child: Wrap(
-          alignment: WrapAlignment.center,
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final item in choices)
-              _AnimalCard(
-                key: ValueKey(
-                  '${session.roundIndex}/${item.id}/'
-                  '${_wobble == item.id ? _rustles : 0}',
-                ),
-                item: item,
-                label: item.word(_lang),
-                size: side,
-                wobble: _wobble == item.id,
-                right: session.isSolved && item.id == session.current.target.id,
-                onTap: () => _choose(item),
+    return GrowToFit(
+      padding: const EdgeInsets.all(pad),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: gap,
+        runSpacing: gap,
+        children: [
+          for (final item in choices)
+            _AnimalCard(
+              key: ValueKey(
+                '${session.roundIndex}/${item.id}/'
+                '${_wobble == item.id ? _rustles : 0}',
               ),
-          ],
-        ),
+              item: item,
+              label: item.word(_lang),
+              size: side,
+              wobble: _wobble == item.id,
+              right: session.isSolved && item.id == session.current.target.id,
+              onTap: () => _choose(item),
+            ),
+        ],
       ),
     );
   }
@@ -236,40 +236,30 @@ class _HidingScreenState extends State<HidingScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 90)),
-                        ),
-                        BigRoundButton(
-                          icon: _celebrating
-                              ? Icons.replay_rounded
-                              : Icons.volume_up_rounded,
-                          label: _celebrating
-                              ? l10n.playAgainButton
-                              : l10n.repeatButton,
-                          color: YakoColors.terracotta,
-                          onPressed: _celebrating
-                              ? () => setState(_start)
-                              : _ask,
-                        ),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 90))),
+                  BigRoundButton(
+                    icon: _celebrating
+                        ? Icons.replay_rounded
+                        : Icons.volume_up_rounded,
+                    label: _celebrating
+                        ? l10n.playAgainButton
+                        : l10n.repeatButton,
+                    color: YakoColors.terracotta,
+                    onPressed: _celebrating ? () => setState(_start) : _ask,
+                  ),
+                ],
+                children: [
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, box) {

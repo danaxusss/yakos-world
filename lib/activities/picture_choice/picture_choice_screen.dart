@@ -16,6 +16,7 @@ import 'picture.dart';
 import 'picture_choice_session.dart';
 import 'picture_game.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/game_frame.dart';
 
 /// Screen of the picture-choice template: an optional row of pictures with a
 /// gap, and big picture cards to choose from. See [PictureGame].
@@ -192,35 +193,27 @@ class _PictureChoiceScreenState extends State<PictureChoiceScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 120)),
-                        ),
-                        if (!_celebrating)
-                          BigRoundButton(
-                            icon: Icons.volume_up_rounded,
-                            label: l10n.repeatButton,
-                            color: YakoColors.terracotta,
-                            onPressed: _ask,
-                          ),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 120))),
+                  if (!_celebrating)
+                    BigRoundButton(
+                      icon: Icons.volume_up_rounded,
+                      label: l10n.repeatButton,
+                      color: YakoColors.terracotta,
+                      onPressed: _ask,
+                    ),
+                ],
+                children: [
                   if (_celebrating)
                     Expanded(
                       child: Center(
@@ -295,7 +288,7 @@ class _PromptRow extends StatelessWidget {
                 aspectRatio: 1,
                 child: Container(
                   margin: const EdgeInsets.all(4),
-                  constraints: const BoxConstraints(maxWidth: 140),
+                  constraints: const BoxConstraints(maxWidth: 190),
                   decoration: BoxDecoration(
                     color: picture == null && answer == null
                         ? const Color(0x22C8643B)
@@ -341,7 +334,7 @@ class ChoiceCard extends StatelessWidget {
 
   /// Cards stay well above the 72 px minimum touch target.
   static const double minSize = 120;
-  static const double maxSize = 220;
+  static const double maxSize = 340;
 
   final Picture picture;
   final VoidCallback onTap;

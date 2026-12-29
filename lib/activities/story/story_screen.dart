@@ -449,16 +449,23 @@ class _StoryScreenState extends State<StoryScreen> {
           active: session.page.interaction.type == StoryInteractionType.tap,
           child: _bouncing(
             'c${session.index}.$i',
-            Image.asset(
-              asset,
-              key: ValueKey(asset),
-              // A fixed box: big to tap even before the picture loads.
-              width: height * 0.75,
-              height: height,
-              fit: BoxFit.contain,
-              alignment: Alignment.bottomCenter,
-              excludeFromSemantics: true,
-            ),
+            isPortrait(asset)
+                ? _Portrait(
+                    asset,
+                    key: ValueKey(asset),
+                    size: min(height, 230),
+                    color: widget.color,
+                  )
+                : Image.asset(
+                    asset,
+                    key: ValueKey(asset),
+                    // A fixed box: big to tap even before the picture loads.
+                    width: height * 0.75,
+                    height: height,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.bottomCenter,
+                    excludeFromSemantics: true,
+                  ),
           ),
         ),
       ),
@@ -646,3 +653,47 @@ class _StoryScreenState extends State<StoryScreen> {
 /// reading direction; turning back comes from the other side.
 double pageSlideFrom({required bool forward, required bool rtl}) =>
     forward != rtl ? 1 : -1;
+
+/// Pictures that only show a character from the chest up.
+bool isPortrait(String asset) => asset.contains('/expression_');
+
+/// A chest-up picture in a round frame, so a character in a scene never looks
+/// cut in half.
+class _Portrait extends StatelessWidget {
+  const _Portrait(
+    this.asset, {
+    super.key,
+    required this.size,
+    required this.color,
+  });
+
+  final String asset;
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    padding: const EdgeInsets.all(6),
+    decoration: const BoxDecoration(
+      color: Colors.white,
+      shape: BoxShape.circle,
+      boxShadow: [BoxShadow(blurRadius: 8, color: Color(0x44000000))],
+    ),
+    child: ClipOval(
+      child: ColoredBox(
+        color: Color.lerp(Colors.white, color, 0.3)!,
+        child: Padding(
+          padding: EdgeInsets.only(top: size * 0.07),
+          child: Image.asset(
+            asset,
+            fit: BoxFit.contain,
+            alignment: Alignment.bottomCenter,
+            excludeFromSemantics: true,
+          ),
+        ),
+      ),
+    ),
+  );
+}

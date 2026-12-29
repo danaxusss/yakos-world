@@ -14,6 +14,7 @@ import '../../widgets/yako_image.dart';
 import 'memory_pack.dart';
 import 'memory_session.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/game_frame.dart';
 
 /// Pictures for the memory cards (tools/art/make_pictures.py).
 final Map<String, String> memoryPictures = {
@@ -127,40 +128,30 @@ class _MemoryScreenState extends State<MemoryScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 150)),
-                        ),
-                        BigRoundButton(
-                          icon: session.isFinished
-                              ? Icons.replay_rounded
-                              : Icons.volume_up_rounded,
-                          label: session.isFinished
-                              ? l10n.playAgainButton
-                              : l10n.repeatButton,
-                          color: YakoColors.terracotta,
-                          onPressed: session.isFinished
-                              ? _start
-                              : _sayInstruction,
-                        ),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 150))),
+                  BigRoundButton(
+                    icon: session.isFinished
+                        ? Icons.replay_rounded
+                        : Icons.volume_up_rounded,
+                    label: session.isFinished
+                        ? l10n.playAgainButton
+                        : l10n.repeatButton,
+                    color: YakoColors.terracotta,
+                    onPressed: session.isFinished ? _start : _sayInstruction,
+                  ),
+                ],
+                children: [
                   Expanded(
                     child: Center(
                       child: Padding(

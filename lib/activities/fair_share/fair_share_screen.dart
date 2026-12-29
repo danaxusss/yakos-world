@@ -15,6 +15,8 @@ import '../../widgets/friend_game_bar.dart';
 import '../../widgets/prop_picture.dart';
 import '../feed_camel/feed_camel_screen.dart' show DateFruit;
 import 'fair_share.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 /// "Fair share" on Number Beach: share the dates on the tray between the
 /// cousins' plates so that everyone has the same (idea from GCompris "Share
@@ -241,14 +243,14 @@ class _FairShareScreenState extends State<FairShareScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF6E7C8),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.jamal,
+            reaction: _reaction,
+            friendHeight: short ? 72 : 130,
+            onRepeat: _celebrating ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.jamal,
-              reaction: _reaction,
-              friendHeight: short ? 72 : 130,
-              onRepeat: _celebrating ? null : _ask,
-            ),
             ...play,
             Padding(
               padding: EdgeInsets.only(top: short ? 4 : 8),
@@ -495,22 +497,20 @@ class _Tray extends StatelessWidget {
       key: const ValueKey('tray'),
       borderRadius: BorderRadius.circular(32),
       onTap: onTap,
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(8),
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            children: [
-              for (var i = 0; i < count; i++)
-                Padding(
-                  padding: const EdgeInsets.all(4),
-                  child: SizedBox.square(
-                    dimension: dateSize,
-                    child: const DateFruit(),
-                  ),
+      child: GrowToFit(
+        padding: const EdgeInsets.all(8),
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          children: [
+            for (var i = 0; i < count; i++)
+              Padding(
+                padding: const EdgeInsets.all(4),
+                child: SizedBox.square(
+                  dimension: dateSize,
+                  child: const DateFruit(),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     ),

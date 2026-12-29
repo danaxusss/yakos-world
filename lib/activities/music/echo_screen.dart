@@ -15,6 +15,7 @@ import 'music_pad_screen.dart';
 import 'sound_pad_pack.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/round_progress.dart';
+import '../../widgets/game_frame.dart';
 
 /// Copy the tune (ages 2–8): Yako plays a few notes on the xylophone, the
 /// child plays them back. Toddlers see the next bar glow.
@@ -167,40 +168,30 @@ class _EchoScreenState extends State<EchoScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 130)),
-                        ),
-                        BigRoundButton(
-                          icon: session.isFinished
-                              ? Icons.replay_rounded
-                              : Icons.hearing_rounded,
-                          label: session.isFinished
-                              ? l10n.playAgainButton
-                              : l10n.echoListenAgain,
-                          color: YakoColors.terracotta,
-                          onPressed: session.isFinished
-                              ? _start
-                              : () => _playTune(),
-                        ),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 130))),
+                  BigRoundButton(
+                    icon: session.isFinished
+                        ? Icons.replay_rounded
+                        : Icons.hearing_rounded,
+                    label: session.isFinished
+                        ? l10n.playAgainButton
+                        : l10n.echoListenAgain,
+                    color: YakoColors.terracotta,
+                    onPressed: session.isFinished ? _start : () => _playTune(),
+                  ),
+                ],
+                children: [
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(

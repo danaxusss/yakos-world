@@ -10,6 +10,7 @@ import '../../widgets/big_round_button.dart';
 import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
 import 'song_box_pack.dart';
+import '../../widgets/game_frame.dart';
 
 /// Song box on Music Studio: big cards, one per song. Tap a card to hear the
 /// song, tap it again to stop. Free listening: nothing to get right or wrong.
@@ -86,42 +87,36 @@ class _SongBoxScreenState extends State<SongBoxScreen> {
     final pack = _pack;
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  BigRoundButton(
-                    icon: Icons.home_rounded,
-                    label: l10n.homeButton,
-                    color: YakoColors.olive,
-                    onPressed: () {
-                      _services.voice.stop();
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                  Expanded(
-                    child: Center(
-                      child: YakoImage(
-                        _playing == null ? YakoPose.listening : YakoPose.happy,
-                        height: 130,
-                      ),
-                    ),
-                  ),
-                  BigRoundButton(
-                    icon: Icons.volume_up_rounded,
-                    label: l10n.repeatButton,
-                    color: YakoColors.terracotta,
-                    onPressed: () {
-                      _services.voice.stop();
-                      _sayInstruction();
-                    },
-                  ),
-                ],
+        child: GameFrame(
+          topBar: [
+            BigRoundButton(
+              icon: Icons.home_rounded,
+              label: l10n.homeButton,
+              color: YakoColors.olive,
+              onPressed: () {
+                _services.voice.stop();
+                Navigator.of(context).pop();
+              },
+            ),
+            Expanded(
+              child: Center(
+                child: YakoImage(
+                  _playing == null ? YakoPose.listening : YakoPose.happy,
+                  height: 130,
+                ),
               ),
             ),
+            BigRoundButton(
+              icon: Icons.volume_up_rounded,
+              label: l10n.repeatButton,
+              color: YakoColors.terracotta,
+              onPressed: () {
+                _services.voice.stop();
+                _sayInstruction();
+              },
+            ),
+          ],
+          children: [
             Expanded(
               child: pack == null
                   ? const Center(child: CircularProgressIndicator())

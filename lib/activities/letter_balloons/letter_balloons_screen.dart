@@ -17,6 +17,7 @@ import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
 import 'letter_balloons.dart';
 import 'letter_balloons_game.dart';
+import '../../widgets/game_frame.dart';
 
 /// "Letter balloons" in Letter Garden: balloons float up, each with a
 /// letter. Kiki says a sound; the child pops every balloon with it. Uses the
@@ -212,18 +213,33 @@ class _LetterBalloonsScreenState extends State<LetterBalloonsScreen> {
       body: SafeArea(
         child: session == null || game == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
+            : GameFrame.friend(
+                friendBar: FriendGameBar(
+                  friend: Friend.kiki,
+                  reaction: _reaction,
+                  onRepeat: _celebrating ? null : _ask,
+                ),
                 children: [
-                  FriendGameBar(
-                    friend: Friend.kiki,
-                    reaction: _reaction,
-                    onRepeat: _celebrating ? null : _ask,
-                  ),
                   if (_celebrating)
                     Expanded(child: PlayAgainButton(onPressed: _newGame))
                   else ...[
                     _RoundGoal(session: session, lang: _lang),
-                    Expanded(child: GameWidget(game: game)),
+                    Expanded(
+                      // Balloons fade away under the top bar, so they never
+                      // cover the home button.
+                      child: ClipRect(
+                        child: ShaderMask(
+                          blendMode: BlendMode.dstIn,
+                          shaderCallback: (rect) => const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Color(0x00FFFFFF), Color(0xFFFFFFFF)],
+                            stops: [0, 0.12],
+                          ).createShader(rect),
+                          child: GameWidget(game: game),
+                        ),
+                      ),
+                    ),
                   ],
                   RoundStars(
                     total: session.totalRounds,

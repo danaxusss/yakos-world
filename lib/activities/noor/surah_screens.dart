@@ -15,6 +15,8 @@ import '../../widgets/screen_fit.dart';
 import '../../widgets/yako_image.dart';
 import 'recitation_session.dart';
 import 'surah_pack.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 /// Font for Quran text: KFGQPC Uthmanic Warsh, matching the source data.
 const String quranFontFamily = 'KFGQPCWarsh';
@@ -140,39 +142,33 @@ class _SurahsScreenState extends State<SurahsScreen> {
     return Scaffold(
       backgroundColor: Color.lerp(YakoColors.sand, noorGreen, 0.12),
       body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  BigRoundButton(
-                    icon: Icons.home_rounded,
-                    label: l10n.homeButton,
-                    color: YakoColors.olive,
-                    onPressed: () {
-                      _services.voice.stop();
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                  Expanded(
-                    child: Center(
-                      child: YakoImage(
-                        YakoPose.listening,
-                        height: isShortScreen(context) ? 88 : 150,
-                      ),
-                    ),
-                  ),
-                  BigRoundButton(
-                    icon: Icons.volume_up_rounded,
-                    label: l10n.repeatButton,
-                    color: YakoColors.terracotta,
-                    onPressed: _sayInstruction,
-                  ),
-                ],
+        child: GameFrame(
+          topBar: [
+            BigRoundButton(
+              icon: Icons.home_rounded,
+              label: l10n.homeButton,
+              color: YakoColors.olive,
+              onPressed: () {
+                _services.voice.stop();
+                Navigator.of(context).pop();
+              },
+            ),
+            Expanded(
+              child: Center(
+                child: YakoImage(
+                  YakoPose.listening,
+                  height: isShortScreen(context) ? 88 : 150,
+                ),
               ),
             ),
+            BigRoundButton(
+              icon: Icons.volume_up_rounded,
+              label: l10n.repeatButton,
+              color: YakoColors.terracotta,
+              onPressed: _sayInstruction,
+            ),
+          ],
+          children: [
             Expanded(
               child: pack == null
                   ? const Center(child: CircularProgressIndicator())
@@ -187,26 +183,24 @@ class _SurahsScreenState extends State<SurahsScreen> {
                         final width = fit < SurahTile.minWidth
                             ? SurahTile.maxWidth
                             : min(fit, SurahTile.maxWidth);
-                        return Center(
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.all(gap),
-                            child: Wrap(
-                              alignment: WrapAlignment.center,
-                              spacing: gap,
-                              runSpacing: gap,
-                              children: [
-                                for (final surah in pack.surahs)
-                                  SurahTile(
-                                    surah: surah,
-                                    width: width,
-                                    showTransliteration: _lang != 'ar',
-                                    stars: SurahProgress.stars(
-                                      _listens[surah.number] ?? 0,
-                                    ),
-                                    onTap: () => _open(surah),
+                        return GrowToFit(
+                          padding: const EdgeInsets.all(gap),
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: gap,
+                            runSpacing: gap,
+                            children: [
+                              for (final surah in pack.surahs)
+                                SurahTile(
+                                  surah: surah,
+                                  width: width,
+                                  showTransliteration: _lang != 'ar',
+                                  stars: SurahProgress.stars(
+                                    _listens[surah.number] ?? 0,
                                   ),
-                              ],
-                            ),
+                                  onTap: () => _open(surah),
+                                ),
+                            ],
                           ),
                         );
                       },
@@ -468,48 +462,40 @@ class _RecitationScreenState extends State<RecitationScreen> {
     return Scaffold(
       backgroundColor: Color.lerp(YakoColors.sand, noorGreen, 0.08),
       body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  BigRoundButton(
-                    icon: Icons.arrow_back_rounded,
-                    label: l10n.backButton,
-                    color: YakoColors.olive,
-                    onPressed: () {
-                      _pause();
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                  Expanded(child: Center(child: YakoImage(_yako, height: 130))),
-                  BigRoundButton(
-                    icon: _repeatAfterMe
-                        ? Icons.record_voice_over_rounded
-                        : Icons.voice_over_off_rounded,
-                    label: _repeatAfterMe
-                        ? l10n.noorRepeatOn
-                        : l10n.noorRepeatOff,
-                    color: _repeatAfterMe ? YakoColors.terracotta : Colors.grey,
-                    size: minTouchTarget,
-                    onPressed: _toggleRepeat,
-                  ),
-                  const SizedBox(width: 12),
-                  BigRoundButton(
-                    icon: playing
-                        ? Icons.pause_rounded
-                        : (_session.isFinished
-                              ? Icons.replay_rounded
-                              : Icons.play_arrow_rounded),
-                    label: playing ? l10n.pauseButton : l10n.playButton,
-                    color: noorGreen,
-                    onPressed: playing ? _pause : _play,
-                  ),
-                ],
-              ),
+        child: GameFrame(
+          topBar: [
+            BigRoundButton(
+              icon: Icons.arrow_back_rounded,
+              label: l10n.backButton,
+              color: YakoColors.olive,
+              onPressed: () {
+                _pause();
+                Navigator.of(context).pop();
+              },
             ),
+            Expanded(child: Center(child: YakoImage(_yako, height: 130))),
+            BigRoundButton(
+              icon: _repeatAfterMe
+                  ? Icons.record_voice_over_rounded
+                  : Icons.voice_over_off_rounded,
+              label: _repeatAfterMe ? l10n.noorRepeatOn : l10n.noorRepeatOff,
+              color: _repeatAfterMe ? YakoColors.terracotta : Colors.grey,
+              size: minTouchTarget,
+              onPressed: _toggleRepeat,
+            ),
+            const SizedBox(width: 12),
+            BigRoundButton(
+              icon: playing
+                  ? Icons.pause_rounded
+                  : (_session.isFinished
+                        ? Icons.replay_rounded
+                        : Icons.play_arrow_rounded),
+              label: playing ? l10n.pauseButton : l10n.playButton,
+              color: noorGreen,
+              onPressed: playing ? _pause : _play,
+            ),
+          ],
+          children: [
             if (_hasRecitation == false)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
