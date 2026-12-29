@@ -7,7 +7,7 @@ import '../../app/theme.dart';
 import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
-import '../../widgets/emoji_picture.dart';
+import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
 import 'song_box_pack.dart';
 
@@ -195,7 +195,12 @@ class _SongCard extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            EmojiPicture(song.picture, size: 72),
+                            PictureArt(
+                              song.picture,
+                              size: 96,
+                              fallback: Icons.queue_music_rounded,
+                              fallbackColor: Colors.white,
+                            ),
                             Icon(
                               playing
                                   ? Icons.stop_rounded

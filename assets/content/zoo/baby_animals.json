@@ -3,7 +3,7 @@
   "template": "pair_choice",
   "status": "draft",
   "rounds": 5,
-  "note": "Pictures are emoji until the illustrator's animals arrive: a face emoji stands for the baby, the whole-body emoji for its mother. \"the\" is the form used inside the instructions (\"le chaton cherche sa maman\", \"أين بيت النحلة؟\"). Arabic baby words are masculine because the instruction says أُمِّهِ. Word clips go in assets/audio/<lang>/animals/<id>.mp3. Words need native-speaker review.",
+  "note": "Pictures are in assets/pictures/zoo_families/ (sheet_families_v6, sheet_homes_v6); the emoji are the fallback. \"the\" is the form used inside the instructions (\"le chaton cherche sa maman\", \"أين بيت النحلة؟\"). Arabic baby words are masculine because the instruction says أُمِّهِ. Word clips go in assets/audio/<lang>/animals/<id>.mp3. Words need native-speaker review.",
   "pairs": [
     {"id": "kitten", "kind": "mother", "from": "🐱", "to": "🐈",
      "the": {"en": "the kitten", "ar": "القُطَيْطُ", "fr": "le chaton"},

@@ -11,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
 import '../../widgets/picture_art.dart';
+import '../../widgets/prop_picture.dart';
 import '../picture_pick/picture_catalog.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'positions.dart';
@@ -327,7 +328,24 @@ class _SceneCardState extends State<_SceneCard>
       top: s * crateTop,
       width: s * (crateRight - crateLeft),
       height: s * (ground - crateTop),
-      child: const CustomPaint(painter: _CratePainter()),
+      child: Stack(
+        children: [
+          const Positioned.fill(child: CustomPaint(painter: _CratePainter())),
+          Align(
+            alignment: Alignment.topCenter,
+            child: FractionallySizedBox(
+              heightFactor: _crateBody,
+              child: Image.asset(
+                propPath('crate_front'),
+                fit: BoxFit.fill,
+                filterQuality: FilterQuality.medium,
+                excludeFromSemantics: true,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
     return AnimatedBuilder(
       animation: _shake,
@@ -385,6 +403,10 @@ class _SceneCardState extends State<_SceneCard>
 }
 
 /// A wooden crate standing on four short legs, open at the top.
+/// Height of the crate itself; the rest is its legs.
+const double _crateBody = 0.58;
+
+/// The legs, and a plain crate under the picture.
 class _CratePainter extends CustomPainter {
   const _CratePainter();
 
@@ -392,8 +414,7 @@ class _CratePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    // Body covers the top 54% (the crate); legs below.
-    final bodyH = h * 0.54;
+    final bodyH = h * _crateBody;
     final wood = Paint()..color = const Color(0xFFC68B4E);
     final dark = Paint()..color = const Color(0xFF8A5A2B);
     final legW = w * 0.08;

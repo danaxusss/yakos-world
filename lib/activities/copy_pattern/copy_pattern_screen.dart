@@ -11,6 +11,7 @@ import '../../characters/friends.dart';
 import '../../content/colors_pack.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/picture_art.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/friend_game_bar.dart';
 import 'copy_pattern.dart';
@@ -286,7 +287,7 @@ class _CopyPatternScreenState extends State<CopyPatternScreen> {
               child: _looking
                   ? _Train(
                       key: const ValueKey('model'),
-                      cells: [for (final c in session.model) _color(c).color],
+                      cells: session.model,
                       label: l10n.copyPatternModel,
                     )
                   : Center(
@@ -303,10 +304,7 @@ class _CopyPatternScreenState extends State<CopyPatternScreen> {
           Expanded(
             child: _Train(
               key: ValueKey('copy${session.roundIndex}'),
-              cells: [
-                for (final c in session.copy)
-                  c == null ? null : _color(c).color,
-              ],
+              cells: session.copy,
               wrong: session.wrongCells,
               wobble: _wobble,
               onTap: _looking ? null : _paint,
@@ -316,6 +314,9 @@ class _CopyPatternScreenState extends State<CopyPatternScreen> {
         ],
       );
 }
+
+/// A picture of the train (`assets/pictures/train/`): the engine faces left.
+String trainPicture(String name) => picturePath('train', name);
 
 /// An empty or filled cell: a dashed-looking pale square until painted.
 Widget _cell(Color? color, {bool wrong = false}) => AnimatedContainer(
@@ -379,7 +380,8 @@ class _Grid extends StatelessWidget {
   );
 }
 
-/// A train: the engine at the front (start side), then one wagon per cell.
+/// A train: the engine at the front (start side), then one wagon per cell,
+/// each in the picture of its colour (white until painted).
 class _Train extends StatelessWidget {
   const _Train({
     super.key,
@@ -390,7 +392,8 @@ class _Train extends StatelessWidget {
     this.onTap,
   });
 
-  final List<Color?> cells;
+  /// Colour ids, null for a wagon that is not painted yet.
+  final List<String?> cells;
   final String label;
   final Set<int> wrong;
   final int wobble;
@@ -412,10 +415,13 @@ class _Train extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.train_rounded,
-                  size: size * 1.2,
-                  color: const Color(0xFF3B3B3B),
+                Transform.flip(
+                  flipX: Directionality.of(context) == TextDirection.rtl,
+                  child: PictureArt(
+                    trainPicture('engine'),
+                    size: size * 1.2,
+                    fallback: Icons.train_rounded,
+                  ),
                 ),
                 for (var i = 0; i < cells.length; i++)
                   Padding(
@@ -423,29 +429,20 @@ class _Train extends StatelessWidget {
                     child: GestureDetector(
                       key: onTap == null ? null : ValueKey('cell$i'),
                       onTap: onTap == null ? null : () => onTap!(i),
-                      child: SizedBox(
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
                         width: size,
                         height: size,
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: _cell(cells[i], wrong: wrong.contains(i)),
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: List.generate(
-                                2,
-                                (_) => Container(
-                                  width: size * 0.22,
-                                  height: size * 0.22,
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFF3B3B3B),
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+                        decoration: BoxDecoration(
+                          color: wrong.contains(i)
+                              ? const Color(0x55E08A2E)
+                              : const Color(0x00E08A2E),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: PictureArt(
+                          trainPicture('wagon_${cells[i] ?? 'white'}'),
+                          size: size,
+                          fallback: Icons.directions_railway_rounded,
                         ),
                       ),
                     ),

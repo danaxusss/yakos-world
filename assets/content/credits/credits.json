@@ -365,6 +365,184 @@
       "files": [
         "assets/audio/songs/twinkle_tune.mp3"
       ]
+    },
+    {
+      "work": "Our Old Nursery Rhymes (Alfred Moffat, 1911), sung recording",
+      "author": "Sigma Alpha Iota, California State University Stanislaus, for LibriVox (2007)",
+      "licence": "Public domain",
+      "source": "https://archive.org/details/nursery_rhymes_librivox",
+      "changes": "Each song cut out, converted to mono MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/mary_had_a_lamb.mp3",
+        "assets/audio/songs/twinkle_star.mp3",
+        "assets/audio/songs/humpty_dumpty.mp3",
+        "assets/audio/songs/little_dog_gone.mp3",
+        "assets/audio/songs/little_cat.mp3",
+        "assets/audio/songs/pat_a_cake.mp3",
+        "assets/audio/songs/polly_kettle.mp3",
+        "assets/audio/songs/cock_horse.mp3",
+        "assets/audio/songs/miss_muffet.mp3"
+      ],
+      "cuts": {
+        "assets/audio/songs/mary_had_a_lamb.mp3": [
+          "https://archive.org/download/nursery_rhymes_librivox/ouroldnurseryrhymes_moffat.mp3",
+          75.4,
+          160.8
+        ],
+        "assets/audio/songs/twinkle_star.mp3": [
+          "https://archive.org/download/nursery_rhymes_librivox/ouroldnurseryrhymes_moffat.mp3",
+          911.9,
+          941.1
+        ],
+        "assets/audio/songs/humpty_dumpty.mp3": [
+          "https://archive.org/download/nursery_rhymes_librivox/ouroldnurseryrhymes_moffat.mp3",
+          656.1,
+          677.2
+        ],
+        "assets/audio/songs/little_dog_gone.mp3": [
+          "https://archive.org/download/nursery_rhymes_librivox/ouroldnurseryrhymes_moffat.mp3",
+          677.9,
+          697.1
+        ],
+        "assets/audio/songs/little_cat.mp3": [
+          "https://archive.org/download/nursery_rhymes_librivox/ouroldnurseryrhymes_moffat.mp3",
+          575.1,
+          612.4
+        ],
+        "assets/audio/songs/pat_a_cake.mp3": [
+          "https://archive.org/download/nursery_rhymes_librivox/ouroldnurseryrhymes_moffat.mp3",
+          493.9,
+          538.0
+        ],
+        "assets/audio/songs/polly_kettle.mp3": [
+          "https://archive.org/download/nursery_rhymes_librivox/ouroldnurseryrhymes_moffat.mp3",
+          1366.0,
+          1390.2
+        ],
+        "assets/audio/songs/cock_horse.mp3": [
+          "https://archive.org/download/nursery_rhymes_librivox/ouroldnurseryrhymes_moffat.mp3",
+          1087.4,
+          1112.6
+        ],
+        "assets/audio/songs/miss_muffet.mp3": [
+          "https://archive.org/download/nursery_rhymes_librivox/ouroldnurseryrhymes_moffat.mp3",
+          720.1,
+          745.9
+        ]
+      }
+    },
+    {
+      "work": "The Baby's Opera (Walter Crane, 1877), sung recording",
+      "author": "Jenn Broda, for LibriVox (2021)",
+      "licence": "Public domain",
+      "source": "https://archive.org/details/thebabysopera_2103_librivox",
+      "changes": "Each song cut out, converted to mono MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/mulberry_bush.mp3",
+        "assets/audio/songs/girls_and_boys.mp3",
+        "assets/audio/songs/my_garden.mp3",
+        "assets/audio/songs/lavenders_blue.mp3",
+        "assets/audio/songs/pussycat.mp3",
+        "assets/audio/songs/hickory_dickory.mp3",
+        "assets/audio/songs/song_of_sixpence.mp3",
+        "assets/audio/songs/bo_peep.mp3",
+        "assets/audio/songs/black_sheep.mp3",
+        "assets/audio/songs/over_the_hills.mp3",
+        "assets/audio/songs/little_nut_tree.mp3",
+        "assets/audio/songs/warm_hands.mp3",
+        "assets/audio/songs/jack_and_jill.mp3",
+        "assets/audio/songs/dance_a_baby.mp3",
+        "assets/audio/songs/hush_a_by.mp3",
+        "assets/audio/songs/hey_diddle.mp3",
+        "assets/audio/songs/apple_tree.mp3"
+      ],
+      "cuts": {
+        "assets/audio/songs/mulberry_bush.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_02_crane_128kb.mp3",
+          16.2,
+          41.6
+        ],
+        "assets/audio/songs/girls_and_boys.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_01_crane_128kb.mp3",
+          25.2,
+          55.4
+        ],
+        "assets/audio/songs/my_garden.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_05_crane_128kb.mp3",
+          14.2,
+          30.0
+        ],
+        "assets/audio/songs/lavenders_blue.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_07_crane_128kb.mp3",
+          14.1,
+          48.6
+        ],
+        "assets/audio/songs/pussycat.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_10_crane_128kb.mp3",
+          14.1,
+          30.1
+        ],
+        "assets/audio/songs/hickory_dickory.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_12_crane_128kb.mp3",
+          13.5,
+          29.2
+        ],
+        "assets/audio/songs/song_of_sixpence.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_20_crane_128kb.mp3",
+          15.5,
+          55.3
+        ],
+        "assets/audio/songs/bo_peep.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_21_crane_128kb.mp3",
+          13.8,
+          77.8
+        ],
+        "assets/audio/songs/black_sheep.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_22_crane_128kb.mp3",
+          12.35,
+          33.3
+        ],
+        "assets/audio/songs/over_the_hills.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_25_crane_128kb.mp3",
+          17.0,
+          65.2
+        ],
+        "assets/audio/songs/little_nut_tree.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_27_crane_128kb.mp3",
+          15.6,
+          37.5
+        ],
+        "assets/audio/songs/warm_hands.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_32_crane_128kb.mp3",
+          13.9,
+          27.0
+        ],
+        "assets/audio/songs/jack_and_jill.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_33_crane_128kb.mp3",
+          14.9,
+          31.5
+        ],
+        "assets/audio/songs/dance_a_baby.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_34_crane_128kb.mp3",
+          14.0,
+          30.3
+        ],
+        "assets/audio/songs/hush_a_by.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_35_crane_128kb.mp3",
+          14.4,
+          36.4
+        ],
+        "assets/audio/songs/hey_diddle.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_37_crane_128kb.mp3",
+          14.6,
+          32.2
+        ],
+        "assets/audio/songs/apple_tree.mp3": [
+          "https://archive.org/download/thebabysopera_2103_librivox/babysopera_04_crane_128kb.mp3",
+          14.3,
+          41.4
+        ]
+      }
     }
   ]
 }

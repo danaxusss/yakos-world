@@ -70,6 +70,23 @@ class ActivityEntry {
 String islandPicture(String islandId) =>
     'assets/pictures/islands/$islandId.png';
 
+/// The scene behind the games of the island with [islandId].
+String islandScene(String islandId) {
+  final scene = switch (islandId) {
+    'letters' => 'meadow',
+    'numbers' => 'sea',
+    'logic' => 'forest',
+    'robots' => 'workshop',
+    'zoo' => 'savanna',
+    'music' => 'music_room',
+    'art' => 'art_studio',
+    'values' => 'home',
+    'stories' => 'park',
+    _ => 'garden',
+  };
+  return 'assets/pictures/scenes/$scene.jpg';
+}
+
 /// One island of the world map: a learning domain from the plan.
 class Island {
   const Island({

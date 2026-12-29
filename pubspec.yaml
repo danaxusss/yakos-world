@@ -105,6 +105,9 @@ flutter:
     - assets/pictures/stickers/
     - assets/pictures/stickers/games/
     - assets/pictures/islands/
+    - assets/pictures/songs/
+    - assets/pictures/traffic/
+    - assets/pictures/train/
     - assets/pictures/openmoji/
     - assets/content/colors/
     - assets/content/colouring/
