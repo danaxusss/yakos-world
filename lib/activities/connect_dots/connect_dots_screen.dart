@@ -21,6 +21,13 @@ double dotSizeFor(DotsLevel level) => switch (level) {
   DotsLevel.hard => 58,
 };
 
+/// The box around all [dots].
+Rect dotsBounds(List<Offset> dots) => dots.isEmpty
+    ? const Rect.fromLTWH(0, 0, 1, 1)
+    : dots
+          .map((d) => Rect.fromPoints(d, d))
+          .reduce((a, b) => a.expandToInclude(b));
+
 /// Distance between the two nearest dots, on a board one unit wide.
 double closestDots(List<Offset> dots) {
   var best = 1.0;
@@ -250,18 +257,27 @@ class DotsBoard extends StatelessWidget {
     final dots = session.dots;
     return LayoutBuilder(
       builder: (context, c) {
-        final side = min(c.maxWidth, c.maxHeight);
-        // On a small board, dots shrink until neighbours no longer overlap.
+        // The picture fills the board, whatever its shape.
+        final box = dotsBounds(dots);
+        double spanFor(double dot) => max(
+          1,
+          min(
+            (c.maxWidth - dot) / max(box.width, 0.1),
+            (c.maxHeight - dot) / max(box.height, 0.1),
+          ),
+        );
+        // On a small board, dots shrink until neighbours hardly overlap.
+        final full = dotSizeFor(session.level);
         final dotSize = min(
-          dotSizeFor(session.level),
-          max(28.0, closestDots(dots) * side * 0.85),
+          full,
+          max(32.0, closestDots(dots) * spanFor(full) * 1.05),
         );
         final inset = dotSize / 2;
-        final span = max(1.0, side - 2 * inset);
+        final span = spanFor(dotSize);
         Offset toBoard(Offset p) =>
-            Offset(inset + p.dx * span, inset + p.dy * span);
+            (p - box.topLeft) * span + Offset(inset, inset);
         Offset fromBoard(Offset p) =>
-            Offset((p.dx - inset) / span, (p.dy - inset) / span);
+            (p - Offset(inset, inset)) / span + box.topLeft;
         // A touch counts within a dot's reach, a little beyond its edge.
         final reach = max(dotSize * 0.6, 30) / span;
 
@@ -278,8 +294,9 @@ class DotsBoard extends StatelessWidget {
 
         final points = [for (final p in dots) toBoard(p)];
         return Center(
-          child: SizedBox.square(
-            dimension: side,
+          child: SizedBox(
+            width: box.width * span + dotSize,
+            height: box.height * span + dotSize,
             child: GestureDetector(
               key: const ValueKey('dotsBoard'),
               behavior: HitTestBehavior.opaque,
