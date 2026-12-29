@@ -37,5 +37,9 @@ assets/audio/quran/warsh/*.mp3
 
 # Songs waiting for the rights holder's permission: private test builds only.
 assets/audio/songs/testing/*.mp3
+
+# Videos waiting for permission: private test builds only.
+assets/videos/testing/*
+!assets/videos/testing/.gitkeep
 __pycache__/
 tools/store/out/

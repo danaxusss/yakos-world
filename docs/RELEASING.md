@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | Android | `…-android.apk`, `…-android.aab` | APK to install directly; AAB for Google Play |
 | Web | `…-web.zip` | Static files; host anywhere |
-| Linux | `…-linux-x64.tar.gz` | Run `./yakos_world` |
+| Linux | `…-linux-x64.tar.gz` | Run `./yakos_world` (needs `libmpv2` and FFmpeg installed, for Yako TV) |
 | Windows | `…-windows-x64.zip` | Run `yakos_world.exe` |
 | macOS | `…-macos.zip` | Unsigned: right-click, Open the first time |
 | iOS | none | Built only as a check; needs an Apple account to ship |

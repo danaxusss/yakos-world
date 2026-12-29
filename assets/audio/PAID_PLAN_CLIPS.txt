@@ -600,6 +600,10 @@ assets/audio/ar/ui/trafficJamRestart.mp3
 assets/audio/ar/ui/trafficJamSolved.mp3
 assets/audio/ar/ui/trafficJamTitle.mp3
 assets/audio/ar/ui/trafficJamUndo.mp3
+assets/audio/ar/ui/tvCantPlay.mp3
+assets/audio/ar/ui/tvPick.mp3
+assets/audio/ar/ui/tvTimeUp.mp3
+assets/audio/ar/ui/tvTitle.mp3
 assets/audio/ar/ui/valuesFeelingsPraise.mp3
 assets/audio/ar/ui/valuesFeelingsQuestion.mp3
 assets/audio/ar/ui/valuesFeelingsTitle.mp3
@@ -1350,6 +1354,10 @@ assets/audio/en/ui/trafficJamPickLevel.mp3
 assets/audio/en/ui/trafficJamRestart.mp3
 assets/audio/en/ui/trafficJamSolved.mp3
 assets/audio/en/ui/trafficJamTitle.mp3
+assets/audio/en/ui/tvCantPlay.mp3
+assets/audio/en/ui/tvPick.mp3
+assets/audio/en/ui/tvTimeUp.mp3
+assets/audio/en/ui/tvTitle.mp3
 assets/audio/en/ui/valuesFeelingsPraise.mp3
 assets/audio/en/ui/valuesFeelingsQuestion.mp3
 assets/audio/en/ui/valuesFeelingsTitle.mp3
@@ -1920,6 +1928,10 @@ assets/audio/fr/ui/trafficJamRestart.mp3
 assets/audio/fr/ui/trafficJamSolved.mp3
 assets/audio/fr/ui/trafficJamTitle.mp3
 assets/audio/fr/ui/trafficJamUndo.mp3
+assets/audio/fr/ui/tvCantPlay.mp3
+assets/audio/fr/ui/tvPick.mp3
+assets/audio/fr/ui/tvTimeUp.mp3
+assets/audio/fr/ui/tvTitle.mp3
 assets/audio/fr/ui/valuesFeelingsPraise.mp3
 assets/audio/fr/ui/valuesFeelingsQuestion.mp3
 assets/audio/fr/ui/valuesFeelingsTitle.mp3

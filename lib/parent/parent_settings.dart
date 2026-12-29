@@ -15,6 +15,8 @@ class ParentSettings extends ChangeNotifier {
     this._kidLock = true,
     this._pointerSize = PointerSize.normal,
     this._dailyLimitMinutes,
+    this._tv = true,
+    this._tvLimitMinutes,
   });
 
   static const String noorGardenKey = 'parent.noorGarden';
@@ -24,6 +26,12 @@ class ParentSettings extends ChangeNotifier {
   static const String kidLockKey = 'parent.kidLock';
   static const String pointerSizeKey = 'parent.pointerSize';
   static const String dailyLimitKey = 'parent.dailyLimitMinutes';
+
+  static const String tvKey = 'parent.tv';
+  static const String tvLimitKey = 'parent.tvLimitMinutes';
+
+  /// Yako TV limits a parent can pick, in minutes a day. 0 means no limit.
+  static const List<int> tvLimitChoices = [5, 10, 15, 20, 30, 45, 60, 0];
 
   /// Daily limits a parent can pick, in minutes. 0 means no limit.
   static const List<int> limitChoices = [10, 20, 30, 45, 60, 0];
@@ -36,6 +44,8 @@ class ParentSettings extends ChangeNotifier {
   bool _kidLock;
   PointerSize _pointerSize;
   int? _dailyLimitMinutes;
+  bool _tv;
+  int? _tvLimitMinutes;
 
   /// The Noor Garden island (Islamic content). On by default; a parent can
   /// turn it off.
@@ -73,6 +83,21 @@ class ParentSettings extends ChangeNotifier {
     return minutes == 0 ? null : Duration(minutes: minutes);
   }
 
+  /// Whether the child sees Yako TV. On by default.
+  bool get tv => _tv;
+
+  /// The TV limit the parent picked, or null to follow the age band default.
+  int? get tvLimitChoice => _tvLimitMinutes;
+
+  /// Half the default play time: 10 minutes a day for ages 2–4, 15 for 4–8.
+  static int defaultTvLimitFor(AgeBand band) => defaultLimitFor(band) ~/ 2;
+
+  /// How long a child of [band] may watch per day; null means no limit.
+  Duration? tvLimitFor(AgeBand band) {
+    final minutes = _tvLimitMinutes ?? defaultTvLimitFor(band);
+    return minutes == 0 ? null : Duration(minutes: minutes);
+  }
+
   static Future<ParentSettings> load(AppDatabase db) async {
     bool flag(String? v, bool fallback) => v == null ? fallback : v == 'true';
     return ParentSettings(
@@ -86,6 +111,8 @@ class ParentSettings extends ChangeNotifier {
       dailyLimitMinutes: int.tryParse(
         await db.readSetting(dailyLimitKey) ?? '',
       ),
+      tv: flag(await db.readSetting(tvKey), true),
+      tvLimitMinutes: int.tryParse(await db.readSetting(tvLimitKey) ?? ''),
     );
   }
 
@@ -117,6 +144,19 @@ class ParentSettings extends ChangeNotifier {
     _kidLock = value;
     notifyListeners();
     await _db.writeSetting(kidLockKey, '$value');
+  }
+
+  Future<void> setTv(bool value) async {
+    _tv = value;
+    notifyListeners();
+    await _db.writeSetting(tvKey, '$value');
+  }
+
+  /// [minutes] from [tvLimitChoices], or null for the age band default.
+  Future<void> setTvLimit(int? minutes) async {
+    _tvLimitMinutes = minutes;
+    notifyListeners();
+    await _db.writeSetting(tvLimitKey, minutes == null ? '' : '$minutes');
   }
 
   Future<void> setPointerSize(PointerSize value) async {

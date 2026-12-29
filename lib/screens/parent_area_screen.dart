@@ -10,6 +10,7 @@ import '../profiles/age_band.dart';
 import '../profiles/age_band_labels.dart';
 import '../profiles/avatars.dart';
 import 'profile_editor_screen.dart';
+import '../tv/tv_settings_screen.dart';
 
 /// Settings for grown-ups, behind the parent gate.
 class ParentAreaScreen extends StatelessWidget {
@@ -43,6 +44,19 @@ class ParentAreaScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const DashboardScreen(),
+                  ),
+                ),
+              ),
+            ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.live_tv_rounded),
+                title: Text(l10n.tvTitle),
+                subtitle: Text(l10n.tvSettingsNote),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const TvSettingsScreen(),
                   ),
                 ),
               ),

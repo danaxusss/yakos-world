@@ -14,6 +14,8 @@ import 'package:yakos_world/rewards/sticker_book_screen.dart';
 import 'package:yakos_world/screens/home_screen.dart';
 import 'package:yakos_world/screens/parent_area_screen.dart';
 import 'package:yakos_world/screens/welcome_screen.dart';
+import 'package:yakos_world/tv/tv_settings_screen.dart';
+import 'package:yakos_world/tv/tv_shelf_screen.dart';
 import 'package:yakos_world/widgets/ui_scale.dart';
 import 'package:yakos_world/world/island_screen.dart';
 import 'package:yakos_world/world/world.dart';
@@ -88,6 +90,8 @@ void checkEveryScreen(String lang) {
     'sticker book': StickerBookScreen.new,
     'parent area': ParentAreaScreen.new,
     'welcome': WelcomeScreen.new,
+    'Yako TV': TvShelfScreen.new,
+    'Yako TV settings': TvSettingsScreen.new,
     for (final i in worldIslands)
       'island ${i.id}': () => IslandScreen(island: i),
   };

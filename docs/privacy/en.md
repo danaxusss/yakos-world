@@ -10,7 +10,8 @@ Only what it needs to play and to show progress to a parent:
 
 - **Child profiles:** a first name or nickname, an age band (for example 3–4) and a picture chosen from the app's own avatars. Up to 6 children.
 - **Progress:** which activity rounds were played, whether the first answer was right, and when. This is how the app picks the right level and shows the parent dashboard.
-- **Play time:** minutes played per child per day, for the daily time limit.
+- **Play time:** minutes played and minutes of Yako TV per child per day, for the daily time limits.
+- **Your videos:** the videos you add to Yako TV are copied into the app, with their name, a small picture and where your child stopped watching. They never leave the device.
 - **Settings:** language, sound, contrast, daily limit and which islands are on.
 
 We never ask for or keep: full names, birth dates, photos, voice recordings, location, contacts, email addresses or device identifiers.

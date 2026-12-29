@@ -1,7 +1,7 @@
 // Opens any screen straight from the address bar, for visual checks:
 //   flutter build web -t tool/qa/main_qa.dart
 //   /?lang=ar&band=littleExplorers&open=memory      (a game)
-//   /?open=island:zoo | map | stickers | parent | welcome | sleep
+//   /?open=island:zoo | map | stickers | parent | welcome | tv | sleep
 // Never part of a release build. `window.qaTargets()` lists what can be
 // touched and `qaSaid` in the console logs every line Yako says.
 import 'dart:convert';
@@ -20,6 +20,9 @@ import 'package:yakos_world/rewards/sticker_book_screen.dart';
 import 'package:yakos_world/screens/home_screen.dart';
 import 'package:yakos_world/screens/parent_area_screen.dart';
 import 'package:yakos_world/screens/welcome_screen.dart';
+import 'package:yakos_world/tv/tv_library.dart';
+import 'package:yakos_world/tv/tv_settings_screen.dart';
+import 'package:yakos_world/tv/tv_shelf_screen.dart';
 import 'package:yakos_world/widgets/ui_scale.dart';
 import 'package:yakos_world/world/island_screen.dart';
 import 'package:yakos_world/world/world.dart';
@@ -93,6 +96,8 @@ Future<void> main() async {
     'stickers' => const StickerBookScreen(),
     'parent' => const ParentAreaScreen(),
     'welcome' => const WelcomeScreen(),
+    'tv' => const TvShelfScreen(),
+    'tvsettings' => const TvSettingsScreen(),
     _ => const SizedBox(),
   };
   for (final island in worldIslands) {
@@ -114,6 +119,7 @@ Future<void> main() async {
       voice: _LogVoice(),
       settings: settings,
       sounds: RecordingSounds(),
+      tv: await TvLibrary.load(db),
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         locale: locale,
