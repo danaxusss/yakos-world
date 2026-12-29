@@ -105,7 +105,9 @@ class _SongBoxScreenState extends State<SongBoxScreen> {
                   Expanded(
                     child: Center(
                       child: YakoImage(
-                        _playing == null ? YakoPose.listening : YakoPose.singing,
+                        _playing == null
+                            ? YakoPose.listening
+                            : YakoPose.singing,
                         height: 130,
                       ),
                     ),
