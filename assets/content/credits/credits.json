@@ -658,8 +658,7 @@
       "source": "Supplied by the project owner",
       "changes": "Compressed; recording not in the repository",
       "files": [
-        "assets/videos/testing/english_alphabet",
-        "assets/videos/testing/english_numbers"
+        "assets/videos/testing/"
       ]
     },
     {
@@ -669,7 +668,7 @@
       "source": "Supplied by the project owner",
       "changes": "Compressed; recording not in the repository",
       "files": [
-        "assets/videos/testing/arabic_alphabet"
+        "assets/videos/testing/"
       ]
     },
     {
@@ -679,7 +678,7 @@
       "source": "Supplied by the project owner",
       "changes": "Compressed; recording not in the repository",
       "files": [
-        "assets/videos/testing/pingu_baker"
+        "assets/videos/testing/"
       ]
     },
     {
@@ -689,7 +688,7 @@
       "source": "Supplied by the project owner",
       "changes": "Compressed; recording not in the repository",
       "files": [
-        "assets/videos/testing/tom_and_jerry"
+        "assets/videos/testing/"
       ]
     },
     {
@@ -699,7 +698,7 @@
       "source": "Supplied by the project owner",
       "changes": "Compressed; recording not in the repository",
       "files": [
-        "assets/videos/testing/pink_panther"
+        "assets/videos/testing/"
       ]
     },
     {
