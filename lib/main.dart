@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:video_player_media_kit/video_player_media_kit.dart';
 
 import 'app/app_services.dart';
 import 'app/yakos_app.dart';
@@ -8,9 +9,11 @@ import 'audio/sounds.dart';
 import 'audio/voice.dart';
 import 'data/app_database.dart';
 import 'parent/kid_lock.dart';
+import 'tv/tv_library.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  _startVideoPlayer();
   final db = AppDatabase();
   final settings = await AppSettings.load(db);
   final sounds = DeviceSounds(
@@ -33,7 +36,19 @@ Future<void> main() async {
       voice: SettingsVoice(DeviceVoice(), settings.parent),
       settings: settings,
       sounds: sounds,
+      tv: await TvLibrary.load(db),
       child: YakosApp(settings: settings),
     ),
   );
+}
+
+/// Android, iOS, macOS and the web play video themselves; Windows and Linux
+/// use the bundled libmpv.
+void _startVideoPlayer() {
+  try {
+    VideoPlayerMediaKit.ensureInitialized(windows: true, linux: true);
+  } catch (e) {
+    // Only Yako TV needs it: the rest of the app works without.
+    debugPrint('No video player: $e');
+  }
 }

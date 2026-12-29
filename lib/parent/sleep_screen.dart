@@ -43,9 +43,12 @@ class _PlayTimeGateState extends State<PlayTimeGate> {
         final sleeping = tracker.isTimeUp;
         return Stack(
           children: [
-            ExcludeSemantics(
-              excluding: sleeping,
-              child: AbsorbPointer(absorbing: sleeping, child: child),
+            PlayTimeScope(
+              sleeping: sleeping,
+              child: ExcludeSemantics(
+                excluding: sleeping,
+                child: AbsorbPointer(absorbing: sleeping, child: child),
+              ),
             ),
             if (sleeping) Positioned.fill(child: SleepScreen(tracker: tracker)),
           ],
@@ -54,6 +57,25 @@ class _PlayTimeGateState extends State<PlayTimeGate> {
       child: widget.child,
     );
   }
+}
+
+/// Tells the screens below [PlayTimeGate] whether Yako is asleep on top of
+/// them, so a playing video can stop.
+class PlayTimeScope extends InheritedWidget {
+  const PlayTimeScope({
+    super.key,
+    required this.sleeping,
+    required super.child,
+  });
+
+  final bool sleeping;
+
+  static bool sleepingOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<PlayTimeScope>()?.sleeping ??
+      false;
+
+  @override
+  bool updateShouldNotify(PlayTimeScope old) => sleeping != old.sleeping;
 }
 
 /// The gentle goodbye from the plan: no countdown, no failure, just Yako

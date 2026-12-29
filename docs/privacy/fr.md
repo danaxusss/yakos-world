@@ -10,7 +10,8 @@ Seulement ce qu'il faut pour jouer et montrer les progrès à un parent :
 
 - **Profils d'enfants :** un prénom ou surnom, une tranche d'âge (par exemple 3–4 ans) et une image choisie parmi les avatars de l'application. Jusqu'à 6 enfants.
 - **Progrès :** les manches jouées, si la première réponse était juste, et quand. C'est ainsi que l'application choisit le bon niveau et remplit le tableau de bord du parent.
-- **Temps de jeu :** les minutes jouées par enfant et par jour, pour la limite quotidienne.
+- **Temps de jeu :** les minutes de jeu et de Yako TV par enfant et par jour, pour les limites quotidiennes.
+- **Vos vidéos :** les vidéos que vous ajoutez à Yako TV sont copiées dans l'application, avec leur nom, une petite image et l'endroit où votre enfant s'est arrêté. Elles ne quittent jamais l'appareil.
 - **Réglages :** langue, son, contraste, limite quotidienne et îles activées.
 
 Nous ne demandons et ne gardons jamais : nom complet, date de naissance, photos, enregistrements de voix, position, contacts, adresse e-mail ou identifiants de l'appareil.

@@ -1946,5 +1946,112 @@
   "closeAppButton": "Close Yako's World",
   "@closeAppButton": {
     "description": "Button in the parent area that closes the app on a computer."
+  },
+  "tvTitle": "Yako TV",
+  "@tvTitle": {
+    "description": "Name of the video player, on the home screen and in the parent area."
+  },
+  "tvPick": "Pick a video to watch!",
+  "@tvPick": {
+    "description": "Spoken on the video shelf."
+  },
+  "tvTimeUp": "TV time is over for today. Let's play a game!",
+  "@tvTimeUp": {
+    "description": "Spoken when the day's TV limit is reached."
+  },
+  "tvCantPlay": "Oh! This video won't play. Let's pick another one.",
+  "@tvCantPlay": {
+    "description": "Spoken when a video file cannot be played."
+  },
+  "tvPlay": "Play",
+  "@tvPlay": {
+    "description": "Screen reader label of the play button."
+  },
+  "tvPause": "Pause",
+  "@tvPause": {
+    "description": "Screen reader label of the pause button."
+  },
+  "tvBack": "Back to the videos",
+  "@tvBack": {
+    "description": "Screen reader label of the button that leaves a video."
+  },
+  "tvSettingsNote": "Videos and watch time",
+  "@tvSettingsNote": {
+    "description": "Parent area: what the Yako TV page is for."
+  },
+  "tvShowSetting": "Show Yako TV to my child",
+  "@tvShowSetting": {
+    "description": "Parent setting: TV on or off."
+  },
+  "tvLimitSetting": "TV time per day",
+  "@tvLimitSetting": {
+    "description": "Parent setting: the daily TV limit."
+  },
+  "tvLimitNote": "For each child. It is part of the daily play time.",
+  "@tvLimitNote": {
+    "description": "Explains the TV limit."
+  },
+  "tvLimitByAge": "By age (10 or 15 min)",
+  "@tvLimitByAge": {
+    "description": "TV limit choice that follows the child's age band."
+  },
+  "tvYourVideos": "Your videos",
+  "@tvYourVideos": {
+    "description": "Heading above the videos a parent added."
+  },
+  "tvIncludedVideos": "Included videos",
+  "@tvIncludedVideos": {
+    "description": "Heading above the videos that come with the app."
+  },
+  "tvAddVideos": "Add videos",
+  "@tvAddVideos": {
+    "description": "Button that opens the device's file picker."
+  },
+  "tvAdding": "Copying…",
+  "@tvAdding": {
+    "description": "Shown while videos are copied into the app."
+  },
+  "tvAddNote": "Choose MP4 videos on this device. They are copied into the app, play without internet and never leave the device.",
+  "@tvAddNote": {
+    "description": "Explains adding videos."
+  },
+  "tvAddFailed": "Could not add: {names}. Use MP4 files and check the free space.",
+  "@tvAddFailed": {
+    "description": "Shown when files could not be copied.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "tvPickerFailed": "The file window could not open.",
+  "@tvPickerFailed": {
+    "description": "Shown when the file picker fails."
+  },
+  "tvMegabytes": "{size} MB",
+  "@tvMegabytes": {
+    "description": "Size of a video.",
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "tvRename": "Rename video",
+  "@tvRename": {
+    "description": "Dialog title and button."
+  },
+  "tvDeleteTitle": "Delete {title}?",
+  "@tvDeleteTitle": {
+    "description": "Asks before deleting a video.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "tvDeleteNote": "It is removed from Yako TV. Your original file stays where it is.",
+  "@tvDeleteNote": {
+    "description": "Explains what deleting does."
   }
 }

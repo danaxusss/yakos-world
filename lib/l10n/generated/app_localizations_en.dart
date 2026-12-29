@@ -1455,4 +1455,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get closeAppButton => 'Close Yako\'s World';
+
+  @override
+  String get tvTitle => 'Yako TV';
+
+  @override
+  String get tvPick => 'Pick a video to watch!';
+
+  @override
+  String get tvTimeUp => 'TV time is over for today. Let\'s play a game!';
+
+  @override
+  String get tvCantPlay =>
+      'Oh! This video won\'t play. Let\'s pick another one.';
+
+  @override
+  String get tvPlay => 'Play';
+
+  @override
+  String get tvPause => 'Pause';
+
+  @override
+  String get tvBack => 'Back to the videos';
+
+  @override
+  String get tvSettingsNote => 'Videos and watch time';
+
+  @override
+  String get tvShowSetting => 'Show Yako TV to my child';
+
+  @override
+  String get tvLimitSetting => 'TV time per day';
+
+  @override
+  String get tvLimitNote =>
+      'For each child. It is part of the daily play time.';
+
+  @override
+  String get tvLimitByAge => 'By age (10 or 15 min)';
+
+  @override
+  String get tvYourVideos => 'Your videos';
+
+  @override
+  String get tvIncludedVideos => 'Included videos';
+
+  @override
+  String get tvAddVideos => 'Add videos';
+
+  @override
+  String get tvAdding => 'Copying…';
+
+  @override
+  String get tvAddNote =>
+      'Choose MP4 videos on this device. They are copied into the app, play without internet and never leave the device.';
+
+  @override
+  String tvAddFailed(String names) {
+    return 'Could not add: $names. Use MP4 files and check the free space.';
+  }
+
+  @override
+  String get tvPickerFailed => 'The file window could not open.';
+
+  @override
+  String tvMegabytes(int size) {
+    return '$size MB';
+  }
+
+  @override
+  String get tvRename => 'Rename video';
+
+  @override
+  String tvDeleteTitle(String title) {
+    return 'Delete $title?';
+  }
+
+  @override
+  String get tvDeleteNote =>
+      'It is removed from Yako TV. Your original file stays where it is.';
 }
