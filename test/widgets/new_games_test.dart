@@ -72,6 +72,10 @@ void main() {
     final (_, voice, _) = await pumpApp(tester);
     await open(tester, 'Art Corner', 'Colouring');
     expect(find.byType(ColouringScreen), findsOneWidget);
+    expect(voice.said.last, 'Choose a picture!');
+
+    await tester.tap(find.bySemanticsLabel('Picture 1'));
+    await tester.pumpAndSettle();
     expect(
       voice.said.last,
       'Pick a colour, then tap the picture to colour it in!',
@@ -114,7 +118,15 @@ void main() {
     await tester.pump(const Duration(seconds: 6));
 
     await tester.tap(find.bySemanticsLabel('Next picture'));
-    await tester.pump();
-    expect(find.byType(ColouringScreen), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byKey(ValueKey(page.id)), findsNothing);
+
+    // Back in the chooser, the first picture keeps its colours.
+    await tester.tap(find.bySemanticsLabel('Choose a picture!'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Picture 1'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(ValueKey(page.id)), findsOneWidget);
+    expect(painter.session.isComplete, isTrue);
   });
 }
