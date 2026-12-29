@@ -5,8 +5,9 @@
   "status": "draft",
   "review": "pending native-speaker review",
   "skill": "haraka",
-  "note": "Draft content. Harakat (short vowels): each letter with fatha, damma and kasra, two letters per set, in hija'i order. Sets unlock as the child masters them. Every word starts with its syllable and carries full tashkeel. Letters, syllables and words need review by a native Arabic preschool teacher before release.",
+  "note": "Draft content. Harakat (short vowels): each letter with fatha, damma and kasra, two letters per set, in hija'i order. Sets take turns until mastered. Every word starts with its syllable and carries full tashkeel. Letters, syllables and words need review by a native Arabic preschool teacher before release.",
   "rounds": 5,
+  "rotateSets": true,
   "sets": [
     ["alif_a", "alif_u", "alif_i", "ba_a", "ba_u", "ba_i"],
     ["ta_a", "ta_u", "ta_i", "tha_a", "tha_u", "tha_i"],

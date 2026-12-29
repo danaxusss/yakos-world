@@ -94,6 +94,7 @@ flutter:
     - assets/pictures/props/
     - assets/pictures/zoo/
     - assets/pictures/memory/
+    - assets/pictures/build_word/
     - assets/pictures/noor/wudu/
     - assets/pictures/noor/salah/
     - assets/pictures/noor/dua/
@@ -106,6 +107,7 @@ flutter:
     - assets/pictures/stickers/games/
     - assets/pictures/islands/
     - assets/pictures/songs/
+    - assets/pictures/rhyme_pairs/
     - assets/pictures/traffic/
     - assets/pictures/train/
     - assets/pictures/openmoji/
@@ -115,7 +117,10 @@ flutter:
     - assets/content/tv/
     - assets/videos/
     - assets/content/letter_sounds/
+    - assets/content/dots/
     - assets/content/harakat/
+    - assets/content/build_word/
+    - assets/content/sun_moon/
     - assets/content/blending/
     - assets/content/syllables/
     - assets/content/sight_words/
@@ -129,6 +134,7 @@ flutter:
     - assets/content/noor/
     - assets/content/values/
     - assets/content/stories/
+    - assets/content/rhyme_pairs/
     - assets/content/rhymes/
     - assets/pictures/books/i_like_to_read/
     - assets/pictures/books/what_are_you_doing/
@@ -142,6 +148,7 @@ flutter:
     - assets/content/zoo/
     - assets/content/shapes/
     - assets/content/first_sound/
+    - assets/content/spell_it/
     - assets/content/art/
     - assets/content/connect_dots/
     - assets/audio/
@@ -163,6 +170,8 @@ flutter:
     - assets/audio/ar/ui/
     - assets/audio/ar/adding/
     - assets/audio/ar/harakat/
+    - assets/audio/ar/build_word/
+    - assets/audio/ar/sun_moon/
     - assets/audio/en/animals/
     - assets/audio/en/colors/
     - assets/audio/en/counting/
@@ -172,6 +181,7 @@ flutter:
     - assets/audio/en/music/
     - assets/audio/en/numbers/
     - assets/audio/en/tracing/
+    - assets/audio/en/spell_it/
     - assets/audio/en/robot/
     - assets/audio/en/ui/
     - assets/audio/en/adding/
@@ -222,6 +232,37 @@ flutter:
     - assets/audio/en/good_deeds/
     - assets/audio/fr/homes/
     - assets/audio/fr/good_deeds/
+    - assets/audio/ar/names_of_allah/
+    - assets/audio/ar/feelings/
+    - assets/audio/ar/manners/
+    - assets/audio/ar/subtracting/
+    - assets/audio/ar/clock/
+    - assets/audio/ar/dirhams/
+    - assets/audio/ar/connect_dots/
+    - assets/audio/ar/tifinagh/
+    - assets/audio/ar/rhymes/
+    - assets/audio/ar/books/
+    - assets/audio/en/names_of_allah/
+    - assets/audio/en/feelings/
+    - assets/audio/en/manners/
+    - assets/audio/en/subtracting/
+    - assets/audio/en/clock/
+    - assets/audio/en/dirhams/
+    - assets/audio/en/connect_dots/
+    - assets/audio/en/tifinagh/
+    - assets/audio/en/rhyme_pairs/
+    - assets/audio/en/rhymes/
+    - assets/audio/en/books/
+    - assets/audio/fr/names_of_allah/
+    - assets/audio/fr/feelings/
+    - assets/audio/fr/manners/
+    - assets/audio/fr/subtracting/
+    - assets/audio/fr/clock/
+    - assets/audio/fr/dirhams/
+    - assets/audio/fr/connect_dots/
+    - assets/audio/fr/tifinagh/
+    - assets/audio/fr/rhymes/
+    - assets/audio/fr/books/
 
   fonts:
     # Andika (SIL, OFL): made for early readers; clear a/g and l/I shapes.

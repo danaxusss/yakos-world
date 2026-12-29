@@ -63,6 +63,7 @@ class LetterSoundsPack {
     required this.status,
     this.review = '',
     this.skill = 'letter_sound',
+    this.rotateSets = false,
     required this.rounds,
     required this.items,
     this._sets,
@@ -93,6 +94,7 @@ class LetterSoundsPack {
       status: _requireString(json, 'status'),
       review: json['review'] as String? ?? '',
       skill: json['skill'] as String? ?? 'letter_sound',
+      rotateSets: json['rotateSets'] as bool? ?? false,
       rounds: rounds,
       items: items,
       sets: sets,
@@ -161,6 +163,10 @@ class LetterSoundsPack {
   /// Skill name in progress ids, e.g. `letter_sound` or `haraka`.
   final String skill;
 
+  /// Each new game moves on to the next set that is not mastered, so a child
+  /// soon meets the whole alphabet. Otherwise sets unlock one by one.
+  final bool rotateSets;
+
   /// Rounds in one play session.
   final int rounds;
   final List<LetterItem> items;
@@ -180,14 +186,17 @@ class LetterSoundsPack {
     ];
   }
 
-  /// The set to play: the first one that still has a letter the child has not
-  /// mastered. Once every letter is mastered, a set chosen by [reviewIndex]
-  /// (for example a random number) is played for review.
-  int currentSet(Set<String> masteredIds, {int reviewIndex = 0}) {
-    for (var i = 0; i < setCount; i++) {
-      if (setItems(i).any((item) => !masteredIds.contains(item.id))) return i;
-    }
-    return reviewIndex % setCount;
+  /// The set to play, among those that still have a letter the child has not
+  /// mastered: the first one, or with [turn] the next ones in order, round and
+  /// round. Once every letter is mastered, a set chosen by [reviewIndex] (for
+  /// example a random number) is played for review.
+  int currentSet(Set<String> masteredIds, {int turn = 0, int reviewIndex = 0}) {
+    final open = [
+      for (var i = 0; i < setCount; i++)
+        if (setItems(i).any((item) => !masteredIds.contains(item.id))) i,
+    ];
+    if (open.isEmpty) return reviewIndex % setCount;
+    return open[turn % open.length];
   }
 
   /// Skill id used for progress, e.g. `en.letter_sound.s`.

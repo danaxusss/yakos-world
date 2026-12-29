@@ -61,36 +61,53 @@ class _RhymesScreenState extends State<RhymesScreen> {
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _stopTimer();
     super.dispose();
   }
 
-  void _say(String text, [String? key]) => _services.voice.say(
-    Utterance(
-      text,
-      clips: key == null ? const [] : ['assets/audio/$_lang/ui/$key.mp3'],
-    ),
-    language: _lang,
-  );
+  Future<void> _say(String text, String clip) =>
+      _services.voice.say(Utterance(text, clips: [clip]), language: _lang);
+
+  String _ui(String key) => 'assets/audio/$_lang/ui/$key.mp3';
+
+  void _stopTimer() {
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  /// Calls [then] once [line] had its time on screen and its recording, if
+  /// any, is over, so a slow recording is never cut off by the next line.
+  void _after(String line, Future<void> said, VoidCallback then) {
+    _stopTimer();
+    late final Timer timer;
+    timer = Timer(ReadAlong.lineDuration(line), () async {
+      await said;
+      if (mounted && identical(_timer, timer)) then();
+    });
+    _timer = timer;
+  }
 
   void _askToPick() {
     final l10n = AppLocalizations.of(context);
-    _say(l10n.rhymesPick, 'rhymesPick');
+    unawaited(_say(l10n.rhymesPick, _ui('rhymesPick')));
   }
 
   void _open(Rhyme rhyme) {
-    _timer?.cancel();
+    _stopTimer();
     setState(() {
       _reading = ReadAlong(rhyme);
       _lineKeys = [for (final _ in rhyme.lines) GlobalKey()];
       _mimi = YakoMotion.think;
     });
-    _say(rhyme.title);
-    _timer = Timer(ReadAlong.lineDuration(rhyme.title), _readFromStart);
+    _after(
+      rhyme.title,
+      _say(rhyme.title, rhyme.clip(_lang, 0)),
+      _readFromStart,
+    );
   }
 
   void _closeRhyme() {
-    _timer?.cancel();
+    _stopTimer();
     _services.voice.stop();
     setState(() {
       _reading = null;
@@ -102,7 +119,7 @@ class _RhymesScreenState extends State<RhymesScreen> {
   void _readFromStart() {
     final reading = _reading;
     if (!mounted || reading == null) return;
-    _timer?.cancel();
+    _stopTimer();
     setState(() => reading.start());
     _readCurrent();
   }
@@ -112,11 +129,9 @@ class _RhymesScreenState extends State<RhymesScreen> {
     final at = reading?.current;
     if (reading == null || at == null) return;
     final line = reading.rhyme.lines[at];
-    _say(line);
     _showLine(at);
-    _timer?.cancel();
-    _timer = Timer(ReadAlong.lineDuration(line), () {
-      if (!mounted || !reading.playing) return;
+    _after(line, _say(line, reading.rhyme.clip(_lang, at + 1)), () {
+      if (!reading.playing) return;
       final more = reading.next();
       setState(() {});
       more ? _readCurrent() : _finish();
@@ -132,19 +147,21 @@ class _RhymesScreenState extends State<RhymesScreen> {
       unawaited(celebrateFinish(context));
     }
     _timer = Timer(const Duration(milliseconds: 1200), () {
-      if (mounted) _say(l10n.rhymesTapLine, 'rhymesTapLine');
+      if (mounted) unawaited(_say(l10n.rhymesTapLine, _ui('rhymesTapLine')));
     });
   }
 
   void _tapLine(int index) {
     final reading = _reading;
     if (reading == null) return;
-    _timer?.cancel();
+    _stopTimer();
     setState(() {
       reading.tapLine(index);
       _mimi = YakoMotion.encourage;
     });
-    _say(reading.rhyme.lines[index]);
+    unawaited(
+      _say(reading.rhyme.lines[index], reading.rhyme.clip(_lang, index + 1)),
+    );
   }
 
   void _showLine(int index) {

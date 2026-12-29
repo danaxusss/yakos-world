@@ -197,6 +197,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noorNamesDone => 'أحسنت! اكتشفت كل الأسماء.';
 
   @override
+  String get buildWordTitle => 'رَكِّبِ الْكَلِمَة';
+
+  @override
+  String get buildWordInstruction =>
+      'رَكِّبِ الْحُرُوفَ لِتَصْنَعَ الْكَلِمَة:';
+
+  @override
+  String get buildWordDrop => 'ضَعِ الْحَرْفَ هُنا';
+
+  @override
   String get tifinaghTitle => 'حروف تيفيناغ';
 
   @override
@@ -504,6 +514,37 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get friendSalmaHello =>
       'السلام عليكم! أنا سلمى الحمامة. هيّا نكون لطفاء معًا.';
+
+  @override
+  String get dotsGameTitle => 'لُعْبَةُ النِّقاط';
+
+  @override
+  String dotsGameInstruction(String letter) {
+    return 'ضَعِ النِّقاطَ لِتَصْنَعَ حَرْفَ $letter';
+  }
+
+  @override
+  String dotsGameMadeOther(String letter) {
+    return 'هَذا حَرْفُ $letter';
+  }
+
+  @override
+  String dotsGameChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نِقاط',
+      two: 'نُقْطَتان',
+      one: 'نُقْطَةٌ واحِدَة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dotsGameAbove => 'فَوْقَ الحَرْف';
+
+  @override
+  String get dotsGameBelow => 'تَحْتَ الحَرْف';
 
   @override
   String get harakatTitle => 'الحركات';
@@ -836,6 +877,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get spellItTitle => 'تَهَجَّ الكَلِمَة';
+
+  @override
+  String get spellItInstruction => 'رَتِّبِ الحُروفَ لِتَكْتُبَ الكَلِمَة.';
+
+  @override
   String get letterMatchTitle => 'أشكال الحروف';
 
   @override
@@ -965,6 +1012,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String blendingInstruction(String sound) {
     return 'اسمع: $sound. ما هي الكلمة؟';
   }
+
+  @override
+  String get rhymePairsTitle => 'كَلِمَات مُتَشَابِهَة';
+
+  @override
+  String get rhymePairsInstruction =>
+      'اِلْمِسْ صُورَتَيْنِ لَهُمَا نَفْسُ النِّهَايَة.';
+
+  @override
+  String get rhymePairsMatch => 'لَهُمَا نَفْسُ النِّهَايَة!';
+
+  @override
+  String get rhymePairsNoMatch =>
+      'هَاتَانِ لَا تَتَشَابَهَان. اِسْمَعْ مَرَّةً أُخْرَى.';
 
   @override
   String get sightWordsTitle => 'كلمات أتعرف عليها';
@@ -1285,6 +1346,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gamesAMissingLook => 'اُنْظُرْ جَيِّدًا!';
+
+  @override
+  String get sunMoonTitle => 'شَمْسِيَّة أَمْ قَمَرِيَّة؟';
+
+  @override
+  String get sunMoonInstruction =>
+      'هَلْ تَسْمَعُ اللَّام؟ ضَعِ الْكَلِمَةَ مَعَ الْقَمَر. لَا تَسْمَعُهَا؟ ضَعْهَا مَعَ الشَّمْس.';
+
+  @override
+  String get sunMoonHint => 'اِسْمَعْ جَيِّدًا! هَلْ تَسْمَعُ اللَّام؟';
 
   @override
   String get gamesBHomesTitle => 'أَيْنَ أَعِيشُ؟';

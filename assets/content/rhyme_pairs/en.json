@@ -1,0 +1,26 @@
+{
+  "id": "rhyme_pairs",
+  "template": "rhyme_pairs",
+  "language": "en",
+  "status": "draft",
+  "review": "pending native-speaker review",
+  "note": "Draft content. Pairs of pictured words that rhyme. 'ending' is the part of the word that is coloured once the pair is found. Pairs with the same 'near' group sound alike (sock, fox) and never meet on one board, so every board has one right answer. Clips are in assets/audio/en/.",
+  "pairs": [
+    {"id": "at", "words": [{"word": "cat", "ending": "at", "picture": "assets/pictures/zoo/cat.png", "clip": "animals/cat"}, {"word": "hat", "ending": "at", "picture": "assets/pictures/rhyme_pairs/hat.png", "clip": "rhyme_pairs/hat"}]},
+    {"id": "ee", "words": [{"word": "bee", "ending": "ee", "picture": "assets/pictures/zoo/bee.png", "clip": "animals/bee"}, {"word": "tree", "ending": "ee", "picture": "assets/pictures/memory/tree.png", "clip": "memory/tree"}]},
+    {"id": "ar", "near": "r", "words": [{"word": "car", "ending": "ar", "picture": "assets/pictures/memory/car.png", "clip": "memory/car"}, {"word": "star", "ending": "ar", "picture": "assets/pictures/memory/star.png", "clip": "memory/star"}]},
+    {"id": "og", "near": "o", "words": [{"word": "dog", "ending": "og", "picture": "assets/pictures/zoo/dog.png", "clip": "animals/dog"}, {"word": "frog", "ending": "og", "picture": "assets/pictures/zoo/frog.png", "clip": "animals/frog"}]},
+    {"id": "ish", "words": [{"word": "fish", "ending": "ish", "picture": "assets/pictures/zoo/fish.png", "clip": "animals/fish"}, {"word": "dish", "ending": "ish", "picture": "assets/pictures/props/plate.png", "clip": "rhyme_pairs/dish"}]},
+    {"id": "oon", "words": [{"word": "moon", "ending": "oon", "picture": "assets/pictures/memory/moon.png", "clip": "memory/moon"}, {"word": "spoon", "ending": "oon", "picture": "assets/pictures/rhyme_pairs/spoon.png", "clip": "rhyme_pairs/spoon"}]},
+    {"id": "oat", "words": [{"word": "boat", "ending": "oat", "picture": "assets/pictures/memory/boat.png", "clip": "memory/boat"}, {"word": "goat", "ending": "oat", "picture": "assets/pictures/rhyme_pairs/goat.png", "clip": "rhyme_pairs/goat"}]},
+    {"id": "ake", "words": [{"word": "cake", "ending": "ake", "picture": "assets/pictures/memory/cake.png", "clip": "memory/cake"}, {"word": "snake", "ending": "ake", "picture": "assets/pictures/rhyme_pairs/snake.png", "clip": "rhyme_pairs/snake"}]},
+    {"id": "uck", "words": [{"word": "duck", "ending": "uck", "picture": "assets/pictures/zoo/duck.png", "clip": "animals/duck"}, {"word": "truck", "ending": "uck", "picture": "assets/pictures/rhyme_pairs/truck.png", "clip": "rhyme_pairs/truck"}]},
+    {"id": "ouse", "words": [{"word": "mouse", "ending": "ouse", "picture": "assets/pictures/rhyme_pairs/mouse.png", "clip": "rhyme_pairs/mouse"}, {"word": "house", "ending": "ouse", "picture": "assets/pictures/rhyme_pairs/house.png", "clip": "rhyme_pairs/house"}]},
+    {"id": "ing", "words": [{"word": "king", "ending": "ing", "picture": "assets/pictures/rhyme_pairs/king.png", "clip": "rhyme_pairs/king"}, {"word": "ring", "ending": "ing", "picture": "assets/pictures/rhyme_pairs/ring.png", "clip": "rhyme_pairs/ring"}]},
+    {"id": "ox", "near": "o", "words": [{"word": "fox", "ending": "ox", "picture": "assets/pictures/rhyme_pairs/fox.png", "clip": "rhyme_pairs/fox"}, {"word": "box", "ending": "ox", "picture": "assets/pictures/rhyme_pairs/box.png", "clip": "rhyme_pairs/box"}]},
+    {"id": "air", "near": "r", "words": [{"word": "bear", "ending": "ear", "picture": "assets/pictures/rhyme_pairs/bear.png", "clip": "rhyme_pairs/bear"}, {"word": "chair", "ending": "air", "picture": "assets/pictures/rhyme_pairs/chair.png", "clip": "rhyme_pairs/chair"}]},
+    {"id": "ock", "near": "o", "words": [{"word": "sock", "ending": "ock", "picture": "assets/pictures/rhyme_pairs/sock.png", "clip": "rhyme_pairs/sock"}, {"word": "clock", "ending": "ock", "picture": "assets/pictures/rhyme_pairs/clock.png", "clip": "rhyme_pairs/clock"}]},
+    {"id": "ell", "near": "l", "words": [{"word": "bell", "ending": "ell", "picture": "assets/pictures/props/bell.png", "clip": "rhyme_pairs/bell"}, {"word": "shell", "ending": "ell", "picture": "assets/pictures/props/shell_pink.png", "clip": "rhyme_pairs/shell"}]},
+    {"id": "ale", "near": "l", "words": [{"word": "whale", "ending": "ale", "picture": "assets/pictures/zoo/whale.png", "clip": "animals/whale"}, {"word": "snail", "ending": "ail", "picture": "assets/pictures/songs/snail.png", "clip": "rhyme_pairs/snail"}]}
+  ]
+}

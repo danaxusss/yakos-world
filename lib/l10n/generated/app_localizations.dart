@@ -421,6 +421,24 @@ abstract class AppLocalizations {
   /// **'Well done! You found every beautiful name.'**
   String get noorNamesDone;
 
+  /// Letter Garden, Arabic only: join letters into the word of a picture (tile title).
+  ///
+  /// In en, this message translates to:
+  /// **'Build the word'**
+  String get buildWordTitle;
+
+  /// Spoken when a word starts; the word itself is said right after.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the letters to build the word.'**
+  String get buildWordInstruction;
+
+  /// Accessibility label of the area where letters join.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop the letter here'**
+  String get buildWordDrop;
+
   /// Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools.
   ///
   /// In en, this message translates to:
@@ -870,6 +888,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Peace be upon you! I\'m Salma the dove. Let\'s be kind together.'**
   String get friendSalmaHello;
+
+  /// Name of the Arabic dots game, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'The dots game'**
+  String get dotsGameTitle;
+
+  /// Spoken instruction. {letter} is an Arabic letter name, for example 'بَاء'.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the dots to make {letter}'**
+  String dotsGameInstruction(String letter);
+
+  /// Said when the child's dots made another letter than the one asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'This is {letter}'**
+  String dotsGameMadeOther(String letter);
+
+  /// Screen reader label of a card with 1 to 3 dots.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One dot} other{{count} dots}}'**
+  String dotsGameChip(int count);
+
+  /// Screen reader label of the place above the letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Above the letter'**
+  String get dotsGameAbove;
+
+  /// Screen reader label of the place below the letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Below the letter'**
+  String get dotsGameBelow;
 
   /// Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped.
   ///
@@ -1423,6 +1477,18 @@ abstract class AppLocalizations {
   /// **'{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}'**
   String skillKind(String kind);
 
+  /// Name of the English spelling game in Letter Garden.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell it'**
+  String get spellItTitle;
+
+  /// Spoken instruction of the spelling game; the word is said after it.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the letters in order to spell the word.'**
+  String get spellItInstruction;
+
   /// Name of the letter matching game (English: capital to small letter).
   ///
   /// In en, this message translates to:
@@ -1668,6 +1734,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Listen: {sound}. Which word is it?'**
   String blendingInstruction(String sound);
+
+  /// Name of the English rhyming activity (cat and hat), spoken when its tile is tapped. Shown in English only.
+  ///
+  /// In en, this message translates to:
+  /// **'Rhyme pairs'**
+  String get rhymePairsTitle;
+
+  /// Spoken instruction of the rhyme pairs game.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap two pictures that rhyme.'**
+  String get rhymePairsInstruction;
+
+  /// Said after the two words of a rhyming pair.
+  ///
+  /// In en, this message translates to:
+  /// **'They rhyme!'**
+  String get rhymePairsMatch;
+
+  /// Said gently after two words that do not rhyme.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm, these two do not rhyme. Listen again.'**
+  String get rhymePairsNoMatch;
 
   /// Name of the English sight words activity, spoken when its tile is tapped.
   ///
@@ -2280,6 +2370,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Look closely!'**
   String get gamesAMissingLook;
+
+  /// Name of the Arabic sun and moon letters game (sort words by how the lam of al- sounds), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun and moon letters'**
+  String get sunMoonTitle;
+
+  /// Spoken instruction of the sun and moon letters game.
+  ///
+  /// In en, this message translates to:
+  /// **'Can you hear the lam? Put the word with the moon. You can\'t hear it? Put it with the sun.'**
+  String get sunMoonInstruction;
+
+  /// Spoken after a word goes to the wrong side in the sun and moon letters game.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen carefully! Can you hear the lam?'**
+  String get sunMoonHint;
 
   /// Name of the 'Where do I live?' zoo game, spoken when its tile is tapped.
   ///

@@ -123,6 +123,12 @@ def ui_clips(lang):
     for key, text in arb.items():
         if key.startswith("@") or "{" in text:
             continue
+        # The sun and moon letters game is only shown in Arabic.
+        if key.startswith("sunMoon") and lang != "ar":
+            continue
+        # Rhyme pairs is only shown in English.
+        if key.startswith("rhymePairs") and lang != "en":
+            continue
         yield audio(lang, "ui", key), text
 
 
@@ -149,6 +155,8 @@ PROMPT_KEYS = [
     "letterSoundsInstruction",
     "tryAgainHint",
     "harakatInstruction",
+    "dotsGameInstruction",
+    "dotsGameMadeOther",
     "zooInstruction",
     "whereIs",
     "findNumberInstruction",
@@ -158,6 +166,9 @@ PROMPT_KEYS = [
     "gamesABalloonsInstruction",
     "gamesAFirstSoundInstruction",
     "gamesAFeedCamelInstruction",
+    "fairShareEveryoneHas",
+    "balanceInstruction",
+    "balanceThatMakes",
 ]
 
 
@@ -209,6 +220,15 @@ def letter_match_clips(lang):
                 yield audio(lang, "letter_match", clip), pair["say"]
 
 
+def spell_it_clips(lang):
+    """Spell it: the words; most clips are shared with other packs."""
+    path = f"assets/content/spell_it/{lang}.json"
+    if os.path.exists(path):
+        for item in load(path)["words"]:
+            folder, name = item["clip"].split("/")
+            yield audio(lang, folder, name), item["word"]
+
+
 def tracing_clips(lang):
     paths = [f"assets/content/tracing/{lang}.json", "assets/content/tracing/numbers.json"]
     for path in paths:
@@ -238,9 +258,12 @@ def animal_clips(lang):
 
 
 def sequence_clips(lang):
-    """Wudu and salah steps: sequence/<pack id>_<step id>.mp3."""
-    for name in ["wudu", "salah"]:
-        pack = load(f"assets/content/noor/{name}.json")
+    """Wudu, salah and helping steps: sequence/<pack id>_<step id>.mp3."""
+    for name in [
+        "noor/wudu", "noor/salah",
+        "values/tidy_toys", "values/set_table", "values/water_plant", "values/share_snack",
+    ]:
+        pack = load(f"assets/content/{name}.json")
         for step in pack["steps"]:
             yield audio(lang, "sequence", f"{pack['id']}_{step['id']}"), step["words"][lang]
 
@@ -270,9 +293,18 @@ def homes_clips(lang):
         yield audio(lang, pack["basket_audio"], basket["id"]), basket["words"][lang]
 
 
+def sun_moon_clips(lang):
+    """Sun and moon letters (Arabic only): the words and the two baskets."""
+    if lang != "ar":
+        return
+    pack = load("assets/content/sun_moon/ar.json")
+    for thing in [*pack["baskets"], *pack["items"]]:
+        yield audio(lang, "sun_moon", thing["id"]), thing["words"][lang]
+
+
 def scene_choice_clips(lang):
     """Scene-choice packs: <pack id>/choice_<id>.mp3 and story scenes."""
-    for name in ["good_deeds"]:
+    for name in ["good_deeds", "feelings", "manners"]:
         pack = load(f"assets/content/values/{name}.json")
         for choice in pack["choices"]:
             yield audio(lang, pack["id"], f"choice_{choice['id']}"), choice["words"][lang]
@@ -281,12 +313,106 @@ def scene_choice_clips(lang):
                 yield audio(lang, pack["id"], scene["id"]), scene["prompt"][lang]
 
 
+def noor_quiz_clips(lang):
+    """Noor Garden quizzes: <pack id>/<id>_question.mp3 and <id>.mp3 (the fact)."""
+    for name in ["pillars", "ramadan_eid", "creation", "names_of_allah"]:
+        pack = load(f"assets/content/noor/{name}.json")
+        for item in pack["items"]:
+            if item.get("question"):
+                yield audio(lang, pack["id"], f"{item['id']}_question"), item["question"][lang]
+            yield audio(lang, pack["id"], item["id"]), item["fact"][lang]
+
+
+def subtracting_clips(lang):
+    arb = load(f"lib/l10n/app_{lang}.arb")
+    # Matches takeAway in lib/activities/number_choice/number_game.dart.
+    for left in range(1, 10):
+        for taken in range(1, max(1, min(left, 10 - left)) + 1):
+            total = left + taken
+            yield audio(lang, "subtracting", f"{total}_minus_{taken}"), icu(
+                arb["differenceAnswer"], {"total": total, "taken": taken, "left": left}
+            )
+
+
+def clock_clips(lang):
+    arb = load(f"lib/l10n/app_{lang}.arb")
+    for hour in range(1, 13):
+        yield audio(lang, "clock", f"{hour}_00"), icu(arb["clockOClock"], {"hour": hour})
+        yield audio(lang, "clock", f"{hour}_30"), icu(arb["clockHalfPast"], {"hour": hour})
+
+
+def dirham_clips(lang):
+    arb = load(f"lib/l10n/app_{lang}.arb")
+    # Matches dirhamRange in lib/activities/number_choice/number_game.dart.
+    for n in range(1, 21):
+        yield audio(lang, "dirhams", n), icu(arb["dirhamCount"], {"count": n, "_lang": lang})
+
+
+def baby_animal_clips(lang):
+    """The whole question (animals/<id>_ask.mp3) and the mother or home."""
+    arb = load(f"lib/l10n/app_{lang}.arb")
+    for pair in load("assets/content/zoo/baby_animals.json")["pairs"]:
+        mother = pair["kind"] == "mother"
+        ask = icu(
+            arb["babyAnimalsMother" if mother else "babyAnimalsHome"],
+            {"baby": pair["the"][lang], "animal": pair["the"][lang]},
+        )
+        yield audio(lang, "animals", f"{pair['id']}_ask"), ask[0].upper() + ask[1:]
+        yield audio(lang, "animals", f"{pair['id']}_{pair['kind']}"), pair["answer"][lang]
+
+
+def connect_dots_clips(lang):
+    for picture in load("assets/content/connect_dots/pictures.json")["pictures"]:
+        yield audio(lang, "connect_dots", picture["id"]), picture["said"][lang]
+
+
+def tifinagh_clips(lang):
+    for pair in load(f"assets/content/tifinagh/{lang}.json")["pairs"]:
+        yield audio(lang, "tifinagh", pair.get("clip", pair["id"])), pair["say"]
+
+
+def build_word_clips(lang):
+    """Build the word (Arabic): letter names and words, mostly shared clips."""
+    if lang == "ar":
+        pack = load("assets/content/build_word/ar.json")
+        for letter in pack["letters"].values():
+            yield f"assets/audio/ar/{letter['clip']}.mp3", letter["say"]
+        for word in pack["words"]:
+            yield f"assets/audio/ar/{word['clip']}.mp3", word["word"]
+
+
+def rhyme_clips(lang):
+    """rhymes/<id>_0.mp3 is the title, then one clip per line."""
+    for rhyme in load(f"assets/content/rhymes/{lang}.json")["rhymes"]:
+        for i, line in enumerate([rhyme["title"], *rhyme["lines"]]):
+            yield audio(lang, "rhymes", f"{rhyme['id']}_{i}"), line.strip()
+
+
+def rhyme_pair_clips(lang):
+    """Rhyme pairs (English only): one clip per word, some shared with other games."""
+    path = f"assets/content/rhyme_pairs/{lang}.json"
+    if os.path.exists(path):
+        for pair in load(path)["pairs"]:
+            for word in pair["words"]:
+                yield f"assets/audio/{lang}/{word['clip']}.mp3", word["word"]
+
+
+def book_clips(lang):
+    """books/<id>_0.mp3 is the title on the cover, then one clip per page."""
+    for name in load("assets/content/books/shelf.json")["books"]:
+        text = load(f"assets/content/books/{name}.json")["languages"].get(lang)
+        if text:
+            for i, page in enumerate([text["title"], *text["pages"]]):
+                yield audio(lang, "books", f"{name}_{i}"), page
+
+
 SOURCES = [
     ui_clips,
     ui_prompt_clips,
     word_pack_clips,
     animal_clips,
     homes_clips,
+    sun_moon_clips,
     scene_choice_clips,
     sequence_clips,
     kind_clips,
@@ -296,8 +422,20 @@ SOURCES = [
     adding_clips,
     tap_choice_clips,
     letter_match_clips,
+    spell_it_clips,
     tracing_clips,
     memory_clips,
+    noor_quiz_clips,
+    subtracting_clips,
+    clock_clips,
+    dirham_clips,
+    baby_animal_clips,
+    connect_dots_clips,
+    tifinagh_clips,
+    build_word_clips,
+    rhyme_clips,
+    rhyme_pair_clips,
+    book_clips,
 ]
 
 

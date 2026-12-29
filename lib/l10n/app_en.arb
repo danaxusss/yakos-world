@@ -243,6 +243,18 @@
   "@noorNamesDone": {
     "description": "Said when every name in the beautiful names game is discovered."
   },
+  "buildWordTitle": "Build the word",
+  "@buildWordTitle": {
+    "description": "Letter Garden, Arabic only: join letters into the word of a picture (tile title)."
+  },
+  "buildWordInstruction": "Join the letters to build the word.",
+  "@buildWordInstruction": {
+    "description": "Spoken when a word starts; the word itself is said right after."
+  },
+  "buildWordDrop": "Drop the letter here",
+  "@buildWordDrop": {
+    "description": "Accessibility label of the area where letters join."
+  },
   "tifinaghTitle": "Tifinagh letters",
   "@tifinaghTitle": {
     "description": "Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools."
@@ -629,6 +641,45 @@
   "friendSalmaHello": "Peace be upon you! I'm Salma the dove. Let's be kind together.",
   "@friendSalmaHello": {
     "description": "Salma greets the child in Values House and Noor Garden."
+  },
+  "dotsGameTitle": "The dots game",
+  "@dotsGameTitle": {
+    "description": "Name of the Arabic dots game, spoken when its tile is tapped."
+  },
+  "dotsGameInstruction": "Add the dots to make {letter}",
+  "@dotsGameInstruction": {
+    "description": "Spoken instruction. {letter} is an Arabic letter name, for example 'بَاء'.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "dotsGameMadeOther": "This is {letter}",
+  "@dotsGameMadeOther": {
+    "description": "Said when the child's dots made another letter than the one asked for.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "dotsGameChip": "{count, plural, one{One dot} other{{count} dots}}",
+  "@dotsGameChip": {
+    "description": "Screen reader label of a card with 1 to 3 dots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dotsGameAbove": "Above the letter",
+  "@dotsGameAbove": {
+    "description": "Screen reader label of the place above the letter."
+  },
+  "dotsGameBelow": "Below the letter",
+  "@dotsGameBelow": {
+    "description": "Screen reader label of the place below the letter."
   },
   "harakatTitle": "Short vowels",
   "@harakatTitle": {
@@ -1069,6 +1120,14 @@
       }
     }
   },
+  "spellItTitle": "Spell it",
+  "@spellItTitle": {
+    "description": "Name of the English spelling game in Letter Garden."
+  },
+  "spellItInstruction": "Put the letters in order to spell the word.",
+  "@spellItInstruction": {
+    "description": "Spoken instruction of the spelling game; the word is said after it."
+  },
   "letterMatchTitle": "Big and small letters",
   "@letterMatchTitle": {
     "description": "Name of the letter matching game (English: capital to small letter)."
@@ -1253,6 +1312,22 @@
         "type": "String"
       }
     }
+  },
+  "rhymePairsTitle": "Rhyme pairs",
+  "@rhymePairsTitle": {
+    "description": "Name of the English rhyming activity (cat and hat), spoken when its tile is tapped. Shown in English only."
+  },
+  "rhymePairsInstruction": "Tap two pictures that rhyme.",
+  "@rhymePairsInstruction": {
+    "description": "Spoken instruction of the rhyme pairs game."
+  },
+  "rhymePairsMatch": "They rhyme!",
+  "@rhymePairsMatch": {
+    "description": "Said after the two words of a rhyming pair."
+  },
+  "rhymePairsNoMatch": "Hmm, these two do not rhyme. Listen again.",
+  "@rhymePairsNoMatch": {
+    "description": "Said gently after two words that do not rhyme."
   },
   "sightWordsTitle": "Tricky words",
   "@sightWordsTitle": {
@@ -1686,6 +1761,18 @@
   "gamesAMissingLook": "Look closely!",
   "@gamesAMissingLook": {
     "description": "Said while the pictures to remember are shown."
+  },
+  "sunMoonTitle": "Sun and moon letters",
+  "@sunMoonTitle": {
+    "description": "Name of the Arabic sun and moon letters game (sort words by how the lam of al- sounds), spoken when its tile is tapped."
+  },
+  "sunMoonInstruction": "Can you hear the lam? Put the word with the moon. You can't hear it? Put it with the sun.",
+  "@sunMoonInstruction": {
+    "description": "Spoken instruction of the sun and moon letters game."
+  },
+  "sunMoonHint": "Listen carefully! Can you hear the lam?",
+  "@sunMoonHint": {
+    "description": "Spoken after a word goes to the wrong side in the sun and moon letters game."
   },
   "gamesBHomesTitle": "Where do I live?",
   "@gamesBHomesTitle": {

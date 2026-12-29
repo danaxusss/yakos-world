@@ -194,6 +194,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noorNamesDone => 'Well done! You found every beautiful name.';
 
   @override
+  String get buildWordTitle => 'Build the word';
+
+  @override
+  String get buildWordInstruction => 'Join the letters to build the word.';
+
+  @override
+  String get buildWordDrop => 'Drop the letter here';
+
+  @override
   String get tifinaghTitle => 'Tifinagh letters';
 
   @override
@@ -470,6 +479,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get friendSalmaHello =>
       'Peace be upon you! I\'m Salma the dove. Let\'s be kind together.';
+
+  @override
+  String get dotsGameTitle => 'The dots game';
+
+  @override
+  String dotsGameInstruction(String letter) {
+    return 'Add the dots to make $letter';
+  }
+
+  @override
+  String dotsGameMadeOther(String letter) {
+    return 'This is $letter';
+  }
+
+  @override
+  String dotsGameChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dots',
+      one: 'One dot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dotsGameAbove => 'Above the letter';
+
+  @override
+  String get dotsGameBelow => 'Below the letter';
 
   @override
   String get harakatTitle => 'Short vowels';
@@ -806,6 +845,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get spellItTitle => 'Spell it';
+
+  @override
+  String get spellItInstruction =>
+      'Put the letters in order to spell the word.';
+
+  @override
   String get letterMatchTitle => 'Big and small letters';
 
   @override
@@ -937,6 +983,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String blendingInstruction(String sound) {
     return 'Listen: $sound. Which word is it?';
   }
+
+  @override
+  String get rhymePairsTitle => 'Rhyme pairs';
+
+  @override
+  String get rhymePairsInstruction => 'Tap two pictures that rhyme.';
+
+  @override
+  String get rhymePairsMatch => 'They rhyme!';
+
+  @override
+  String get rhymePairsNoMatch => 'Hmm, these two do not rhyme. Listen again.';
 
   @override
   String get sightWordsTitle => 'Tricky words';
@@ -1259,6 +1317,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamesAMissingLook => 'Look closely!';
+
+  @override
+  String get sunMoonTitle => 'Sun and moon letters';
+
+  @override
+  String get sunMoonInstruction =>
+      'Can you hear the lam? Put the word with the moon. You can\'t hear it? Put it with the sun.';
+
+  @override
+  String get sunMoonHint => 'Listen carefully! Can you hear the lam?';
 
   @override
   String get gamesBHomesTitle => 'Where do I live?';
