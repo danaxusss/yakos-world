@@ -1350,7 +1350,6 @@ assets/audio/en/ui/trafficJamPickLevel.mp3
 assets/audio/en/ui/trafficJamRestart.mp3
 assets/audio/en/ui/trafficJamSolved.mp3
 assets/audio/en/ui/trafficJamTitle.mp3
-assets/audio/en/ui/trafficJamUndo.mp3
 assets/audio/en/ui/valuesFeelingsPraise.mp3
 assets/audio/en/ui/valuesFeelingsQuestion.mp3
 assets/audio/en/ui/valuesFeelingsTitle.mp3
