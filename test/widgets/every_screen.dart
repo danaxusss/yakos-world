@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/theme.dart';
+import 'package:yakos_world/audio/tone_player.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/l10n/generated/app_localizations.dart';
@@ -27,7 +28,10 @@ const Map<String, Size> _sizes = {
 };
 
 void checkEveryScreen(String lang) {
-  setUp(rootBundle.clear);
+  setUp(() {
+    rootBundle.clear();
+    createTonePlayer = RecordingTonePlayer.new;
+  });
 
   Future<void> check(
     WidgetTester tester,

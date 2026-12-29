@@ -124,7 +124,7 @@ class _BabyAnimalsScreenState extends State<BabyAnimalsScreen> {
         _ask();
         setState(() {
           _wobbles[choice.id] = (_wobbles[choice.id] ?? 0) + 1;
-          _yako = YakoPose.thinking;
+          _yako = YakoPose.tryAgain;
         });
       case TapOutcome.explored:
         _say(choice.answerWord(_lang), [pack.answerClip(_lang, choice)]);

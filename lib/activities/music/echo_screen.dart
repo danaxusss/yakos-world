@@ -141,7 +141,7 @@ class _EchoScreenState extends State<EchoScreen> {
         }
       case EchoOutcome.listenAgain:
         _say(l10n.echoListenAgain, 'echoListenAgain');
-        setState(() => _yako = YakoPose.thinking);
+        setState(() => _yako = YakoPose.tryAgain);
         _playTune(delay: const Duration(milliseconds: 1400));
       case EchoOutcome.explored:
         setState(() => _yako = YakoPose.happy);

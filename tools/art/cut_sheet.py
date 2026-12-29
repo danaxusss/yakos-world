@@ -14,11 +14,14 @@ mirrored, and names starting with "-" are skipped (for example a pose drawn faci
 "row_edges" (pixel rows) cuts each band separately when figures touch
 across rows; "max_px" shrinks each picture to fit that size (and runs pngquant if installed); "big_frac" sets how small a separate figure may be; "row_out" gives
 each row its own output folder; "holes" names figures
-whose enclosed page white (a basket handle, a ring) is see-through; "titles": false keeps teal figures that look like titles; "join" (with
+whose enclosed page white (a basket handle, a ring) is see-through; "hole_at" does the
+same only at the given points ({name: [[x, y], ...]}, as fractions of the picture), for figures that also have white shoes or eyes; "strict" names
+figures with their own near-white parts (a sink), cut on pure white only;
+"whole" (with "row_edges") keeps everything in a band as one picture; "titles": false keeps teal figures that look like titles; "join" (with
 "row_edges") joins parts drawn above each other; "shadow" drops white
 sticker borders and grey drop shadows; "sheet" names the
 picture file when an entry reuses another sheet; "circle" cuts round stickers as clean discs that
-keep their white die-cut rim.
+keep their white die-cut rim ("rim": 0 for a disc without one).
 Needs Pillow, numpy and scipy.
 """
 
@@ -35,11 +38,11 @@ from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def light_mask(im, shadow=False):
+def light_mask(im, shadow=False, floor=225):
     if shadow:
         # White die-cut borders and the soft grey shadow under them.
         return (im.min(2) >= 120) & ((im.max(2) - im.min(2)) <= 16)
-    return (im.min(2) >= 225) & ((im.max(2) - im.min(2)) <= 40)
+    return (im.min(2) >= floor) & ((im.max(2) - im.min(2)) <= 40)
 
 
 def remove_titles(im, fg):
@@ -104,6 +107,14 @@ def figures(im, big_frac=0.06, titles=True, shadow=False):
     return big, lab, fg
 
 
+def join_all(big):
+    """Join everything in a band: two children and what they hold."""
+    boxes = np.array([b["bb"] for b in big])
+    return [{"bb": [int(v) for v in (*boxes[:, :2].min(0), *boxes[:, 2:].max(0))],
+             "ids": [k for b in big for k in b["ids"]],
+             "area": sum(b["area"] for b in big)}]
+
+
 def rows_of(big, expected):
     heights = sorted(b["bb"][3] - b["bb"][1] for b in big)
     gap = heights[len(heights) // 2] * 0.45
@@ -142,14 +153,15 @@ def save_circle(im, item, path, max_px=None, rim=0.035):
                        check=False)
 
 
-def save(im, lab, item, path, flip, max_px=None, holes=False, shadow=False):
+def save(im, lab, item, path, flip, max_px=None, holes=False, shadow=False,
+         hole_at=(), strict=False):
     h, w = im.shape[:2]
     pad = 6
     x0, y0, x1, y1 = item["bb"]
     x0, y0, x1, y1 = max(x0 - pad, 0), max(y0 - pad, 0), min(x1 + pad, w), min(y1 + pad, h)
     own = np.isin(lab[y0:y1, x0:x1], item["ids"])
     crop = im[y0:y1, x0:x1]
-    cl, _ = ndi.label(light_mask(crop, shadow) | ~own)
+    cl, _ = ndi.label(light_mask(crop, shadow, 250 if strict else 225) | ~own)
     border = set(np.unique(np.concatenate([cl[0], cl[-1], cl[:, 0], cl[:, -1]]))) - {0}
     bg = np.isin(cl, list(border))
     if holes:
@@ -159,6 +171,18 @@ def save(im, lab, item, path, flip, max_px=None, holes=False, shadow=False):
         for k in range(1, n + 1):
             if sizes[k] >= 0.002 * hl.size:
                 bg |= hl == k
+    if hole_at:
+        # Points are measured on the picture trimmed to its figure.
+        ys, xs = np.where(~bg)
+        hl, _ = ndi.label(light_mask(crop))
+        for fx, fy in hole_at:
+            px = int(xs.min() + fx * (xs.max() - xs.min()))
+            py = int(ys.min() + fy * (ys.max() - ys.min()))
+            near = hl[max(py - 8, 0):py + 9, max(px - 8, 0):px + 9]
+            near = near[near > 0]
+            if not near.size:
+                raise SystemExit(f"{path}: no white at {fx}, {fy}")
+            bg |= hl == np.bincount(near).argmax()
     alpha = np.where(bg, 0, 255).astype(float)
     edge = (~bg) & ndi.binary_dilation(bg, iterations=2)
     alpha[edge] = (np.clip((255 - crop.min(2)) / 55, 0, 1) * 255)[edge]
@@ -198,6 +222,8 @@ def cut(name, spec):
             big, lab, _ = figures(sub, frac, titles, shadow)
             if spec.get("join"):
                 big = join_columns(big)
+            if spec.get("whole"):
+                big = join_all(big)
             bands.append((sub, lab, rows_of(big, [len(names)])[0], names))
     else:
         big, lab, _ = figures(im, frac, titles, shadow)
@@ -210,11 +236,13 @@ def cut(name, spec):
             if pic.startswith("-"):
                 continue  # a panel on the sheet that the app does not use
             if spec.get("circle"):
-                save_circle(sub, item, os.path.join(out, f"{pic}.png"), spec.get("max_px"))
+                save_circle(sub, item, os.path.join(out, f"{pic}.png"), spec.get("max_px"),
+                            spec.get("rim", 0.035))
                 continue
             save(sub, lab, item, os.path.join(out, f"{pic}.png"),
                  pic in spec.get("flip", []), spec.get("max_px"),
-                 pic in spec.get("holes", []), shadow)
+                 pic in spec.get("holes", []), shadow,
+                 spec.get("hole_at", {}).get(pic, ()), pic in spec.get("strict", []))
     print(f"{name}: {sum(len(r) for r in spec['rows'])} pictures -> {spec['out']}")
 
 

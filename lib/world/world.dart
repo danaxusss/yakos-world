@@ -128,7 +128,7 @@ final ActivityEntry memoryMatch = ActivityEntry(
   id: 'memory',
   titleKey: 'memoryTitle',
   title: (l10n) => l10n.memoryTitle,
-  picture: YakoPose.thinking.assetPath,
+  picture: YakoPose.puzzle.assetPath,
   icon: Icons.style_rounded,
   builder: (_) => const MemoryScreen(),
 );
@@ -155,7 +155,7 @@ final ActivityEntry findTheNumber = ActivityEntry(
   id: 'find_number',
   titleKey: 'findNumberTitle',
   title: (l10n) => l10n.findNumberTitle,
-  picture: YakoPose.curious.assetPath,
+  picture: YakoPose.searching.assetPath,
   icon: Icons.hearing_rounded,
   builder: (_) => NumberChoiceScreen(game: findNumberGame),
 );
@@ -164,7 +164,7 @@ final ActivityEntry whatComesNext = ActivityEntry(
   id: 'next_number',
   titleKey: 'nextNumberTitle',
   title: (l10n) => l10n.nextNumberTitle,
-  picture: YakoPose.pointing.assetPath,
+  picture: YakoPose.pointingUp.assetPath,
   icon: Icons.format_list_numbered_rounded,
   builder: (_) => NumberChoiceScreen(game: nextNumberGame),
 );
@@ -173,7 +173,7 @@ final ActivityEntry takeAwayShells = ActivityEntry(
   id: 'subtract',
   titleKey: 'subtractTitle',
   title: (l10n) => l10n.subtractTitle,
-  picture: YakoPose.thinking.assetPath,
+  picture: YakoPose.balloons.assetPath,
   icon: Icons.remove_circle_rounded,
   builder: (_) => NumberChoiceScreen(game: subtractGame),
 );
@@ -193,7 +193,7 @@ final ActivityEntry dirhamShop = ActivityEntry(
   minBand: AgeBand.curiousMinds,
   titleKey: 'dirhamTitle',
   title: (l10n) => l10n.dirhamTitle,
-  picture: YakoPose.thumbsUp.assetPath,
+  picture: YakoPose.shopping.assetPath,
   icon: Icons.storefront_rounded,
   builder: (_) => NumberChoiceScreen(game: dirhamGame),
 );
@@ -301,7 +301,7 @@ final ActivityEntry patterns = ActivityEntry(
   id: 'patterns',
   titleKey: 'patternsTitle',
   title: (l10n) => l10n.patternsTitle,
-  picture: YakoPose.thinking.assetPath,
+  picture: YakoPose.tower.assetPath,
   icon: Icons.linear_scale_rounded,
   builder: (_) => PictureChoiceScreen(game: patternsGame),
 );
@@ -310,7 +310,7 @@ final ActivityEntry oddOneOut = ActivityEntry(
   id: 'odd_one_out',
   titleKey: 'oddOneOutTitle',
   title: (l10n) => l10n.oddOneOutTitle,
-  picture: YakoPose.curious.assetPath,
+  picture: YakoPose.searching.assetPath,
   icon: Icons.search_rounded,
   builder: (_) => PictureChoiceScreen(game: oddOneOutGame),
 );
@@ -337,7 +337,7 @@ final ActivityEntry shapesHunt = ActivityEntry(
   id: 'shape_hunt',
   titleKey: 'shapeHuntTitle',
   title: (l10n) => l10n.shapeHuntTitle,
-  picture: YakoPose.waving.assetPath,
+  picture: YakoPose.binoculars.assetPath,
   icon: Icons.category_rounded,
   builder: (_) => PictureChoiceScreen(game: shapeHuntGame),
 );
@@ -346,7 +346,7 @@ final driveBip = ActivityEntry(
   id: 'robot_drive',
   titleKey: 'robotDriveTitle',
   title: (l10n) => l10n.robotDriveTitle,
-  picture: YakoPose.pointing.assetPath,
+  picture: YakoPose.tablet.assetPath,
   icon: Icons.smart_toy_rounded,
   builder: (_) => const RobotScreen(packName: 'drive'),
 );
@@ -356,7 +356,7 @@ final planBipPath = ActivityEntry(
   minBand: AgeBand.curiousMinds,
   titleKey: 'robotPlanTitle',
   title: (l10n) => l10n.robotPlanTitle,
-  picture: YakoPose.thinking.assetPath,
+  picture: YakoPose.tablet.assetPath,
   icon: Icons.route_rounded,
   builder: (_) => const RobotScreen(packName: 'plan'),
 );
@@ -366,7 +366,7 @@ final fixBipPath = ActivityEntry(
   minBand: AgeBand.curiousMinds,
   titleKey: 'robotFixTitle',
   title: (l10n) => l10n.robotFixTitle,
-  picture: YakoPose.curious.assetPath,
+  picture: YakoPose.tablet.assetPath,
   icon: Icons.build_rounded,
   builder: (_) => const RobotScreen(packName: 'fix'),
 );
@@ -375,7 +375,7 @@ final collectBipStars = ActivityEntry(
   id: 'robot_collect',
   titleKey: 'gamesBRobotCollectTitle',
   title: (l10n) => l10n.gamesBRobotCollectTitle,
-  picture: YakoPose.happy.assetPath,
+  picture: YakoPose.tablet.assetPath,
   icon: Icons.stars_rounded,
   builder: (_) => const RobotScreen(packName: 'collect'),
 );

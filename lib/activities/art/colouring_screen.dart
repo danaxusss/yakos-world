@@ -37,7 +37,7 @@ class _ColouringScreenState extends State<ColouringScreen>
 
   /// The page being coloured, or null while choosing a picture.
   int? _pageIndex;
-  YakoPose _yako = YakoPose.drawing;
+  YakoPose _yako = YakoPose.painting;
 
   /// The latest fill spreads out from the finger.
   late final AnimationController _spread = AnimationController(
@@ -132,7 +132,7 @@ class _ColouringScreenState extends State<ColouringScreen>
     setState(() {
       _pageIndex = index;
       _spreadRegion = null;
-      _yako = YakoPose.drawing;
+      _yako = YakoPose.painting;
     });
     _sayInstruction();
   }

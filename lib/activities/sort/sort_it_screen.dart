@@ -172,7 +172,7 @@ class _SortItScreenState extends State<SortItScreen> {
         setState(() {
           _selected = null;
           _wobbles[item.id] = (_wobbles[item.id] ?? 0) + 1;
-          _yako = YakoPose.thinking;
+          _yako = YakoPose.tryAgain;
         });
       case SortOutcome.explored:
         final (name, clip) = _nameOf(l10n, item.picture);

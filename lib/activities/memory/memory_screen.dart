@@ -185,35 +185,39 @@ class _Board extends StatelessWidget {
               16,
           200.0,
         ).clamp(minTouchTarget + 24, 200.0);
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var r = 0; r < rows; r++)
-              Padding(
-                padding: const EdgeInsets.all(8),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (
-                      var i = r * columns;
-                      i < min((r + 1) * columns, count);
-                      i++
-                    )
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: SizedBox(
-                          width: size,
-                          height: size,
-                          child: MemoryCardView(
-                            card: session.cards[i],
-                            onTap: () => onFlip(i),
+        // Scaled down, never cut, where big cards do not fit.
+        return FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var r = 0; r < rows; r++)
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (
+                        var i = r * columns;
+                        i < min((r + 1) * columns, count);
+                        i++
+                      )
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: SizedBox(
+                            width: size,
+                            height: size,
+                            child: MemoryCardView(
+                              card: session.cards[i],
+                              onTap: () => onFlip(i),
+                            ),
                           ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         );
       },
     );

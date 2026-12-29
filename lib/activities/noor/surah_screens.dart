@@ -449,7 +449,7 @@ class _RecitationScreenState extends State<RecitationScreen> {
   }
 
   YakoPose get _yako => switch (_session.phase) {
-    RecitationPhase.idle => YakoPose.curious,
+    RecitationPhase.idle => YakoPose.readingQuran,
     RecitationPhase.listening => YakoPose.listening,
     RecitationPhase.repeating => YakoPose.happy,
     RecitationPhase.finished => YakoPose.jumping,

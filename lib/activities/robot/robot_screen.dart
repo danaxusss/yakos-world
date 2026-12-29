@@ -58,7 +58,7 @@ class _RobotScreenState extends State<RobotScreen> {
   bool _finished = false;
   bool _solved = false;
   String _sessionId = '';
-  YakoPose _yako = YakoPose.pointing;
+  YakoPose _yako = YakoPose.tablet;
   Timer? _timer;
 
   AppServices get _services => AppServices.of(context);
@@ -128,7 +128,7 @@ class _RobotScreenState extends State<RobotScreen> {
       _failedAt = -1;
       _facing = null;
       _bumpDir = null;
-      _yako = YakoPose.curious;
+      _yako = YakoPose.tablet;
     });
   }
 
@@ -201,7 +201,7 @@ class _RobotScreenState extends State<RobotScreen> {
     setState(() {
       _program.add(move);
       _failedAt = -1;
-      _yako = YakoPose.curious;
+      _yako = YakoPose.tablet;
     });
   }
 
@@ -215,7 +215,7 @@ class _RobotScreenState extends State<RobotScreen> {
       } else {
         _program.removeAt(i);
       }
-      _yako = YakoPose.curious;
+      _yako = YakoPose.tablet;
     });
   }
 
@@ -228,7 +228,7 @@ class _RobotScreenState extends State<RobotScreen> {
       _failedAt = -1;
       _facing = null;
       _bip = run.path.first;
-      _yako = YakoPose.curious;
+      _yako = YakoPose.tablet;
     });
     var i = 0;
     _timer = Timer.periodic(_stepTime, (t) {
@@ -258,7 +258,7 @@ class _RobotScreenState extends State<RobotScreen> {
         // single wrong arrow.
         final failedAt = run.bumped ? run.path.length - 1 : -1;
         setState(() {
-          _yako = YakoPose.thinking;
+          _yako = YakoPose.tryAgain;
           _failedAt = failedAt;
           if (run.bumped) {
             _bumpDir = _program[failedAt];

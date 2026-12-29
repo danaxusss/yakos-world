@@ -128,7 +128,7 @@ class _PictureChoiceScreenState extends State<PictureChoiceScreen> {
         _ask();
         setState(() {
           _wobbles[index] = (_wobbles[index] ?? 0) + 1;
-          _yako = YakoPose.thinking;
+          _yako = YakoPose.tryAgain;
         });
       case TapOutcome.explored:
         // Toddlers: name what they tapped. Still a good tap.

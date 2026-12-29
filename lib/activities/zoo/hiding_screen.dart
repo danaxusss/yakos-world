@@ -41,7 +41,7 @@ class _HidingScreenState extends State<HidingScreen> {
   AnimalSoundsPack? _pack;
   TapChoiceSession<AnimalItem>? _session;
   late Peek _peek;
-  YakoPose _yako = YakoPose.listening;
+  YakoPose _yako = YakoPose.searching;
   bool _celebrating = false;
   int _rustles = 0;
   String? _wobble;
@@ -96,7 +96,7 @@ class _HidingScreenState extends State<HidingScreen> {
     _peek = Peek(firstPeekFor(_services.settings.ageBand));
     _rustles = 0;
     _wobble = null;
-    _yako = YakoPose.listening;
+    _yako = YakoPose.searching;
     _ask();
   }
 
@@ -154,7 +154,7 @@ class _HidingScreenState extends State<HidingScreen> {
         setState(() {
           _wobble = item.id;
           _peek.more();
-          _yako = YakoPose.thinking;
+          _yako = YakoPose.tryAgain;
         });
       case TapOutcome.explored:
         // Toddlers: name the animal they chose; the hiding one peeks more.

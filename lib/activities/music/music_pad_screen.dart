@@ -84,7 +84,7 @@ class _MusicPadScreenState extends State<MusicPadScreen> {
       _yako = const [
         YakoPose.happy,
         YakoPose.jumping,
-        YakoPose.laughing,
+        YakoPose.singing,
         YakoPose.clapping,
       ][_taps % 4];
     });

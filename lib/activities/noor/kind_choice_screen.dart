@@ -106,7 +106,7 @@ class _KindChoiceScreenState extends State<KindChoiceScreen> {
         _yako = YakoPose.jumping;
       case KindOutcome.thinkAgain:
         _say('$word? ${l10n.kindThinkAgain}', [clip, _ui('kindThinkAgain')]);
-        _yako = YakoPose.thinking;
+        _yako = YakoPose.tryAgain;
         _wobbles[option] = (_wobbles[option] ?? 0) + 1;
       case KindOutcome.shown:
         final kind = story.kind;

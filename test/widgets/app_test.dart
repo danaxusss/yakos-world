@@ -93,7 +93,7 @@ void main() {
 
   testWidgets('a short tap does not open the parent area', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.byIcon(Icons.lock_outline));
+    await tester.tap(find.byIcon(Icons.lock_outline_rounded));
     await tester.pumpAndSettle();
     expect(find.byType(ParentAreaScreen), findsNothing);
   });
@@ -103,7 +103,7 @@ void main() {
   ) async {
     final (db, _, settings) = await pumpApp(tester);
     final gesture = await tester.startGesture(
-      tester.getCenter(find.byIcon(Icons.lock_outline)),
+      tester.getCenter(find.byIcon(Icons.lock_outline_rounded)),
     );
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
@@ -123,7 +123,7 @@ void main() {
   testWidgets('a wrong answer keeps the parent area closed', (tester) async {
     await pumpApp(tester);
     final gesture = await tester.startGesture(
-      tester.getCenter(find.byIcon(Icons.lock_outline)),
+      tester.getCenter(find.byIcon(Icons.lock_outline_rounded)),
     );
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
@@ -180,7 +180,7 @@ void main() {
       tester.getCenter(
         find.descendant(
           of: find.byType(SleepScreen),
-          matching: find.byIcon(Icons.lock_outline),
+          matching: find.byIcon(Icons.lock_outline_rounded),
         ),
       ),
     );
