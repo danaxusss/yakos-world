@@ -95,8 +95,19 @@ class SurahPack {
 
   /// Recitation by a qualified qari, one clip per ayah, for example
   /// `assets/audio/quran/warsh/001001.mp3`.
-  String ayahClip(Surah surah, Ayah ayah) =>
+  String ayahClip(Surah surah, Ayah ayah) => _clip(surah, ayah.number);
+
+  /// Optional: a child saying the ayah back after the reciter, for example
+  /// `assets/audio/quran/warsh/001001_echo.mp3`.
+  String echoClip(Surah surah, Ayah ayah) =>
+      _clip(surah, ayah.number, suffix: '_echo');
+
+  /// Optional: the basmala recited before the first ayah (line 000).
+  String basmalaClip(Surah surah) => _clip(surah, 0);
+  String basmalaEchoClip(Surah surah) => _clip(surah, 0, suffix: '_echo');
+
+  String _clip(Surah surah, int line, {String suffix = ''}) =>
       'assets/audio/quran/$riwaya/'
       '${surah.number.toString().padLeft(3, '0')}'
-      '${ayah.number.toString().padLeft(3, '0')}.mp3';
+      '${line.toString().padLeft(3, '0')}$suffix.mp3';
 }
