@@ -130,6 +130,7 @@ flutter:
     - assets/content/zoo/
     - assets/content/shapes/
     - assets/content/first_sound/
+    - assets/content/spell_it/
     - assets/content/art/
     - assets/content/connect_dots/
     - assets/audio/
@@ -160,6 +161,7 @@ flutter:
     - assets/audio/en/music/
     - assets/audio/en/numbers/
     - assets/audio/en/tracing/
+    - assets/audio/en/spell_it/
     - assets/audio/en/robot/
     - assets/audio/en/ui/
     - assets/audio/en/adding/

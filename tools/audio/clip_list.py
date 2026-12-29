@@ -212,6 +212,15 @@ def letter_match_clips(lang):
                 yield audio(lang, "letter_match", clip), pair["say"]
 
 
+def spell_it_clips(lang):
+    """Spell it: the words; most clips are shared with other packs."""
+    path = f"assets/content/spell_it/{lang}.json"
+    if os.path.exists(path):
+        for item in load(path)["words"]:
+            folder, name = item["clip"].split("/")
+            yield audio(lang, folder, name), item["word"]
+
+
 def tracing_clips(lang):
     paths = [f"assets/content/tracing/{lang}.json", "assets/content/tracing/numbers.json"]
     for path in paths:
@@ -376,6 +385,7 @@ SOURCES = [
     adding_clips,
     tap_choice_clips,
     letter_match_clips,
+    spell_it_clips,
     tracing_clips,
     memory_clips,
     noor_quiz_clips,
