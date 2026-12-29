@@ -6,6 +6,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../app/app_services.dart';
 import '../app/theme.dart';
+import '../intro/logo_intro.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../parent/sleep_screen.dart';
 import '../widgets/big_round_button.dart';
@@ -18,10 +19,19 @@ import 'tv_time.dart';
 /// button. When the video ends the child is back at the shelf: nothing
 /// starts by itself.
 class TvPlayerScreen extends StatefulWidget {
-  const TvPlayerScreen({super.key, required this.video, required this.time});
+  const TvPlayerScreen({
+    super.key,
+    required this.video,
+    required this.time,
+    this.intro = false,
+  });
 
   final TvVideo video;
   final TvTime time;
+
+  /// Shows the logo first, like the opening of a film, while the video gets
+  /// ready. It is not TV time.
+  final bool intro;
 
   @override
   State<TvPlayerScreen> createState() => _TvPlayerScreenState();
@@ -46,6 +56,7 @@ class _TvPlayerScreenState extends State<TvPlayerScreen> {
   bool _failed = false;
   bool _leaving = false;
   bool _asleep = false;
+  late bool _intro = widget.intro;
 
   @override
   void initState() {
@@ -80,7 +91,7 @@ class _TvPlayerScreenState extends State<TvPlayerScreen> {
       if (!mounted) return;
       player.addListener(_onPlayer);
       setState(() {});
-      if (!_asleep) await _play();
+      if (!_asleep && !_intro) await _play();
     } catch (e) {
       debugPrint('Cannot play ${widget.video.id}: $e');
       _fail();
@@ -90,8 +101,22 @@ class _TvPlayerScreenState extends State<TvPlayerScreen> {
   void _fail() {
     if (!mounted || _failed) return;
     setState(() => _failed = true);
+    if (!_intro) _sayFailed();
+  }
+
+  void _sayFailed() {
     final l10n = AppLocalizations.of(context);
     unawaited(sayTvLine(context, l10n.tvCantPlay, 'tvCantPlay'));
+  }
+
+  void _onIntroDone() {
+    if (!mounted) return;
+    setState(() => _intro = false);
+    if (_failed) {
+      _sayFailed();
+    } else if (!_asleep && (_player?.value.isInitialized ?? false)) {
+      unawaited(_play());
+    }
   }
 
   void _onPlayer() {
@@ -186,6 +211,7 @@ class _TvPlayerScreenState extends State<TvPlayerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_intro) return Scaffold(body: LogoIntro(onDone: _onIntroDone));
     final l10n = AppLocalizations.of(context);
     final player = _player;
     final ready = !_failed && player != null && player.value.isInitialized;

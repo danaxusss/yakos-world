@@ -14,6 +14,7 @@ import 'package:video_player_platform_interface/video_player_platform_interface.
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/data/app_database.dart';
+import 'package:yakos_world/intro/logo_intro.dart';
 import 'package:yakos_world/l10n/generated/app_localizations.dart';
 import 'package:yakos_world/parent/parent_settings.dart';
 import 'package:yakos_world/parent/sleep_screen.dart';
@@ -313,8 +314,13 @@ void main() {
       }
     }
 
+    /// Taps the video, and the logo away if it comes first.
     Future<void> openVideo(WidgetTester tester) async {
       await tester.tap(find.byKey(ValueKey('tv_${tv.added.single.id}')));
+      await settle(tester);
+      if (find.byType(LogoIntro).evaluate().isEmpty) return;
+      expect(platform.log, isNot(contains('play')));
+      await tester.tap(find.byType(LogoIntro));
       await settle(tester);
     }
 
@@ -354,6 +360,31 @@ void main() {
         await tester.pump(const Duration(seconds: 5));
       });
     }
+
+    testWidgets('the logo opens only the first video of a visit', (
+      tester,
+    ) async {
+      await pump(tester, const TvShelfScreen());
+      final tile = find.byKey(ValueKey('tv_${tv.added.single.id}'));
+      await tester.tap(tile);
+      await settle(tester);
+      expect(find.byType(LogoIntro), findsOneWidget);
+      expect(platform.log, isNot(contains('play')));
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      expect(find.byType(LogoIntro), findsNothing);
+      expect(platform.log, contains('play'));
+
+      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+      await settle(tester);
+      await tester.tap(tile);
+      await settle(tester);
+      expect(find.byType(TvPlayerScreen), findsOneWidget);
+      expect(find.byType(LogoIntro), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 5));
+    });
 
     testWidgets('the video stops when the TV time is up', (tester) async {
       await pump(tester, const TvShelfScreen());

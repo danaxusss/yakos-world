@@ -27,6 +27,9 @@ class _TvShelfScreenState extends State<TvShelfScreen> {
   TvTime? _time;
   bool _ready = false;
 
+  /// The logo opens the first video of a visit, not every one.
+  bool _introShown = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -63,9 +66,12 @@ class _TvShelfScreenState extends State<TvShelfScreen> {
     services.sounds.play(Sfx.tap);
     await services.voice.stop();
     if (!mounted) return;
+    final intro = !_introShown;
+    _introShown = true;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TvPlayerScreen(video: video, time: _time!),
+        builder: (_) =>
+            TvPlayerScreen(video: video, time: _time!, intro: intro),
       ),
     );
     if (mounted && _time!.isTimeUp) _speak();

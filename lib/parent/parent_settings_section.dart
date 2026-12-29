@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app/app_services.dart';
+import '../intro/logo_intro.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/big_pointer.dart';
 import 'kid_lock.dart';
@@ -105,7 +106,7 @@ class ParentSettingsSection extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.power_settings_new),
               title: Text(l10n.closeAppButton),
-              onTap: lock.quit,
+              onTap: () => LogoOutro.playAndQuit(context, lock),
             ),
           ],
         ],

@@ -84,6 +84,8 @@ flutter:
     # The privacy policy, shown offline in the parent area.
     - docs/privacy/
     - assets/characters/yako/
+    # The logo in pieces, for the opening animation (lib/intro/).
+    - assets/intro/
     - assets/characters/fati/
     - assets/characters/jasmine/
     - assets/characters/jawhar/
@@ -307,13 +309,14 @@ flutter_launcher_icons:
     generate: true
     image_path: branding/app_icon.png
 
-# Splash: `dart run flutter_native_splash:create`. Sand background, Yako's face.
+# Splash: `dart run flutter_native_splash:create`. The logo's little Earth on
+# sand (tools/intro/make_splash.py); the intro animation starts from it.
 flutter_native_splash:
   color: "#F6E7C8"
   image: branding/splash.png
   android_12:
     color: "#F6E7C8"
-    image: branding/splash.png
+    image: branding/splash_android12.png
     icon_background_color: "#F6E7C8"
   web: true
   fullscreen: false

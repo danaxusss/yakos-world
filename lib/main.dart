@@ -37,7 +37,7 @@ Future<void> main() async {
       settings: settings,
       sounds: sounds,
       tv: await TvLibrary.load(db),
-      child: YakosApp(settings: settings),
+      child: YakosApp(settings: settings, intro: true),
     ),
   );
 }

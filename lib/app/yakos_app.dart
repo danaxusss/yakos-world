@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../audio/background_music.dart';
+import '../intro/logo_intro.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../parent/sleep_screen.dart';
 import '../screens/home_screen.dart';
@@ -11,9 +12,12 @@ import 'theme.dart';
 import 'transitions.dart';
 
 class YakosApp extends StatefulWidget {
-  const YakosApp({super.key, required this.settings});
+  const YakosApp({super.key, required this.settings, this.intro = false});
 
   final AppSettings settings;
+
+  /// Whether to open with the logo animation.
+  final bool intro;
 
   @override
   State<YakosApp> createState() => _YakosAppState();
@@ -21,6 +25,7 @@ class YakosApp extends StatefulWidget {
 
 class _YakosAppState extends State<YakosApp> {
   final WhooshObserver _whoosh = WhooshObserver();
+  late bool _intro = widget.intro;
 
   AppSettings get settings => widget.settings;
 
@@ -43,9 +48,17 @@ class _YakosAppState extends State<YakosApp> {
             size: settings.parent.pointerSize,
             child: PlayTimeGate(child: child!),
           ),
-          home: settings.profiles.isEmpty
-              ? const WelcomeScreen()
-              : const BackgroundMusic(child: HomeScreen()),
+          home: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 400),
+            child: KeyedSubtree(
+              key: ValueKey(_intro),
+              child: _intro
+                  ? LogoIntro(onDone: () => setState(() => _intro = false))
+                  : settings.profiles.isEmpty
+                  ? const WelcomeScreen()
+                  : const BackgroundMusic(child: HomeScreen()),
+            ),
+          ),
         );
       },
     );
