@@ -1261,6 +1261,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gamesAMissingLook => 'Look closely!';
 
   @override
+  String get sunMoonTitle => 'Sun and moon letters';
+
+  @override
+  String get sunMoonInstruction =>
+      'Can you hear the lam? Put the word with the moon. You can\'t hear it? Put it with the sun.';
+
+  @override
+  String get sunMoonHint => 'Listen carefully! Can you hear the lam?';
+
+  @override
   String get gamesBHomesTitle => 'Where do I live?';
 
   @override

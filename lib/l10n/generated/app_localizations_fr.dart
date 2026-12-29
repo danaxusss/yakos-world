@@ -1279,6 +1279,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gamesAMissingLook => 'Regarde bien !';
 
   @override
+  String get sunMoonTitle => 'Lettres solaires et lunaires';
+
+  @override
+  String get sunMoonInstruction =>
+      'Tu entends le lam ? Mets le mot avec la lune. Tu ne l\'entends pas ? Mets-le avec le soleil.';
+
+  @override
+  String get sunMoonHint => 'Écoute bien ! Tu entends le lam ?';
+
+  @override
   String get gamesBHomesTitle => 'Où est-ce que je vis ?';
 
   @override
