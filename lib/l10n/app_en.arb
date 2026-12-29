@@ -243,6 +243,18 @@
   "@noorNamesDone": {
     "description": "Said when every name in the beautiful names game is discovered."
   },
+  "buildWordTitle": "Build the word",
+  "@buildWordTitle": {
+    "description": "Letter Garden, Arabic only: join letters into the word of a picture (tile title)."
+  },
+  "buildWordInstruction": "Join the letters to build the word.",
+  "@buildWordInstruction": {
+    "description": "Spoken when a word starts; the word itself is said right after."
+  },
+  "buildWordDrop": "Drop the letter here",
+  "@buildWordDrop": {
+    "description": "Accessibility label of the area where letters join."
+  },
   "tifinaghTitle": "Tifinagh letters",
   "@tifinaghTitle": {
     "description": "Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools."

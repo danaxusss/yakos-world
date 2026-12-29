@@ -345,6 +345,16 @@ def tifinagh_clips(lang):
         yield audio(lang, "tifinagh", pair.get("clip", pair["id"])), pair["say"]
 
 
+def build_word_clips(lang):
+    """Build the word (Arabic): letter names and words, mostly shared clips."""
+    if lang == "ar":
+        pack = load("assets/content/build_word/ar.json")
+        for letter in pack["letters"].values():
+            yield f"assets/audio/ar/{letter['clip']}.mp3", letter["say"]
+        for word in pack["words"]:
+            yield f"assets/audio/ar/{word['clip']}.mp3", word["word"]
+
+
 def rhyme_clips(lang):
     """rhymes/<id>_0.mp3 is the title, then one clip per line."""
     for rhyme in load(f"assets/content/rhymes/{lang}.json")["rhymes"]:
@@ -385,6 +395,7 @@ SOURCES = [
     baby_animal_clips,
     connect_dots_clips,
     tifinagh_clips,
+    build_word_clips,
     rhyme_clips,
     book_clips,
 ]

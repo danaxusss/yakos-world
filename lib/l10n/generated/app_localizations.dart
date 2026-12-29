@@ -421,6 +421,24 @@ abstract class AppLocalizations {
   /// **'Well done! You found every beautiful name.'**
   String get noorNamesDone;
 
+  /// Letter Garden, Arabic only: join letters into the word of a picture (tile title).
+  ///
+  /// In en, this message translates to:
+  /// **'Build the word'**
+  String get buildWordTitle;
+
+  /// Spoken when a word starts; the word itself is said right after.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the letters to build the word.'**
+  String get buildWordInstruction;
+
+  /// Accessibility label of the area where letters join.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop the letter here'**
+  String get buildWordDrop;
+
   /// Activity title: the Amazigh (Tifinagh, IRCAM) letters taught in Moroccan schools.
   ///
   /// In en, this message translates to:
