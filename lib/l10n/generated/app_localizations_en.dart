@@ -1447,4 +1447,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get closeAppButton => 'Close Yako\'s World';
+
+  @override
+  String get pointerSizeSetting => 'Mouse pointer size';
+
+  @override
+  String get pointerSizeNote =>
+      'A bigger pointer is easier for little ones to follow.';
+
+  @override
+  String get pointerNormal => 'Normal';
+
+  @override
+  String get pointerBig => 'Big';
+
+  @override
+  String get pointerBigger => 'Bigger';
+
+  @override
+  String get pointerHuge => 'Huge';
 }

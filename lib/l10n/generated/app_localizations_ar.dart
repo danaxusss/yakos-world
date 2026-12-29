@@ -1476,4 +1476,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get closeAppButton => 'إغلاق عالم ياكو';
+
+  @override
+  String get pointerSizeSetting => 'حجم مؤشر الفأرة';
+
+  @override
+  String get pointerSizeNote => 'المؤشر الأكبر أسهل على الصغار في المتابعة.';
+
+  @override
+  String get pointerNormal => 'عادي';
+
+  @override
+  String get pointerBig => 'كبير';
+
+  @override
+  String get pointerBigger => 'أكبر';
+
+  @override
+  String get pointerHuge => 'كبير جدًّا';
 }

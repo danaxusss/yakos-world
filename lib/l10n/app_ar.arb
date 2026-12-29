@@ -421,5 +421,11 @@
   "songBoxInstruction": "اُنْقُرْ عَلَى صُورَةٍ لِتَسْمَعَ أُغْنِيَةً! اُنْقُرْ مَرَّةً أُخْرَى لِلتَّوَقُّفِ.",
   "kidLockSetting": "قفل الطفل على هذا الحاسوب",
   "kidLockNote": "ملء الشاشة. زر ويندوز وAlt+Tab ومدير المهام معطّلة. يبقى Alt+F4 يغلق التطبيق.",
-  "closeAppButton": "إغلاق عالم ياكو"
+  "closeAppButton": "إغلاق عالم ياكو",
+  "pointerSizeSetting": "حجم مؤشر الفأرة",
+  "pointerSizeNote": "المؤشر الأكبر أسهل على الصغار في المتابعة.",
+  "pointerNormal": "عادي",
+  "pointerBig": "كبير",
+  "pointerBigger": "أكبر",
+  "pointerHuge": "كبير جدًّا"
 }

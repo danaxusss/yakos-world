@@ -1937,5 +1937,29 @@
   "closeAppButton": "Close Yako's World",
   "@closeAppButton": {
     "description": "Button in the parent area that closes the app on a computer."
+  },
+  "pointerSizeSetting": "Mouse pointer size",
+  "@pointerSizeSetting": {
+    "description": "Setting for how big the mouse pointer is."
+  },
+  "pointerSizeNote": "A bigger pointer is easier for little ones to follow.",
+  "@pointerSizeNote": {
+    "description": "Explains the mouse pointer size setting to the parent."
+  },
+  "pointerNormal": "Normal",
+  "@pointerNormal": {
+    "description": "Mouse pointer size: the computer's own pointer."
+  },
+  "pointerBig": "Big",
+  "@pointerBig": {
+    "description": "Mouse pointer size, one step above normal."
+  },
+  "pointerBigger": "Bigger",
+  "@pointerBigger": {
+    "description": "Mouse pointer size, two steps above normal."
+  },
+  "pointerHuge": "Huge",
+  "@pointerHuge": {
+    "description": "Largest mouse pointer size."
   }
 }

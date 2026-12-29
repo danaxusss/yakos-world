@@ -1466,4 +1466,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get closeAppButton => 'Fermer le monde de Yako';
+
+  @override
+  String get pointerSizeSetting => 'Taille du pointeur de la souris';
+
+  @override
+  String get pointerSizeNote =>
+      'Un grand pointeur est plus facile à suivre pour les petits.';
+
+  @override
+  String get pointerNormal => 'Normal';
+
+  @override
+  String get pointerBig => 'Grand';
+
+  @override
+  String get pointerBigger => 'Plus grand';
+
+  @override
+  String get pointerHuge => 'Très grand';
 }

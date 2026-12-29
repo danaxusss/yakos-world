@@ -2,11 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/app_services.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../widgets/big_pointer.dart';
 import 'kid_lock.dart';
 import 'parent_settings.dart';
 
 /// Play settings in the parent area: daily time, Noor Garden, games for
-/// every age, sound and contrast.
+/// every age, sound, contrast and mouse pointer size.
 class ParentSettingsSection extends StatelessWidget {
   const ParentSettingsSection({super.key, this.kidLock});
 
@@ -71,6 +72,28 @@ class ParentSettingsSection extends StatelessWidget {
             value: parent.highContrast,
             onChanged: parent.setHighContrast,
           ),
+          if (PointerSize.supported)
+            ListTile(
+              leading: const Icon(Icons.mouse_outlined),
+              title: Text(l10n.pointerSizeSetting),
+              subtitle: Text(l10n.pointerSizeNote),
+              trailing: DropdownButton<PointerSize>(
+                value: parent.pointerSize,
+                onChanged: (v) => parent.setPointerSize(v!),
+                items: [
+                  for (final size in PointerSize.values)
+                    DropdownMenuItem(
+                      value: size,
+                      child: Text(switch (size) {
+                        PointerSize.normal => l10n.pointerNormal,
+                        PointerSize.big => l10n.pointerBig,
+                        PointerSize.bigger => l10n.pointerBigger,
+                        PointerSize.huge => l10n.pointerHuge,
+                      }),
+                    ),
+                ],
+              ),
+            ),
           if (lock.supported) ...[
             SwitchListTile(
               secondary: const Icon(Icons.lock_outline),
