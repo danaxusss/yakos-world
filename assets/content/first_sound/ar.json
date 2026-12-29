@@ -4,18 +4,20 @@
   "language": "ar",
   "status": "draft",
   "review": "pending native-speaker review",
-  "note": "Draft content. Pictures grouped by the first letter of their Arabic word; letters come from letter_sounds/ar.json, pictures and word clips from the memory and zoo packs.",
+  "note": "Draft content. Pictures grouped by the first letter of their Arabic word; letters come from letter_sounds/ar.json, pictures and word clips from the memory, zoo and animal homes packs.",
   "letters": {
     "shin": ["sun", "tree"],
-    "nun": ["star", "bee"],
-    "qaf": ["heart", "boat", "moon", "cat"],
-    "zay": ["flower"],
-    "sin": ["car"],
+    "nun": ["star", "bee", "tiger", "eagle"],
+    "qaf": ["heart", "boat", "moon", "cat", "monkey"],
+    "zay": ["flower", "giraffe"],
+    "sin": ["car", "fish", "crab"],
     "kaf": ["cake", "dog"],
     "ba": ["cow", "duck", "owl"],
-    "alif": ["lion"],
+    "alif": ["lion", "octopus"],
     "dad": ["frog"],
-    "dal": ["rooster"],
-    "kha": ["sheep"]
+    "dal": ["rooster", "dolphin"],
+    "kha": ["sheep"],
+    "ha": ["horse", "whale"],
+    "fa": ["elephant", "butterfly"]
   }
 }

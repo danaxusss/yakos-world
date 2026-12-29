@@ -107,6 +107,22 @@ void main() {
       expect(pack.currentSet({'a', 'b', 'c', 'k'}, reviewIndex: 3), 1);
     });
 
+    test('with a turn, sets that are not mastered play round and round', () {
+      final pack = LetterSoundsPack.fromJson(
+        json(
+          sets: [
+            ['a', 'c'],
+            ['b', 'k'],
+          ],
+        ),
+      );
+      expect(
+        [for (var t = 0; t < 3; t++) pack.currentSet({}, turn: t)],
+        [0, 1, 0],
+      );
+      expect(pack.currentSet({'a', 'c'}, turn: 4), 1);
+    });
+
     test('rejects two letters with the same sound in one set', () {
       expect(
         () => LetterSoundsPack.fromJson(

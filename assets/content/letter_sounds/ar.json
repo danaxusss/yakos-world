@@ -4,8 +4,9 @@
   "language": "ar",
   "status": "draft",
   "review": "pending native-speaker review",
-  "note": "Draft content. All 28 letters in alphabetical (hija'i) order as taught in Moroccan preschools, in sets of 4 to 6 that unlock as the child masters them. Each letter is voiced with fatha; every word carries full tashkeel. Letters, sounds and words need review by a native Arabic preschool teacher before release.",
+  "note": "Draft content. All 28 letters in alphabetical (hija'i) order as taught in Moroccan preschools, in sets of 4 to 6 that take turns until mastered. Each letter is voiced with fatha; every word carries full tashkeel. Letters, sounds and words need review by a native Arabic preschool teacher before release.",
   "rounds": 5,
+  "rotateSets": true,
   "sets": [
     ["alif", "ba", "ta", "tha", "jim", "ha"],
     ["kha", "dal", "dhal", "ra", "zay", "sin"],

@@ -11,6 +11,7 @@ import '../../audio/voice.dart';
 import '../../characters/friends.dart';
 import '../../content/letter_sounds_pack.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../learning/letter_sets.dart';
 import '../../profiles/age_band.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
@@ -63,20 +64,22 @@ class _LetterBalloonsScreenState extends State<LetterBalloonsScreen> {
 
   Future<void> _load(String language) async {
     final pack = await LetterSoundsPack.load(language);
-    // The letter set the child is learning now, as in letter sounds.
-    final mastered = <String>{};
-    for (final item in pack.items) {
-      if (await _services.db.isSkillMastered(
-        pack.skillId(item),
-        profileId: _profileId,
-      )) {
-        mastered.add(item.id);
-      }
-    }
     if (!mounted) return;
-    final review = (widget.random ?? Random()).nextInt(pack.setCount);
     _pack = pack;
-    _letters = pack.setItems(pack.currentSet(mastered, reviewIndex: review));
+    await _newGame();
+  }
+
+  /// A new game, with the next letters to learn as in letter sounds.
+  Future<void> _newGame() async {
+    final letters = await nextLetters(
+      _services.db,
+      _pack!,
+      game: 'letter_balloons',
+      profileId: _profileId,
+      random: widget.random,
+    );
+    if (!mounted) return;
+    _letters = letters;
     _start();
   }
 
@@ -217,7 +220,7 @@ class _LetterBalloonsScreenState extends State<LetterBalloonsScreen> {
                     onRepeat: _celebrating ? null : _ask,
                   ),
                   if (_celebrating)
-                    Expanded(child: PlayAgainButton(onPressed: _start))
+                    Expanded(child: PlayAgainButton(onPressed: _newGame))
                   else ...[
                     _RoundGoal(session: session, lang: _lang),
                     Expanded(child: GameWidget(game: game)),
