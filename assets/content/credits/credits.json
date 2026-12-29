@@ -9,6 +9,7 @@
       "files": [
         "assets/audio/sfx/tap.wav",
         "assets/audio/sfx/correct.wav",
+        "assets/audio/sfx/correct_",
         "assets/audio/sfx/try_again.wav",
         "assets/audio/sfx/celebrate.wav",
         "assets/audio/sfx/star.wav",
@@ -22,6 +23,7 @@
       "source": "https://bigsoundbank.com",
       "files": [
         "assets/audio/sfx/giggle.wav",
+        "assets/audio/sfx/giggle_",
         "assets/audio/sfx/whoosh.wav",
         "assets/audio/animals/"
       ]

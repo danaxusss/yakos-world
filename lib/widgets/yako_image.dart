@@ -67,6 +67,7 @@ class YakoImage extends StatefulWidget {
     this.height = 200,
     this.motion,
     this.onTap,
+    this.poseSounds = true,
   });
 
   final YakoPose pose;
@@ -75,6 +76,10 @@ class YakoImage extends StatefulWidget {
   /// Plays this motion instead of the pose's own reaction when the pose (or
   /// this value) changes.
   final YakoMotion? motion;
+
+  /// Whether a pose change plays the pose's sound. Off where Yako only dances
+  /// along (free play): a reward sound there would follow every tap.
+  final bool poseSounds;
 
   /// Called when the child taps Yako (he giggles either way).
   final VoidCallback? onTap;
@@ -122,7 +127,9 @@ class _YakoImageState extends State<YakoImage>
       final reaction = widget.motion ?? widget.pose.reaction;
       if (reaction != null) _play(reaction);
       final sound = widget.pose.sound;
-      if (oldWidget.pose != widget.pose && sound != null) _sound(sound);
+      if (widget.poseSounds && oldWidget.pose != widget.pose && sound != null) {
+        _sound(sound);
+      }
       // A right answer (or any happy pose) twinkles.
       if (oldWidget.pose != widget.pose &&
           widget.pose.reaction == YakoMotion.celebrate) {

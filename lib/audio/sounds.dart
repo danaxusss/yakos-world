@@ -1,13 +1,15 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 
+import 'sfx_limiter.dart';
+
 /// Short sound effects, made by `tools/audio/make_sounds.py`.
 enum Sfx {
   /// Any button or object tap.
   tap,
 
   /// A right answer.
-  correct,
+  correct(null, 3),
 
   /// A wrong answer: soft and friendly, never a buzzer.
   tryAgain('try_again'),
@@ -18,8 +20,8 @@ enum Sfx {
   /// A star or sticker earned.
   star,
 
-  /// Yako is tapped.
-  giggle,
+  /// Yako or a friend is tapped.
+  giggle(null, 3),
 
   /// Moving between screens or islands.
   whoosh,
@@ -27,10 +29,18 @@ enum Sfx {
   /// A card turns over.
   flip;
 
-  const Sfx([this._file]);
+  const Sfx([this._file, this.variants = 1]);
   final String? _file;
 
-  String get assetPath => 'assets/audio/sfx/${_file ?? name}.wav';
+  /// How many versions there are (`tools/audio/make_variants.py`), played in
+  /// turn so a common sound is not the same every time.
+  final int variants;
+
+  String get assetPath => variantPath(0);
+
+  /// The file of version [i], counted from 0.
+  String variantPath(int i) =>
+      'assets/audio/sfx/${_file ?? name}${i == 0 ? '' : '_${i + 1}'}.wav';
 }
 
 /// Sound effects and background music. Parents can turn each off.
@@ -48,6 +58,7 @@ abstract class Sounds extends ChangeNotifier {
   Future<void> setEffectsOn(bool on);
   Future<void> setMusicOn(bool on);
 
+  /// Plays [sfx], or something quieter if it was just heard ([SfxLimiter]).
   void play(Sfx sfx);
 
   /// Starts (or keeps) the background loop, if music is on.
@@ -66,6 +77,7 @@ abstract class _StoredSounds extends Sounds {
   bool effectsOn;
   @override
   bool musicOn;
+  final SfxLimiter _limiter = SfxLimiter();
   bool _musicWanted = false;
   bool _allowed = true;
 
@@ -104,7 +116,9 @@ abstract class _StoredSounds extends Sounds {
 
   @override
   void play(Sfx sfx) {
-    if (effectsOn && _allowed) playEffect(sfx);
+    if (!effectsOn || !_allowed) return;
+    final admitted = _limiter.admit(sfx);
+    if (admitted != null) playEffect(admitted);
   }
 
   @override
@@ -142,6 +156,7 @@ class DeviceSounds extends _StoredSounds {
     (_) => AudioPlayer()..setPlayerMode(PlayerMode.lowLatency),
   );
   int _next = 0;
+  final Map<Sfx, int> _plays = {};
   AudioPlayer? _music;
   bool _musicPlaying = false;
 
@@ -149,9 +164,11 @@ class DeviceSounds extends _StoredSounds {
   void playEffect(Sfx sfx) {
     final player = _effects[_next];
     _next = (_next + 1) % _effects.length;
+    final count = _plays[sfx] = (_plays[sfx] ?? -1) + 1;
+    final path = sfx.variantPath(count % sfx.variants);
     // audioplayers' AssetSource is relative to `assets/`.
     player
-        .play(AssetSource(sfx.assetPath.replaceFirst('assets/', '')))
+        .play(AssetSource(path.replaceFirst('assets/', '')))
         .catchError((Object e) => debugPrint('Sound failed ($sfx): $e'));
   }
 
