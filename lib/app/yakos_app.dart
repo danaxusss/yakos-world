@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../audio/background_music.dart';
-import '../intro/logo_intro.dart';
+import '../intro/video_intro.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../parent/sleep_screen.dart';
 import '../screens/home_screen.dart';
@@ -17,7 +17,7 @@ class YakosApp extends StatefulWidget {
 
   final AppSettings settings;
 
-  /// Whether to open with the logo animation.
+  /// Whether to open with the intro video.
   final bool intro;
 
   @override
@@ -54,7 +54,7 @@ class _YakosAppState extends State<YakosApp> {
             child: KeyedSubtree(
               key: ValueKey(_intro),
               child: _intro
-                  ? LogoIntro(onDone: () => setState(() => _intro = false))
+                  ? VideoIntro(onDone: () => setState(() => _intro = false))
                   : settings.profiles.isEmpty
                   ? const WelcomeScreen()
                   : const BackgroundMusic(child: HomeScreen()),

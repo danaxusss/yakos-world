@@ -301,7 +301,7 @@ flutter_launcher_icons:
   web:
     generate: true
     image_path: branding/app_icon.png
-    background_color: "#F6E7C8"
+    background_color: "#6CC5EE"
     theme_color: "#2B7A9B"
   windows:
     generate: true
@@ -312,13 +312,14 @@ flutter_launcher_icons:
     image_path: branding/app_icon.png
 
 # Splash: `dart run flutter_native_splash:create`. The logo's little Earth on
-# sand (tools/intro/make_splash.py); the intro animation starts from it.
+# the sky blue that Nouredine's intro video opens with
+# (tools/intro/make_splash.py).
 flutter_native_splash:
-  color: "#F6E7C8"
+  color: "#6CC5EE"
   image: branding/splash.png
   android_12:
-    color: "#F6E7C8"
+    color: "#6CC5EE"
     image: branding/splash_android12.png
-    icon_background_color: "#F6E7C8"
+    icon_background_color: "#6CC5EE"
   web: true
   fullscreen: false
