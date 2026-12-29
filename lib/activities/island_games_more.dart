@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../characters/cousins.dart';
 import '../profiles/age_band.dart';
+import '../widgets/yako_image.dart';
 import '../world/world.dart';
 
 import 'balance/balance_screen.dart';
@@ -20,6 +21,7 @@ import 'number_choice/number_train.dart';
 import 'picture_pick/picture_pick_games.dart';
 import 'picture_pick/picture_pick_screen.dart';
 import 'positions/positions_screen.dart';
+import 'sort/picture_sort_screen.dart';
 import 'spell_it/spell_it_screen.dart';
 import 'spot_difference/spot_difference_screen.dart';
 import 'tictactoe/tictactoe_screen.dart';
@@ -264,6 +266,28 @@ final ActivityEntry dotsGame = ActivityEntry(
   builder: (_) => const DotsScreen(),
 );
 
+/// Sort words by how their الـ sounds: silent lam with the sun (الشمس),
+/// heard lam with the moon (القمر).
+final ActivityEntry sunMoonLetters = ActivityEntry(
+  id: 'sun_moon',
+  minBand: AgeBand.brightStars,
+  titleKey: 'sunMoonTitle',
+  title: (l10n) => l10n.sunMoonTitle,
+  picture: YakoPose.listening.assetPath,
+  icon: Icons.wb_sunny_rounded,
+  languages: const {'ar'},
+  builder: (_) => PictureSortScreen(
+    assetPath: 'assets/content/sun_moon/ar.json',
+    instructionKey: 'sunMoonInstruction',
+    instruction: (l10n) => l10n.sunMoonInstruction,
+    hintKey: 'sunMoonHint',
+    hint: (l10n) => l10n.sunMoonHint,
+    size: (baskets: 2, things: 6, rounds: 3),
+    progressIcon: Icons.star_rounded,
+    color: const Color(0xFF2B7A9B),
+  ),
+);
+
 /// See a picture, hear its word and put the letters in order. English only.
 final ActivityEntry spellIt = ActivityEntry(
   id: 'spell_it',
@@ -282,6 +306,7 @@ final List<ActivityEntry> moreLetterGames = [
   spellIt,
   tifinaghLetters,
   dotsGame,
+  sunMoonLetters,
 ];
 final List<ActivityEntry> moreNumberGames = [
   feedJamal,

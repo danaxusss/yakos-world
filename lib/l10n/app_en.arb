@@ -1734,6 +1734,18 @@
   "@gamesAMissingLook": {
     "description": "Said while the pictures to remember are shown."
   },
+  "sunMoonTitle": "Sun and moon letters",
+  "@sunMoonTitle": {
+    "description": "Name of the Arabic sun and moon letters game (sort words by how the lam of al- sounds), spoken when its tile is tapped."
+  },
+  "sunMoonInstruction": "Can you hear the lam? Put the word with the moon. You can't hear it? Put it with the sun.",
+  "@sunMoonInstruction": {
+    "description": "Spoken instruction of the sun and moon letters game."
+  },
+  "sunMoonHint": "Listen carefully! Can you hear the lam?",
+  "@sunMoonHint": {
+    "description": "Spoken after a word goes to the wrong side in the sun and moon letters game."
+  },
   "gamesBHomesTitle": "Where do I live?",
   "@gamesBHomesTitle": {
     "description": "Name of the 'Where do I live?' zoo game, spoken when its tile is tapped."
