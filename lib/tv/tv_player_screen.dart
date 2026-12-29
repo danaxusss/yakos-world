@@ -6,11 +6,11 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../app/app_services.dart';
 import '../app/theme.dart';
-import '../intro/logo_intro.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../parent/sleep_screen.dart';
 import '../widgets/big_round_button.dart';
 import '../widgets/yako_image.dart';
+import 'tv_intro.dart';
 import 'tv_library.dart';
 import 'tv_strings.dart';
 import 'tv_time.dart';
@@ -19,19 +19,10 @@ import 'tv_time.dart';
 /// button. When the video ends the child is back at the shelf: nothing
 /// starts by itself.
 class TvPlayerScreen extends StatefulWidget {
-  const TvPlayerScreen({
-    super.key,
-    required this.video,
-    required this.time,
-    this.intro = false,
-  });
+  const TvPlayerScreen({super.key, required this.video, required this.time});
 
   final TvVideo video;
   final TvTime time;
-
-  /// Shows the logo first, like the opening of a film, while the video gets
-  /// ready. It is not TV time.
-  final bool intro;
 
   @override
   State<TvPlayerScreen> createState() => _TvPlayerScreenState();
@@ -51,12 +42,16 @@ class _TvPlayerScreenState extends State<TvPlayerScreen> {
   late TvLibrary _library;
   late final Timer _timer;
   Timer? _hideControls;
+  double _volume = 1;
   bool _started = false;
   bool _controls = true;
   bool _failed = false;
   bool _leaving = false;
   bool _asleep = false;
-  late bool _intro = widget.intro;
+
+  /// The opening plays first while a parent's video gets ready, unless the
+  /// child goes on in the middle. It is not TV time.
+  bool _intro = false;
 
   @override
   void initState() {
@@ -72,18 +67,21 @@ class _TvPlayerScreenState extends State<TvPlayerScreen> {
     if (_asleep) unawaited(_pause());
     if (_started) return;
     _started = true;
-    final sound = AppServices.of(context).settings.parent.sound;
-    unawaited(_open(sound ? 1 : 0));
+    _intro =
+        widget.video is AddedVideo &&
+        _library.positionOf(widget.video) == Duration.zero;
+    _volume = AppServices.of(context).settings.parent.sound ? 1 : 0;
+    unawaited(_open());
   }
 
-  Future<void> _open(double volume) async {
+  Future<void> _open() async {
     try {
       final player = await _library.open(widget.video);
       if (!mounted) return await player.dispose();
       _player = player;
       await player.initialize().timeout(_openTime);
       if (!mounted) return;
-      await player.setVolume(volume);
+      await player.setVolume(_volume);
       final from = _library.positionOf(widget.video);
       if (from > Duration.zero && from < player.value.duration) {
         await player.seekTo(from);
@@ -211,7 +209,11 @@ class _TvPlayerScreenState extends State<TvPlayerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_intro) return Scaffold(body: LogoIntro(onDone: _onIntroDone));
+    if (_intro) {
+      return Scaffold(
+        body: TvIntro(onDone: _onIntroDone, volume: _volume),
+      );
+    }
     final l10n = AppLocalizations.of(context);
     final player = _player;
     final ready = !_failed && player != null && player.value.isInitialized;

@@ -119,6 +119,7 @@ flutter:
     - assets/content/credits/
     - assets/content/tv/
     - assets/videos/
+    - assets/videos/testing/
     - assets/content/letter_sounds/
     - assets/content/dots/
     - assets/content/harakat/

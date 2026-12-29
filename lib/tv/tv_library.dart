@@ -26,6 +26,7 @@ class IncludedVideo extends TvVideo {
     required this.asset,
     required this.picture,
     required this.titles,
+    this.testing = false,
   });
 
   factory IncludedVideo.fromJson(Map<String, dynamic> json) => IncludedVideo(
@@ -33,11 +34,16 @@ class IncludedVideo extends TvVideo {
     asset: json['video'] as String,
     picture: json['picture'] as String,
     titles: (json['title'] as Map).cast<String, String>(),
+    testing: json['testing'] == true,
   );
 
   final String asset;
   final String picture;
   final Map<String, String> titles;
+
+  /// Waiting for the rights holder's permission: the file is not in the
+  /// repository, so only private test builds have it.
+  final bool testing;
 
   @override
   String titleIn(String language) => titles[language] ?? titles['en']!;
@@ -129,17 +135,27 @@ class TvLibrary extends ChangeNotifier {
       IncludedVideo.fromJson(v as Map<String, dynamic>),
   ];
 
+  /// Leaves out testing videos that are not in this build.
+  static List<IncludedVideo> bundled(
+    List<IncludedVideo> videos,
+    Set<String> assets,
+  ) => [
+    for (final v in videos)
+      if (!v.testing || assets.contains(v.asset)) v,
+  ];
+
   static Future<TvLibrary> load(
     AppDatabase db, {
     TvStorage? storage,
     AssetBundle? bundle,
   }) async {
-    final manifest = await (bundle ?? rootBundle).loadString(manifestPath);
-    final library = TvLibrary(
-      db,
-      storage: storage,
-      included: parseManifest(manifest),
-    );
+    final assets = bundle ?? rootBundle;
+    var videos = parseManifest(await assets.loadString(manifestPath));
+    if (videos.any((v) => v.testing)) {
+      final files = await AssetManifest.loadFromAssetBundle(assets);
+      videos = bundled(videos, files.listAssets().toSet());
+    }
+    final library = TvLibrary(db, storage: storage, included: videos);
     final added = await db.readSetting(addedKey);
     final hidden = await db.readSetting(hiddenKey);
     final positions = await db.readSetting(positionsKey);

@@ -1,3 +1,71 @@
 {
-  "videos": []
+  "note": "Videos that come with the app. 'testing' videos wait for the rights holder's permission: their files are in assets/videos/testing/, which git ignores, and only show in private test builds that have them.",
+  "videos": [
+    {
+      "id": "english_alphabet",
+      "testing": true,
+      "video": "assets/videos/testing/english_alphabet.mp4",
+      "picture": "assets/videos/testing/english_alphabet.jpg",
+      "title": {
+        "en": "English alphabet",
+        "ar": "الحروف الإنجليزية",
+        "fr": "L'alphabet anglais"
+      }
+    },
+    {
+      "id": "english_numbers",
+      "testing": true,
+      "video": "assets/videos/testing/english_numbers.mp4",
+      "picture": "assets/videos/testing/english_numbers.jpg",
+      "title": {
+        "en": "English numbers",
+        "ar": "الأرقام الإنجليزية",
+        "fr": "Les nombres en anglais"
+      }
+    },
+    {
+      "id": "arabic_alphabet",
+      "testing": true,
+      "video": "assets/videos/testing/arabic_alphabet.mp4",
+      "picture": "assets/videos/testing/arabic_alphabet.jpg",
+      "title": {
+        "en": "Arabic alphabet song",
+        "ar": "أنشودة الحروف العربية",
+        "fr": "La chanson de l'alphabet arabe"
+      }
+    },
+    {
+      "id": "pingu_baker",
+      "testing": true,
+      "video": "assets/videos/testing/pingu_baker.mp4",
+      "picture": "assets/videos/testing/pingu_baker.jpg",
+      "title": {
+        "en": "Pingu the baker",
+        "ar": "بينغو الخبّاز",
+        "fr": "Pingu boulanger"
+      }
+    },
+    {
+      "id": "tom_and_jerry",
+      "testing": true,
+      "video": "assets/videos/testing/tom_and_jerry.mp4",
+      "picture": "assets/videos/testing/tom_and_jerry.jpg",
+      "title": {
+        "en": "Tom and Jerry",
+        "ar": "توم وجيري",
+        "fr": "Tom et Jerry"
+      }
+    },
+    {
+      "id": "pink_panther",
+      "testing": true,
+      "video": "assets/videos/testing/pink_panther.mp4",
+      "picture": "assets/videos/testing/pink_panther.jpg",
+      "title": {
+        "en": "Pink Panther",
+        "ar": "النمر الوردي",
+        "fr": "La Panthère rose"
+      }
+    }
+  ]
 }

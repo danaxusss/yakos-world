@@ -20,6 +20,7 @@ import 'package:yakos_world/parent/parent_settings.dart';
 import 'package:yakos_world/parent/sleep_screen.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/screens/home_screen.dart';
+import 'package:yakos_world/tv/tv_intro.dart';
 import 'package:yakos_world/tv/tv_library.dart';
 import 'package:yakos_world/tv/tv_player_screen.dart';
 import 'package:yakos_world/tv/tv_settings_screen.dart';
@@ -50,24 +51,37 @@ class MemoryTvStorage implements TvStorage {
       VideoPlayerController.networkUrl(Uri.parse('https://test.invalid/$name'));
 }
 
-/// A video player that "plays" without a picture.
+/// A video player that "plays" without a picture. What the opening does is
+/// logged with "intro" in front.
 class FakeVideoPlatform extends VideoPlayerPlatform {
-  final StreamController<VideoEvent> events = StreamController.broadcast();
+  final List<StreamController<VideoEvent>> players = [];
   final List<String> log = [];
   bool broken = false;
+  bool introBroken = false;
+  int? intro;
   Duration position = Duration.zero;
+
+  void _log(int id, String what) => log.add(id == intro ? 'intro $what' : what);
 
   @override
   Future<void> init() async {}
   @override
-  Future<int?> createWithOptions(VideoCreationOptions options) async => 1;
+  Future<int?> createWithOptions(VideoCreationOptions options) async {
+    players.add(StreamController.broadcast());
+    final id = players.length - 1;
+    if (options.dataSource.asset == TvIntro.asset) intro = id;
+    return id;
+  }
+
   @override
   Stream<VideoEvent> videoEventsFor(int playerId) {
     scheduleMicrotask(() {
-      if (broken) {
-        events.addError(PlatformException(code: 'x', message: 'bad file'));
+      if (playerId == intro ? introBroken : broken) {
+        players[playerId].addError(
+          PlatformException(code: 'x', message: 'bad file'),
+        );
       } else {
-        events.add(
+        players[playerId].add(
           VideoEvent(
             eventType: VideoEventType.initialized,
             duration: const Duration(minutes: 20),
@@ -76,30 +90,35 @@ class FakeVideoPlatform extends VideoPlayerPlatform {
         );
       }
     });
-    return events.stream;
+    return players[playerId].stream;
   }
 
+  void endIntro() =>
+      players[intro!].add(VideoEvent(eventType: VideoEventType.completed));
+
   @override
-  Future<void> play(int playerId) async => log.add('play');
+  Future<void> play(int playerId) async => _log(playerId, 'play');
   @override
-  Future<void> pause(int playerId) async => log.add('pause');
+  Future<void> pause(int playerId) async => _log(playerId, 'pause');
   @override
   Future<void> seekTo(int playerId, Duration to) async {
+    if (playerId == intro) return;
     position = to;
     log.add('seek ${to.inSeconds}');
   }
 
   @override
-  Future<Duration> getPosition(int playerId) async => position;
+  Future<Duration> getPosition(int playerId) async =>
+      playerId == intro ? Duration.zero : position;
   @override
   Future<void> setVolume(int playerId, double volume) async =>
-      log.add('volume $volume');
+      _log(playerId, 'volume $volume');
   @override
   Future<void> setLooping(int playerId, bool looping) async {}
   @override
   Future<void> setPlaybackSpeed(int playerId, double speed) async {}
   @override
-  Future<void> dispose(int playerId) async => log.add('dispose');
+  Future<void> dispose(int playerId) async => _log(playerId, 'dispose');
   @override
   Widget buildViewWithOptions(VideoViewOptions options) =>
       const ColoredBox(color: Colors.blue);
@@ -166,10 +185,32 @@ void main() {
     test('every included video has its files and three titles', () {
       final text = File(TvLibrary.manifestPath).readAsStringSync();
       for (final video in TvLibrary.parseManifest(text)) {
-        expect(File(video.asset).existsSync(), isTrue, reason: video.asset);
-        expect(File(video.picture).existsSync(), isTrue, reason: video.picture);
         expect(video.titles.keys, containsAll(['en', 'ar', 'fr']));
+        for (final file in [video.asset, video.picture]) {
+          expect(
+            file.startsWith('assets/videos/testing/'),
+            video.testing,
+            reason: file,
+          );
+          if (!video.testing) {
+            expect(File(file).existsSync(), isTrue, reason: file);
+          }
+        }
       }
+      expect(File(TvIntro.asset).existsSync(), isTrue);
+    });
+
+    test('a video waiting for permission shows only when it is bundled', () {
+      const waiting = IncludedVideo(
+        id: 'waiting',
+        asset: 'assets/videos/testing/waiting.mp4',
+        picture: 'assets/videos/testing/waiting.jpg',
+        titles: {'en': 'Waiting'},
+        testing: true,
+      );
+      const videos = [includedVideo, waiting];
+      expect(TvLibrary.bundled(videos, {}), [includedVideo]);
+      expect(TvLibrary.bundled(videos, {waiting.asset}), videos);
     });
 
     test('files are copied into the app and the original stays', () async {
@@ -314,13 +355,13 @@ void main() {
       }
     }
 
-    /// Taps the video, and the logo away if it comes first.
+    /// Taps the video, and the opening away if it comes first.
     Future<void> openVideo(WidgetTester tester) async {
       await tester.tap(find.byKey(ValueKey('tv_${tv.added.single.id}')));
       await settle(tester);
-      if (find.byType(LogoIntro).evaluate().isEmpty) return;
+      if (find.byType(TvIntro).evaluate().isEmpty) return;
       expect(platform.log, isNot(contains('play')));
-      await tester.tap(find.byType(LogoIntro));
+      await tester.tap(find.byType(TvIntro));
       await settle(tester);
     }
 
@@ -361,27 +402,74 @@ void main() {
       });
     }
 
-    testWidgets('the logo opens only the first video of a visit', (
-      tester,
-    ) async {
+    testWidgets("the opening plays before a parent's video", (tester) async {
       await pump(tester, const TvShelfScreen());
-      final tile = find.byKey(ValueKey('tv_${tv.added.single.id}'));
-      await tester.tap(tile);
+      await tester.tap(find.byKey(ValueKey('tv_${tv.added.single.id}')));
+      await settle(tester);
+      expect(find.byType(TvIntro), findsOneWidget);
+      expect(platform.log, contains('intro play'));
+      expect(platform.log, isNot(contains('play')));
+      platform.endIntro();
+      await settle(tester);
+      expect(find.byType(TvIntro), findsNothing);
+      expect(platform.log, contains('play'));
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('no opening before an included video', (tester) async {
+      await pump(tester, const SizedBox());
+      await tester.pumpWidget(
+        AppServices(
+          db: db,
+          voice: voice,
+          settings: settings,
+          tv: tv,
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: TvPlayerScreen(
+              video: includedVideo,
+              time: TvTime(db, settings),
+            ),
+          ),
+        ),
+      );
+      await settle(tester);
+      expect(platform.intro, isNull);
+      expect(platform.log, contains('play'));
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('a broken opening goes straight to the video', (tester) async {
+      await pump(tester, const TvShelfScreen());
+      platform.introBroken = true;
+      await tester.tap(find.byKey(ValueKey('tv_${tv.added.single.id}')));
+      await settle(tester);
+      expect(find.byType(TvIntro), findsNothing);
+      expect(platform.log, contains('play'));
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('"less motion" shows the still logo instead', (tester) async {
+      await pump(
+        tester,
+        const TvShelfScreen(),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: true),
+          child: child!,
+        ),
+      );
+      await tester.tap(find.byKey(ValueKey('tv_${tv.added.single.id}')));
       await settle(tester);
       expect(find.byType(LogoIntro), findsOneWidget);
-      expect(platform.log, isNot(contains('play')));
-      for (var i = 0; i < 8; i++) {
-        await tester.pump(const Duration(seconds: 1));
-      }
+      expect(platform.intro, isNull);
+      await tester.pump(LogoIntro.still);
+      await settle(tester);
       expect(find.byType(LogoIntro), findsNothing);
       expect(platform.log, contains('play'));
-
-      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
-      await settle(tester);
-      await tester.tap(tile);
-      await settle(tester);
-      expect(find.byType(TvPlayerScreen), findsOneWidget);
-      expect(find.byType(LogoIntro), findsNothing);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 5));
     });
