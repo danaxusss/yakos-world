@@ -14,14 +14,11 @@ import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import 'colouring.dart';
 
-/// Colouring pages (ages 2–8): pick a colour from the big swatches, tap a
-/// part of the picture to fill it. No wrong answers; a page is finished when
-/// every part has a colour.
+/// The colouring book (ages 2–8): choose a picture, pick a colour from the
+/// big swatches, tap a part of the picture to fill it. No wrong answers.
+/// The pictures for the child's age come first.
 class ColouringScreen extends StatefulWidget {
-  const ColouringScreen({super.key, this.pages});
-
-  /// Defaults to [colouringPages].
-  final List<ColouringPage>? pages;
+  const ColouringScreen({super.key});
 
   @override
   State<ColouringScreen> createState() => _ColouringScreenState();
@@ -31,40 +28,52 @@ class _ColouringScreenState extends State<ColouringScreen>
     with SingleTickerProviderStateMixin {
   ColorsPack? _colors;
   ColorItem? _color;
-  int _pageIndex = 0;
-  late ColouringSession _session = ColouringSession(_pages.first);
+  List<ColouringPage> _pages = const [];
+
+  /// One per page opened so far, so that going back keeps the colours.
+  final Map<String, ColouringSession> _sessions = {};
+  final Set<String> _celebrated = {};
+  final ScrollController _chooserScroll = ScrollController();
+
+  /// The page being coloured, or null while choosing a picture.
+  int? _pageIndex;
   YakoPose _yako = YakoPose.drawing;
-  bool _done = false;
 
   /// The latest fill spreads out from the finger.
   late final AnimationController _spread = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 350),
   );
-  String? _spreadRegion;
+  int? _spreadRegion;
   Offset _spreadFrom = Offset.zero;
   Color? _spreadUnder;
 
-  List<ColouringPage> get _pages => widget.pages ?? colouringPages;
+  ColouringSession _sessionOf(ColouringPage page) =>
+      _sessions[page.id] ??= ColouringSession(page);
   AppServices get _services => AppServices.of(context);
   String get _lang => Localizations.localeOf(context).languageCode;
 
   @override
   void initState() {
     super.initState();
-    ColorsPack.load().then((pack) {
-      if (!mounted) return;
-      setState(() {
-        _colors = pack;
-        _color = pack.items.first;
-      });
-      _sayInstruction();
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    final (colors, book) = await (ColorsPack.load(), ColouringPack.load()).wait;
+    if (!mounted) return;
+    setState(() {
+      _colors = colors;
+      _color = colors.items.first;
+      _pages = book.pagesFor(_services.settings.ageBand);
     });
+    _sayInstruction();
   }
 
   @override
   void dispose() {
     _spread.dispose();
+    _chooserScroll.dispose();
     super.dispose();
   }
 
@@ -76,10 +85,12 @@ class _ColouringScreenState extends State<ColouringScreen>
   void _sayInstruction() {
     final l10n = AppLocalizations.of(context);
     _say(
-      Utterance(
-        l10n.colouringInstruction,
-        clips: [_ui('colouringInstruction')],
-      ),
+      _pageIndex == null
+          ? Utterance(l10n.colouringPick, clips: [_ui('colouringPick')])
+          : Utterance(
+              l10n.colouringInstruction,
+              clips: [_ui('colouringInstruction')],
+            ),
     );
   }
 
@@ -88,12 +99,12 @@ class _ColouringScreenState extends State<ColouringScreen>
     _say(Utterance(item.word(_lang), clips: [_colors!.wordClip(_lang, item)]));
   }
 
-  void _tapPage(Offset point) {
+  void _tapPage(ColouringSession session, Offset point) {
     final color = _color;
     if (color == null) return;
-    final before = _session.page.regionAt(point);
-    final under = before == null ? null : _session.fillOf(before.id);
-    final region = _session.tap(point, color.color);
+    final before = session.page.regionAt(point);
+    final under = before == null ? null : session.fillOf(before.id);
+    final region = session.tap(point, color.color);
     if (region == null) {
       // The paper: say the colour, so the tap is not silent.
       _say(
@@ -106,24 +117,21 @@ class _ColouringScreenState extends State<ColouringScreen>
       _spreadRegion = region.id;
       _spreadFrom = point;
       _spreadUnder = under;
-      _yako = YakoPose.happy;
     });
     _spread.forward(from: 0);
-    if (_session.isComplete && !_done) {
+    if (session.isComplete && _celebrated.add(session.page.id)) {
       final l10n = AppLocalizations.of(context);
-      _done = true;
       _say(Utterance(l10n.celebration, clips: [_ui('celebration')]));
       unawaited(celebrateFinish(context));
       setState(() => _yako = YakoPose.jumping);
     }
   }
 
-  void _nextPage() {
+  /// Opens the page at [index], or the chooser if it is null.
+  void _open(int? index) {
     setState(() {
-      _pageIndex = (_pageIndex + 1) % _pages.length;
-      _session = ColouringSession(_pages[_pageIndex]);
+      _pageIndex = index;
       _spreadRegion = null;
-      _done = false;
       _yako = YakoPose.drawing;
     });
     _sayInstruction();
@@ -131,92 +139,184 @@ class _ColouringScreenState extends State<ColouringScreen>
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final colors = _colors;
     if (colors == null) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
+    final index = _pageIndex;
     return Scaffold(
       backgroundColor: const Color(0xFFFBF3E6),
       body: SafeArea(
-        child: Row(
+        child: LayoutBuilder(
+          builder: (context, c) => Row(
+            children: [
+              _buttons(short: c.maxHeight < 560),
+              if (index == null)
+                Expanded(child: _chooser())
+              else ...[
+                Expanded(child: _paper(_sessionOf(_pages[index]))),
+                _swatches(colors),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// On a phone the buttons are smaller and Yako makes room for them.
+  Widget _buttons({required bool short}) {
+    final l10n = AppLocalizations.of(context);
+    final index = _pageIndex;
+    final size = short ? minTouchTarget : 88.0;
+    final buttons = [
+      BigRoundButton(
+        icon: Icons.home_rounded,
+        label: l10n.homeButton,
+        color: YakoColors.olive,
+        size: size,
+        onPressed: () {
+          _services.voice.stop();
+          Navigator.of(context).pop();
+        },
+      ),
+      BigRoundButton(
+        icon: Icons.volume_up_rounded,
+        label: l10n.repeatButton,
+        color: YakoColors.terracotta,
+        size: size,
+        onPressed: _sayInstruction,
+      ),
+      if (index != null) ...[
+        BigRoundButton(
+          icon: Icons.grid_view_rounded,
+          label: l10n.colouringPick,
+          color: YakoColors.sea,
+          size: size,
+          onPressed: () => _open(null),
+        ),
+        BigRoundButton(
+          icon: Icons.arrow_forward_rounded,
+          label: l10n.colouringNext,
+          color: YakoColors.sea,
+          size: size,
+          onPressed: () => _open((index + 1) % _pages.length),
+        ),
+      ],
+    ];
+    return Padding(
+      padding: EdgeInsets.all(short ? 8 : 12),
+      child: Column(
+        children: [
+          Expanded(
+            child: Wrap(
+              direction: Axis.vertical,
+              spacing: short ? 8 : 12,
+              runSpacing: 8,
+              children: buttons,
+            ),
+          ),
+          if (!short) YakoImage(_yako, height: 100),
+        ],
+      ),
+    );
+  }
+
+  Widget _chooser() {
+    final l10n = AppLocalizations.of(context);
+    return GridView.builder(
+      controller: _chooserScroll,
+      padding: const EdgeInsets.all(16),
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 210,
+        mainAxisSpacing: 16,
+        crossAxisSpacing: 16,
+      ),
+      itemCount: _pages.length,
+      itemBuilder: (context, i) => Semantics(
+        button: true,
+        label: l10n.colouringPictureNumber(i + 1),
+        child: GestureDetector(
+          onTap: () {
+            _services.sounds.play(Sfx.tap);
+            _open(i);
+          },
+          child: _Paper(
+            child: Padding(
+              padding: const EdgeInsets.all(6),
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  painter: ColouringPainter(
+                    _sessionOf(_pages[i]),
+                    spread: const AlwaysStoppedAnimation(1),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _paper(ColouringSession session) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: 1,
+          child: _PageView(
+            key: ValueKey(session.page.id),
+            session: session,
+            label: AppLocalizations.of(context).colouringPicture,
+            spread: _spread,
+            spreadRegion: _spreadRegion,
+            spreadFrom: _spreadFrom,
+            spreadUnder: _spreadUnder,
+            onTap: (point) => _tapPage(session, point),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _swatches(ColorsPack colors) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(12),
+      child: SizedBox(
+        width: 2 * minTouchTarget + 24,
+        child: Wrap(
+          spacing: 12,
+          runSpacing: 12,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                children: [
-                  BigRoundButton(
-                    icon: Icons.home_rounded,
-                    label: l10n.homeButton,
-                    color: YakoColors.olive,
-                    onPressed: () {
-                      _services.voice.stop();
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  BigRoundButton(
-                    icon: Icons.volume_up_rounded,
-                    label: l10n.repeatButton,
-                    color: YakoColors.terracotta,
-                    onPressed: _sayInstruction,
-                  ),
-                  const SizedBox(height: 16),
-                  BigRoundButton(
-                    icon: Icons.arrow_forward_rounded,
-                    label: l10n.colouringNext,
-                    color: YakoColors.sea,
-                    onPressed: _nextPage,
-                  ),
-                  const Spacer(),
-                  YakoImage(_yako, height: 100),
-                ],
+            for (final item in colors.items)
+              _Swatch(
+                label: item.word(_lang),
+                color: item.color,
+                selected: _color == item,
+                onTap: () => _pick(item),
               ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Center(
-                  child: AspectRatio(
-                    aspectRatio: 1,
-                    child: _PageView(
-                      key: ValueKey(_session.page.id),
-                      session: _session,
-                      label: l10n.colouringPicture,
-                      spread: _spread,
-                      spreadRegion: _spreadRegion,
-                      spreadFrom: _spreadFrom,
-                      spreadUnder: _spreadUnder,
-                      onTap: _tapPage,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            SingleChildScrollView(
-              padding: const EdgeInsets.all(12),
-              child: SizedBox(
-                width: 2 * minTouchTarget + 24,
-                child: Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: [
-                    for (final item in colors.items)
-                      _Swatch(
-                        label: item.word(_lang),
-                        color: item.color,
-                        selected: _color == item,
-                        onTap: () => _pick(item),
-                      ),
-                  ],
-                ),
-              ),
-            ),
           ],
         ),
       ),
     );
   }
+}
+
+class _Paper extends StatelessWidget {
+  const _Paper({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(24),
+      boxShadow: const [BoxShadow(blurRadius: 8, color: Color(0x33000000))],
+    ),
+    child: child,
+  );
 }
 
 /// The page on white paper. Taps are turned into page units.
@@ -235,7 +335,7 @@ class _PageView extends StatelessWidget {
   final ColouringSession session;
   final String label;
   final Animation<double> spread;
-  final String? spreadRegion;
+  final int? spreadRegion;
   final Offset spreadFrom;
   final Color? spreadUnder;
   final void Function(Offset pagePoint) onTap;
@@ -244,12 +344,7 @@ class _PageView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       label: label,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: const [BoxShadow(blurRadius: 8, color: Color(0x33000000))],
-        ),
+      child: _Paper(
         child: LayoutBuilder(
           builder: (context, c) {
             final scale = min(c.maxWidth, c.maxHeight) / ColouringPage.size;
@@ -274,7 +369,7 @@ class _PageView extends StatelessWidget {
   }
 }
 
-/// Paints a colouring page: each region's fill, then its outline.
+/// Paints a colouring page: each region's fill, then the ink.
 class ColouringPainter extends CustomPainter {
   ColouringPainter(
     this.session, {
@@ -286,7 +381,7 @@ class ColouringPainter extends CustomPainter {
 
   final ColouringSession session;
   final Animation<double> spread;
-  final String? spreadRegion;
+  final int? spreadRegion;
   final Offset spreadFrom;
   final Color? spreadUnder;
 
@@ -296,14 +391,6 @@ class ColouringPainter extends CustomPainter {
     canvas.save();
     canvas.scale(scale);
     final page = session.page;
-    final line = Paint()
-      ..color = YakoColors.ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4
-      ..strokeJoin = StrokeJoin.round
-      ..strokeCap = StrokeCap.round;
-    // Each region is outlined right after its own fill, in z-order, so a
-    // region on top hides the lines of the regions under it.
     for (final region in page.regions) {
       final fill = session.fillOf(region.id) ?? Colors.white;
       if (region.id == spreadRegion && spread.value < 1) {
@@ -322,10 +409,8 @@ class ColouringPainter extends CustomPainter {
       } else {
         canvas.drawPath(region.path, Paint()..color = fill);
       }
-      canvas.drawPath(region.path, line);
     }
-    final details = page.details;
-    if (details != null) canvas.drawPath(details, line);
+    canvas.drawPath(page.ink, Paint()..color = YakoColors.ink);
     canvas.restore();
   }
 
