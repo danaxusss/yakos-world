@@ -149,6 +149,8 @@ PROMPT_KEYS = [
     "letterSoundsInstruction",
     "tryAgainHint",
     "harakatInstruction",
+    "dotsGameInstruction",
+    "dotsGameMadeOther",
     "zooInstruction",
     "whereIs",
     "findNumberInstruction",

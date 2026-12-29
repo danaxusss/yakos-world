@@ -630,6 +630,45 @@
   "@friendSalmaHello": {
     "description": "Salma greets the child in Values House and Noor Garden."
   },
+  "dotsGameTitle": "The dots game",
+  "@dotsGameTitle": {
+    "description": "Name of the Arabic dots game, spoken when its tile is tapped."
+  },
+  "dotsGameInstruction": "Add the dots to make {letter}",
+  "@dotsGameInstruction": {
+    "description": "Spoken instruction. {letter} is an Arabic letter name, for example 'بَاء'.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "dotsGameMadeOther": "This is {letter}",
+  "@dotsGameMadeOther": {
+    "description": "Said when the child's dots made another letter than the one asked for.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "dotsGameChip": "{count, plural, one{One dot} other{{count} dots}}",
+  "@dotsGameChip": {
+    "description": "Screen reader label of a card with 1 to 3 dots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dotsGameAbove": "Above the letter",
+  "@dotsGameAbove": {
+    "description": "Screen reader label of the place above the letter."
+  },
+  "dotsGameBelow": "Below the letter",
+  "@dotsGameBelow": {
+    "description": "Screen reader label of the place below the letter."
+  },
   "harakatTitle": "Short vowels",
   "@harakatTitle": {
     "description": "Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped."
