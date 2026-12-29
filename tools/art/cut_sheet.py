@@ -3,7 +3,7 @@
 
 Usage (from the repository root):
     python3 tools/art/cut_sheet.py                 # every sheet in tools/art/sheets.json
-    python3 tools/art/cut_sheet.py sheet_wudu ...  # only these
+    python3 tools/art/cut_sheet.py sheet_coins ...  # only these
 
 Sheets live in art/sheets/<name>.png (kept out of the app bundle). Each
 entry of sheets.json names the output folder and the pictures row by row,
@@ -21,7 +21,9 @@ figures with their own near-white parts (a sink), cut on pure white only;
 "row_edges") joins parts drawn above each other; "shadow" drops white
 sticker borders and grey drop shadows; "sheet" names the
 picture file when an entry reuses another sheet; "circle" cuts round stickers as clean discs that
-keep their white die-cut rim ("rim": 0 for a disc without one).
+keep their white die-cut rim ("rim": 0 for a disc without one);
+"panels" cuts rounded square scenes by shape, so a white sink or a bright
+window at the edge stays whole.
 Needs Pillow, numpy and scipy.
 """
 
@@ -32,7 +34,7 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -153,6 +155,24 @@ def save_circle(im, item, path, max_px=None, rim=0.035):
                        check=False)
 
 
+def save_panel(im, item, path, max_px=None, radius=0.072, inset=8):
+    """A rounded scene panel: everything inside its corners is kept."""
+    x0, y0, x1, y1 = item["bb"]
+    x0, y0, x1, y1 = x0 + inset, y0 + inset, x1 - inset, y1 - inset
+    w, h = x1 - x0, y1 - y0
+    mask = Image.new("L", (w * 4, h * 4), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        (0, 0, w * 4 - 1, h * 4 - 1), radius * w * 4, fill=255)
+    out = Image.fromarray(im[y0:y1, x0:x1].astype(np.uint8), "RGB").convert("RGBA")
+    out.putalpha(mask.resize((w, h), Image.LANCZOS))
+    if max_px and max(out.size) > max_px:
+        out.thumbnail((max_px, max_px), Image.LANCZOS)
+    out.save(path, optimize=True)
+    if max_px and shutil.which("pngquant"):
+        subprocess.run(["pngquant", "256", "--speed", "1", "--force", "--ext", ".png", path],
+                       check=False)
+
+
 def save(im, lab, item, path, flip, max_px=None, holes=False, shadow=False,
          hole_at=(), strict=False):
     h, w = im.shape[:2]
@@ -235,6 +255,9 @@ def cut(name, spec):
         for item, pic in zip(items, names):
             if pic.startswith("-"):
                 continue  # a panel on the sheet that the app does not use
+            if spec.get("panels"):
+                save_panel(sub, item, os.path.join(out, f"{pic}.png"), spec.get("max_px"))
+                continue
             if spec.get("circle"):
                 save_circle(sub, item, os.path.join(out, f"{pic}.png"), spec.get("max_px"),
                             spec.get("rim", 0.035))
