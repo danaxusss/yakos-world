@@ -8,11 +8,17 @@
 Each status.json is the saved answer of ElevenLabs' creative_get_flow_run_status,
 which holds the audio link, the prompt and the word timings of every take.
 
+ElevenLabs gives no word timings for takes over about 1,200 characters. For
+those, put <generation id>.json in build/audio/words: a list of
+[word, start, end] from a speech recogniser such as faster-whisper. The words
+need not be right: they only guide the choice between the pauses of the take.
+
 Each take is split at the quietest moment between two lines, trimmed, set to
 the same loudness as the other clips and saved as mono 64 kb/s mp3.
 Needs ffmpeg and numpy. Run from the repository root.
 """
 
+import difflib
 import json
 import os
 import re
@@ -93,6 +99,55 @@ def silences(x, lines):
     return sorted(at for _, at in runs[:n])
 
 
+def by_recogniser(x, lines, heard):
+    """Cuts for a take without word timings: the best chain of pauses.
+
+    A good cut is a long pause, close to where the recogniser heard the line
+    end, and gives the line a length that fits its number of letters.
+    """
+    quiet, pauses, start = frames(x, RATE // 100) < 0.006, [], None
+    for i, q in enumerate(quiet):
+        if q and start is None:
+            start = i
+        elif not q and start is not None:
+            if start > 0 and i - start >= 6:
+                pauses.append(((i + start) / 200, (i - start) / 100))
+            start = None
+    said = [key(line) for line in lines]
+    letters, times = "", []
+    for word, a, b in heard:
+        k = key(word)
+        letters += k
+        times += [a + (b - a) * (n + 0.5) / len(k) for n in range(len(k))]
+    near, pos = {}, 0
+    for m in difflib.SequenceMatcher(None, "".join(said), letters, autojunk=False).get_matching_blocks():
+        if m.size >= 3:
+            near.update({m.a + n: times[m.b + n] for n in range(m.size)})
+    pace = len(x) / RATE / sum(len(k) + 6 for k in said)
+    best = {0.0: (0.0, [])}
+    for k in said[:-1]:
+        pos += len(k)
+        ends = [near[pos - 1 - n] for n in range(5) if pos - 1 - n in near][:1]
+        starts = [near[pos + n] for n in range(5) if pos + n in near][:1]
+        guess = sum(ends + starts) / len(ends + starts) if ends or starts else None
+        fit, following = (len(k) + 6) * pace, {}
+        for at, length in pauses:
+            here = -4 * min(length, 0.8)
+            if guess is not None:
+                here += 3 * min(abs(at - guess), 3)
+            options = [
+                (cost + here + 1.5 * abs(np.log((at - before) / fit)), path)
+                for before, (cost, path) in best.items() if at > before + 0.2
+            ]
+            if options:
+                cost, path = min(options)
+                following[at] = (cost, path + [at])
+        best = following
+    if not best:
+        return None
+    return min(best.values())[1]
+
+
 def noise(x, at):
     return float(np.abs(x[max(0, int((at - 0.02) * RATE)) : int((at + 0.02) * RATE)]).mean())
 
@@ -154,12 +209,16 @@ def main():
             if not os.path.exists(mp3):
                 urllib.request.urlretrieve(take["url"], mp3)
             x = decode(mp3)
-            words = [w for w in take["words"] if w["type"] == "word"]
-            if [w["text"] for w in words] != take["prompt"].split():
+            words = [w for w in take.get("words") or [] if w["type"] == "word"]
+            heard = os.path.join("build/audio/words", take["generation_id"] + ".json")
+            guided = None
+            if not words and os.path.exists(heard):
+                guided = by_recogniser(x, lines, json.load(open(heard, encoding="utf-8")))
+            if not guided and [w["text"] for w in words] != take["prompt"].split():
                 print("word mismatch", take["generation_id"], lines[0])
                 continue
             cuts, at = [0.0], 0
-            pauses = silences(x, lines)
+            pauses = guided or silences(x, lines)
             if pauses:
                 cuts += pauses
             for line in [] if pauses else lines[:-1]:

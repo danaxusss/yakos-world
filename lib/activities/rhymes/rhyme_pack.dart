@@ -52,6 +52,10 @@ class Rhyme {
   final String picture;
   final List<String> lines;
 
+  /// The recording of the title (0) or of line [n], counted from 1.
+  String clip(String language, int n) =>
+      'assets/audio/$language/rhymes/${id}_$n.mp3';
+
   /// Where the text comes from (for reviewers; not shown to children).
   final String source;
 }
