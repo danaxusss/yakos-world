@@ -17,6 +17,7 @@ import '../tap_choice/tap_choice_session.dart';
 import 'picture_catalog.dart';
 import 'picture_pick.dart';
 import '../../widgets/game_frame.dart';
+import '../../widgets/screen_fit.dart';
 
 /// A picture-pick activity: its content, its friend and what is asked.
 /// Screen, session and progress are shared (see [PicturePickScreen]).
@@ -284,13 +285,13 @@ class _PicturePickScreenState extends State<PicturePickScreen> {
                           );
                           // A phone held sideways: prompt beside the cards,
                           // so both get the full height.
-                          if (box.maxHeight < 360 &&
+                          if (session.current.prompt is! GroupPrompt &&
+                              box.maxHeight < 360 &&
                               box.maxWidth > box.maxHeight * 1.8) {
-                            final group = session.current.prompt is GroupPrompt;
                             return Row(
                               children: [
-                                Expanded(flex: group ? 1 : 2, child: prompt),
-                                Expanded(flex: group ? 1 : 3, child: choices),
+                                Expanded(flex: 2, child: prompt),
+                                Expanded(flex: 4, child: choices),
                               ],
                             );
                           }
@@ -410,7 +411,7 @@ class _PicturePickScreenState extends State<PicturePickScreen> {
   Widget _choices(PicturePickSession session) {
     final round = session.current;
     return Padding(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(isShortScreen(context) ? 2 : 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

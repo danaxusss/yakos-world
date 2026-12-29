@@ -193,8 +193,12 @@ void main() {
     tester,
   ) async {
     final (_, voice, _) = await pumpApp(tester, language: 'fr');
+    await tester.ensureVisible(find.bySemanticsLabel('Le zoo des découvertes'));
+    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Le zoo des découvertes'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.bySemanticsLabel('Les cris des animaux'));
+    await tester.pump();
     await tester.tap(find.bySemanticsLabel('Les cris des animaux'));
     // Balloons bob forever, so pump a fixed time instead of settling.
     await tester.pump();

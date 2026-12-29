@@ -21,6 +21,17 @@ double dotSizeFor(DotsLevel level) => switch (level) {
   DotsLevel.hard => 58,
 };
 
+/// Distance between the two nearest dots, on a board one unit wide.
+double closestDots(List<Offset> dots) {
+  var best = 1.0;
+  for (var i = 0; i < dots.length; i++) {
+    for (var j = i + 1; j < dots.length; j++) {
+      best = min(best, (dots[i] - dots[j]).distance);
+    }
+  }
+  return best;
+}
+
 const Color _lineColor = Color(0xFF7B3F1D);
 const Color _dotColor = Color(0xFF2B7A9B);
 
@@ -236,11 +247,15 @@ class DotsBoard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final dotSize = dotSizeFor(session.level);
     final dots = session.dots;
     return LayoutBuilder(
       builder: (context, c) {
         final side = min(c.maxWidth, c.maxHeight);
+        // On a small board, dots shrink until neighbours no longer overlap.
+        final dotSize = min(
+          dotSizeFor(session.level),
+          max(28.0, closestDots(dots) * side * 0.85),
+        );
         final inset = dotSize / 2;
         final span = max(1.0, side - 2 * inset);
         Offset toBoard(Offset p) =>
@@ -248,7 +263,7 @@ class DotsBoard extends StatelessWidget {
         Offset fromBoard(Offset p) =>
             Offset((p.dx - inset) / span, (p.dy - inset) / span);
         // A touch counts within a dot's reach, a little beyond its edge.
-        final reach = dotSize * 0.6 / span;
+        final reach = max(dotSize * 0.6, 30) / span;
 
         void touch(Offset local, {required bool dragging}) {
           final dot = session.dotAt(fromBoard(local), reach);

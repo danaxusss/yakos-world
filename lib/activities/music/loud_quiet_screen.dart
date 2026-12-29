@@ -339,14 +339,6 @@ class Drum extends StatelessWidget {
             child: PropPicture(
               asset: propPath(loud ? 'drum_big' : 'drum_small'),
               fallback: _DrumPainter(loud: loud),
-              child: Align(
-                alignment: const Alignment(0, -0.35),
-                child: Icon(
-                  loud ? Icons.volume_up_rounded : Icons.volume_down_rounded,
-                  size: size * 0.28,
-                  color: YakoColors.ink,
-                ),
-              ),
             ),
           ),
         ),

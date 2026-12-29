@@ -103,7 +103,11 @@ void main() {
   testWidgets('the sticker book shows earned and waiting stickers', (
     tester,
   ) async {
-    final (db, voice, settings) = await pumpApp(tester);
+    final (db, voice, settings) = await pumpApp(
+      tester,
+      // Tall enough to show the whole book.
+      size: const Size(1400, 6000),
+    );
     await (await StickerBook.load(
       db,
       settings.activeProfile!.id,

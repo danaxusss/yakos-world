@@ -16,6 +16,7 @@ import 'sound_pad_pack.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/round_progress.dart';
 import '../../widgets/game_frame.dart';
+import '../../widgets/screen_fit.dart';
 
 /// Copy the tune (ages 2–8): Yako plays a few notes on the xylophone, the
 /// child plays them back. Toddlers see the next bar glow.
@@ -169,6 +170,7 @@ class _EchoScreenState extends State<EchoScreen> {
         child: session == null
             ? const Center(child: CircularProgressIndicator())
             : GameFrame(
+                oneSide: true,
                 topBar: [
                   BigRoundButton(
                     icon: Icons.home_rounded,
@@ -194,10 +196,12 @@ class _EchoScreenState extends State<EchoScreen> {
                 children: [
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 32,
-                        vertical: 16,
-                      ),
+                      padding: isShortScreen(context)
+                          ? const EdgeInsets.only(bottom: 8)
+                          : const EdgeInsets.symmetric(
+                              horizontal: 32,
+                              vertical: 16,
+                            ),
                       child: Xylophone(
                         bars: _bars,
                         lit: _lit,
@@ -207,7 +211,9 @@ class _EchoScreenState extends State<EchoScreen> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
+                    padding: EdgeInsets.only(
+                      bottom: isShortScreen(context) ? 0 : 16,
+                    ),
                     child: RoundProgress(
                       total: session.totalRounds,
                       done: session.finishedRounds,

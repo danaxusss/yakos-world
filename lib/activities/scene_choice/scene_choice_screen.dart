@@ -171,6 +171,7 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
         child: session == null
             ? const Center(child: CircularProgressIndicator())
             : GameFrame(
+                sideWidth: 160,
                 topBar: [
                   BigRoundButton(
                     icon: Icons.home_rounded,
@@ -267,7 +268,7 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
     final scene = session.current;
     final asset = session.isSolved ? scene.revealAsset : scene.yakoAsset;
     // On a short screen the scene is no taller than the buttons beside it.
-    final size = isShortScreen(context) ? 100.0 : 150.0;
+    final size = isShortScreen(context) ? 160.0 : 150.0;
     final Widget child;
     if (asset != null) {
       child = Image.asset(

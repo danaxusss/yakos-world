@@ -11,6 +11,7 @@ import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import 'sound_pad_pack.dart';
 import '../../widgets/game_frame.dart';
+import '../../widgets/screen_fit.dart';
 
 /// Icons for the round pads if their pictures are missing.
 const Map<String, IconData> padIcons = {
@@ -107,6 +108,7 @@ class _MusicPadScreenState extends State<MusicPadScreen> {
             ? const Center(child: CircularProgressIndicator())
             : LayoutBuilder(
                 builder: (context, screen) => GameFrame(
+                  oneSide: true,
                   topBar: [
                     BigRoundButton(
                       icon: Icons.home_rounded,
@@ -140,7 +142,9 @@ class _MusicPadScreenState extends State<MusicPadScreen> {
                     Expanded(
                       flex: 3,
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: isShortScreen(context) ? 0 : 16,
+                        ),
                         child: Xylophone(
                           bars: pack.bars,
                           onTap: _play,
@@ -213,11 +217,9 @@ class Xylophone extends StatelessWidget {
       textDirection: TextDirection.ltr,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final gap = 8.0;
-          final width = max(
-            minTouchTarget,
-            (constraints.maxWidth - gap * (bars.length - 1)) / bars.length,
-          );
+          final gap = isShortScreen(context) ? 6.0 : 8.0;
+          final width =
+              (constraints.maxWidth - gap * (bars.length - 1)) / bars.length;
           return Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

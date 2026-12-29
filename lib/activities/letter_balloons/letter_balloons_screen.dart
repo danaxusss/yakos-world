@@ -233,8 +233,13 @@ class _LetterBalloonsScreenState extends State<LetterBalloonsScreen> {
                           shaderCallback: (rect) => const LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
-                            colors: [Color(0x00FFFFFF), Color(0xFFFFFFFF)],
-                            stops: [0, 0.12],
+                            colors: [
+                              Color(0x00FFFFFF),
+                              Color(0xFFFFFFFF),
+                              Color(0xFFFFFFFF),
+                              Color(0x00FFFFFF),
+                            ],
+                            stops: [0, 0.12, 0.92, 1],
                           ).createShader(rect),
                           child: GameWidget(game: game),
                         ),

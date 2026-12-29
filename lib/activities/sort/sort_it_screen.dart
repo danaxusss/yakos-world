@@ -17,6 +17,7 @@ import '../picture_choice/picture.dart';
 import '../picture_choice/picture_game.dart' show colorName, shapeName;
 import 'sort_it.dart';
 import '../../widgets/game_frame.dart';
+import '../../widgets/grow_to_fit.dart';
 
 /// "Sort it" on Logic Forest (ages 3–6): drag each thing into the basket of
 /// the same colour or the same shape. Tapping a thing, then a basket, works
@@ -251,7 +252,9 @@ class _SortItScreenState extends State<SortItScreen> {
             else ...[
               Expanded(
                 flex: 2,
-                child: Center(
+                child: GrowToFit(
+                  padding: const EdgeInsets.all(8),
+                  maxScale: 1.3,
                   child: Wrap(
                     alignment: WrapAlignment.center,
                     spacing: 12,

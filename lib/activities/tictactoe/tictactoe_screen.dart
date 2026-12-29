@@ -12,6 +12,8 @@ import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
 import 'tictactoe.dart';
 import '../../widgets/game_frame.dart';
+import '../../widgets/players_beside.dart';
+import '../../widgets/screen_fit.dart';
 
 /// How long Yako "thinks" before placing its moon.
 const Duration yakoThinkTime = Duration(milliseconds: 700);
@@ -168,8 +170,11 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
     } else {
       body = Expanded(
         child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: _Board(session: session, onTap: _tap),
+          padding: EdgeInsets.all(isShortScreen(context) ? 4 : 16),
+          child: PlayersBeside(
+            players: _Players(yakoTurn: session.isYakoTurn, vertical: true),
+            child: _Board(session: session, onTap: _tap),
+          ),
         ),
       );
     }
@@ -184,7 +189,8 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
             onRepeat: _celebrating ? null : _ask,
           ),
           children: [
-            if (!_celebrating) _Players(yakoTurn: session.isYakoTurn),
+            if (!_celebrating && !isShortScreen(context))
+              _Players(yakoTurn: session.isYakoTurn),
             body,
             RoundStars(
               total: session.totalRounds,
@@ -199,15 +205,18 @@ class _TicTacToeScreenState extends State<TicTacToeScreen> {
 
 /// The child's star and Yako's moon; the one whose turn it is glows.
 class _Players extends StatelessWidget {
-  const _Players({required this.yakoTurn});
+  const _Players({required this.yakoTurn, this.vertical = false});
 
   final bool yakoTurn;
+  final bool vertical;
 
   Widget _badge(Widget mark, bool active) => AnimatedContainer(
     duration: const Duration(milliseconds: 250),
     width: 64,
     height: 64,
-    margin: const EdgeInsets.symmetric(horizontal: 16),
+    margin: vertical
+        ? const EdgeInsets.symmetric(vertical: 8)
+        : const EdgeInsets.symmetric(horizontal: 16),
     decoration: BoxDecoration(
       color: active ? Colors.white : Colors.white54,
       shape: BoxShape.circle,
@@ -221,7 +230,8 @@ class _Players extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: Row(
+    child: Flex(
+      direction: vertical ? Axis.vertical : Axis.horizontal,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _badge(const _StarMark(), !yakoTurn),

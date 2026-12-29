@@ -341,33 +341,36 @@ class _PlateState extends State<_Plate> with SingleTickerProviderStateMixin {
                 scale: widget.happy ? 1.15 : 1,
                 duration: const Duration(milliseconds: 300),
                 curve: Curves.elasticOut,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ClipOval(
-                      child: Image.asset(
-                        widget.cousin.avatar,
-                        width: avatar,
-                        height: avatar,
-                        fit: BoxFit.cover,
-                        excludeFromSemantics: true,
-                        errorBuilder: (_, _, _) => SizedBox.square(
-                          dimension: avatar,
-                          child: const ColoredBox(color: Color(0xFFE4CB98)),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ClipOval(
+                        child: Image.asset(
+                          widget.cousin.avatar,
+                          width: avatar,
+                          height: avatar,
+                          fit: BoxFit.cover,
+                          excludeFromSemantics: true,
+                          errorBuilder: (_, _, _) => SizedBox.square(
+                            dimension: avatar,
+                            child: const ColoredBox(color: Color(0xFFE4CB98)),
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      formatNumber(widget.count),
-                      style: TextStyle(
-                        fontFamily: 'Andika',
-                        fontSize: avatar * 0.6,
-                        fontWeight: FontWeight.w700,
-                        color: const Color(0xFF7B3F1D),
+                      const SizedBox(width: 8),
+                      Text(
+                        formatNumber(widget.count),
+                        style: TextStyle(
+                          fontFamily: 'Andika',
+                          fontSize: avatar * 0.6,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF7B3F1D),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 4),

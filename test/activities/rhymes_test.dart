@@ -165,6 +165,8 @@ void main() {
 
     final line = find.widgetWithText(RhymeLine, rhyme.lines[3]);
     expect(tester.getSize(line).height, greaterThanOrEqualTo(72));
+    await tester.ensureVisible(line);
+    await tester.pump();
     await tester.tap(line);
     await tester.pump();
     expect(voice.said.last, rhyme.lines[3]);

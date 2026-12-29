@@ -269,6 +269,8 @@ void main() {
     expect(find.byType(WelcomeScreen), findsOneWidget);
     expect(find.byType(HomeScreen), findsNothing);
 
+    await tester.ensureVisible(find.text('Add a child'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Add a child'));
     await tester.pumpAndSettle();
     expect(find.byType(ProfileEditorScreen), findsOneWidget);
@@ -653,11 +655,15 @@ void main() {
       await tester.pump();
     }
 
+    // The flag, the stem, then the foot.
     await trace([
-      for (var i = 0; i <= 8; i++) [0.35 + 0.2 * i / 8, 0.25 - 0.15 * i / 8],
+      for (var i = 0; i <= 8; i++) [0.33 + 0.17 * i / 8, 0.25 - 0.15 * i / 8],
     ]);
     await trace([
-      for (var i = 0; i <= 24; i++) [0.55, 0.1 + 0.8 * i / 24],
+      for (var i = 0; i <= 24; i++) [0.5, 0.1 + 0.8 * i / 24],
+    ]);
+    await trace([
+      for (var i = 0; i <= 12; i++) [0.32 + 0.36 * i / 12, 0.852],
     ]);
     expect(voice.said.last, '1! Great job!');
     await tester.pump(const Duration(seconds: 2));

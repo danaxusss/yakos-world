@@ -11,15 +11,22 @@ import 'screen_fit.dart';
 class GameFrame extends StatelessWidget {
   /// [topBar] is what a [Row] would hold: the home button, an [Expanded]
   /// with the character, then any other buttons.
-  const GameFrame({super.key, required this.topBar, required this.children})
-    : friendBar = null;
+  const GameFrame({
+    super.key,
+    required this.topBar,
+    required this.children,
+    this.oneSide = false,
+    this.sideWidth = 88,
+  }) : friendBar = null;
 
   /// A frame around a [FriendGameBar].
   const GameFrame.friend({
     super.key,
     required FriendGameBar this.friendBar,
     required this.children,
-  }) : topBar = const [];
+  }) : topBar = const [],
+       oneSide = false,
+       sideWidth = 88;
 
   final List<Widget> topBar;
   final FriendGameBar? friendBar;
@@ -27,7 +34,12 @@ class GameFrame extends StatelessWidget {
   /// The game, laid out in a [Column].
   final List<Widget> children;
 
-  static const double _sideWidth = 88;
+  /// On a phone, stand every button on one side, for games that need the
+  /// width (a xylophone).
+  final bool oneSide;
+
+  /// Width of the start side on a phone; more shows a picture there bigger.
+  final double sideWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +75,7 @@ class GameFrame extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            width: _sideWidth,
+            width: sideWidth,
             child: Column(
               children: [
                 buttons.first,
@@ -76,19 +88,21 @@ class GameFrame extends StatelessWidget {
                           child: character,
                         ),
                 ),
+                if (oneSide) ...buttons.skip(1),
               ],
             ),
           ),
           const SizedBox(width: 8),
           Expanded(child: Column(children: children)),
-          const SizedBox(width: 8),
-          SizedBox(
-            width: _sideWidth,
-            child: Column(
-              spacing: 12,
-              children: [for (final b in buttons.skip(1)) b],
+          if (!oneSide) const SizedBox(width: 8),
+          if (!oneSide)
+            SizedBox(
+              width: 88,
+              child: Column(
+                spacing: 12,
+                children: [for (final b in buttons.skip(1)) b],
+              ),
             ),
-          ),
         ],
       ),
     );
