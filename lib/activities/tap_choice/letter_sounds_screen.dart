@@ -196,7 +196,7 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
             clips: [_ui('tryAgainHint'), _pack!.soundClip(target)],
           ),
         );
-        setState(() => _yako = YakoPose.thinking);
+        setState(() => _yako = YakoPose.tryAgain);
       case TapOutcome.explored:
         _game!.celebrate(item);
         _say(

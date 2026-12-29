@@ -121,7 +121,7 @@ class _DuaScreenState extends State<DuaScreen> {
         if (done) unawaited(celebrateFinish(context));
         _explored = null;
       case TapOutcome.tryAgain:
-        _yako = YakoPose.thinking;
+        _yako = YakoPose.tryAgain;
         _wobbles[item.id] = (_wobbles[item.id] ?? 0) + 1;
         _sayDua();
       case TapOutcome.explored:

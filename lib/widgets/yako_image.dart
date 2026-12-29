@@ -35,7 +35,31 @@ enum YakoPose {
   surprised('expression_surprised', reaction: YakoMotion.giggle),
   thumbsUp('pose_thumbs_up', reaction: YakoMotion.encourage),
   highFive('pose_high_five', reaction: YakoMotion.celebrate, sound: Sfx.star),
-  sleepy('expression_sleepy');
+  sleepy('expression_sleepy'),
+  sleeping('life_sleeping'),
+  tryAgain(
+    'react_try_again',
+    reaction: YakoMotion.encourage,
+    sound: Sfx.tryAgain,
+  ),
+  star('react_star', reaction: YakoMotion.celebrate, sound: Sfx.star),
+  shh('react_shh', rest: YakoMotion.think),
+  pointingUp('pose_pointing_up', reaction: YakoMotion.encourage),
+  xylophone('music_xylophone', reaction: YakoMotion.encourage),
+  drumming('music_drum', reaction: YakoMotion.encourage),
+  singing('music_singing', reaction: YakoMotion.celebrate),
+  painting('art_painting', rest: YakoMotion.think),
+  searching('play_magnifier', rest: YakoMotion.think),
+  puzzle('play_puzzle', rest: YakoMotion.think),
+  tower('play_tower', rest: YakoMotion.think),
+  tablet('play_robot_tablet', rest: YakoMotion.think),
+  boat('world_boat', reaction: YakoMotion.wave),
+  balloons('world_balloons', reaction: YakoMotion.encourage),
+  binoculars('world_binoculars', rest: YakoMotion.think),
+  shopping('world_shopping', reaction: YakoMotion.encourage),
+  readingQuran('noor_reading_quran', rest: YakoMotion.think),
+  eatingDate('noor_iftar_date'),
+  eidGift('noor_eid_gift', reaction: YakoMotion.encourage);
 
   const YakoPose(
     this.file, {

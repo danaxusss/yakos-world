@@ -119,7 +119,7 @@ class _AnimalSoundsScreenState extends State<AnimalSoundsScreen> {
             clips: [_ui('tryAgainHint'), pack.soundClip(target)],
           ),
         );
-        setState(() => _yako = YakoPose.thinking);
+        setState(() => _yako = YakoPose.tryAgain);
       case TapOutcome.explored:
         _game!.wobble(item);
         _say(

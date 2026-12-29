@@ -1,11 +1,14 @@
 # Yako character art
 
-Yako is the main character of Yako's World. This folder holds the approved
-character sheet and the separate images cut from it.
+Yako is the main character of Yako's World. This folder holds
+his poses, expressions and icons as separate images with a transparent
+background.
 
-- `character_sheet.png`: the original sheet (approved 2026-12-17).
-- Every other PNG is one pose, expression or icon from the sheet, with a
-  transparent background. They were cut with `tools/art/cut_yako_sheet.py`.
+- The approved character sheet (second version of Yako, 2026-12-29) is
+  `art/sheets/yako_character_sheet.jpg`. It is not bundled with the app.
+- The images are cut from `art/sheets/yako_*.jpg` with
+  `python3 tools/art/cut_sheet.py yako_turnaround yako_expressions ...`
+  (see `tools/art/sheets.json`). `app_avatar` is `app_icon` at 384 px.
 
 | Group | Files |
 | --- | --- |
@@ -14,6 +17,11 @@ character sheet and the separate images cut from it.
 | Action poses | `pose_waving`, `pose_pointing`, `pose_jumping`, `pose_clapping`, `pose_thumbs_up`, `pose_high_five`, `pose_running`, `pose_walking` |
 | Learning poses | `learning_reading`, `learning_drawing`, `learning_counting`, `learning_listening` |
 | Values and Islamic moments | `values_dua`, `values_sharing`, `values_giving`, `values_washing_hands`, `values_djellaba`, `values_ramadan_lantern` |
+| Reactions | `react_try_again`, `react_star`, `react_shh`, `pose_pointing_up` |
+| Music and art | `music_xylophone`, `music_drum`, `music_singing`, `art_painting` |
+| Play | `play_magnifier`, `play_puzzle`, `play_tower`, `play_robot_tablet` |
+| Out in the world | `world_boat`, `world_balloons`, `world_binoculars`, `world_shopping` |
+| Noor and bedtime | `noor_reading_quran`, `noor_iftar_date`, `noor_eid_gift`, `life_sleeping` |
 | App pieces | `app_icon`, `app_avatar` |
 
 "Left" and "right" in the turnaround names mean the side of the picture Yako faces.

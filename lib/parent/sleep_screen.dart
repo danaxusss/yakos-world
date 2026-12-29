@@ -136,7 +136,7 @@ class _SleepScreenState extends State<SleepScreen> {
             Center(
               child: Semantics(
                 label: l10n.sleepGoodbye,
-                child: const YakoImage(YakoPose.sleepy, height: 320),
+                child: const YakoImage(YakoPose.sleeping, height: 320),
               ),
             ),
             PositionedDirectional(
