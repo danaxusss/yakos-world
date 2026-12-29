@@ -56,17 +56,20 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
 
   String get _pageText => _cursor.textIn(_lang);
 
-  /// Reads the page aloud. Book texts have no recorded clips yet, so the
-  /// device voice reads them.
+  /// Reads the page aloud.
   void _readPage() {
     final text = _pageText;
+    final clip = _cursor.clipIn(_lang);
     if (!_cursor.isLastPage) {
-      _services.voice.say(Utterance(text), language: _lang);
+      _services.voice.say(Utterance(text, clips: [clip]), language: _lang);
       return;
     }
     final l10n = AppLocalizations.of(context);
     _services.voice.say(
-      Utterance('$text ${l10n.storyTheEnd}'),
+      Utterance(
+        '$text ${l10n.storyTheEnd}',
+        clips: [clip, 'assets/audio/$_lang/ui/storyTheEnd.mp3'],
+      ),
       language: _lang,
     );
     if (!_finished) {

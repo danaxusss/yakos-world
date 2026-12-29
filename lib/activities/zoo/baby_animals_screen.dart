@@ -86,11 +86,11 @@ class _BabyAnimalsScreenState extends State<BabyAnimalsScreen> {
     final l10n = AppLocalizations.of(context);
     final target = session.current.target;
     final name = target.the(_lang);
-    final (text, key) = switch (target.kind) {
-      PairKind.mother => (l10n.babyAnimalsMother(name), 'babyAnimalsMother'),
-      PairKind.home => (l10n.babyAnimalsHome(name), 'babyAnimalsHome'),
+    final text = switch (target.kind) {
+      PairKind.mother => l10n.babyAnimalsMother(name),
+      PairKind.home => l10n.babyAnimalsHome(name),
     };
-    _say(text, [_ui(key), _pack!.nameClip(_lang, target)]);
+    _say(text, [_pack!.askClip(_lang, target)]);
   }
 
   void _onTap(AnimalPair choice) {

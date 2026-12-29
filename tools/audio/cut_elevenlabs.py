@@ -8,6 +8,11 @@
 Each status.json is the saved answer of ElevenLabs' creative_get_flow_run_status,
 which holds the audio link, the prompt and the word timings of every take.
 
+ElevenLabs gives no word timings for takes over about 1,200 characters. For
+those, or when the pauses mislead it, put <generation id>.json in build/audio/words: a list of
+[word, start, end] from a speech recogniser such as faster-whisper. The words
+need not be right: they only guide the choice between the pauses of the take.
+
 Each take is split at the quietest moment between two lines, trimmed, set to
 the same loudness as the other clips and saved as mono 64 kb/s mp3.
 Needs ffmpeg and numpy. Run from the repository root.
@@ -78,7 +83,7 @@ def silences(x, lines):
     """
     if any(re.search(r"[.!?,:…،؟]\s", line) for line in lines):
         return None
-    quiet, runs, start = frames(x, RATE // 100) < 0.004, [], None
+    quiet, runs, start = frames(x, RATE // 100) < 0.006, [], None
     for i, q in enumerate(quiet):
         if q and start is None:
             start = i
@@ -91,6 +96,91 @@ def silences(x, lines):
     if len(runs) < n or (len(runs) > n and runs[n - 1][0] < runs[n][0] * 1.3):
         return None
     return sorted(at for _, at in runs[:n])
+
+
+NUMBERS = {
+    "en": "zero one two three four five six seven eight nine ten eleven twelve thirteen "
+    "fourteen fifteen sixteen seventeen eighteen nineteen twenty",
+    "fr": "zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize "
+    "quatorze quinze seize dix-sept dix-huit dix-neuf vingt",
+    "ar": "صفر واحد اثنان ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشرة",
+}
+
+
+def spelled(digits, lang):
+    """Recognisers write digits where the script has words."""
+    words = NUMBERS[lang].split()
+    return words[int(digits)] if int(digits) < len(words) else digits
+
+
+def align(a, b):
+    """Pairs (i, j) of equal letters in the best overall alignment of a and b."""
+    score = [[-j for j in range(len(b) + 1)]]
+    for i, ca in enumerate(a, 1):
+        above, row = score[-1], [-i]
+        for j, cb in enumerate(b, 1):
+            row.append(max(above[j - 1] + (2 if ca == cb else -1), above[j] - 1, row[-1] - 1))
+        score.append(row)
+    i, j, pairs = len(a), len(b), []
+    while i and j:
+        same = a[i - 1] == b[j - 1]
+        if score[i][j] == score[i - 1][j - 1] + (2 if same else -1):
+            i, j = i - 1, j - 1
+            if same:
+                pairs.append((i, j))
+        elif score[i][j] == score[i - 1][j] - 1:
+            i -= 1
+        else:
+            j -= 1
+    return pairs
+
+
+def by_recogniser(x, lines, heard, lang):
+    """Cuts for a take without word timings: the best chain of pauses.
+
+    A good cut is a long pause, close to where the recogniser heard the line
+    end, and gives the line a length that fits its number of letters.
+    """
+    quiet, pauses, start = frames(x, RATE // 100) < 0.006, [], None
+    for i, q in enumerate(quiet):
+        if q and start is None:
+            start = i
+        elif not q and start is not None:
+            if start > 0 and i - start >= 6:
+                pauses.append(((i + start) / 200, (i - start) / 100))
+            start = None
+    longest = sorted((length for _, length in pauses), reverse=True)[: len(lines) - 1]
+    usual = longest[len(longest) // 2] if longest else 1
+    said = [key(line) for line in lines]
+    letters, times = "", []
+    for word, a, b in heard:
+        k = key(re.sub(r"\d+", lambda m: spelled(m[0], lang), word))
+        letters += k
+        times += [a + (b - a) * (n + 0.5) / len(k) for n in range(len(k))]
+    near, pos = {i: times[j] for i, j in align("".join(said), letters)}, 0
+    pace = len(x) / RATE / sum(len(k) + 6 for k in said)
+    best = {0.0: (0.0, [])}
+    for k in said[:-1]:
+        pos += len(k)
+        ends = [near[pos - 1 - n] for n in range(5) if pos - 1 - n in near][:1]
+        starts = [near[pos + n] for n in range(5) if pos + n in near][:1]
+        guess = sum(ends + starts) / len(ends + starts) if ends or starts else None
+        fit, following = (len(k) + 6) * pace, {}
+        for at, length in pauses:
+            here = -4 * min(length / usual, 1)
+            if guess is not None:
+                here += 3 * min(abs(at - guess), 3)
+            options = [
+                (cost + here + 1.5 * abs(np.log((at - before) / fit)), path)
+                for before, (cost, path) in best.items() if at > before + 0.2
+            ]
+            if options:
+                cost, path = min(options)
+                following[at] = (cost, path + [at])
+        best = following
+    if not best:
+        return None
+    return min(best.values())[1]
 
 
 def noise(x, at):
@@ -154,12 +244,16 @@ def main():
             if not os.path.exists(mp3):
                 urllib.request.urlretrieve(take["url"], mp3)
             x = decode(mp3)
-            words = [w for w in take["words"] if w["type"] == "word"]
-            if [w["text"] for w in words] != take["prompt"].split():
+            words = [w for w in take.get("words") or [] if w["type"] == "word"]
+            heard = os.path.join("build/audio/words", take["generation_id"] + ".json")
+            guided = None
+            if os.path.exists(heard):
+                guided = by_recogniser(x, lines, json.load(open(heard, encoding="utf-8")), lang)
+            if not guided and [w["text"] for w in words] != take["prompt"].split():
                 print("word mismatch", take["generation_id"], lines[0])
                 continue
             cuts, at = [0.0], 0
-            pauses = silences(x, lines)
+            pauses = silences(x, lines) or guided
             if pauses:
                 cuts += pauses
             for line in [] if pauses else lines[:-1]:

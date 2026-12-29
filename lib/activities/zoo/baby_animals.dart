@@ -147,9 +147,9 @@ class BabyAnimalsPack {
   final int rounds;
   final List<AnimalPair> pairs;
 
-  /// The baby or animal's name, said after the instruction.
-  String nameClip(String language, AnimalPair pair) =>
-      'assets/audio/$language/animals/${pair.id}.mp3';
+  /// The whole question about the baby or animal.
+  String askClip(String language, AnimalPair pair) =>
+      'assets/audio/$language/animals/${pair.id}_ask.mp3';
 
   /// The mother's or home's word.
   String answerClip(String language, AnimalPair pair) =>

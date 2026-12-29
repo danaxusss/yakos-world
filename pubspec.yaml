@@ -210,6 +210,36 @@ flutter:
     - assets/audio/en/good_deeds/
     - assets/audio/fr/homes/
     - assets/audio/fr/good_deeds/
+    - assets/audio/ar/names_of_allah/
+    - assets/audio/ar/feelings/
+    - assets/audio/ar/manners/
+    - assets/audio/ar/subtracting/
+    - assets/audio/ar/clock/
+    - assets/audio/ar/dirhams/
+    - assets/audio/ar/connect_dots/
+    - assets/audio/ar/tifinagh/
+    - assets/audio/ar/rhymes/
+    - assets/audio/ar/books/
+    - assets/audio/en/names_of_allah/
+    - assets/audio/en/feelings/
+    - assets/audio/en/manners/
+    - assets/audio/en/subtracting/
+    - assets/audio/en/clock/
+    - assets/audio/en/dirhams/
+    - assets/audio/en/connect_dots/
+    - assets/audio/en/tifinagh/
+    - assets/audio/en/rhymes/
+    - assets/audio/en/books/
+    - assets/audio/fr/names_of_allah/
+    - assets/audio/fr/feelings/
+    - assets/audio/fr/manners/
+    - assets/audio/fr/subtracting/
+    - assets/audio/fr/clock/
+    - assets/audio/fr/dirhams/
+    - assets/audio/fr/connect_dots/
+    - assets/audio/fr/tifinagh/
+    - assets/audio/fr/rhymes/
+    - assets/audio/fr/books/
 
   fonts:
     # Andika (SIL, OFL): made for early readers; clear a/g and l/I shapes.

@@ -186,6 +186,10 @@ class BookCursor {
     return isCover ? text.title : text.pages[index - 1];
   }
 
+  /// The recording of the current page (0 is the title on the cover).
+  String clipIn(String language) =>
+      'assets/audio/$language/books/${book.id}_$index.mp3';
+
   bool next() {
     if (isLastPage) return false;
     index++;
