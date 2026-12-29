@@ -2,8 +2,21 @@
   "id": "song_box",
   "template": "song_box",
   "status": "draft",
-  "note": "Openly licensed recordings; authors and licences are in assets/content/credits/credits.json. 'language' is the sung language; leave it out for a tune without words. Pictures are in assets/pictures/songs/ (sheet_songs).",
+  "note": "Openly licensed recordings; authors and licences are in assets/content/credits/credits.json. 'language' is the sung language; leave it out for a tune without words. Pictures are in assets/pictures/songs/ (sheet_songs). 'testing': true marks a recording whose rights holder has not given permission yet: it lives in assets/audio/songs/testing/ (ignored by git) and the song is hidden in builds without it.",
   "songs": [
+    {
+      "id": "arabic_letters_song",
+      "picture": "assets/pictures/songs/blocks.png",
+      "color": "#3AA6A0",
+      "language": "ar",
+      "testing": true,
+      "clip": "assets/audio/songs/testing/arabic_letters_song.mp3",
+      "title": {
+        "en": "Arabic letters song",
+        "ar": "أُنْشُودَةُ الْحُرُوفِ",
+        "fr": "La chanson des lettres arabes"
+      }
+    },
     {
       "id": "alphabet_tune",
       "picture": "assets/pictures/songs/blocks.png",
@@ -94,7 +107,7 @@
     },
     {
       "id": "mary_had_a_lamb",
-      "picture": "🐑",
+      "picture": "assets/pictures/songs/lamb.png",
       "color": "#7DB547",
       "language": "en",
       "clip": "assets/audio/songs/mary_had_a_lamb.mp3",
@@ -106,7 +119,7 @@
     },
     {
       "id": "twinkle_star",
-      "picture": "🌟",
+      "picture": "assets/pictures/noor/v2/creation_stars.png",
       "color": "#3B7DD8",
       "language": "en",
       "clip": "assets/audio/songs/twinkle_star.mp3",
@@ -118,7 +131,7 @@
     },
     {
       "id": "humpty_dumpty",
-      "picture": "🥚",
+      "picture": "assets/pictures/songs/humpty.png",
       "color": "#E5533D",
       "language": "en",
       "clip": "assets/audio/songs/humpty_dumpty.mp3",
@@ -130,7 +143,7 @@
     },
     {
       "id": "little_dog_gone",
-      "picture": "🐶",
+      "picture": "assets/pictures/zoo/dog.png",
       "color": "#C8643B",
       "language": "en",
       "clip": "assets/audio/songs/little_dog_gone.mp3",
@@ -142,7 +155,7 @@
     },
     {
       "id": "little_cat",
-      "picture": "🐱",
+      "picture": "assets/pictures/values/deed_animals.png",
       "color": "#D9A441",
       "language": "en",
       "clip": "assets/audio/songs/little_cat.mp3",
@@ -154,7 +167,7 @@
     },
     {
       "id": "pat_a_cake",
-      "picture": "🍰",
+      "picture": "assets/pictures/memory/cake.png",
       "color": "#D9578E",
       "language": "en",
       "clip": "assets/audio/songs/pat_a_cake.mp3",
@@ -166,7 +179,7 @@
     },
     {
       "id": "polly_kettle",
-      "picture": "🫖",
+      "picture": "assets/pictures/values/help_set_table.png",
       "color": "#3AA6A0",
       "language": "en",
       "clip": "assets/audio/songs/polly_kettle.mp3",
@@ -178,7 +191,7 @@
     },
     {
       "id": "cock_horse",
-      "picture": "🐴",
+      "picture": "assets/pictures/zoo/horse.png",
       "color": "#7357C9",
       "language": "en",
       "clip": "assets/audio/songs/cock_horse.mp3",
@@ -190,7 +203,7 @@
     },
     {
       "id": "miss_muffet",
-      "picture": "🕷️",
+      "picture": "assets/pictures/props/bowl_plain.png",
       "color": "#5B9A4B",
       "language": "en",
       "clip": "assets/audio/songs/miss_muffet.mp3",
@@ -202,7 +215,7 @@
     },
     {
       "id": "mulberry_bush",
-      "picture": "🌳",
+      "picture": "assets/pictures/memory/tree.png",
       "color": "#5B9A4B",
       "language": "en",
       "clip": "assets/audio/songs/mulberry_bush.mp3",
@@ -214,7 +227,7 @@
     },
     {
       "id": "girls_and_boys",
-      "picture": "🌝",
+      "picture": "assets/pictures/noor/v2/creation_moon.png",
       "color": "#3B7DD8",
       "language": "en",
       "clip": "assets/audio/songs/girls_and_boys.mp3",
@@ -226,7 +239,7 @@
     },
     {
       "id": "my_garden",
-      "picture": "🌷",
+      "picture": "assets/pictures/values/help_water_plant.png",
       "color": "#D9578E",
       "language": "en",
       "clip": "assets/audio/songs/my_garden.mp3",
@@ -238,7 +251,7 @@
     },
     {
       "id": "lavenders_blue",
-      "picture": "💜",
+      "picture": "assets/pictures/noor/v2/creation_flowers.png",
       "color": "#7357C9",
       "language": "en",
       "clip": "assets/audio/songs/lavenders_blue.mp3",
@@ -250,7 +263,7 @@
     },
     {
       "id": "pussycat",
-      "picture": "🐈",
+      "picture": "assets/pictures/zoo/cat.png",
       "color": "#F08A24",
       "language": "en",
       "clip": "assets/audio/songs/pussycat.mp3",
@@ -262,7 +275,7 @@
     },
     {
       "id": "hickory_dickory",
-      "picture": "🐭",
+      "picture": "assets/pictures/songs/mouse_clock.png",
       "color": "#C8643B",
       "language": "en",
       "clip": "assets/audio/songs/hickory_dickory.mp3",
@@ -274,7 +287,7 @@
     },
     {
       "id": "song_of_sixpence",
-      "picture": "🐦",
+      "picture": "assets/pictures/values/step_bread.png",
       "color": "#3AA6A0",
       "language": "en",
       "clip": "assets/audio/songs/song_of_sixpence.mp3",
@@ -286,7 +299,7 @@
     },
     {
       "id": "bo_peep",
-      "picture": "🐏",
+      "picture": "assets/pictures/homes/farm.png",
       "color": "#7DB547",
       "language": "en",
       "clip": "assets/audio/songs/bo_peep.mp3",
@@ -298,7 +311,7 @@
     },
     {
       "id": "black_sheep",
-      "picture": "🧶",
+      "picture": "assets/pictures/zoo/sheep.png",
       "color": "#E5533D",
       "language": "en",
       "clip": "assets/audio/songs/black_sheep.mp3",
@@ -310,7 +323,7 @@
     },
     {
       "id": "over_the_hills",
-      "picture": "🎶",
+      "picture": "assets/pictures/noor/v2/creation_sun.png",
       "color": "#5B9A4B",
       "language": "en",
       "clip": "assets/audio/songs/over_the_hills.mp3",
@@ -322,7 +335,7 @@
     },
     {
       "id": "little_nut_tree",
-      "picture": "🌰",
+      "picture": "assets/pictures/art_stamps/tree.png",
       "color": "#C8643B",
       "language": "en",
       "clip": "assets/audio/songs/little_nut_tree.mp3",
@@ -334,7 +347,7 @@
     },
     {
       "id": "warm_hands",
-      "picture": "🧤",
+      "picture": "assets/pictures/values/scene_coat.png",
       "color": "#F08A24",
       "language": "en",
       "clip": "assets/audio/songs/warm_hands.mp3",
@@ -346,7 +359,7 @@
     },
     {
       "id": "jack_and_jill",
-      "picture": "🪣",
+      "picture": "assets/pictures/songs/well.png",
       "color": "#3B7DD8",
       "language": "en",
       "clip": "assets/audio/songs/jack_and_jill.mp3",
@@ -358,7 +371,7 @@
     },
     {
       "id": "dance_a_baby",
-      "picture": "👶",
+      "picture": "assets/pictures/values/feel_balloon.png",
       "color": "#D9A441",
       "language": "en",
       "clip": "assets/audio/songs/dance_a_baby.mp3",
@@ -370,7 +383,7 @@
     },
     {
       "id": "hush_a_by",
-      "picture": "😴",
+      "picture": "assets/pictures/values/feel_bedtime.png",
       "color": "#7357C9",
       "language": "en",
       "clip": "assets/audio/songs/hush_a_by.mp3",
@@ -382,7 +395,7 @@
     },
     {
       "id": "hey_diddle",
-      "picture": "🎻",
+      "picture": "assets/pictures/zoo/cow.png",
       "color": "#D9578E",
       "language": "en",
       "clip": "assets/audio/songs/hey_diddle.mp3",
@@ -394,7 +407,7 @@
     },
     {
       "id": "apple_tree",
-      "picture": "🍎",
+      "picture": "assets/pictures/noor/v2/creation_trees.png",
       "color": "#E5533D",
       "language": "en",
       "clip": "assets/audio/songs/apple_tree.mp3",
