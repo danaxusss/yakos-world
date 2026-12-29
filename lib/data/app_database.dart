@@ -46,6 +46,9 @@ class PlayDays extends Table {
   /// Extra time a parent granted that day, on top of the daily limit.
   IntColumn get extraSeconds => integer().withDefault(const Constant(0))();
 
+  /// Time spent watching Yako TV, part of [seconds].
+  IntColumn get tvSeconds => integer().withDefault(const Constant(0))();
+
   @override
   Set<Column<Object>> get primaryKey => {profileId, day};
 }
@@ -67,7 +70,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   /// Most profiles per device, from the plan.
   static const int maxProfiles = 6;
@@ -82,6 +85,8 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 3) {
         await m.createTable(playDays);
+      } else if (from < 4) {
+        await m.addColumn(playDays, playDays.tvSeconds);
       }
     },
     beforeOpen: (details) async {
@@ -202,6 +207,15 @@ class AppDatabase extends _$AppDatabase {
         'INSERT INTO play_days (profile_id, day, extra_seconds) '
         'VALUES (?, ?, ?) ON CONFLICT (profile_id, day) DO UPDATE '
         'SET extra_seconds = extra_seconds + excluded.extra_seconds',
+        [profileId, day, seconds],
+      );
+
+  /// Adds [seconds] of watching Yako TV to [profileId] on [day].
+  Future<void> addTvSeconds(int profileId, String day, int seconds) =>
+      customStatement(
+        'INSERT INTO play_days (profile_id, day, tv_seconds) '
+        'VALUES (?, ?, ?) ON CONFLICT (profile_id, day) DO UPDATE '
+        'SET tv_seconds = tv_seconds + excluded.tv_seconds',
         [profileId, day, seconds],
       );
 

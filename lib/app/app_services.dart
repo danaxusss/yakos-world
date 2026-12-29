@@ -5,6 +5,7 @@ import '../audio/voice.dart';
 import '../data/app_database.dart';
 import '../parent/parent_settings.dart';
 import '../profiles/age_band.dart';
+import '../tv/tv_library.dart';
 
 /// The languages the app ships with, in order of priority.
 const List<Locale> supportedAppLocales = [
@@ -119,8 +120,10 @@ class AppServices extends InheritedWidget {
     required this.voice,
     required this.settings,
     Sounds? sounds,
+    TvLibrary? tv,
     required super.child,
-  }) : sounds = sounds ?? RecordingSounds();
+  }) : sounds = sounds ?? RecordingSounds(),
+       tv = tv ?? TvLibrary(db);
 
   final AppDatabase db;
   final Voice voice;
@@ -128,6 +131,9 @@ class AppServices extends InheritedWidget {
 
   /// Sound effects and music.
   final Sounds sounds;
+
+  /// The videos on Yako TV. Empty unless given.
+  final TvLibrary tv;
 
   /// Null in widget tests that build a widget on its own.
   static AppServices? maybeOf(BuildContext context) =>
@@ -144,5 +150,6 @@ class AppServices extends InheritedWidget {
       db != oldWidget.db ||
       voice != oldWidget.voice ||
       settings != oldWidget.settings ||
-      sounds != oldWidget.sounds;
+      sounds != oldWidget.sounds ||
+      tv != oldWidget.tv;
 }

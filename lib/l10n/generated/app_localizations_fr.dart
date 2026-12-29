@@ -1567,4 +1567,84 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pointerHuge => 'Très grand';
+
+  @override
+  String get tvTitle => 'Yako TV';
+
+  @override
+  String get tvPick => 'Choisis une vidéo à regarder !';
+
+  @override
+  String get tvTimeUp =>
+      'La télé, c\'est fini pour aujourd\'hui. On fait un jeu ?';
+
+  @override
+  String get tvCantPlay =>
+      'Oh ! Cette vidéo ne marche pas. On en choisit une autre.';
+
+  @override
+  String get tvPlay => 'Lecture';
+
+  @override
+  String get tvPause => 'Pause';
+
+  @override
+  String get tvBack => 'Retour aux vidéos';
+
+  @override
+  String get tvSettingsNote => 'Vidéos et temps d\'écran';
+
+  @override
+  String get tvShowSetting => 'Afficher Yako TV à mon enfant';
+
+  @override
+  String get tvLimitSetting => 'Temps de télé par jour';
+
+  @override
+  String get tvLimitNote =>
+      'Pour chaque enfant. Il fait partie du temps de jeu par jour.';
+
+  @override
+  String get tvLimitByAge => 'Selon l\'âge (10 ou 15 min)';
+
+  @override
+  String get tvYourVideos => 'Vos vidéos';
+
+  @override
+  String get tvIncludedVideos => 'Vidéos incluses';
+
+  @override
+  String get tvAddVideos => 'Ajouter des vidéos';
+
+  @override
+  String get tvAdding => 'Copie en cours…';
+
+  @override
+  String get tvAddNote =>
+      'Choisissez des vidéos MP4 sur cet appareil. Elles sont copiées dans l\'application, marchent sans internet et ne quittent jamais l\'appareil.';
+
+  @override
+  String tvAddFailed(String names) {
+    return 'Impossible d\'ajouter : $names. Utilisez des fichiers MP4 et vérifiez l\'espace libre.';
+  }
+
+  @override
+  String get tvPickerFailed => 'La fenêtre des fichiers n\'a pas pu s\'ouvrir.';
+
+  @override
+  String tvMegabytes(int size) {
+    return '$size Mo';
+  }
+
+  @override
+  String get tvRename => 'Renommer la vidéo';
+
+  @override
+  String tvDeleteTitle(String title) {
+    return 'Supprimer $title ?';
+  }
+
+  @override
+  String get tvDeleteNote =>
+      'Elle est retirée de Yako TV. Votre fichier d\'origine reste à sa place.';
 }
