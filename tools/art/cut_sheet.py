@@ -13,7 +13,10 @@ rounded corners. Row titles in dark teal are removed. Names in "flip" are
 mirrored, and names starting with "-" are skipped (for example a pose drawn facing the wrong way). Optional
 "row_edges" (pixel rows) cuts each band separately when figures touch
 across rows; "max_px" shrinks each picture to fit that size (and runs pngquant if installed); "big_frac" sets how small a separate figure may be; "row_out" gives
-each row its own output folder; "circle" cuts round stickers as clean discs that
+each row its own output folder; "holes" names figures
+whose enclosed page white (a basket handle, a ring) is see-through; "titles": false keeps teal figures that look like titles; "join" (with
+"row_edges") joins parts drawn above each other; "shadow" drops white
+sticker borders and grey drop shadows; "circle" cuts round stickers as clean discs that
 keep their white die-cut rim.
 Needs Pillow, numpy and scipy.
 """
@@ -31,7 +34,10 @@ from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def light_mask(im):
+def light_mask(im, shadow=False):
+    if shadow:
+        # White die-cut borders and the soft grey shadow under them.
+        return (im.min(2) >= 120) & ((im.max(2) - im.min(2)) <= 16)
     return (im.min(2) >= 225) & ((im.max(2) - im.min(2)) <= 40)
 
 
@@ -54,9 +60,24 @@ def remove_titles(im, fg):
             fg[sl] &= ~ndi.binary_dilation(blob, iterations=2)
 
 
-def figures(im, big_frac=0.06):
-    fg = ~light_mask(im)
-    remove_titles(im, fg)
+def join_columns(big):
+    """Join figures drawn above each other (a leaf over a snail) in one band."""
+    out = []
+    for b in sorted(big, key=lambda b: b["bb"][0]):
+        if out and b["bb"][0] < (out[-1]["bb"][0] + out[-1]["bb"][2]) / 2:
+            a = out[-1]
+            a["ids"] += b["ids"]
+            p, q = a["bb"], b["bb"]
+            a["bb"] = [min(p[0], q[0]), min(p[1], q[1]), max(p[2], q[2]), max(p[3], q[3])]
+        else:
+            out.append(b)
+    return out
+
+
+def figures(im, big_frac=0.06, titles=True, shadow=False):
+    fg = ~light_mask(im, shadow)
+    if titles:
+        remove_titles(im, fg)
     s = max(im.shape[:2]) / 1400
     lab, _ = ndi.label(ndi.binary_dilation(fg, iterations=max(1, int(3 * s))))
     items = []
@@ -120,16 +141,23 @@ def save_circle(im, item, path, max_px=None, rim=0.035):
                        check=False)
 
 
-def save(im, lab, item, path, flip, max_px=None):
+def save(im, lab, item, path, flip, max_px=None, holes=False, shadow=False):
     h, w = im.shape[:2]
     pad = 6
     x0, y0, x1, y1 = item["bb"]
     x0, y0, x1, y1 = max(x0 - pad, 0), max(y0 - pad, 0), min(x1 + pad, w), min(y1 + pad, h)
     own = np.isin(lab[y0:y1, x0:x1], item["ids"])
     crop = im[y0:y1, x0:x1]
-    cl, _ = ndi.label(light_mask(crop) | ~own)
+    cl, _ = ndi.label(light_mask(crop, shadow) | ~own)
     border = set(np.unique(np.concatenate([cl[0], cl[-1], cl[:, 0], cl[:, -1]]))) - {0}
     bg = np.isin(cl, list(border))
+    if holes:
+        # Page white seen through a handle or a ring.
+        hl, n = ndi.label(crop.min(2) >= 246)
+        sizes = np.bincount(hl.ravel())
+        for k in range(1, n + 1):
+            if sizes[k] >= 0.002 * hl.size:
+                bg |= hl == k
     alpha = np.where(bg, 0, 255).astype(float)
     edge = (~bg) & ndi.binary_dilation(bg, iterations=2)
     alpha[edge] = (np.clip((255 - crop.min(2)) / 55, 0, 1) * 255)[edge]
@@ -157,16 +185,20 @@ def cut(name, spec):
     im = np.array(Image.open(src).convert("RGB")).astype(int)
     os.makedirs(spec["out"], exist_ok=True)
     frac = spec.get("big_frac", 0.06)
+    titles = spec.get("titles", True)
+    shadow = spec.get("shadow", False)
     if "row_edges" in spec:
         # Figures that touch across rows: cut each horizontal band on its own.
         edges = spec["row_edges"]
         bands = []
         for (y0, y1), names in zip(zip(edges, edges[1:]), spec["rows"]):
             sub = im[y0:y1]
-            big, lab, _ = figures(sub, frac)
+            big, lab, _ = figures(sub, frac, titles, shadow)
+            if spec.get("join"):
+                big = join_columns(big)
             bands.append((sub, lab, rows_of(big, [len(names)])[0], names))
     else:
-        big, lab, _ = figures(im, frac)
+        big, lab, _ = figures(im, frac, titles, shadow)
         rows = rows_of(big, [len(r) for r in spec["rows"]])
         bands = [(im, lab, items, names) for items, names in zip(rows, spec["rows"])]
     outs = spec.get("row_out", [spec["out"]] * len(bands))
@@ -179,7 +211,8 @@ def cut(name, spec):
                 save_circle(sub, item, os.path.join(out, f"{pic}.png"), spec.get("max_px"))
                 continue
             save(sub, lab, item, os.path.join(out, f"{pic}.png"),
-                 pic in spec.get("flip", []), spec.get("max_px"))
+                 pic in spec.get("flip", []), spec.get("max_px"),
+                 pic in spec.get("holes", []), shadow)
     print(f"{name}: {sum(len(r) for r in spec['rows'])} pictures -> {spec['out']}")
 
 

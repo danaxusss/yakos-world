@@ -26,7 +26,7 @@
     {
       "id": "nini_ya_momo",
       "title": "نِينِّي يَا مُومُو",
-      "picture": "assets/pictures/values/feel_bedtime.png",
+      "picture": "assets/pictures/songs/sleepy_moon.png",
       "source": "تهويدة مغربية تقليدية (الدارجة). Traditional Moroccan lullaby, public domain. NEEDS REVIEW (Darija spelling and tashkeel).",
       "lines": [
         "نِينِّي يَا مُومُو",
@@ -62,7 +62,7 @@
     {
       "id": "tuqq_ya_matar",
       "title": "طُقّ يَا مَطَرْ طُقّ",
-      "picture": "assets/pictures/art_stamps/cloud.png",
+      "picture": "assets/pictures/songs/rain_cloud.png",
       "source": "أهزوجة شعبية خليجية للمطر. Traditional Gulf rain chant, public domain. NEEDS REVIEW (dialect tashkeel, variants).",
       "lines": [
         "طُقّ يَا مَطَرْ طُقّ",
@@ -73,7 +73,7 @@
     {
       "id": "fox_and_rooster",
       "title": "الثَّعْلَبُ وَالدِّيكُ",
-      "picture": "assets/pictures/zoo/rooster.png",
+      "picture": "assets/pictures/songs/fox_rooster.png",
       "source": "أحمد شوقي (1868–1932)، الشوقيات. Ahmad Shawqi died in 1932: public domain (life + 70 years, including in Morocco). NEEDS REVIEW (tashkeel against a printed edition of al-Shawqiyyat).",
       "lines": [
         "بَرَزَ الثَّعْلَبُ يَوْمًا فِي ثِيَابِ الوَاعِظِينَا",

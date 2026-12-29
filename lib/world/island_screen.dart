@@ -8,6 +8,7 @@ import '../audio/voice.dart';
 import '../characters/friends.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../rewards/activity_scope.dart';
+import '../rewards/stickers.dart';
 import '../widgets/big_round_button.dart';
 import '../widgets/micro_motion.dart';
 import '../widgets/yako_image.dart';
@@ -108,6 +109,7 @@ class _IslandScreenState extends State<IslandScreen> {
       delay: PopIn.stagger(i, activities.length),
       child: ActivityTile(
         label: activity.title(AppLocalizations.of(context)),
+        sticker: stickerPicture(activity.id),
         picture: activity.picture,
         icon: activity.icon,
         color: island.color,
@@ -184,45 +186,80 @@ class _IslandScreenState extends State<IslandScreen> {
     ];
     return Scaffold(
       backgroundColor: Color.lerp(YakoColors.sand, island.color, 0.15),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                children: [
-                  BigRoundButton(
-                    icon: Icons.home_rounded,
-                    label: l10n.homeButton,
-                    color: YakoColors.olive,
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                  const Spacer(),
-                  Icon(island.icon, size: 64, color: island.color),
-                  const Spacer(),
-                  const SizedBox(width: 88),
-                ],
+      body: _Backdrop(
+        island: island,
+        child: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  children: [
+                    BigRoundButton(
+                      icon: Icons.home_rounded,
+                      label: l10n.homeButton,
+                      color: YakoColors.olive,
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                    const Spacer(),
+                    Image.asset(
+                      islandPicture(island.id),
+                      height: 88,
+                      fit: BoxFit.contain,
+                      excludeFromSemantics: true,
+                      errorBuilder: (_, _, _) =>
+                          Icon(island.icon, size: 64, color: island.color),
+                    ),
+                    const Spacer(),
+                    const SizedBox(width: 88),
+                  ],
+                ),
               ),
-            ),
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, constraints) =>
-                    constraints.maxHeight < IslandScreen.compactHeight
-                    ? _compact(context, activities, constraints.maxHeight)
-                    : _roomy(context, activities),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, constraints) =>
+                      constraints.maxHeight < IslandScreen.compactHeight
+                      ? _compact(context, activities, constraints.maxHeight)
+                      : _roomy(context, activities),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
+/// The island's scene behind the tiles, softened with a light veil so the
+/// tiles and the characters stand out.
+class _Backdrop extends StatelessWidget {
+  const _Backdrop({required this.island, required this.child});
+
+  final Island island;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      Image.asset(
+        islandScene(island.id),
+        fit: BoxFit.cover,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      ),
+      ColoredBox(color: YakoColors.sand.withValues(alpha: 0.45)),
+      child,
+    ],
+  );
+}
+
 class ActivityTile extends StatelessWidget {
   const ActivityTile({
     super.key,
     required this.label,
+    required this.sticker,
     required this.picture,
     required this.icon,
     required this.color,
@@ -237,6 +274,12 @@ class ActivityTile extends StatelessWidget {
 
   final double size;
   final String label;
+
+  /// The game's own round sticker, so a child who can't read yet can tell
+  /// the games apart.
+  final String sticker;
+
+  /// Shown with [icon] while a new game has no sticker picture yet.
   final String picture;
   final IconData icon;
   final Color color;
@@ -258,23 +301,15 @@ class ActivityTile extends StatelessWidget {
             onTap: onTap,
             child: SizedBox.square(
               dimension: size,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    top: 12,
-                    child: Image.asset(
-                      picture,
-                      fit: BoxFit.contain,
-                      alignment: Alignment.bottomCenter,
-                      excludeFromSemantics: true,
-                    ),
-                  ),
-                  PositionedDirectional(
-                    top: 10,
-                    start: 10,
-                    child: Icon(icon, color: Colors.white, size: size * 0.22),
-                  ),
-                ],
+              child: Padding(
+                padding: EdgeInsets.all(size * 0.04),
+                child: Image.asset(
+                  sticker,
+                  fit: BoxFit.contain,
+                  filterQuality: FilterQuality.medium,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) => _withoutSticker(),
+                ),
               ),
             ),
           ),
@@ -282,4 +317,23 @@ class ActivityTile extends StatelessWidget {
       ),
     );
   }
+
+  Widget _withoutSticker() => Stack(
+    children: [
+      Positioned.fill(
+        top: 12,
+        child: Image.asset(
+          picture,
+          fit: BoxFit.contain,
+          alignment: Alignment.bottomCenter,
+          excludeFromSemantics: true,
+        ),
+      ),
+      PositionedDirectional(
+        top: 10,
+        start: 10,
+        child: Icon(icon, color: Colors.white, size: size * 0.22),
+      ),
+    ],
+  );
 }

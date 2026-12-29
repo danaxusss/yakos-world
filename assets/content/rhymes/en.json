@@ -10,7 +10,7 @@
     {
       "id": "twinkle",
       "title": "Twinkle, Twinkle, Little Star",
-      "picture": "assets/pictures/memory/star.png",
+      "picture": "assets/pictures/songs/star.png",
       "source": "Jane Taylor, \"The Star\", Rhymes for the Nursery (1806). Public domain.",
       "lines": [
         "Twinkle, twinkle, little star,",
@@ -54,7 +54,7 @@
     {
       "id": "humpty",
       "title": "Humpty Dumpty",
-      "picture": "assets/pictures/openmoji/1f95a.png",
+      "picture": "assets/pictures/songs/humpty.png",
       "source": "Traditional; printed in Juvenile Amusements (1797) and later Mother Goose collections. Public domain.",
       "lines": [
         "Humpty Dumpty sat on a wall,",
@@ -66,7 +66,7 @@
     {
       "id": "jack_jill",
       "title": "Jack and Jill",
-      "picture": "assets/pictures/values/step_carry_can.png",
+      "picture": "assets/pictures/songs/well.png",
       "source": "Traditional; printed in Mother Goose's Melody (c. 1765). First verse. Public domain.",
       "lines": [
         "Jack and Jill went up the hill",
@@ -78,7 +78,7 @@
     {
       "id": "hickory",
       "title": "Hickory Dickory Dock",
-      "picture": "assets/pictures/props/clock_face.png",
+      "picture": "assets/pictures/songs/mouse_clock.png",
       "source": "Traditional; printed in Tommy Thumb's Pretty Song Book (1744). Public domain.",
       "lines": [
         "Hickory, dickory, dock,",
@@ -103,7 +103,7 @@
     {
       "id": "row_boat",
       "title": "Row, Row, Row Your Boat",
-      "picture": "assets/pictures/memory/boat.png",
+      "picture": "assets/pictures/songs/row_boat.png",
       "source": "Traditional American; printed in 1852 (Eliphalet Oram Lyte arrangement 1881). Public domain.",
       "lines": [
         "Row, row, row your boat,",
@@ -115,7 +115,7 @@
     {
       "id": "rain_rain",
       "title": "Rain, Rain, Go Away",
-      "picture": "assets/pictures/noor/v2/creation_rain.png",
+      "picture": "assets/pictures/songs/rain_cloud.png",
       "source": "Traditional; versions printed from the 17th century, this one from 19th-century collections. Public domain.",
       "lines": [
         "Rain, rain, go away,",

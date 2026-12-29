@@ -416,13 +416,15 @@ class _TrafficJamScreenState extends State<TrafficJamScreen> {
         : jamSnapTime;
     final across = v.fixed * cell;
     final long = v.length * cell;
-    Widget child = CustomPaint(
-      painter: _VehiclePainter(
+    Widget child = _VehicleView(
+      picture: _vehiclePicture(i, v),
+      horizontal: v.horizontal,
+      flip: rtl,
+      glow: _hinting == i,
+      // Drawn inside the turned, mirrored frame, so always facing right.
+      fallback: _VehiclePainter(
         color: v.isRed ? _redCar : _carColors[i % _carColors.length],
-        horizontal: v.horizontal,
         truck: v.isTruck,
-        flip: rtl,
-        glow: _hinting == i,
       ),
     );
     child = v.horizontal
@@ -558,49 +560,89 @@ class _LotPainter extends CustomPainter {
       oldDelegate.cell != cell || oldDelegate.pad != pad;
 }
 
-/// A car or truck seen from above, drawn in code. It is painted facing
-/// right (or down) and mirrored with [flip] in RTL so it faces the exit.
-class _VehiclePainter extends CustomPainter {
-  const _VehiclePainter({
-    required this.color,
+/// Cars two cells long, then buses and trucks three cells long
+/// (`assets/pictures/traffic/`). The red car with the star is the child's.
+const List<String> _carPictures = [
+  'car_blue',
+  'car_yellow',
+  'car_green',
+  'car_orange',
+  'car_purple',
+];
+const List<String> _truckPictures = [
+  'truck_oranges',
+  'bus_blue',
+  'truck_teal',
+  'bus_pink',
+];
+
+String _vehiclePicture(int i, JamVehicle v) {
+  final name = v.isRed
+      ? 'car_red'
+      : v.isTruck
+      ? _truckPictures[i % _truckPictures.length]
+      : _carPictures[i % _carPictures.length];
+  return 'assets/pictures/traffic/$name.png';
+}
+
+/// A car or truck seen from above. The pictures drive to the right: turned
+/// to drive down when vertical, mirrored in RTL so they face the exit.
+class _VehicleView extends StatelessWidget {
+  const _VehicleView({
+    required this.picture,
     required this.horizontal,
-    required this.truck,
     required this.flip,
     required this.glow,
+    required this.fallback,
   });
 
-  final Color color;
+  final String picture;
   final bool horizontal;
-  final bool truck;
   final bool flip;
   final bool glow;
+  final CustomPainter fallback;
+
+  @override
+  Widget build(BuildContext context) => AnimatedContainer(
+    duration: const Duration(milliseconds: 200),
+    padding: const EdgeInsets.all(3),
+    decoration: BoxDecoration(
+      color: glow ? const Color(0xCCFFF176) : const Color(0x00FFF176),
+      borderRadius: BorderRadius.circular(18),
+    ),
+    child: Transform.flip(
+      flipX: horizontal && flip,
+      child: RotatedBox(
+        quarterTurns: horizontal ? 0 : 1,
+        child: Image.asset(
+          picture,
+          fit: BoxFit.contain,
+          filterQuality: FilterQuality.medium,
+          excludeFromSemantics: true,
+          errorBuilder: (_, _, _) => CustomPaint(painter: fallback),
+        ),
+      ),
+    ),
+  );
+}
+
+/// The fallback: a car or truck drawn in code, facing right.
+class _VehiclePainter extends CustomPainter {
+  const _VehiclePainter({required this.color, required this.truck});
+
+  final Color color;
+  final bool truck;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.save();
-    // Work in a "facing right" frame: length along x, width along y.
-    var len = size.width;
-    var wid = size.height;
-    if (!horizontal) {
-      canvas.translate(size.width, 0);
-      canvas.rotate(pi / 2);
-      len = size.height;
-      wid = size.width;
-    } else if (flip) {
-      canvas.translate(size.width, 0);
-      canvas.scale(-1, 1);
-    }
+    // Facing right: length along x, width along y.
+    final len = size.width;
+    final wid = size.height;
     final m = wid * 0.1;
     final body = RRect.fromRectAndRadius(
       Rect.fromLTWH(m, m, len - 2 * m, wid - 2 * m),
       Radius.circular(wid * 0.22),
     );
-    if (glow) {
-      canvas.drawRRect(
-        body.inflate(m * 0.8),
-        Paint()..color = const Color(0xCCFFF176),
-      );
-    }
     final wheel = Paint()..color = const Color(0xFF263238);
     final ww = wid * 0.28;
     final wh = wid * 0.12;
@@ -672,14 +714,9 @@ class _VehiclePainter extends CustomPainter {
     final light = Paint()..color = const Color(0xFFFFF59D);
     canvas.drawCircle(Offset(len - m * 1.8, wid * 0.24), wid * 0.06, light);
     canvas.drawCircle(Offset(len - m * 1.8, wid * 0.76), wid * 0.06, light);
-    canvas.restore();
   }
 
   @override
   bool shouldRepaint(_VehiclePainter oldDelegate) =>
-      oldDelegate.color != color ||
-      oldDelegate.horizontal != horizontal ||
-      oldDelegate.truck != truck ||
-      oldDelegate.flip != flip ||
-      oldDelegate.glow != glow;
+      oldDelegate.color != color || oldDelegate.truck != truck;
 }

@@ -168,46 +168,46 @@
     "out": "assets/pictures/zoo_families",
     "rows": [
       [
-        "cat_mother",
-        "cat_baby",
-        "dog_mother",
-        "dog_baby"
+        "-cat_mother",
+        "-cat_baby",
+        "-dog_mother",
+        "-dog_baby"
       ],
       [
-        "cow_mother",
-        "cow_baby",
-        "horse_mother",
-        "horse_baby"
+        "-cow_mother",
+        "-cow_baby",
+        "-horse_mother",
+        "-horse_baby"
       ],
       [
-        "rabbit_mother",
-        "rabbit_baby",
-        "hen_mother",
-        "hen_baby"
+        "-rabbit_mother",
+        "-rabbit_baby",
+        "-hen_mother",
+        "-hen_baby"
       ],
       [
-        "tiger_mother",
-        "tiger_baby",
-        "monkey_mother",
-        "monkey_baby"
+        "-tiger_mother",
+        "-tiger_baby",
+        "-monkey_mother",
+        "-monkey_baby"
       ],
       [
-        "home_hive",
-        "home_nest",
-        "home_sea",
-        "home_burrow",
-        "home_farm",
-        "home_desert",
-        "home_ice"
+        "-home_hive",
+        "-home_nest",
+        "-home_sea",
+        "-home_burrow",
+        "-home_farm",
+        "-home_desert",
+        "-home_ice"
       ],
       [
-        "animal_bee",
-        "animal_bird",
-        "animal_fish",
-        "animal_rabbit",
-        "animal_cow",
-        "animal_camel",
-        "animal_penguin"
+        "-animal_bee",
+        "-animal_bird",
+        "-animal_fish",
+        "-animal_rabbit",
+        "-animal_cow",
+        "-animal_camel",
+        "-animal_penguin"
       ]
     ]
   },
@@ -726,5 +726,219 @@
     ],
     "max_px": 384,
     "circle": true
+  },
+  "sheet_props_v6": {
+    "out": "assets/pictures/props",
+    "max_px": 640,
+    "rows": [
+      [
+        "bowl_wide",
+        "plate",
+        "basket"
+      ],
+      [
+        "table",
+        "disc_star",
+        "disc_moon"
+      ],
+      [
+        "weight",
+        "-chest",
+        "-stone"
+      ]
+    ],
+    "holes": [
+      "basket",
+      "weight"
+    ]
+  },
+  "sheet_traffic": {
+    "out": "assets/pictures/traffic",
+    "max_px": 480,
+    "rows": [
+      [
+        "car_red",
+        "car_blue"
+      ],
+      [
+        "car_yellow",
+        "car_green"
+      ],
+      [
+        "car_orange",
+        "car_purple"
+      ],
+      [
+        "truck_teal",
+        "bus_pink"
+      ],
+      [
+        "truck_oranges",
+        "bus_blue"
+      ]
+    ]
+  },
+  "sheet_songs": {
+    "out": "assets/pictures/songs",
+    "max_px": 480,
+    "big_frac": 0.12,
+    "rows": [
+      [
+        "blocks",
+        "star",
+        "bells",
+        "row_boat"
+      ],
+      [
+        "lamb",
+        "march_drum",
+        "caravan",
+        "sleepy_moon"
+      ],
+      [
+        "humpty",
+        "mouse_clock",
+        "well",
+        "rain_cloud"
+      ]
+    ],
+    "holes": [
+      "well",
+      "bells"
+    ]
+  },
+  "sheet_families_v6": {
+    "out": "assets/pictures/zoo_families",
+    "max_px": 480,
+    "big_frac": 0.12,
+    "rows": [
+      [
+        "cat_mother",
+        "cat_baby",
+        "dog_mother",
+        "dog_baby"
+      ],
+      [
+        "cow_mother",
+        "cow_baby",
+        "horse_mother",
+        "horse_baby"
+      ],
+      [
+        "rabbit_mother",
+        "rabbit_baby",
+        "hen_mother",
+        "hen_baby"
+      ],
+      [
+        "tiger_mother",
+        "tiger_baby",
+        "monkey_mother",
+        "monkey_baby"
+      ]
+    ],
+    "holes": [
+      "hen_mother"
+    ]
+  },
+  "sheet_homes_v6": {
+    "out": "assets/pictures/zoo_families",
+    "max_px": 480,
+    "big_frac": 0.12,
+    "rows": [
+      [
+        "home_hive",
+        "home_nest",
+        "home_sea",
+        "home_burrow"
+      ],
+      [
+        "home_farm",
+        "home_desert",
+        "home_ice",
+        "-jungle"
+      ],
+      [
+        "animal_bee",
+        "animal_bird",
+        "animal_fish",
+        "animal_rabbit"
+      ],
+      [
+        "animal_camel",
+        "animal_penguin",
+        "-turtle",
+        "-bear"
+      ]
+    ],
+    "holes": [
+      "home_desert",
+      "animal_bird",
+      "animal_camel"
+    ]
+  },
+  "sheet_extras_v6": {
+    "out": "assets/pictures/songs",
+    "max_px": 480,
+    "big_frac": 0.12,
+    "rows": [
+      [
+        "green_mouse",
+        "card_house",
+        "bridge"
+      ],
+      [
+        "snail",
+        "fox_rooster",
+        "-owl_night"
+      ],
+      [
+        "bowl_plain",
+        "crate_front",
+        "hen_wall"
+      ]
+    ],
+    "row_out": [
+      "assets/pictures/songs",
+      "assets/pictures/songs",
+      "assets/pictures/props"
+    ],
+    "row_edges": [
+      0,
+      700,
+      1400,
+      2048
+    ],
+    "titles": false,
+    "join": true
+  },
+  "sheet_train": {
+    "out": "assets/pictures/train",
+    "max_px": 480,
+    "shadow": true,
+    "rows": [
+      [
+        "engine",
+        "wagon_red",
+        "wagon_orange"
+      ],
+      [
+        "wagon_yellow",
+        "wagon_green",
+        "wagon_blue"
+      ],
+      [
+        "wagon_purple",
+        "-wagon_pink",
+        "wagon_white"
+      ]
+    ],
+    "row_edges": [
+      0,
+      757,
+      1381,
+      2048
+    ],
+    "join": true
   }
 }

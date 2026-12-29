@@ -11,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/micro_motion.dart';
 import '../../widgets/motion_prefs.dart';
+import '../../widgets/picture_art.dart';
 import '../../widgets/prop_picture.dart';
 import '../../widgets/yako_image.dart';
 import 'robot_path.dart';
@@ -714,10 +715,13 @@ class RobotGrid extends StatelessWidget {
                         scale: collected.contains(star) ? 0 : 1,
                         duration: stepTime * 0.8,
                         curve: Curves.easeInBack,
-                        child: Icon(
-                          Icons.star_rounded,
-                          color: const Color(0xFFD9A441),
-                          size: cell * 0.6,
+                        child: Center(
+                          child: PictureArt(
+                            picturePath('art_stamps', 'star'),
+                            size: cell * 0.6,
+                            fallback: Icons.star_rounded,
+                            fallbackColor: const Color(0xFFD9A441),
+                          ),
                         ),
                       ),
                     ),

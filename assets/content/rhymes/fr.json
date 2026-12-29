@@ -10,7 +10,7 @@
     {
       "id": "frere_jacques",
       "title": "Frère Jacques",
-      "picture": "assets/pictures/props/bell.png",
+      "picture": "assets/pictures/songs/bells.png",
       "source": "Traditionnel, XVIIIe siècle. Domaine public.",
       "lines": [
         "Frère Jacques, frère Jacques,",
@@ -22,7 +22,7 @@
     {
       "id": "clair_de_lune",
       "title": "Au clair de la lune",
-      "picture": "assets/pictures/memory/moon.png",
+      "picture": "assets/pictures/songs/sleepy_moon.png",
       "source": "Traditionnel, XVIIIe siècle. Premier couplet. Domaine public.",
       "lines": [
         "Au clair de la lune,",
@@ -38,7 +38,7 @@
     {
       "id": "souris_verte",
       "title": "Une souris verte",
-      "picture": "assets/pictures/scenes/meadow.jpg",
+      "picture": "assets/pictures/songs/green_mouse.png",
       "source": "Comptine traditionnelle, fin du XVIIe siècle. Domaine public.",
       "lines": [
         "Une souris verte",
@@ -66,7 +66,7 @@
     {
       "id": "pont_avignon",
       "title": "Sur le pont d'Avignon",
-      "picture": "assets/characters/jasmine/pose_jumping.png",
+      "picture": "assets/pictures/songs/bridge.png",
       "source": "Chanson traditionnelle, XVe siècle (refrain). Domaine public.",
       "lines": [
         "Sur le pont d'Avignon,",
@@ -78,7 +78,7 @@
     {
       "id": "pirouette",
       "title": "Pirouette, cacahuète",
-      "picture": "assets/pictures/scenes/home.jpg",
+      "picture": "assets/pictures/songs/card_house.png",
       "source": "Comptine traditionnelle (« Il était un petit homme »). Premier couplet. Domaine public.",
       "lines": [
         "Il était un petit homme,",
@@ -104,7 +104,7 @@
     {
       "id": "poule_mur",
       "title": "Une poule sur un mur",
-      "picture": "assets/pictures/zoo_families/hen_mother.png",
+      "picture": "assets/pictures/props/hen_wall.png",
       "source": "Comptine traditionnelle. Domaine public.",
       "lines": [
         "Une poule sur un mur",
@@ -116,7 +116,7 @@
     {
       "id": "petit_escargot",
       "title": "Petit escargot",
-      "picture": "assets/pictures/noor/v2/creation_rain.png",
+      "picture": "assets/pictures/songs/snail.png",
       "source": "Comptine traditionnelle. Domaine public.",
       "lines": [
         "Petit escargot",
