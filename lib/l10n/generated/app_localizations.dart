@@ -1423,6 +1423,18 @@ abstract class AppLocalizations {
   /// **'{kind, select, letter_sound{Letter sound} count{Counting} other{Skill}}'**
   String skillKind(String kind);
 
+  /// Name of the English spelling game in Letter Garden.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell it'**
+  String get spellItTitle;
+
+  /// Spoken instruction of the spelling game; the word is said after it.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the letters in order to spell the word.'**
+  String get spellItInstruction;
+
   /// Name of the letter matching game (English: capital to small letter).
   ///
   /// In en, this message translates to:

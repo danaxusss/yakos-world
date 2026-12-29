@@ -836,6 +836,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get spellItTitle => 'تَهَجَّ الكَلِمَة';
+
+  @override
+  String get spellItInstruction => 'رَتِّبِ الحُروفَ لِتَكْتُبَ الكَلِمَة.';
+
+  @override
   String get letterMatchTitle => 'أشكال الحروف';
 
   @override
