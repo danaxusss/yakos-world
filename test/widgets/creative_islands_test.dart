@@ -235,8 +235,8 @@ void main() {
       'Tap a picture to hear a song! Tap it again to stop.',
     );
 
-    await tester.tap(find.byKey(const ValueKey('song_alphabet_tune')));
+    await tester.tap(find.byKey(const ValueKey('song_mary_had_a_lamb')));
     await tester.pumpAndSettle();
-    expect(voice.said.last, 'Alphabet song');
+    expect(voice.said.last, 'Mary had a little lamb');
   });
 }

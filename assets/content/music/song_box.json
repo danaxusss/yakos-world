@@ -91,6 +91,318 @@
         "ar": "تَهْوِيدَةُ النَّوْمِ",
         "fr": "Berceuse du soir"
       }
+    },
+    {
+      "id": "mary_had_a_lamb",
+      "picture": "🐑",
+      "color": "#7DB547",
+      "language": "en",
+      "clip": "assets/audio/songs/mary_had_a_lamb.mp3",
+      "title": {
+        "en": "Mary had a little lamb",
+        "ar": "مَارِي وَالْخَرُوفُ الصَّغِيرُ",
+        "fr": "Marie et son petit agneau"
+      }
+    },
+    {
+      "id": "twinkle_star",
+      "picture": "🌟",
+      "color": "#3B7DD8",
+      "language": "en",
+      "clip": "assets/audio/songs/twinkle_star.mp3",
+      "title": {
+        "en": "Twinkle, twinkle, little star",
+        "ar": "النَّجْمَةُ الصَّغِيرَةُ",
+        "fr": "Brille, petite étoile"
+      }
+    },
+    {
+      "id": "humpty_dumpty",
+      "picture": "🥚",
+      "color": "#E5533D",
+      "language": "en",
+      "clip": "assets/audio/songs/humpty_dumpty.mp3",
+      "title": {
+        "en": "Humpty Dumpty",
+        "ar": "الْبَيْضَةُ عَلَى الْجِدَارِ",
+        "fr": "L'œuf sur le mur"
+      }
+    },
+    {
+      "id": "little_dog_gone",
+      "picture": "🐶",
+      "color": "#C8643B",
+      "language": "en",
+      "clip": "assets/audio/songs/little_dog_gone.mp3",
+      "title": {
+        "en": "Where has my little dog gone?",
+        "ar": "أَيْنَ ذَهَبَ كَلْبِي الصَّغِيرُ؟",
+        "fr": "Où est passé mon petit chien ?"
+      }
+    },
+    {
+      "id": "little_cat",
+      "picture": "🐱",
+      "color": "#D9A441",
+      "language": "en",
+      "clip": "assets/audio/songs/little_cat.mp3",
+      "title": {
+        "en": "I love my little cat",
+        "ar": "أُحِبُّ قِطَّتِي الصَّغِيرَةَ",
+        "fr": "J'aime mon petit chat"
+      }
+    },
+    {
+      "id": "pat_a_cake",
+      "picture": "🍰",
+      "color": "#D9578E",
+      "language": "en",
+      "clip": "assets/audio/songs/pat_a_cake.mp3",
+      "title": {
+        "en": "Pat-a-cake",
+        "ar": "هَيَّا نَصْنَعُ الْكَعْكَةَ",
+        "fr": "Le petit gâteau"
+      }
+    },
+    {
+      "id": "polly_kettle",
+      "picture": "🫖",
+      "color": "#3AA6A0",
+      "language": "en",
+      "clip": "assets/audio/songs/polly_kettle.mp3",
+      "title": {
+        "en": "Polly put the kettle on",
+        "ar": "هَيَّا نُحَضِّرُ الشَّايَ",
+        "fr": "Polly prépare le thé"
+      }
+    },
+    {
+      "id": "cock_horse",
+      "picture": "🐴",
+      "color": "#7357C9",
+      "language": "en",
+      "clip": "assets/audio/songs/cock_horse.mp3",
+      "title": {
+        "en": "Ride a cock-horse",
+        "ar": "هَيَّا نَرْكَبُ الْحِصَانَ",
+        "fr": "À cheval, à cheval !"
+      }
+    },
+    {
+      "id": "miss_muffet",
+      "picture": "🕷️",
+      "color": "#5B9A4B",
+      "language": "en",
+      "clip": "assets/audio/songs/miss_muffet.mp3",
+      "title": {
+        "en": "Little Miss Muffet",
+        "ar": "الْبِنْتُ وَالْعَنْكَبُوتُ",
+        "fr": "La petite fille et l'araignée"
+      }
+    },
+    {
+      "id": "mulberry_bush",
+      "picture": "🌳",
+      "color": "#5B9A4B",
+      "language": "en",
+      "clip": "assets/audio/songs/mulberry_bush.mp3",
+      "title": {
+        "en": "Here we go round the mulberry bush",
+        "ar": "نَدُورُ حَوْلَ الشَّجَرَةِ",
+        "fr": "Dansons autour de l'arbre"
+      }
+    },
+    {
+      "id": "girls_and_boys",
+      "picture": "🌝",
+      "color": "#3B7DD8",
+      "language": "en",
+      "clip": "assets/audio/songs/girls_and_boys.mp3",
+      "title": {
+        "en": "Girls and boys, come out to play",
+        "ar": "هَيَّا نَلْعَبُ يَا أَطْفَالُ",
+        "fr": "Les enfants, venez jouer"
+      }
+    },
+    {
+      "id": "my_garden",
+      "picture": "🌷",
+      "color": "#D9578E",
+      "language": "en",
+      "clip": "assets/audio/songs/my_garden.mp3",
+      "title": {
+        "en": "How does my garden grow?",
+        "ar": "كَيْفَ تَنْمُو حَدِيقَتِي؟",
+        "fr": "Comment pousse mon jardin ?"
+      }
+    },
+    {
+      "id": "lavenders_blue",
+      "picture": "💜",
+      "color": "#7357C9",
+      "language": "en",
+      "clip": "assets/audio/songs/lavenders_blue.mp3",
+      "title": {
+        "en": "Lavender's blue",
+        "ar": "الْخُزَامَى الزَّرْقَاءُ",
+        "fr": "La lavande est bleue"
+      }
+    },
+    {
+      "id": "pussycat",
+      "picture": "🐈",
+      "color": "#F08A24",
+      "language": "en",
+      "clip": "assets/audio/songs/pussycat.mp3",
+      "title": {
+        "en": "Pussycat, where have you been?",
+        "ar": "أَيْنَ كُنْتِ يَا قِطَّتِي؟",
+        "fr": "Petit chat, où étais-tu ?"
+      }
+    },
+    {
+      "id": "hickory_dickory",
+      "picture": "🐭",
+      "color": "#C8643B",
+      "language": "en",
+      "clip": "assets/audio/songs/hickory_dickory.mp3",
+      "title": {
+        "en": "Hickory dickory dock",
+        "ar": "الْفَأْرُ وَالسَّاعَةُ",
+        "fr": "La souris et l'horloge"
+      }
+    },
+    {
+      "id": "song_of_sixpence",
+      "picture": "🐦",
+      "color": "#3AA6A0",
+      "language": "en",
+      "clip": "assets/audio/songs/song_of_sixpence.mp3",
+      "title": {
+        "en": "Sing a song of sixpence",
+        "ar": "أُغْنِيَّةُ الطُّيُورِ",
+        "fr": "La chanson des oiseaux"
+      }
+    },
+    {
+      "id": "bo_peep",
+      "picture": "🐏",
+      "color": "#7DB547",
+      "language": "en",
+      "clip": "assets/audio/songs/bo_peep.mp3",
+      "title": {
+        "en": "Little Bo-Peep",
+        "ar": "الرَّاعِيَةُ الصَّغِيرَةُ",
+        "fr": "La petite bergère"
+      }
+    },
+    {
+      "id": "black_sheep",
+      "picture": "🧶",
+      "color": "#E5533D",
+      "language": "en",
+      "clip": "assets/audio/songs/black_sheep.mp3",
+      "title": {
+        "en": "Baa, baa, black sheep",
+        "ar": "الْخَرُوفُ الْأَسْوَدُ",
+        "fr": "Le mouton noir"
+      }
+    },
+    {
+      "id": "over_the_hills",
+      "picture": "🎶",
+      "color": "#5B9A4B",
+      "language": "en",
+      "clip": "assets/audio/songs/over_the_hills.mp3",
+      "title": {
+        "en": "Over the hills and far away",
+        "ar": "وَرَاءَ التِّلَالِ الْبَعِيدَةِ",
+        "fr": "Par-delà les collines"
+      }
+    },
+    {
+      "id": "little_nut_tree",
+      "picture": "🌰",
+      "color": "#C8643B",
+      "language": "en",
+      "clip": "assets/audio/songs/little_nut_tree.mp3",
+      "title": {
+        "en": "I had a little nut tree",
+        "ar": "شَجَرَةُ الْجَوْزِ الصَّغِيرَةُ",
+        "fr": "Mon petit noyer"
+      }
+    },
+    {
+      "id": "warm_hands",
+      "picture": "🧤",
+      "color": "#F08A24",
+      "language": "en",
+      "clip": "assets/audio/songs/warm_hands.mp3",
+      "title": {
+        "en": "Warm hands",
+        "ar": "أَيْدٍ دَافِئَةٌ",
+        "fr": "Les mains au chaud"
+      }
+    },
+    {
+      "id": "jack_and_jill",
+      "picture": "🪣",
+      "color": "#3B7DD8",
+      "language": "en",
+      "clip": "assets/audio/songs/jack_and_jill.mp3",
+      "title": {
+        "en": "Jack and Jill",
+        "ar": "جَاكْ وَجِيلْ وَالدَّلْوُ",
+        "fr": "Jack et Jill"
+      }
+    },
+    {
+      "id": "dance_a_baby",
+      "picture": "👶",
+      "color": "#D9A441",
+      "language": "en",
+      "clip": "assets/audio/songs/dance_a_baby.mp3",
+      "title": {
+        "en": "Dance, little baby",
+        "ar": "اُرْقُصْ يَا صَغِيرِي",
+        "fr": "Danse, petit bébé"
+      }
+    },
+    {
+      "id": "hush_a_by",
+      "picture": "😴",
+      "color": "#7357C9",
+      "language": "en",
+      "clip": "assets/audio/songs/hush_a_by.mp3",
+      "title": {
+        "en": "Hush-a-by baby",
+        "ar": "نَمْ يَا صَغِيرِي",
+        "fr": "Dors, petit bébé"
+      }
+    },
+    {
+      "id": "hey_diddle",
+      "picture": "🎻",
+      "color": "#D9578E",
+      "language": "en",
+      "clip": "assets/audio/songs/hey_diddle.mp3",
+      "title": {
+        "en": "Hey diddle diddle",
+        "ar": "الْقِطَّةُ وَالْكَمَانُ",
+        "fr": "Le chat et le violon"
+      }
+    },
+    {
+      "id": "apple_tree",
+      "picture": "🍎",
+      "color": "#E5533D",
+      "language": "en",
+      "clip": "assets/audio/songs/apple_tree.mp3",
+      "title": {
+        "en": "St Paul's steeple",
+        "ar": "شَجَرَةُ التُّفَّاحِ",
+        "fr": "Le pommier"
+      }
     }
   ]
 }
