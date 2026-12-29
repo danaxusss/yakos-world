@@ -14,6 +14,7 @@ import '../../widgets/friend_game_bar.dart';
 import '../../widgets/picture_art.dart';
 import '../../widgets/screen_fit.dart';
 import 'rhyme_pairs.dart';
+import '../../widgets/game_frame.dart';
 
 /// One colour per pair found, so the two rhyming cards belong together.
 const List<Color> rhymeColors = [
@@ -173,13 +174,13 @@ class _RhymePairsScreenState extends State<RhymePairsScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
+            : GameFrame.friend(
+                friendBar: FriendGameBar(
+                  friend: Friend.kiki,
+                  reaction: _reaction,
+                  onRepeat: _celebrating ? null : _ask,
+                ),
                 children: [
-                  FriendGameBar(
-                    friend: Friend.kiki,
-                    reaction: _reaction,
-                    onRepeat: _celebrating ? null : _ask,
-                  ),
                   Expanded(
                     child: _celebrating
                         ? PlayAgainButton(onPressed: _start)

@@ -15,6 +15,8 @@ import '../../widgets/answer_feedback.dart';
 import '../../widgets/friend_game_bar.dart';
 import '../../widgets/picture_art.dart';
 import 'spell_it.dart';
+import '../../widgets/game_frame.dart';
+import '../../widgets/screen_fit.dart';
 
 /// "Spell it" in Letter Garden: a picture and its spoken word; the child
 /// taps the letters in order, or drags each to its place. After a miss or
@@ -171,15 +173,15 @@ class _SpellItScreenState extends State<SpellItScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFE6F0F3),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.kiki,
+            reaction: _reaction,
+            onRepeat: _celebrating || session == null || session.isWordDone
+                ? null
+                : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.kiki,
-              reaction: _reaction,
-              onRepeat: _celebrating || session == null || session.isWordDone
-                  ? null
-                  : _ask,
-            ),
             Expanded(
               child: session == null
                   ? const SizedBox.expand()
@@ -254,7 +256,7 @@ class _SpellItScreenState extends State<SpellItScreen> {
       child: LayoutBuilder(
         builder: (context, c) {
           // Wide and short (a phone held sideways): picture beside letters.
-          if (c.maxWidth > c.maxHeight * 1.8) {
+          if (c.maxWidth > c.maxHeight * (isShortScreen(context) ? 1.3 : 1.8)) {
             final side = min(c.maxHeight, c.maxWidth * 0.3);
             return Row(
               spacing: 16,

@@ -33,14 +33,22 @@ void main() {
     expect(voice.said.last, 'Look at Yako. How does he feel?');
 
     final pack = scenePack('feelings');
-    final shown = tester
-        .widgetList<Image>(
-          find.descendant(
-            of: find.byType(SceneChoiceScreen),
-            matching: find.byType(Image),
-          ),
+    // The answer cards show faces too: only the big picture is the question.
+    final onCards = find
+        .descendant(
+          of: find.byType(SceneChoiceCard),
+          matching: find.byType(Image),
         )
-        .map((i) => i.image)
+        .evaluate()
+        .toSet();
+    final shown = find
+        .descendant(
+          of: find.byType(SceneChoiceScreen),
+          matching: find.byType(Image),
+        )
+        .evaluate()
+        .where((e) => !onCards.contains(e))
+        .map((e) => (e.widget as Image).image)
         .whereType<AssetImage>()
         .map((a) => a.assetName)
         .toSet();

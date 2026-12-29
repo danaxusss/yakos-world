@@ -11,6 +11,8 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
 import 'rhyme_pack.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 const Color rhymeColor = Color(0xFFC94F6D);
 
@@ -193,49 +195,37 @@ class _RhymesScreenState extends State<RhymesScreen> {
       child: Scaffold(
         backgroundColor: const Color(0xFFFBEAF0),
         body: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    BigRoundButton(
-                      icon: reading == null
-                          ? Icons.home_rounded
-                          : Icons.grid_view_rounded,
-                      label: reading == null
-                          ? l10n.homeButton
-                          : l10n.rhymesTitle,
-                      color: YakoColors.olive,
-                      onPressed: () {
-                        if (reading != null) return _closeRhyme();
-                        _services.voice.stop();
-                        Navigator.of(context).pop();
-                      },
-                    ),
-                    Expanded(
-                      child: Center(
-                        child: FriendView(
-                          Friend.mimi,
-                          height: 110,
-                          motion: _mimi,
-                        ),
-                      ),
-                    ),
-                    BigRoundButton(
-                      icon: reading == null
-                          ? Icons.volume_up_rounded
-                          : Icons.replay_rounded,
-                      label: reading == null
-                          ? l10n.repeatButton
-                          : l10n.playAgainButton,
-                      color: YakoColors.terracotta,
-                      onPressed: reading == null ? _askToPick : _readFromStart,
-                    ),
-                  ],
+          child: GameFrame(
+            topBar: [
+              BigRoundButton(
+                icon: reading == null
+                    ? Icons.home_rounded
+                    : Icons.grid_view_rounded,
+                label: reading == null ? l10n.homeButton : l10n.rhymesTitle,
+                color: YakoColors.olive,
+                onPressed: () {
+                  if (reading != null) return _closeRhyme();
+                  _services.voice.stop();
+                  Navigator.of(context).pop();
+                },
+              ),
+              Expanded(
+                child: Center(
+                  child: FriendView(Friend.mimi, height: 110, motion: _mimi),
                 ),
               ),
+              BigRoundButton(
+                icon: reading == null
+                    ? Icons.volume_up_rounded
+                    : Icons.replay_rounded,
+                label: reading == null
+                    ? l10n.repeatButton
+                    : l10n.playAgainButton,
+                color: YakoColors.terracotta,
+                onPressed: reading == null ? _askToPick : _readFromStart,
+              ),
+            ],
+            children: [
               Expanded(
                 child: switch ((_pack, reading)) {
                   (null, _) => const Center(
@@ -268,7 +258,7 @@ class _RhymeCards extends StatelessWidget {
   final ValueChanged<Rhyme> onOpen;
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
+  Widget build(BuildContext context) => GrowToFit(
     padding: const EdgeInsets.all(16),
     child: Wrap(
       alignment: WrapAlignment.center,

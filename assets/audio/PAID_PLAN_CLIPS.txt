@@ -1354,7 +1354,6 @@ assets/audio/en/ui/trafficJamPickLevel.mp3
 assets/audio/en/ui/trafficJamRestart.mp3
 assets/audio/en/ui/trafficJamSolved.mp3
 assets/audio/en/ui/trafficJamTitle.mp3
-assets/audio/en/ui/trafficJamUndo.mp3
 assets/audio/en/ui/tvCantPlay.mp3
 assets/audio/en/ui/tvPick.mp3
 assets/audio/en/ui/tvTimeUp.mp3

@@ -13,6 +13,7 @@ import '../../profiles/age_band.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
 import 'tower.dart';
+import '../../widgets/game_frame.dart';
 
 /// One colour per disc size, smallest first.
 const List<Color> discColors = [
@@ -188,14 +189,14 @@ class _TowerScreenState extends State<TowerScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFE9F0D8),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.qonfod,
+            reaction: _reaction,
+            friendHeight: short ? 64 : 110,
+            onRepeat: _celebrating ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.qonfod,
-              reaction: _reaction,
-              friendHeight: short ? 64 : 110,
-              onRepeat: _celebrating ? null : _ask,
-            ),
             if (_celebrating)
               Expanded(
                 child: PlayAgainButton(onPressed: () => setState(_start)),

@@ -15,6 +15,7 @@ import '../../widgets/emoji_picture.dart';
 import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart' show TapOutcome;
 import 'baby_animals.dart';
+import '../../widgets/game_frame.dart';
 
 /// Baby animals on Discovery Zoo (ages 2–5): a baby looks for its mother, or
 /// an animal for its home. The child taps the right big card.
@@ -167,35 +168,27 @@ class _BabyAnimalsScreenState extends State<BabyAnimalsScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 110)),
-                        ),
-                        if (!_celebrating)
-                          BigRoundButton(
-                            icon: Icons.volume_up_rounded,
-                            label: l10n.repeatButton,
-                            color: YakoColors.terracotta,
-                            onPressed: _ask,
-                          ),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 110))),
+                  if (!_celebrating)
+                    BigRoundButton(
+                      icon: Icons.volume_up_rounded,
+                      label: l10n.repeatButton,
+                      color: YakoColors.terracotta,
+                      onPressed: _ask,
+                    ),
+                ],
+                children: [
                   if (_celebrating)
                     Expanded(
                       child: Center(
@@ -358,7 +351,7 @@ class _PictureCard extends StatefulWidget {
   });
 
   static const double minSize = 120;
-  static const double maxSize = 220;
+  static const double maxSize = 340;
 
   final String picture;
   final String? art;

@@ -13,6 +13,9 @@ import '../../widgets/yako_image.dart';
 import 'sequence_pack.dart';
 import 'sequence_session.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
+import '../../widgets/screen_fit.dart';
 
 /// "Put the steps in order": places along the top, shuffled cards below. The
 /// child taps the card that comes next. Reused for any [SequencePack].
@@ -165,65 +168,56 @@ class _SequenceScreenState extends State<SequenceScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (widget.scene case final scene?) ...[
-                                  GestureDetector(
-                                    onTap: _sayInstruction,
-                                    child: ClipRRect(
-                                      key: const ValueKey('sequenceScene'),
-                                      borderRadius: BorderRadius.circular(20),
-                                      child: PictureArt(scene, size: 120),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                ],
-                                Flexible(child: YakoImage(_yako, height: 120)),
-                              ],
+            : GameFrame(
+                sideWidth: widget.scene == null ? 88 : 130,
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                  Expanded(
+                    child: Center(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (widget.scene case final scene?) ...[
+                            GestureDetector(
+                              onTap: _sayInstruction,
+                              child: ClipRRect(
+                                key: const ValueKey('sequenceScene'),
+                                borderRadius: BorderRadius.circular(20),
+                                child: PictureArt(scene, size: 120),
+                              ),
                             ),
-                          ),
-                        ),
-                        BigRoundButton(
-                          icon: session.isFinished
-                              ? Icons.replay_rounded
-                              : Icons.volume_up_rounded,
-                          label: session.isFinished
-                              ? l10n.playAgainButton
-                              : l10n.repeatButton,
-                          color: YakoColors.terracotta,
-                          onPressed: session.isFinished
-                              ? _start
-                              : _sayInstruction,
-                        ),
-                      ],
+                            const SizedBox(width: 12),
+                          ],
+                          Flexible(child: YakoImage(_yako, height: 120)),
+                        ],
+                      ),
                     ),
                   ),
+                  BigRoundButton(
+                    icon: session.isFinished
+                        ? Icons.replay_rounded
+                        : Icons.volume_up_rounded,
+                    label: session.isFinished
+                        ? l10n.playAgainButton
+                        : l10n.repeatButton,
+                    color: YakoColors.terracotta,
+                    onPressed: session.isFinished ? _start : _sayInstruction,
+                  ),
+                ],
+                children: [
                   // The places, in reading order (right to left in Arabic).
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 8,
-                      runSpacing: 8,
+                    child: _placesRow(
+                      context,
                       children: [
                         for (var i = 0; i < session.pack.steps.length; i++)
                           _Place(
@@ -239,31 +233,28 @@ class _SequenceScreenState extends State<SequenceScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: isShortScreen(context) ? 4 : 16),
                   Expanded(
-                    child: Center(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(12),
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          spacing: 16,
-                          runSpacing: 16,
-                          children: [
-                            for (final i in session.pool)
-                              StepCard(
-                                key: ValueKey(session.pack.steps[i].id),
-                                picture: widget
-                                    .pictures[session.pack.steps[i].picture],
-                                icon:
-                                    widget.icons[session.pack.steps[i].picture],
-                                label: session.pack.steps[i].word(_lang),
-                                color: widget.color,
-                                glow: _showHint && session.hint == i,
-                                wobble: _wobble == i,
-                                onTap: () => _tap(i),
-                              ),
-                          ],
-                        ),
+                    child: GrowToFit(
+                      padding: EdgeInsets.all(isShortScreen(context) ? 6 : 12),
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 16,
+                        runSpacing: 16,
+                        children: [
+                          for (final i in session.pool)
+                            StepCard(
+                              key: ValueKey(session.pack.steps[i].id),
+                              picture: widget
+                                  .pictures[session.pack.steps[i].picture],
+                              icon: widget.icons[session.pack.steps[i].picture],
+                              label: session.pack.steps[i].word(_lang),
+                              color: widget.color,
+                              glow: _showHint && session.hint == i,
+                              wobble: _wobble == i,
+                              onTap: () => _tap(i),
+                            ),
+                        ],
                       ),
                     ),
                   ),
@@ -273,6 +264,24 @@ class _SequenceScreenState extends State<SequenceScreen> {
     );
   }
 }
+
+/// The places: one row on a phone, where height is short.
+Widget _placesRow(BuildContext context, {required List<Widget> children}) =>
+    isShortScreen(context)
+    ? FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          spacing: 8,
+          mainAxisSize: MainAxisSize.min,
+          children: children,
+        ),
+      )
+    : Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        runSpacing: 8,
+        children: children,
+      );
 
 class _Place extends StatelessWidget {
   const _Place({

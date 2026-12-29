@@ -12,6 +12,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
 import 'connect_dots.dart';
+import '../../widgets/game_frame.dart';
 
 /// Dot size per level: never below 72 px for the youngest players.
 double dotSizeFor(DotsLevel level) => switch (level) {
@@ -19,6 +20,24 @@ double dotSizeFor(DotsLevel level) => switch (level) {
   DotsLevel.medium => 66,
   DotsLevel.hard => 58,
 };
+
+/// The box around all [dots].
+Rect dotsBounds(List<Offset> dots) => dots.isEmpty
+    ? const Rect.fromLTWH(0, 0, 1, 1)
+    : dots
+          .map((d) => Rect.fromPoints(d, d))
+          .reduce((a, b) => a.expandToInclude(b));
+
+/// Distance between the two nearest dots, on a board one unit wide.
+double closestDots(List<Offset> dots) {
+  var best = 1.0;
+  for (var i = 0; i < dots.length; i++) {
+    for (var j = i + 1; j < dots.length; j++) {
+      best = min(best, (dots[i] - dots[j]).distance);
+    }
+  }
+  return best;
+}
 
 const Color _lineColor = Color(0xFF7B3F1D);
 const Color _dotColor = Color(0xFF2B7A9B);
@@ -175,14 +194,14 @@ class _ConnectDotsScreenState extends State<ConnectDotsScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFBEFD5),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.jamal,
+            reaction: _reaction,
+            friendHeight: short ? 72 : 120,
+            onRepeat: _celebrating || session == null ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.jamal,
-              reaction: _reaction,
-              friendHeight: short ? 72 : 120,
-              onRepeat: _celebrating || session == null ? null : _ask,
-            ),
             Expanded(
               child: session == null
                   ? const Center(child: CircularProgressIndicator())
@@ -235,19 +254,32 @@ class DotsBoard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final dotSize = dotSizeFor(session.level);
     final dots = session.dots;
     return LayoutBuilder(
       builder: (context, c) {
-        final side = min(c.maxWidth, c.maxHeight);
+        // The picture fills the board, whatever its shape.
+        final box = dotsBounds(dots);
+        double spanFor(double dot) => max(
+          1,
+          min(
+            (c.maxWidth - dot) / max(box.width, 0.1),
+            (c.maxHeight - dot) / max(box.height, 0.1),
+          ),
+        );
+        // On a small board, dots shrink until neighbours hardly overlap.
+        final full = dotSizeFor(session.level);
+        final dotSize = min(
+          full,
+          max(32.0, closestDots(dots) * spanFor(full) * 1.05),
+        );
         final inset = dotSize / 2;
-        final span = max(1.0, side - 2 * inset);
+        final span = spanFor(dotSize);
         Offset toBoard(Offset p) =>
-            Offset(inset + p.dx * span, inset + p.dy * span);
+            (p - box.topLeft) * span + Offset(inset, inset);
         Offset fromBoard(Offset p) =>
-            Offset((p.dx - inset) / span, (p.dy - inset) / span);
+            (p - Offset(inset, inset)) / span + box.topLeft;
         // A touch counts within a dot's reach, a little beyond its edge.
-        final reach = dotSize * 0.6 / span;
+        final reach = max(dotSize * 0.6, 30) / span;
 
         void touch(Offset local, {required bool dragging}) {
           final dot = session.dotAt(fromBoard(local), reach);
@@ -262,8 +294,9 @@ class DotsBoard extends StatelessWidget {
 
         final points = [for (final p in dots) toBoard(p)];
         return Center(
-          child: SizedBox.square(
-            dimension: side,
+          child: SizedBox(
+            width: box.width * span + dotSize,
+            height: box.height * span + dotSize,
             child: GestureDetector(
               key: const ValueKey('dotsBoard'),
               behavior: HitTestBehavior.opaque,

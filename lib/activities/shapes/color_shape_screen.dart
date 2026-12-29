@@ -17,6 +17,8 @@ import 'color_shape_session.dart';
 import 'shape_painter.dart';
 import 'shapes_pack.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 /// Choices on the board per age band.
 int shapeChoicesFor(AgeBand band) => switch (band) {
@@ -178,40 +180,33 @@ class _ColorShapeScreenState extends State<ColorShapeScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 150)),
-                        ),
-                        BigRoundButton(
-                          icon: session.isFinished
-                              ? Icons.replay_rounded
-                              : Icons.volume_up_rounded,
-                          label: session.isFinished
-                              ? l10n.playAgainButton
-                              : l10n.repeatButton,
-                          color: YakoColors.terracotta,
-                          onPressed: session.isFinished ? _start : _sayQuestion,
-                        ),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 150))),
+                  BigRoundButton(
+                    icon: session.isFinished
+                        ? Icons.replay_rounded
+                        : Icons.volume_up_rounded,
+                    label: session.isFinished
+                        ? l10n.playAgainButton
+                        : l10n.repeatButton,
+                    color: YakoColors.terracotta,
+                    onPressed: session.isFinished ? _start : _sayQuestion,
+                  ),
+                ],
+                children: [
                   Expanded(
-                    child: Center(
+                    child: GrowToFit(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
                       child: Wrap(
                         alignment: WrapAlignment.center,
                         spacing: 32,

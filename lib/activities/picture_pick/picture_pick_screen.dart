@@ -16,6 +16,8 @@ import '../../widgets/picture_art.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'picture_catalog.dart';
 import 'picture_pick.dart';
+import '../../widgets/game_frame.dart';
+import '../../widgets/screen_fit.dart';
 
 /// A picture-pick activity: its content, its friend and what is asked.
 /// Screen, session and progress are shared (see [PicturePickScreen]).
@@ -256,13 +258,13 @@ class _PicturePickScreenState extends State<PicturePickScreen> {
       body: SafeArea(
         child: session == null
             ? const Center(child: CircularProgressIndicator())
-            : Column(
+            : GameFrame.friend(
+                friendBar: FriendGameBar(
+                  friend: _game.friend,
+                  reaction: _reaction,
+                  onRepeat: _celebrating ? null : _repeat,
+                ),
                 children: [
-                  FriendGameBar(
-                    friend: _game.friend,
-                    reaction: _reaction,
-                    onRepeat: _celebrating ? null : _repeat,
-                  ),
                   if (_celebrating)
                     Expanded(child: PlayAgainButton(onPressed: _start))
                   else
@@ -283,13 +285,13 @@ class _PicturePickScreenState extends State<PicturePickScreen> {
                           );
                           // A phone held sideways: prompt beside the cards,
                           // so both get the full height.
-                          if (box.maxHeight < 360 &&
+                          if (session.current.prompt is! GroupPrompt &&
+                              box.maxHeight < 360 &&
                               box.maxWidth > box.maxHeight * 1.8) {
-                            final group = session.current.prompt is GroupPrompt;
                             return Row(
                               children: [
-                                Expanded(flex: group ? 1 : 2, child: prompt),
-                                Expanded(flex: group ? 1 : 3, child: choices),
+                                Expanded(flex: 2, child: prompt),
+                                Expanded(flex: 4, child: choices),
                               ],
                             );
                           }
@@ -369,7 +371,7 @@ class _PicturePickScreenState extends State<PicturePickScreen> {
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 300),
                       margin: const EdgeInsets.all(6),
-                      constraints: const BoxConstraints(maxWidth: 150),
+                      constraints: const BoxConstraints(maxWidth: 200),
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
                         color: p == null
@@ -409,7 +411,7 @@ class _PicturePickScreenState extends State<PicturePickScreen> {
   Widget _choices(PicturePickSession session) {
     final round = session.current;
     return Padding(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(isShortScreen(context) ? 2 : 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -439,7 +441,7 @@ class _PromptCard extends StatelessWidget {
   final VoidCallback onTap;
 
   /// The card's inside is this big when there is room.
-  static const double maxSide = 180;
+  static const double maxSide = 240;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -485,7 +487,7 @@ class PickCard extends StatefulWidget {
 
   /// Cards stay well above the 72 px minimum touch target.
   static const double minSize = 120;
-  static const double maxSize = 220;
+  static const double maxSize = 340;
 
   final PickPicture picture;
   final String label;

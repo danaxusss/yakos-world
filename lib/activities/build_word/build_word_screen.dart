@@ -14,6 +14,7 @@ import '../../widgets/answer_feedback.dart';
 import '../../widgets/friend_game_bar.dart';
 import '../../widgets/motion_prefs.dart';
 import 'build_word.dart';
+import '../../widgets/game_frame.dart';
 
 const Color _gold = Color(0xFFD9A441);
 
@@ -165,14 +166,14 @@ class _BuildWordScreenState extends State<BuildWordScreen> {
         child: session == null
             // Content loads from the app bundle in a blink: no spinner.
             ? const SizedBox.expand()
-            : Column(
+            : GameFrame.friend(
+                friendBar: FriendGameBar(
+                  friend: Friend.kiki,
+                  reaction: _reaction,
+                  friendHeight: short ? 72 : 120,
+                  onRepeat: _celebrating ? null : _ask,
+                ),
                 children: [
-                  FriendGameBar(
-                    friend: Friend.kiki,
-                    reaction: _reaction,
-                    friendHeight: short ? 72 : 120,
-                    onRepeat: _celebrating ? null : _ask,
-                  ),
                   if (_celebrating)
                     Expanded(child: PlayAgainButton(onPressed: _start))
                   else ...[

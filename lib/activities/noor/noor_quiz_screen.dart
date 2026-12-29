@@ -18,6 +18,8 @@ import '../../widgets/yako_image.dart';
 import '../tap_choice/tap_choice_session.dart';
 import 'noor_quiz.dart';
 import 'surah_screens.dart' show noorGreen;
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 /// Placeholder pictures for Noor Garden picture packs until the
 /// illustrator's art arrives. Icons only: no prophet and no person praying is
@@ -264,27 +266,21 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
       body: SafeArea(
         child: !ready
             ? const Center(child: CircularProgressIndicator())
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(child: Center(child: _yakoView())),
-                        _actionButton(l10n, pack),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: _yakoView())),
+                  _actionButton(l10n, pack),
+                ],
+                children: [
                   if (pack.mode == NoorQuizMode.quiz)
                     _questionCard(_quiz!)
                   else
@@ -315,24 +311,22 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
                           maxSide: _PictureCard.maxSide,
                         );
                         final side = max(grid.side, minTouchTarget);
-                        return Center(
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.all(pad),
-                            child: SizedBox(
-                              // Keeps the grid's columns, so 8 cards make
-                              // two even rows.
-                              width:
-                                  grid.columns * side +
-                                  (grid.columns - 1) * gap +
-                                  1,
-                              child: Wrap(
-                                alignment: WrapAlignment.center,
-                                spacing: gap,
-                                runSpacing: gap,
-                                children: pack.mode == NoorQuizMode.quiz
-                                    ? _quizCards(_quiz!, side)
-                                    : _discoverCards(_discover!, side),
-                              ),
+                        return GrowToFit(
+                          padding: const EdgeInsets.all(pad),
+                          child: SizedBox(
+                            // Keeps the grid's columns, so 8 cards make
+                            // two even rows.
+                            width:
+                                grid.columns * side +
+                                (grid.columns - 1) * gap +
+                                1,
+                            child: Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: gap,
+                              runSpacing: gap,
+                              children: pack.mode == NoorQuizMode.quiz
+                                  ? _quizCards(_quiz!, side)
+                                  : _discoverCards(_discover!, side),
                             ),
                           ),
                         );
@@ -518,7 +512,7 @@ class _PictureCard extends StatelessWidget {
         ? PictureArt(
             propPath('gift_box'),
             key: const ValueKey('hidden'),
-            size: art * 0.92,
+            size: withLabel ? size - 48 : art * 0.92,
             fallback: Icons.card_giftcard_rounded,
             fallbackColor: YakoColors.terracotta,
           )
@@ -584,11 +578,11 @@ class _PictureCard extends StatelessWidget {
                       child: picture,
                     ),
                     // An Arabic name already shown big is not written twice.
-                    if (withLabel && (hidden || label != item.display)) ...[
+                    if (withLabel && !hidden && label != item.display) ...[
                       const SizedBox(height: 8),
                       ExcludeSemantics(
                         child: Text(
-                          hidden ? '?' : label,
+                          label,
                           textAlign: TextAlign.center,
                           style: const TextStyle(fontSize: 18),
                         ),

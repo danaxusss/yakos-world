@@ -70,11 +70,14 @@ void main() {
     final balloon = balloons.firstWhere(
       (b) => b.position.y > 0 && b.position.y < game.size.y,
     );
-    final origin = tester.getTopLeft(
+    // Through the render box, because the whole interface may be scaled.
+    final box = tester.renderObject<RenderBox>(
       find.byType(GameWidget<LetterBalloonsGame>),
     );
     final before = voice.said.length;
-    await tester.tapAt(origin + Offset(balloon.position.x, balloon.position.y));
+    await tester.tapAt(
+      box.localToGlobal(Offset(balloon.position.x, balloon.position.y)),
+    );
     await tester.pump(const Duration(milliseconds: 50));
     // Toddlers: every balloon pops and is named.
     expect(voice.said.length, before + 1);

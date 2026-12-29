@@ -10,6 +10,7 @@ import '../../audio/voice.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/screen_fit.dart';
 import 'story_objects.dart';
 import 'story_pack.dart';
 import 'story_session.dart';
@@ -230,66 +231,96 @@ class _StoryScreenState extends State<StoryScreen> {
             ? const Center(child: CircularProgressIndicator())
             : Padding(
                 padding: const EdgeInsets.all(12),
-                child: Column(
-                  children: [
-                    _topBar(l10n, session),
-                    const SizedBox(height: 10),
-                    Expanded(child: _pageView(session)),
-                    const SizedBox(height: 10),
-                    _bottomBar(l10n, session),
-                  ],
-                ),
+                child: isShortScreen(context)
+                    ? _shortLayout(l10n, session)
+                    : Column(
+                        children: [
+                          _topBar(l10n, session),
+                          const SizedBox(height: 10),
+                          Expanded(child: _pageView(session)),
+                          const SizedBox(height: 10),
+                          _bottomBar(l10n, session),
+                        ],
+                      ),
               ),
       ),
     );
   }
 
-  Widget _topBar(AppLocalizations l10n, StorySession session) {
-    final line = _text(session.page.line);
-    return Row(
-      children: [
-        BigRoundButton(
-          icon: Icons.home_rounded,
-          label: l10n.homeButton,
-          color: YakoColors.olive,
-          onPressed: () {
-            _services.voice.stop();
-            Navigator.of(context).pop();
-          },
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Material(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(24),
-              onTap: _tellPage,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
-                child: Text(
-                  line,
-                  key: const ValueKey('storyLine'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 26),
-                ),
-              ),
-            ),
+  Widget _homeButton(AppLocalizations l10n) => BigRoundButton(
+    icon: Icons.home_rounded,
+    label: l10n.homeButton,
+    color: YakoColors.olive,
+    onPressed: () {
+      _services.voice.stop();
+      Navigator.of(context).pop();
+    },
+  );
+
+  Widget _repeatButton(AppLocalizations l10n) => BigRoundButton(
+    icon: Icons.volume_up_rounded,
+    label: l10n.repeatButton,
+    color: YakoColors.terracotta,
+    onPressed: _tellPage,
+  );
+
+  Widget _line(StorySession session, {required bool short}) => Material(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(24),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(24),
+      onTap: _tellPage,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: short ? 6 : 12),
+        child: Center(
+          heightFactor: 1,
+          child: Text(
+            _text(session.page.line),
+            key: const ValueKey('storyLine'),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: short ? 20 : 26),
           ),
         ),
-        const SizedBox(width: 12),
-        BigRoundButton(
-          icon: Icons.volume_up_rounded,
-          label: l10n.repeatButton,
-          color: YakoColors.terracotta,
-          onPressed: _tellPage,
+      ),
+    ),
+  );
+
+  Widget _topBar(AppLocalizations l10n, StorySession session) => Row(
+    children: [
+      _homeButton(l10n),
+      const SizedBox(width: 12),
+      Expanded(child: _line(session, short: false)),
+      const SizedBox(width: 12),
+      _repeatButton(l10n),
+    ],
+  );
+
+  /// Phone held sideways: the buttons stand at the two sides, so the picture
+  /// gets the full height.
+  Widget _shortLayout(AppLocalizations l10n, StorySession session) => Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [_homeButton(l10n), _backButton(l10n, session)],
+      ),
+      const SizedBox(width: 10),
+      Expanded(
+        child: Column(
+          children: [
+            _line(session, short: true),
+            const SizedBox(height: 8),
+            Expanded(child: _pageView(session)),
+          ],
         ),
-      ],
-    );
-  }
+      ),
+      const SizedBox(width: 10),
+      Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [_repeatButton(l10n), _forwardButton(l10n, session)],
+      ),
+    ],
+  );
 
   Widget _pageView(StorySession session) {
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -351,17 +382,24 @@ class _StoryScreenState extends State<StoryScreen> {
       StoryInteractionType.count => objectSize + 12,
       StoryInteractionType.tap => 0.0,
     };
-    final characterHeight = (height - band - 24).clamp(80.0, 280.0);
+    final characterHeight = (height - band - 32).clamp(80.0, 320.0);
     // Scaled down, never cut, on small screens.
     final characters = FittedBox(
       fit: BoxFit.scaleDown,
+      alignment: band == 0 ? Alignment.bottomCenter : Alignment.center,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           for (var i = 0; i < page.characters.length; i++)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 28),
+              // Someone drawn to the waist stands behind the page's lower edge.
+              padding: EdgeInsets.fromLTRB(
+                28,
+                0,
+                28,
+                band == 0 && !_waistUp(session, i) ? 24 : 0,
+              ),
               child: _character(session, i, characterHeight),
             ),
         ],
@@ -383,7 +421,7 @@ class _StoryScreenState extends State<StoryScreen> {
           ),
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: EdgeInsets.only(top: 8, bottom: band == 0 ? 0 : 8),
             child: characters,
           ),
         ),
@@ -433,6 +471,11 @@ class _StoryScreenState extends State<StoryScreen> {
     );
   }
 
+  bool _waistUp(StorySession session, int i) => characterAsset(
+    session.page.characters[i].who,
+    session.pictureOf(i),
+  ).endsWith('yako/values_ramadan_lantern.png');
+
   Widget _character(StorySession session, int i, double height) {
     final character = session.page.characters[i];
     final asset = characterAsset(character.who, session.pictureOf(i));
@@ -449,16 +492,23 @@ class _StoryScreenState extends State<StoryScreen> {
           active: session.page.interaction.type == StoryInteractionType.tap,
           child: _bouncing(
             'c${session.index}.$i',
-            Image.asset(
-              asset,
-              key: ValueKey(asset),
-              // A fixed box: big to tap even before the picture loads.
-              width: height * 0.75,
-              height: height,
-              fit: BoxFit.contain,
-              alignment: Alignment.bottomCenter,
-              excludeFromSemantics: true,
-            ),
+            isPortrait(asset)
+                ? _Portrait(
+                    asset,
+                    key: ValueKey(asset),
+                    size: min(height, 230),
+                    color: widget.color,
+                  )
+                : Image.asset(
+                    asset,
+                    key: ValueKey(asset),
+                    // A fixed box: big to tap even before the picture loads.
+                    width: height * 0.75,
+                    height: height,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.bottomCenter,
+                    excludeFromSemantics: true,
+                  ),
           ),
         ),
       ),
@@ -576,10 +626,9 @@ class _StoryScreenState extends State<StoryScreen> {
     );
   }
 
-  Widget _bottomBar(AppLocalizations l10n, StorySession session) {
-    final Widget forward;
+  Widget _forwardButton(AppLocalizations l10n, StorySession session) {
     if (session.isFinished) {
-      forward = BigRoundButton(
+      return BigRoundButton(
         icon: Icons.replay_rounded,
         label: l10n.playAgainButton,
         color: YakoColors.terracotta,
@@ -587,9 +636,9 @@ class _StoryScreenState extends State<StoryScreen> {
         onPressed: _start,
       );
     } else if (session.isLastPage) {
-      forward = const SizedBox.square(dimension: 96);
+      return const SizedBox.square(dimension: 96);
     } else {
-      forward = AnimatedOpacity(
+      return AnimatedOpacity(
         opacity: session.pageDone ? 1 : 0.45,
         duration: const Duration(milliseconds: 200),
         child: BigRoundButton(
@@ -602,18 +651,23 @@ class _StoryScreenState extends State<StoryScreen> {
         ),
       );
     }
+  }
+
+  Widget _backButton(AppLocalizations l10n, StorySession session) =>
+      session.isFirstPage
+      ? const SizedBox.square(dimension: 96)
+      : BigRoundButton(
+          icon: Icons.arrow_back_rounded,
+          label: l10n.backButton,
+          color: YakoColors.sea,
+          size: 96,
+          onPressed: _backward,
+        );
+
+  Widget _bottomBar(AppLocalizations l10n, StorySession session) {
     return Row(
       children: [
-        if (session.isFirstPage)
-          const SizedBox.square(dimension: 96)
-        else
-          BigRoundButton(
-            icon: Icons.arrow_back_rounded,
-            label: l10n.backButton,
-            color: YakoColors.sea,
-            size: 96,
-            onPressed: _backward,
-          ),
+        _backButton(l10n, session),
         Expanded(
           child: ExcludeSemantics(
             child: Row(
@@ -635,7 +689,7 @@ class _StoryScreenState extends State<StoryScreen> {
             ),
           ),
         ),
-        forward,
+        _forwardButton(l10n, session),
       ],
     );
   }
@@ -646,3 +700,47 @@ class _StoryScreenState extends State<StoryScreen> {
 /// reading direction; turning back comes from the other side.
 double pageSlideFrom({required bool forward, required bool rtl}) =>
     forward != rtl ? 1 : -1;
+
+/// Pictures that only show a character from the chest up.
+bool isPortrait(String asset) => asset.contains('/expression_');
+
+/// A chest-up picture in a round frame, so a character in a scene never looks
+/// cut in half.
+class _Portrait extends StatelessWidget {
+  const _Portrait(
+    this.asset, {
+    super.key,
+    required this.size,
+    required this.color,
+  });
+
+  final String asset;
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    padding: const EdgeInsets.all(6),
+    decoration: const BoxDecoration(
+      color: Colors.white,
+      shape: BoxShape.circle,
+      boxShadow: [BoxShadow(blurRadius: 8, color: Color(0x44000000))],
+    ),
+    child: ClipOval(
+      child: ColoredBox(
+        color: Color.lerp(Colors.white, color, 0.3)!,
+        child: Padding(
+          padding: EdgeInsets.only(top: size * 0.07),
+          child: Image.asset(
+            asset,
+            fit: BoxFit.contain,
+            alignment: Alignment.bottomCenter,
+            excludeFromSemantics: true,
+          ),
+        ),
+      ),
+    ),
+  );
+}

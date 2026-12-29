@@ -15,6 +15,8 @@ import '../../widgets/friend_game_bar.dart';
 import '../../widgets/prop_picture.dart';
 import 'feed_camel.dart';
 import '../../content/numerals.dart';
+import '../../widgets/grow_to_fit.dart';
+import '../../widgets/game_frame.dart';
 
 /// "Feed Jamal" on Number Beach: Jamal the camel asks for a number of dates;
 /// each tap drops one into his bowl and counts it aloud.
@@ -267,14 +269,14 @@ class _FeedCamelScreenState extends State<FeedCamelScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF6E7C8),
       body: SafeArea(
-        child: Column(
+        child: GameFrame.friend(
+          friendBar: FriendGameBar(
+            friend: Friend.jamal,
+            reaction: _reaction,
+            friendHeight: short ? 88 : 150,
+            onRepeat: _celebrating ? null : _ask,
+          ),
           children: [
-            FriendGameBar(
-              friend: Friend.jamal,
-              reaction: _reaction,
-              friendHeight: short ? 88 : 150,
-              onRepeat: _celebrating ? null : _ask,
-            ),
             ...play,
             Padding(
               padding: EdgeInsets.only(top: short ? 4 : 0),
@@ -372,7 +374,8 @@ class _BowlState extends State<_Bowl> with SingleTickerProviderStateMixin {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Center(
         child: AspectRatio(
-          aspectRatio: 2,
+          // Room above the bowl for the heap of dates.
+          aspectRatio: 1.5,
           child: AnimatedBuilder(
             animation: _shake,
             builder: (context, child) => Transform.rotate(
@@ -383,18 +386,30 @@ class _BowlState extends State<_Bowl> with SingleTickerProviderStateMixin {
               scale: widget.full ? 1.05 : 1,
               duration: const Duration(milliseconds: 300),
               curve: Curves.elasticOut,
-              child: PropPicture(
-                asset: propPath('bowl_plain'),
-                fallback: const _BowlPainter(),
-                fit: BoxFit.fill,
-                child: LayoutBuilder(
-                  builder: (context, c) => Stack(
-                    children: [
-                      for (var i = 0; i < widget.count; i++)
-                        _date(i, bowlDateSlot(i, widget.count, c.biggest)),
-                    ],
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: AspectRatio(
+                      aspectRatio: 2,
+                      child: PropPicture(
+                        asset: propPath('bowl_plain'),
+                        fallback: const _BowlPainter(),
+                        fit: BoxFit.fill,
+                        child: const SizedBox.expand(),
+                      ),
+                    ),
                   ),
-                ),
+                  LayoutBuilder(
+                    builder: (context, c) => Stack(
+                      children: [
+                        for (var i = 0; i < widget.count; i++)
+                          _date(i, bowlDateSlot(i, widget.count, c.biggest)),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -422,18 +437,21 @@ class _BowlState extends State<_Bowl> with SingleTickerProviderStateMixin {
   );
 }
 
-/// Where date [index] of [count] sits in a bowl of [size], measured from the
-/// start edge: rows of five like a ten frame, filled from the bottom row up.
-/// Two rows (three past ten) of equal cells, so dates never shrink as the
-/// bowl fills.
+/// Where date [index] of [count] sits in the space of [size] that holds the
+/// bowl and the room above it, measured from the start edge: rows of five
+/// like a ten frame, heaped up from the mouth of the bowl. Dates never
+/// overlap or change size, so they stay easy to count.
 Rect bowlDateSlot(int index, int count, Size size) {
-  final rows = count > 10 ? 3 : 2;
-  final cell = min(size.width * 0.76 / 5, size.height * 0.8 / rows);
-  final left = (size.width - 5 * cell) / 2;
-  final top = size.height * 0.58 - rows * cell / 2;
-  final row = rows - 1 - index ~/ 5;
-  final column = index % 5;
-  return Rect.fromLTWH(left + column * cell, top + row * cell, cell, cell);
+  final width = size.width * 0.76 / 5;
+  final height = size.height * 0.14;
+  final left = (size.width - 5 * width) / 2;
+  final bottom = size.height * 0.44 - (index ~/ 5) * height;
+  return Rect.fromLTWH(
+    left + (index % 5) * width,
+    bottom - height,
+    width,
+    height,
+  );
 }
 
 class _BowlPainter extends CustomPainter {
@@ -482,31 +500,25 @@ class _Tray extends StatelessWidget {
         color: const Color(0xFFE4CB98),
         borderRadius: BorderRadius.circular(32),
       ),
-      child: Center(
-        child: SingleChildScrollView(
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            children: [
-              for (var i = 0; i < count; i++)
-                Semantics(
-                  button: true,
-                  label: label,
-                  child: InkResponse(
-                    onTap: onTap,
-                    radius: 48,
-                    child: const Padding(
-                      padding: EdgeInsets.all(6),
-                      // Above the 72 px touch target for toddlers.
-                      child: SizedBox(
-                        width: 76,
-                        height: 76,
-                        child: DateFruit(),
-                      ),
-                    ),
+      child: GrowToFit(
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          children: [
+            for (var i = 0; i < count; i++)
+              Semantics(
+                button: true,
+                label: label,
+                child: InkResponse(
+                  onTap: onTap,
+                  radius: 48,
+                  child: const Padding(
+                    padding: EdgeInsets.all(6),
+                    // Above the 72 px touch target for toddlers.
+                    child: SizedBox(width: 76, height: 76, child: DateFruit()),
                   ),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );

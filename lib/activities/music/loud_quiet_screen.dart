@@ -16,6 +16,8 @@ import '../../widgets/big_round_button.dart';
 import '../../widgets/prop_picture.dart';
 import '../../widgets/round_progress.dart';
 import 'loud_quiet.dart';
+import '../../widgets/game_frame.dart';
+import '../../widgets/grow_to_fit.dart';
 
 const Color _musicColor = Color(0xFFC94F6D);
 
@@ -184,44 +186,32 @@ class _LoudQuietScreenState extends State<LoudQuietScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFBEAF0),
       body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  BigRoundButton(
-                    icon: Icons.home_rounded,
-                    label: l10n.homeButton,
-                    color: YakoColors.olive,
-                    onPressed: () {
-                      _services.voice.stop();
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                  Expanded(
-                    child: Center(
-                      child: FriendView(
-                        Friend.mimi,
-                        height: 120,
-                        motion: _mimi,
-                      ),
-                    ),
-                  ),
-                  BigRoundButton(
-                    icon: _celebrating
-                        ? Icons.replay_rounded
-                        : Icons.volume_up_rounded,
-                    label: _celebrating
-                        ? l10n.playAgainButton
-                        : l10n.repeatButton,
-                    color: YakoColors.terracotta,
-                    onPressed: _celebrating ? _start : _ask,
-                  ),
-                ],
+        child: GameFrame(
+          topBar: [
+            BigRoundButton(
+              icon: Icons.home_rounded,
+              label: l10n.homeButton,
+              color: YakoColors.olive,
+              onPressed: () {
+                _services.voice.stop();
+                Navigator.of(context).pop();
+              },
+            ),
+            Expanded(
+              child: Center(
+                child: FriendView(Friend.mimi, height: 120, motion: _mimi),
               ),
             ),
+            BigRoundButton(
+              icon: _celebrating
+                  ? Icons.replay_rounded
+                  : Icons.volume_up_rounded,
+              label: _celebrating ? l10n.playAgainButton : l10n.repeatButton,
+              color: YakoColors.terracotta,
+              onPressed: _celebrating ? _start : _ask,
+            ),
+          ],
+          children: [
             if (session != null && session.pattern.length > 1)
               _PatternDots(
                 pattern: session.pattern,
@@ -230,19 +220,23 @@ class _LoudQuietScreenState extends State<LoudQuietScreen> {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    for (final drum in Loudness.values)
-                      Drum(
-                        key: ValueKey('drum-${drum.name}'),
-                        loudness: drum,
-                        label: _word(l10n, drum),
-                        hits: _hits[drum]!,
-                        onTap: () => _tap(drum),
-                      ),
-                  ],
+                child: GrowToFit(
+                  maxScale: 1.7,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 64,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      for (final drum in Loudness.values)
+                        Drum(
+                          key: ValueKey('drum-${drum.name}'),
+                          loudness: drum,
+                          label: _word(l10n, drum),
+                          hits: _hits[drum]!,
+                          onTap: () => _tap(drum),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -350,14 +344,6 @@ class Drum extends StatelessWidget {
             child: PropPicture(
               asset: propPath(loud ? 'drum_big' : 'drum_small'),
               fallback: _DrumPainter(loud: loud),
-              child: Align(
-                alignment: const Alignment(0, -0.35),
-                child: Icon(
-                  loud ? Icons.volume_up_rounded : Icons.volume_down_rounded,
-                  size: size * 0.28,
-                  color: YakoColors.ink,
-                ),
-              ),
             ),
           ),
         ),

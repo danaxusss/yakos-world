@@ -12,6 +12,7 @@ import '../../widgets/smooth_path.dart';
 import '../../widgets/yako_image.dart';
 import 'tracing.dart';
 import '../../rewards/celebration.dart';
+import '../../widgets/game_frame.dart';
 
 /// Reusable tracing screen: plays every item of a tracing pack in order.
 /// The child drags a glowing bead along each stroke with a finger.
@@ -48,7 +49,7 @@ class _TracingScreenState extends State<TracingScreen> {
   int _index = 0;
   TraceSession? _session;
   String _sessionId = '';
-  YakoPose _yako = YakoPose.curious;
+  YakoPose _yako = YakoPose.pointing;
   bool _finished = false;
   Timer? _next;
 
@@ -157,42 +158,32 @@ class _TracingScreenState extends State<TracingScreen> {
       body: SafeArea(
         child: session == null
             ? const SizedBox.expand()
-            : Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        BigRoundButton(
-                          icon: Icons.home_rounded,
-                          label: l10n.homeButton,
-                          color: YakoColors.olive,
-                          onPressed: () {
-                            _services.voice.stop();
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        Expanded(
-                          child: Center(child: YakoImage(_yako, height: 120)),
-                        ),
-                        BigRoundButton(
-                          icon: _finished
-                              ? Icons.replay_rounded
-                              : Icons.volume_up_rounded,
-                          label: _finished
-                              ? l10n.playAgainButton
-                              : l10n.repeatButton,
-                          color: YakoColors.terracotta,
-                          onPressed: _finished
-                              ? () => unawaited(_restart())
-                              : () => _say(l10n.tracingInstruction, [
-                                  _ui('tracingInstruction'),
-                                ]),
-                        ),
-                      ],
-                    ),
+            : GameFrame(
+                topBar: [
+                  BigRoundButton(
+                    icon: Icons.home_rounded,
+                    label: l10n.homeButton,
+                    color: YakoColors.olive,
+                    onPressed: () {
+                      _services.voice.stop();
+                      Navigator.of(context).pop();
+                    },
                   ),
+                  Expanded(child: Center(child: YakoImage(_yako, height: 120))),
+                  BigRoundButton(
+                    icon: _finished
+                        ? Icons.replay_rounded
+                        : Icons.volume_up_rounded,
+                    label: _finished ? l10n.playAgainButton : l10n.repeatButton,
+                    color: YakoColors.terracotta,
+                    onPressed: _finished
+                        ? () => unawaited(_restart())
+                        : () => _say(l10n.tracingInstruction, [
+                            _ui('tracingInstruction'),
+                          ]),
+                  ),
+                ],
+                children: [
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.all(16),

@@ -10,6 +10,8 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/yako_image.dart';
 import 'sound_pad_pack.dart';
+import '../../widgets/game_frame.dart';
+import '../../widgets/screen_fit.dart';
 
 /// Icons for the round pads if their pictures are missing.
 const Map<String, IconData> padIcons = {
@@ -105,47 +107,44 @@ class _MusicPadScreenState extends State<MusicPadScreen> {
         child: pack == null
             ? const Center(child: CircularProgressIndicator())
             : LayoutBuilder(
-                builder: (context, screen) => Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          BigRoundButton(
-                            icon: Icons.home_rounded,
-                            label: l10n.homeButton,
-                            color: YakoColors.olive,
-                            onPressed: () {
-                              _services.voice.stop();
-                              Navigator.of(context).pop();
-                            },
-                          ),
-                          Expanded(
-                            // Smaller on a phone held sideways, so the pads
-                            // keep their size.
-                            child: Center(
-                              child: YakoImage(
-                                _yako,
-                                // Only the instruments sound here.
-                                poseSounds: false,
-                                height: screen.maxHeight < 500 ? 88 : 130,
-                              ),
-                            ),
-                          ),
-                          BigRoundButton(
-                            icon: Icons.volume_up_rounded,
-                            label: l10n.repeatButton,
-                            color: YakoColors.terracotta,
-                            onPressed: _sayInstruction,
-                          ),
-                        ],
+                builder: (context, screen) => GameFrame(
+                  oneSide: true,
+                  topBar: [
+                    BigRoundButton(
+                      icon: Icons.home_rounded,
+                      label: l10n.homeButton,
+                      color: YakoColors.olive,
+                      onPressed: () {
+                        _services.voice.stop();
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                    Expanded(
+                      // Smaller on a phone held sideways, so the pads
+                      // keep their size.
+                      child: Center(
+                        child: YakoImage(
+                          _yako,
+                          // Only the instruments sound here.
+                          poseSounds: false,
+                          height: screen.maxHeight < 500 ? 88 : 130,
+                        ),
                       ),
                     ),
+                    BigRoundButton(
+                      icon: Icons.volume_up_rounded,
+                      label: l10n.repeatButton,
+                      color: YakoColors.terracotta,
+                      onPressed: _sayInstruction,
+                    ),
+                  ],
+                  children: [
                     Expanded(
                       flex: 3,
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: isShortScreen(context) ? 0 : 16,
+                        ),
                         child: Xylophone(
                           bars: pack.bars,
                           onTap: _play,
@@ -218,11 +217,9 @@ class Xylophone extends StatelessWidget {
       textDirection: TextDirection.ltr,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final gap = 8.0;
-          final width = max(
-            minTouchTarget,
-            (constraints.maxWidth - gap * (bars.length - 1)) / bars.length,
-          );
+          final gap = isShortScreen(context) ? 6.0 : 8.0;
+          final width =
+              (constraints.maxWidth - gap * (bars.length - 1)) / bars.length;
           return Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
