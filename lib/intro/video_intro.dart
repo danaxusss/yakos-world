@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:video_player/video_player.dart';
 
 import '../app/app_services.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../parent/sleep_screen.dart';
 import 'logo_intro.dart';
 
@@ -20,6 +21,9 @@ class VideoIntro extends StatefulWidget {
   /// A video that hasn't started by then is replaced by [LogoIntro].
   static const Duration openTime = Duration(seconds: 3);
 
+  /// A video that gets stuck may take this much longer than it should.
+  static const Duration patience = Duration(seconds: 5);
+
   final VoidCallback onDone;
 
   @override
@@ -35,7 +39,12 @@ class _VideoIntroState extends State<VideoIntro> {
   static const double _logoWidth = 0.6;
 
   VideoPlayerController? _player;
+  Timer? _stuck;
   bool _started = false;
+
+  /// The first picture is on screen. Until then the sky hides the black
+  /// behind the video.
+  bool _moving = false;
   bool _logo = false;
   bool _asleep = false;
   bool _done = false;
@@ -65,6 +74,8 @@ class _VideoIntroState extends State<VideoIntro> {
       await _start(player, volume).timeout(VideoIntro.openTime);
       if (!mounted) return;
       player.addListener(_onPlayer);
+      // Never leave a child on a frozen picture when the app opens.
+      _stuck = Timer(player.value.duration + VideoIntro.patience, _finish);
       setState(() {});
     } catch (e) {
       debugPrint('No opening video: $e');
@@ -85,6 +96,8 @@ class _VideoIntroState extends State<VideoIntro> {
       _showLogo();
     } else if (value.isCompleted) {
       _finish();
+    } else if (!_moving && value.position > Duration.zero) {
+      setState(() => _moving = true);
     }
   }
 
@@ -95,6 +108,7 @@ class _VideoIntroState extends State<VideoIntro> {
   }
 
   void _closePlayer() {
+    _stuck?.cancel();
     final player = _player;
     _player = null;
     player?.removeListener(_onPlayer);
@@ -104,6 +118,8 @@ class _VideoIntroState extends State<VideoIntro> {
   void _finish() {
     if (_done || !mounted) return;
     _done = true;
+    // Quiet at once: the next screen may fade in over this one.
+    if (_ready) unawaited(_player!.pause());
     widget.onDone();
   }
 
@@ -116,13 +132,17 @@ class _VideoIntroState extends State<VideoIntro> {
   @override
   Widget build(BuildContext context) {
     if (_logo) return LogoIntro(onDone: _finish);
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      excludeFromSemantics: true,
-      onTap: _finish,
-      child: ColoredBox(
-        color: _sky,
-        child: _ready ? _video(_player!) : const SizedBox.expand(),
+    return Semantics(
+      label: AppLocalizations.of(context).appTitle,
+      image: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: _finish,
+        child: ColoredBox(
+          color: _sky,
+          child: _ready ? _video(_player!) : const SizedBox.expand(),
+        ),
       ),
     );
   }
@@ -144,7 +164,17 @@ class _VideoIntroState extends State<VideoIntro> {
             // black it would look washed out.
             child: ColoredBox(
               color: const Color(0xFF000000),
-              child: VideoPlayer(player),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  VideoPlayer(player),
+                  AnimatedOpacity(
+                    opacity: _moving ? 0 : 1,
+                    duration: const Duration(milliseconds: 150),
+                    child: const ColoredBox(color: _sky),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

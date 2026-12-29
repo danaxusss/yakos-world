@@ -3,7 +3,7 @@
     "short_name": "Yako",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#7FD3EE",
+    "background_color": "#6CC5EE",
     "theme_color": "#2B7A9B",
     "description": "Educational games for kids aged 2 to 8",
     "orientation": "portrait-primary",

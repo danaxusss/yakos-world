@@ -4,6 +4,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/sounds.dart';
@@ -11,12 +12,19 @@ import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/intro/logo_intro.dart';
 import 'package:yakos_world/intro/logo_stage.dart';
+import 'package:yakos_world/intro/video_intro.dart';
 import 'package:yakos_world/parent/kid_lock.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/screens/home_screen.dart';
 
+import '../support/fake_video.dart';
+
 void main() {
-  setUp(rootBundle.clear);
+  setUp(() {
+    rootBundle.clear();
+    // A device that can't play the intro video shows the drawn intro.
+    VideoPlayerPlatform.instance = FakeVideoPlatform()..introBroken = true;
+  });
 
   Future<(RecordingSounds, RecordingVoice)> open(
     WidgetTester tester, {
@@ -45,6 +53,7 @@ void main() {
         child: YakosApp(settings: settings, intro: true),
       ),
     );
+    await tester.pump();
     // The pictures get at most this long to load.
     await tester.pump(const Duration(milliseconds: 1500));
     await tester.pump();
@@ -139,6 +148,55 @@ void main() {
     await tester.pump(LogoOutro.length);
     await tester.pump();
     expect(calls, ['quit']);
+  });
+
+  group('intro video', () {
+    late FakeVideoPlatform player;
+    setUp(() => VideoPlayerPlatform.instance = player = FakeVideoPlatform());
+
+    void expectHome() {
+      expect(find.byType(VideoIntro), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+    }
+
+    for (final size in const [Size(1280, 800), Size(390, 844)]) {
+      testWidgets('plays once at launch, then opens the map ($size)', (
+        tester,
+      ) async {
+        final (sounds, _) = await open(tester, size: size);
+        expect(player.log, contains('intro play'));
+        expect(find.byType(LogoIntro), findsNothing);
+        expect(find.byType(HomeScreen), findsNothing);
+        expect(sounds.played, isEmpty);
+        player.endIntro();
+        await tester.pump();
+        await tester.pumpAndSettle();
+        expectHome();
+        expect(sounds.musicPlaying, isTrue);
+      });
+    }
+
+    testWidgets('a tap skips it and stops its music', (tester) async {
+      await open(tester);
+      await tester.tap(find.byType(VideoIntro));
+      await tester.pump();
+      expect(player.log.last, 'intro pause');
+      await tester.pumpAndSettle();
+      expectHome();
+      // The player closes its streams in real time.
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pump();
+      expect(player.log.last, 'intro dispose');
+    });
+
+    testWidgets('a video that gets stuck does not hold the app', (
+      tester,
+    ) async {
+      await open(tester);
+      await tester.pump(const Duration(minutes: 20) + VideoIntro.patience);
+      await tester.pumpAndSettle();
+      expectHome();
+    });
   });
 
   test('every part of the logo is in the app', () {
