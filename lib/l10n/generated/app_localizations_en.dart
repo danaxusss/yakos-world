@@ -481,6 +481,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'Peace be upon you! I\'m Salma the dove. Let\'s be kind together.';
 
   @override
+  String get dotsGameTitle => 'The dots game';
+
+  @override
+  String dotsGameInstruction(String letter) {
+    return 'Add the dots to make $letter';
+  }
+
+  @override
+  String dotsGameMadeOther(String letter) {
+    return 'This is $letter';
+  }
+
+  @override
+  String dotsGameChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dots',
+      one: 'One dot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dotsGameAbove => 'Above the letter';
+
+  @override
+  String get dotsGameBelow => 'Below the letter';
+
+  @override
   String get harakatTitle => 'Short vowels';
 
   @override
@@ -1275,6 +1305,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamesAMissingLook => 'Look closely!';
+
+  @override
+  String get sunMoonTitle => 'Sun and moon letters';
+
+  @override
+  String get sunMoonInstruction =>
+      'Can you hear the lam? Put the word with the moon. You can\'t hear it? Put it with the sun.';
+
+  @override
+  String get sunMoonHint => 'Listen carefully! Can you hear the lam?';
 
   @override
   String get gamesBHomesTitle => 'Where do I live?';

@@ -492,6 +492,36 @@ class AppLocalizationsFr extends AppLocalizations {
       'Salam ! Je suis Salma la colombe. Soyons gentils ensemble.';
 
   @override
+  String get dotsGameTitle => 'Le jeu des points';
+
+  @override
+  String dotsGameInstruction(String letter) {
+    return 'Mets les points pour faire $letter';
+  }
+
+  @override
+  String dotsGameMadeOther(String letter) {
+    return 'C\'est la lettre $letter';
+  }
+
+  @override
+  String dotsGameChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count points',
+      one: 'Un point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dotsGameAbove => 'Au-dessus de la lettre';
+
+  @override
+  String get dotsGameBelow => 'Au-dessous de la lettre';
+
+  @override
   String get harakatTitle => 'Les voyelles courtes';
 
   @override
@@ -1293,6 +1323,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gamesAMissingLook => 'Regarde bien !';
+
+  @override
+  String get sunMoonTitle => 'Lettres solaires et lunaires';
+
+  @override
+  String get sunMoonInstruction =>
+      'Tu entends le lam ? Mets le mot avec la lune. Tu ne l\'entends pas ? Mets-le avec le soleil.';
+
+  @override
+  String get sunMoonHint => 'Écoute bien ! Tu entends le lam ?';
 
   @override
   String get gamesBHomesTitle => 'Où est-ce que je vis ?';

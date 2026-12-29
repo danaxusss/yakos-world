@@ -104,8 +104,10 @@ flutter:
     - assets/content/colouring/
     - assets/content/credits/
     - assets/content/letter_sounds/
+    - assets/content/dots/
     - assets/content/harakat/
     - assets/content/build_word/
+    - assets/content/sun_moon/
     - assets/content/blending/
     - assets/content/syllables/
     - assets/content/sight_words/
@@ -155,6 +157,7 @@ flutter:
     - assets/audio/ar/adding/
     - assets/audio/ar/harakat/
     - assets/audio/ar/build_word/
+    - assets/audio/ar/sun_moon/
     - assets/audio/en/animals/
     - assets/audio/en/colors/
     - assets/audio/en/counting/

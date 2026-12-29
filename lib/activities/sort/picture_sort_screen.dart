@@ -15,6 +15,7 @@ import '../../widgets/emoji_picture.dart';
 import '../../widgets/picture_art.dart';
 import '../../widgets/yako_image.dart';
 import '../../widgets/round_progress.dart';
+import 'lam_word.dart';
 import 'picture_sort.dart';
 
 /// Baskets, things and rounds for each age band: two baskets for little
@@ -36,6 +37,10 @@ class PictureSortScreen extends StatefulWidget {
     required this.assetPath,
     required this.instructionKey,
     required this.instruction,
+    this.hintKey,
+    this.hint,
+    this.size,
+    this.progressIcon = Icons.pets_rounded,
     this.color = const Color(0xFF4E9A8A),
     this.pack,
     this.random,
@@ -46,6 +51,14 @@ class PictureSortScreen extends StatefulWidget {
   /// What Yako asks, and its ARB key (clip `ui/<key>.mp3`).
   final String instructionKey;
   final String Function(AppLocalizations l10n) instruction;
+
+  /// Said after a wrong basket; the instruction again if not set.
+  final String? hintKey;
+  final String Function(AppLocalizations l10n)? hint;
+
+  /// Baskets, things and rounds; [pictureSortSizeFor] the age band if null.
+  final ({int baskets, int things, int rounds})? size;
+  final IconData progressIcon;
   final Color color;
 
   /// Injected in tests; loaded from [assetPath] otherwise.
@@ -96,7 +109,7 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
 
   void _start() {
     final band = _services.settings.ageBand;
-    final size = pictureSortSizeFor(band);
+    final size = widget.size ?? pictureSortSizeFor(band);
     _sessionId = DateTime.now().microsecondsSinceEpoch.toString();
     _session = PictureSortSession(
       pack: _pack!,
@@ -156,7 +169,7 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
         unawaited(
           _services.db.recordAttempt(
             profileId: _services.settings.activeProfile?.id,
-            skillId: 'zoo.${_pack!.id}.${thing.basket}',
+            skillId: '${_pack!.skill}.${thing.basket}',
             sessionId: _sessionId,
             correct: !round.missed.contains(thing.id),
           ),
@@ -175,9 +188,10 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
         });
       case SortOutcome.tryAgain:
         _services.sounds.play(Sfx.tryAgain);
-        _say('${thing.word(_lang)}? ${widget.instruction(l10n)}', [
+        final hint = (widget.hint ?? widget.instruction)(l10n);
+        _say('${thing.word(_lang)}? $hint', [
           _pack!.thingClip(_lang, thing),
-          _ui(widget.instructionKey),
+          _ui(widget.hintKey ?? widget.instructionKey),
         ]);
         setState(() {
           _selected = null;
@@ -272,16 +286,14 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
                         ),
                       ),
                     )
-                  else ...[
-                    Expanded(flex: 2, child: _things(session)),
-                    Expanded(flex: 3, child: _baskets(session)),
-                  ],
+                  else
+                    Expanded(child: _board(session)),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: RoundProgress(
                       total: session.totalRounds,
                       done: session.finishedRounds,
-                      icon: Icons.pets_rounded,
+                      icon: widget.progressIcon,
                       size: 36,
                       color: widget.color,
                     ),
@@ -291,6 +303,36 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
       ),
     );
   }
+
+  /// The things above their baskets, or beside them on a short screen (a
+  /// phone held sideways), where both keep the full height.
+  Widget _board(PictureSortSession session) => LayoutBuilder(
+    builder: (context, box) {
+      if (box.maxHeight >= 300) {
+        return Column(
+          children: [
+            Expanded(flex: _pack!.showsWords ? 3 : 2, child: _things(session)),
+            Expanded(flex: 3, child: _baskets(session)),
+          ],
+        );
+      }
+      final columns = (session.current.things.length / 2).ceil();
+      return Row(
+        children: [
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: SizedBox(
+                width: columns * 122 + 24,
+                child: _things(session),
+              ),
+            ),
+          ),
+          Expanded(child: _baskets(session)),
+        ],
+      );
+    },
+  );
 
   Widget _things(PictureSortSession session) => Center(
     child: SingleChildScrollView(
@@ -305,6 +347,9 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
               key: ValueKey('${session.roundIndex}/${thing.id}'),
               thing: thing,
               label: thing.word(_lang),
+              written: _pack!.showsWords
+                  ? withoutTashkeel(thing.word(_lang))
+                  : null,
               selected: _selected?.id == thing.id,
               wobbles: _wobbles[thing.id] ?? 0,
               onTap: () => _pickUp(thing),
@@ -326,6 +371,7 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
               label: basket.word(_lang),
               glow: _hintBasket == basket.id,
               things: session.current.inBasket(basket),
+              language: _lang,
               onTap: () => _tapBasket(basket),
               onDrop: (thing) => _drop(thing, basket),
             ),
@@ -359,6 +405,7 @@ class SortThingCard extends StatefulWidget {
     super.key,
     required this.thing,
     required this.label,
+    this.written,
     required this.selected,
     required this.wobbles,
     required this.onTap,
@@ -369,6 +416,9 @@ class SortThingCard extends StatefulWidget {
 
   final SortThing thing;
   final String label;
+
+  /// The word written under the picture, if any.
+  final String? written;
   final bool selected;
   final int wobbles;
   final VoidCallback onTap;
@@ -397,23 +447,40 @@ class _SortThingCardState extends State<SortThingCard>
     super.dispose();
   }
 
-  Widget _card({double elevation = 3}) => Material(
-    color: Colors.white,
-    elevation: elevation,
-    borderRadius: BorderRadius.circular(22),
-    child: Container(
-      width: SortThingCard.size,
-      height: SortThingCard.size,
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        border: widget.selected
-            ? Border.all(color: YakoColors.terracotta, width: 5)
-            : null,
+  Widget _card({double elevation = 3}) {
+    final written = widget.written;
+    return Material(
+      color: Colors.white,
+      elevation: elevation,
+      borderRadius: BorderRadius.circular(22),
+      child: Container(
+        width: written == null ? SortThingCard.size : 108,
+        height: written == null ? SortThingCard.size : 112,
+        padding: EdgeInsets.all(written == null ? 10 : 6),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+          border: widget.selected
+              ? Border.all(color: YakoColors.terracotta, width: 5)
+              : null,
+        ),
+        child: written == null
+            ? SortThingPicture(widget.thing, size: 76)
+            : Column(
+                children: [
+                  Expanded(
+                    child: FittedBox(
+                      child: SortThingPicture(widget.thing, size: 56),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 40,
+                    child: ExcludeSemantics(child: LamWord(written)),
+                  ),
+                ],
+              ),
       ),
-      child: SortThingPicture(widget.thing, size: 76),
-    ),
-  );
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -452,6 +519,7 @@ class _BasketView extends StatelessWidget {
     required this.label,
     required this.glow,
     required this.things,
+    required this.language,
     required this.onTap,
     required this.onDrop,
   });
@@ -460,6 +528,7 @@ class _BasketView extends StatelessWidget {
   final String label;
   final bool glow;
   final List<SortThing> things;
+  final String language;
   final VoidCallback onTap;
   final void Function(SortThing thing) onDrop;
 
@@ -495,7 +564,12 @@ class _BasketView extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   child: Column(
                     children: [
-                      ExcludeSemantics(child: _BasketPicture(basket)),
+                      ExcludeSemantics(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: _BasketPicture(basket),
+                        ),
+                      ),
                       Expanded(
                         child: SingleChildScrollView(
                           child: Wrap(
@@ -504,7 +578,10 @@ class _BasketView extends StatelessWidget {
                             runSpacing: 4,
                             children: [
                               for (final t in things)
-                                SortThingPicture(t, size: 44),
+                                if (basket.lam case final lam?)
+                                  _SortedWord(t.word(language), lam)
+                                else
+                                  SortThingPicture(t, size: 44),
                             ],
                           ),
                         ),
@@ -519,6 +596,25 @@ class _BasketView extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A sorted word with its tashkeel, showing how its lam sounds.
+class _SortedWord extends StatelessWidget {
+  const _SortedWord(this.word, this.lam);
+
+  final String word;
+  final Lam lam;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 48,
+    padding: const EdgeInsets.symmetric(horizontal: 10),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: LamWord(word, lam: lam),
+  );
 }
 
 /// A basket's badge: its picture, or its emoji if there is none.

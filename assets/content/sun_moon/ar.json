@@ -1,0 +1,43 @@
+{
+  "id": "sun_moon",
+  "template": "picture_sort",
+  "language": "ar",
+  "skill": "ar.sun_moon",
+  "basket_audio": "sun_moon",
+  "review": "pending native-speaker review",
+  "note": "Words with al-, sorted by whether the lam is heard. The lam itself (a sun letter) is left out: it confuses beginners.",
+  "baskets": [
+    {"id": "sun_letters", "lam": "silent", "emoji": "", "picture": "assets/pictures/memory/sun.png", "color": "#F6C177", "words": {"en": "sun letter", "ar": "لَامٌ شَمْسِيَّة"}},
+    {"id": "moon_letters", "lam": "heard", "emoji": "", "picture": "assets/pictures/memory/moon.png", "color": "#8FA9DC", "words": {"en": "moon letter", "ar": "لَامٌ قَمَرِيَّة"}}
+  ],
+  "items": [
+    {"id": "sun", "basket": "sun_letters", "picture": "memory/sun", "words": {"en": "the sun", "ar": "الشَّمْس"}},
+    {"id": "tree", "basket": "sun_letters", "picture": "memory/tree", "words": {"en": "the tree", "ar": "الشَّجَرَة"}},
+    {"id": "star", "basket": "sun_letters", "picture": "memory/star", "words": {"en": "the star", "ar": "النَّجْمَة"}},
+    {"id": "bee", "basket": "sun_letters", "picture": "zoo/bee", "words": {"en": "the bee", "ar": "النَّحْلَة"}},
+    {"id": "car", "basket": "sun_letters", "picture": "memory/car", "words": {"en": "the car", "ar": "السَّيَّارَة"}},
+    {"id": "fish", "basket": "sun_letters", "picture": "zoo/fish", "words": {"en": "the fish", "ar": "السَّمَكَة"}},
+    {"id": "giraffe", "basket": "sun_letters", "picture": "zoo/giraffe", "words": {"en": "the giraffe", "ar": "الزَّرَافَة"}},
+    {"id": "flower", "basket": "sun_letters", "picture": "memory/flower", "words": {"en": "the flower", "ar": "الزَّهْرَة"}},
+    {"id": "frog", "basket": "sun_letters", "picture": "zoo/frog", "words": {"en": "the frog", "ar": "الضِّفْدَع"}},
+    {"id": "rooster", "basket": "sun_letters", "picture": "zoo/rooster", "words": {"en": "the rooster", "ar": "الدِّيك"}},
+    {"id": "date", "basket": "sun_letters", "picture": "stories/date", "words": {"en": "the date", "ar": "التَّمْرَة"}},
+    {"id": "drum", "basket": "sun_letters", "picture": "props/drum_big", "words": {"en": "the drum", "ar": "الطَّبْل"}},
+    {"id": "shell", "basket": "sun_letters", "picture": "props/shell_pink", "words": {"en": "the shell", "ar": "الصَّدَفَة"}},
+    {"id": "robot", "basket": "sun_letters", "picture": "stories/robot", "words": {"en": "the robot", "ar": "الرُّوبُوت"}},
+    {"id": "moon", "basket": "moon_letters", "picture": "memory/moon", "words": {"en": "the moon", "ar": "الْقَمَر"}},
+    {"id": "heart", "basket": "moon_letters", "picture": "memory/heart", "words": {"en": "the heart", "ar": "الْقَلْب"}},
+    {"id": "book", "basket": "moon_letters", "picture": "stories/book_blue", "words": {"en": "the book", "ar": "الْكِتَاب"}},
+    {"id": "cow", "basket": "moon_letters", "picture": "zoo/cow", "words": {"en": "the cow", "ar": "الْبَقَرَة"}},
+    {"id": "elephant", "basket": "moon_letters", "picture": "zoo/elephant", "words": {"en": "the elephant", "ar": "الْفِيل"}},
+    {"id": "lion", "basket": "moon_letters", "picture": "zoo/lion", "words": {"en": "the lion", "ar": "الْأَسَد"}},
+    {"id": "horse", "basket": "moon_letters", "picture": "zoo/horse", "words": {"en": "the horse", "ar": "الْحِصَان"}},
+    {"id": "sheep", "basket": "moon_letters", "picture": "zoo/sheep", "words": {"en": "the sheep", "ar": "الْخَرُوف"}},
+    {"id": "camel", "basket": "moon_letters", "picture": "zoo_families/animal_camel", "words": {"en": "the camel", "ar": "الْجَمَل"}},
+    {"id": "rabbit", "basket": "moon_letters", "picture": "zoo_families/animal_rabbit", "words": {"en": "the rabbit", "ar": "الْأَرْنَب"}},
+    {"id": "gift", "basket": "moon_letters", "picture": "props/gift_box", "words": {"en": "the gift", "ar": "الْهَدِيَّة"}},
+    {"id": "bird", "basket": "moon_letters", "picture": "zoo_families/animal_bird", "words": {"en": "the bird", "ar": "الْعُصْفُور"}},
+    {"id": "cloud", "basket": "moon_letters", "picture": "songs/rain_cloud", "words": {"en": "the cloud", "ar": "الْغَيْمَة"}},
+    {"id": "bell", "basket": "moon_letters", "picture": "props/bell", "words": {"en": "the bell", "ar": "الْجَرَس"}}
+  ]
+}

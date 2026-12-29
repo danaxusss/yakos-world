@@ -889,6 +889,42 @@ abstract class AppLocalizations {
   /// **'Peace be upon you! I\'m Salma the dove. Let\'s be kind together.'**
   String get friendSalmaHello;
 
+  /// Name of the Arabic dots game, spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'The dots game'**
+  String get dotsGameTitle;
+
+  /// Spoken instruction. {letter} is an Arabic letter name, for example 'بَاء'.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the dots to make {letter}'**
+  String dotsGameInstruction(String letter);
+
+  /// Said when the child's dots made another letter than the one asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'This is {letter}'**
+  String dotsGameMadeOther(String letter);
+
+  /// Screen reader label of a card with 1 to 3 dots.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One dot} other{{count} dots}}'**
+  String dotsGameChip(int count);
+
+  /// Screen reader label of the place above the letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Above the letter'**
+  String get dotsGameAbove;
+
+  /// Screen reader label of the place below the letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Below the letter'**
+  String get dotsGameBelow;
+
   /// Name of the Arabic harakat activity (fatha, damma, kasra), spoken when its tile is tapped.
   ///
   /// In en, this message translates to:
@@ -2310,6 +2346,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Look closely!'**
   String get gamesAMissingLook;
+
+  /// Name of the Arabic sun and moon letters game (sort words by how the lam of al- sounds), spoken when its tile is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun and moon letters'**
+  String get sunMoonTitle;
+
+  /// Spoken instruction of the sun and moon letters game.
+  ///
+  /// In en, this message translates to:
+  /// **'Can you hear the lam? Put the word with the moon. You can\'t hear it? Put it with the sun.'**
+  String get sunMoonInstruction;
+
+  /// Spoken after a word goes to the wrong side in the sun and moon letters game.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen carefully! Can you hear the lam?'**
+  String get sunMoonHint;
 
   /// Name of the 'Where do I live?' zoo game, spoken when its tile is tapped.
   ///

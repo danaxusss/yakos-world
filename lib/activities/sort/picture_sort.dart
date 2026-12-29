@@ -15,6 +15,16 @@ Map<String, String> _words(Object? json, String what) {
   return Map<String, String>.from(json);
 }
 
+/// How the lam of الـ sounds in the words of a basket: heard before a moon
+/// letter (القمر), silent before a sun letter (الشمس).
+enum Lam { heard, silent }
+
+final _tashkeel = RegExp('[\u064B-\u0652\u0670]');
+
+/// [word] without its tashkeel, as shown before it is sorted: the shadda and
+/// sukun would give the answer away.
+String withoutTashkeel(String word) => word.replaceAll(_tashkeel, '');
+
 /// A basket things are sorted into, for example "the sea".
 class SortBasket {
   const SortBasket({
@@ -23,6 +33,7 @@ class SortBasket {
     required this.color,
     required this.words,
     this.picture,
+    this.lam,
   });
 
   factory SortBasket.fromJson(Map<String, dynamic> json) {
@@ -41,6 +52,9 @@ class SortBasket {
       color: int.parse(color.replaceFirst('#', 'FF'), radix: 16),
       words: _words(json['words'], 'Basket $id'),
       picture: picture is String ? picture : null,
+      lam: json['lam'] == null
+          ? null
+          : Lam.values.byName(json['lam'] as String),
     );
   }
 
@@ -51,6 +65,9 @@ class SortBasket {
 
   /// Asset path of the basket's picture; shown instead of [emoji] when set.
   final String? picture;
+
+  /// Set in the sun and moon letters game only.
+  final Lam? lam;
 
   /// ARGB colour of the basket.
   final int color;
@@ -84,7 +101,12 @@ class SortThing {
       id: id,
       basket: basket,
       words: _words(json['words'], 'Thing $id'),
-      picture: picture is String ? picturePath(group, picture) : null,
+      // "zoo/lion" names a picture of another group.
+      picture: switch (picture) {
+        final String p when p.contains('/') => 'assets/pictures/$p.png',
+        final String p => picturePath(group, p),
+        _ => null,
+      },
       emoji: emoji as String?,
     );
   }
@@ -111,8 +133,9 @@ class PictureSortPack {
     required this.things,
     required this.thingAudio,
     required this.basketAudio,
+    String? skill,
     this.reviewed = true,
-  });
+  }) : skill = skill ?? 'zoo.$id';
 
   factory PictureSortPack.fromJson(Map<String, dynamic> json) {
     final id = json['id'];
@@ -153,6 +176,7 @@ class PictureSortPack {
       things: things,
       thingAudio: (json['item_audio'] as String?) ?? id,
       basketAudio: (json['basket_audio'] as String?) ?? id,
+      skill: json['skill'] as String?,
       reviewed: review is! String || !review.startsWith('pending'),
     );
   }
@@ -173,6 +197,12 @@ class PictureSortPack {
   /// Clip folders of the things' and the baskets' names.
   final String thingAudio;
   final String basketAudio;
+
+  /// Progress is recorded as `<skill>.<basket id>`.
+  final String skill;
+
+  /// Whether the things are written words (الشمس) as well as pictures.
+  bool get showsWords => baskets.any((b) => b.lam != null);
 
   /// False while the content waits for a native-speaker review.
   final bool reviewed;
@@ -236,6 +266,10 @@ class PictureSortSession {
   final bool errorless;
   final Random _random;
   late PictureSortRound _current;
+
+  /// Ids of the things of earlier rounds, dealt again only when a basket has
+  /// nothing new left.
+  final Set<String> _seen = {};
   int _roundIndex = 0;
   int _finished = 0;
 
@@ -274,8 +308,9 @@ class PictureSortSession {
     ]..shuffle(_random)).take(basketCount).toList();
     final pools = {
       for (final b in baskets)
-        b.id: pack.things.where((t) => t.basket == b.id).toList()
-          ..shuffle(_random),
+        b.id: _newLast(
+          pack.things.where((t) => t.basket == b.id).toList()..shuffle(_random),
+        ),
     };
     final things = <SortThing>[];
     // Deal one thing per basket in turn, so every basket gets some.
@@ -287,6 +322,13 @@ class PictureSortSession {
       i++;
     }
     things.shuffle(_random);
+    _seen.addAll(things.map((t) => t.id));
     return PictureSortRound(baskets: baskets, things: things);
   }
+
+  /// Things are dealt from the end, so the new ones go there.
+  List<SortThing> _newLast(List<SortThing> pool) => [
+    ...pool.where((t) => _seen.contains(t.id)),
+    ...pool.where((t) => !_seen.contains(t.id)),
+  ];
 }
