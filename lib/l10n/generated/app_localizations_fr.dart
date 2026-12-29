@@ -352,7 +352,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisis une couleur, puis touche le dessin pour le colorier !';
 
   @override
+  String get colouringPick => 'Choisis un dessin !';
+
+  @override
   String get colouringNext => 'Dessin suivant';
+
+  @override
+  String colouringPictureNumber(int number) {
+    return 'Dessin $number';
+  }
 
   @override
   String get colouringPicture => 'Dessin à colorier';
