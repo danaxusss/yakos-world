@@ -1031,6 +1031,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noorSurahDone => 'ما شاء الله! استمعت إلى السورة كلها.';
 
   @override
+  String get noorRepeatOn => 'ردّد بعد القارئ: مفعّل';
+
+  @override
+  String get noorRepeatOff => 'ردّد بعد القارئ: متوقف';
+
+  @override
   String get noorRecitationPending =>
       'التلاوة المسجلة برواية ورش قادمة قريبًا. إلى ذلك الحين، اقرأ مع طفلك.';
 
@@ -1484,6 +1490,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get closeAppButton => 'إغلاق عالم ياكو';
+
+  @override
+  String get pointerSizeSetting => 'حجم مؤشر الفأرة';
+
+  @override
+  String get pointerSizeNote => 'المؤشر الأكبر أسهل على الصغار في المتابعة.';
+
+  @override
+  String get pointerNormal => 'عادي';
+
+  @override
+  String get pointerBig => 'كبير';
+
+  @override
+  String get pointerBigger => 'أكبر';
+
+  @override
+  String get pointerHuge => 'كبير جدًّا';
 
   @override
   String get tvTitle => 'تلفاز ياكو';

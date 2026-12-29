@@ -1020,6 +1020,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noorSurahDone => 'Machallah ! Tu as écouté toute la sourate.';
 
   @override
+  String get noorRepeatOn => 'Répète après moi : activé';
+
+  @override
+  String get noorRepeatOff => 'Répète après moi : désactivé';
+
+  @override
   String get noorRecitationPending =>
       'La récitation enregistrée en lecture Warch arrive bientôt. En attendant, lisez avec votre enfant.';
 
@@ -1474,6 +1480,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get closeAppButton => 'Fermer le monde de Yako';
+
+  @override
+  String get pointerSizeSetting => 'Taille du pointeur de la souris';
+
+  @override
+  String get pointerSizeNote =>
+      'Un grand pointeur est plus facile à suivre pour les petits.';
+
+  @override
+  String get pointerNormal => 'Normal';
+
+  @override
+  String get pointerBig => 'Grand';
+
+  @override
+  String get pointerBigger => 'Plus grand';
+
+  @override
+  String get pointerHuge => 'Très grand';
 
   @override
   String get tvTitle => 'Yako TV';

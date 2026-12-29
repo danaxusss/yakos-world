@@ -31,6 +31,9 @@ class _TvPlayerScreenState extends State<TvPlayerScreen> {
   static const Duration _tick = Duration(seconds: 1);
   static const Duration _controlsStay = Duration(seconds: 3);
 
+  /// A file that isn't ready by then is not a video this device can play.
+  static const Duration _openTime = Duration(seconds: 15);
+
   /// Stopping this close to the end counts as having seen it all.
   static const Duration _nearlyDone = Duration(seconds: 5);
 
@@ -67,7 +70,7 @@ class _TvPlayerScreenState extends State<TvPlayerScreen> {
       final player = await _library.open(widget.video);
       if (!mounted) return await player.dispose();
       _player = player;
-      await player.initialize();
+      await player.initialize().timeout(_openTime);
       if (!mounted) return;
       await player.setVolume(volume);
       final from = _library.positionOf(widget.video);

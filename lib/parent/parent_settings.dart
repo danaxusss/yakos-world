@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../data/app_database.dart';
 import '../profiles/age_band.dart';
+import '../widgets/big_pointer.dart';
 
 /// Choices a parent makes in the parent area, stored on the device.
 class ParentSettings extends ChangeNotifier {
@@ -12,6 +13,7 @@ class ParentSettings extends ChangeNotifier {
     this._highContrast = false,
     this._allGames = false,
     this._kidLock = true,
+    this._pointerSize = PointerSize.normal,
     this._dailyLimitMinutes,
     this._tv = true,
     this._tvLimitMinutes,
@@ -22,6 +24,7 @@ class ParentSettings extends ChangeNotifier {
   static const String highContrastKey = 'parent.highContrast';
   static const String allGamesKey = 'parent.allGames';
   static const String kidLockKey = 'parent.kidLock';
+  static const String pointerSizeKey = 'parent.pointerSize';
   static const String dailyLimitKey = 'parent.dailyLimitMinutes';
 
   static const String tvKey = 'parent.tv';
@@ -39,6 +42,7 @@ class ParentSettings extends ChangeNotifier {
   bool _highContrast;
   bool _allGames;
   bool _kidLock;
+  PointerSize _pointerSize;
   int? _dailyLimitMinutes;
   bool _tv;
   int? _tvLimitMinutes;
@@ -60,6 +64,9 @@ class ParentSettings extends ChangeNotifier {
   /// On a computer: keep the app fullscreen and block the keys that switch
   /// to other apps. On by default.
   bool get kidLock => _kidLock;
+
+  /// How big the mouse pointer is on a computer.
+  PointerSize get pointerSize => _pointerSize;
 
   /// The limit the parent picked, or null to follow the age band default.
   int? get dailyLimitChoice => _dailyLimitMinutes;
@@ -100,6 +107,7 @@ class ParentSettings extends ChangeNotifier {
       highContrast: flag(await db.readSetting(highContrastKey), false),
       allGames: flag(await db.readSetting(allGamesKey), false),
       kidLock: flag(await db.readSetting(kidLockKey), true),
+      pointerSize: PointerSize.parse(await db.readSetting(pointerSizeKey)),
       dailyLimitMinutes: int.tryParse(
         await db.readSetting(dailyLimitKey) ?? '',
       ),
@@ -149,6 +157,12 @@ class ParentSettings extends ChangeNotifier {
     _tvLimitMinutes = minutes;
     notifyListeners();
     await _db.writeSetting(tvLimitKey, minutes == null ? '' : '$minutes');
+  }
+
+  Future<void> setPointerSize(PointerSize value) async {
+    _pointerSize = value;
+    notifyListeners();
+    await _db.writeSetting(pointerSizeKey, value.name);
   }
 
   /// [minutes] from [limitChoices], or null for the age band default.

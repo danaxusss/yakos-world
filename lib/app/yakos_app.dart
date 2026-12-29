@@ -5,6 +5,7 @@ import '../l10n/generated/app_localizations.dart';
 import '../parent/sleep_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/welcome_screen.dart';
+import '../widgets/big_pointer.dart';
 import 'app_services.dart';
 import 'theme.dart';
 import 'transitions.dart';
@@ -38,7 +39,10 @@ class _YakosAppState extends State<YakosApp> {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           theme: yakoTheme(locale, highContrast: settings.parent.highContrast),
           highContrastTheme: yakoTheme(locale, highContrast: true),
-          builder: (context, child) => PlayTimeGate(child: child!),
+          builder: (context, child) => BigPointer(
+            size: settings.parent.pointerSize,
+            child: PlayTimeGate(child: child!),
+          ),
           home: settings.profiles.isEmpty
               ? const WelcomeScreen()
               : const BackgroundMusic(child: HomeScreen()),
