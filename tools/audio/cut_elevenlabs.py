@@ -69,6 +69,30 @@ def split_point(x, last, following):
     return cut
 
 
+def silences(x, lines):
+    """Cuts from the longest pauses, for takes of short lines only.
+
+    ElevenLabs' word timings can drift by a second in fast lists of single
+    words. When no line has a pause inside it, the longest silences are the
+    line breaks. Returns None when that is not clear-cut.
+    """
+    if any(re.search(r"[.!?,:…،؟]\s", line) for line in lines):
+        return None
+    quiet, runs, start = frames(x, RATE // 100) < 0.004, [], None
+    for i, q in enumerate(quiet):
+        if q and start is None:
+            start = i
+        elif not q and start is not None:
+            if start > 0:
+                runs.append((i - start, (i + start) / 200))
+            start = None
+    runs.sort(reverse=True)
+    n = len(lines) - 1
+    if len(runs) < n or (len(runs) > n and runs[n - 1][0] < runs[n][0] * 1.3):
+        return None
+    return sorted(at for _, at in runs[:n])
+
+
 def noise(x, at):
     return float(np.abs(x[max(0, int((at - 0.02) * RATE)) : int((at + 0.02) * RATE)]).mean())
 
@@ -135,7 +159,10 @@ def main():
                 print("word mismatch", take["generation_id"], lines[0])
                 continue
             cuts, at = [0.0], 0
-            for line in lines[:-1]:
+            pauses = silences(x, lines)
+            if pauses:
+                cuts += pauses
+            for line in [] if pauses else lines[:-1]:
                 at += len(line.split())
                 last = next(w for w in reversed(words[:at]) if key(w["text"]) or w["text"][0].isalnum())
                 cuts.append(split_point(x, last, words[at]))
@@ -144,7 +171,7 @@ def main():
                 clip = level(trim(x[int(a * RATE) : int(b * RATE)]).copy())
                 for path in item["files"]:
                     save(clip, path)
-            print(lang, take["generation_id"], len(lines), "clips")
+            print(lang, take["generation_id"], len(lines), "clips", "(by pauses)" if pauses else "")
 
 
 if __name__ == "__main__":
