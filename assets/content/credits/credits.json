@@ -703,13 +703,13 @@
       ]
     },
     {
-      "work": "Yako TV film opening",
+      "work": "Film opening",
       "author": "Yako's World, made with Google Gemini",
       "licence": "CC BY-SA 4.0",
       "source": "Supplied by the project owner",
       "changes": "Compressed",
       "files": [
-        "assets/videos/intro.mp4"
+        "assets/intro/intro.mp4"
       ]
     }
   ]

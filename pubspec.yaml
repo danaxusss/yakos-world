@@ -118,6 +118,7 @@ flutter:
     - assets/content/colouring/
     - assets/content/credits/
     - assets/content/tv/
+    - assets/intro/
     - assets/videos/
     - assets/videos/testing/
     - assets/content/letter_sounds/

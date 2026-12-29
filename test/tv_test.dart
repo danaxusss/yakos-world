@@ -15,12 +15,12 @@ import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/intro/logo_intro.dart';
+import 'package:yakos_world/intro/video_intro.dart';
 import 'package:yakos_world/l10n/generated/app_localizations.dart';
 import 'package:yakos_world/parent/parent_settings.dart';
 import 'package:yakos_world/parent/sleep_screen.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/screens/home_screen.dart';
-import 'package:yakos_world/tv/tv_intro.dart';
 import 'package:yakos_world/tv/tv_library.dart';
 import 'package:yakos_world/tv/tv_player_screen.dart';
 import 'package:yakos_world/tv/tv_settings_screen.dart';
@@ -69,7 +69,7 @@ class FakeVideoPlatform extends VideoPlayerPlatform {
   Future<int?> createWithOptions(VideoCreationOptions options) async {
     players.add(StreamController.broadcast());
     final id = players.length - 1;
-    if (options.dataSource.asset == TvIntro.asset) intro = id;
+    if (options.dataSource.asset == VideoIntro.asset) intro = id;
     return id;
   }
 
@@ -197,7 +197,7 @@ void main() {
           }
         }
       }
-      expect(File(TvIntro.asset).existsSync(), isTrue);
+      expect(File(VideoIntro.asset).existsSync(), isTrue);
     });
 
     test('a video waiting for permission shows only when it is bundled', () {
@@ -359,9 +359,9 @@ void main() {
     Future<void> openVideo(WidgetTester tester) async {
       await tester.tap(find.byKey(ValueKey('tv_${tv.added.single.id}')));
       await settle(tester);
-      if (find.byType(TvIntro).evaluate().isEmpty) return;
+      if (find.byType(VideoIntro).evaluate().isEmpty) return;
       expect(platform.log, isNot(contains('play')));
-      await tester.tap(find.byType(TvIntro));
+      await tester.tap(find.byType(VideoIntro));
       await settle(tester);
     }
 
@@ -406,12 +406,12 @@ void main() {
       await pump(tester, const TvShelfScreen());
       await tester.tap(find.byKey(ValueKey('tv_${tv.added.single.id}')));
       await settle(tester);
-      expect(find.byType(TvIntro), findsOneWidget);
+      expect(find.byType(VideoIntro), findsOneWidget);
       expect(platform.log, contains('intro play'));
       expect(platform.log, isNot(contains('play')));
       platform.endIntro();
       await settle(tester);
-      expect(find.byType(TvIntro), findsNothing);
+      expect(find.byType(VideoIntro), findsNothing);
       expect(platform.log, contains('play'));
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 5));
@@ -442,12 +442,15 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
     });
 
-    testWidgets('a broken opening goes straight to the video', (tester) async {
+    testWidgets('a broken opening becomes the logo', (tester) async {
       await pump(tester, const TvShelfScreen());
       platform.introBroken = true;
       await tester.tap(find.byKey(ValueKey('tv_${tv.added.single.id}')));
       await settle(tester);
-      expect(find.byType(TvIntro), findsNothing);
+      expect(find.byType(LogoIntro), findsOneWidget);
+      await tester.tap(find.byType(LogoIntro));
+      await settle(tester);
+      expect(find.byType(VideoIntro), findsNothing);
       expect(platform.log, contains('play'));
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 5));
