@@ -943,6 +943,13 @@ assets/audio/en/sight_words/yellow_sound.mp3
 assets/audio/en/sight_words/yellow_word.mp3
 assets/audio/en/sight_words/yes_sound.mp3
 assets/audio/en/sight_words/yes_word.mp3
+assets/audio/en/spell_it/bell.mp3
+assets/audio/en/spell_it/book.mp3
+assets/audio/en/spell_it/camel.mp3
+assets/audio/en/spell_it/drum.mp3
+assets/audio/en/spell_it/hen.mp3
+assets/audio/en/spell_it/rabbit.mp3
+assets/audio/en/spell_it/train.mp3
 assets/audio/en/subtracting/10_minus_1.mp3
 assets/audio/en/subtracting/10_minus_2.mp3
 assets/audio/en/subtracting/10_minus_3.mp3
@@ -1096,6 +1103,8 @@ assets/audio/en/ui/songBoxTitle.mp3
 assets/audio/en/ui/sortItByColor.mp3
 assets/audio/en/ui/sortItByShape.mp3
 assets/audio/en/ui/sortItTitle.mp3
+assets/audio/en/ui/spellItInstruction.mp3
+assets/audio/en/ui/spellItTitle.mp3
 assets/audio/en/ui/spotDiffAllFound.mp3
 assets/audio/en/ui/spotDiffCell.mp3
 assets/audio/en/ui/spotDiffFirstGrid.mp3

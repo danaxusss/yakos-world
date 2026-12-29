@@ -836,6 +836,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get spellItTitle => 'Spell it';
+
+  @override
+  String get spellItInstruction =>
+      'Put the letters in order to spell the word.';
+
+  @override
   String get letterMatchTitle => 'Big and small letters';
 
   @override
