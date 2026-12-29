@@ -140,7 +140,12 @@ class _VideoIntroState extends State<VideoIntro> {
           child: SizedBox(
             width: height * ratio,
             height: height,
-            child: VideoPlayer(player),
+            // The desktop player's picture is see-through: on anything but
+            // black it would look washed out.
+            child: ColoredBox(
+              color: const Color(0xFF000000),
+              child: VideoPlayer(player),
+            ),
           ),
         ),
       );
