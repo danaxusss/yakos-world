@@ -33,7 +33,7 @@ Future<void> main() async {
       voice: SettingsVoice(DeviceVoice(), settings.parent),
       settings: settings,
       sounds: sounds,
-      child: YakosApp(settings: settings),
+      child: YakosApp(settings: settings, intro: true),
     ),
   );
 }

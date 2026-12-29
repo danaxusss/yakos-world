@@ -27,7 +27,10 @@ enum Sfx {
   whoosh,
 
   /// A card turns over.
-  flip;
+  flip,
+
+  /// The jingle of the logo intro (`tools/intro/make_intro_sound.py`).
+  intro;
 
   const Sfx([this._file, this.variants = 1]);
   final String? _file;
@@ -60,6 +63,9 @@ abstract class Sounds extends ChangeNotifier {
 
   /// Plays [sfx], or something quieter if it was just heard ([SfxLimiter]).
   void play(Sfx sfx);
+
+  /// Cuts off effects that are still sounding (a skipped intro).
+  void stopEffects() {}
 
   /// Starts (or keeps) the background loop, if music is on.
   void startMusic();
@@ -170,6 +176,13 @@ class DeviceSounds extends _StoredSounds {
     player
         .play(AssetSource(path.replaceFirst('assets/', '')))
         .catchError((Object e) => debugPrint('Sound failed ($sfx): $e'));
+  }
+
+  @override
+  void stopEffects() {
+    for (final p in _effects) {
+      p.stop().catchError((Object e) => debugPrint('Stop failed: $e'));
+    }
   }
 
   @override
