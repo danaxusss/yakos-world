@@ -282,6 +282,8 @@
   "noorSurahsTitle": "سور قصيرة",
   "noorSurahsInstruction": "اختر سورة. استمع، ثم ردّد بعد القارئ.",
   "noorSurahDone": "ما شاء الله! استمعت إلى السورة كلها.",
+  "noorRepeatOn": "ردّد بعد القارئ: مفعّل",
+  "noorRepeatOff": "ردّد بعد القارئ: متوقف",
   "noorRecitationPending": "التلاوة المسجلة برواية ورش قادمة قريبًا. إلى ذلك الحين، اقرأ مع طفلك.",
   "backButton": "رجوع",
   "playButton": "تشغيل",
