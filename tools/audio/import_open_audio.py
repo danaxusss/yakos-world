@@ -12,6 +12,9 @@ ending in "#member" is a zip file; that member is used. The audio is then
 converted with ffmpeg to a mono 96 kbps MP3 with levelled volume, played
 "repeat" times if the credit says so, and written to the credit's file.
 
+A credit with "cuts" holds several songs cut out of longer recordings: it maps
+each file to [download URL, start second, end second].
+
 Wikimedia Commons rate-limits quickly: if a download fails with 429, wait a
 few minutes and run again. Needs ffmpeg.
 """
@@ -58,14 +61,19 @@ def fetch(url, cache):
     return inner
 
 
-def convert(source, target, repeat=1):
+def convert(source, target, repeat=1, start=None, end=None):
     os.makedirs(os.path.dirname(target), exist_ok=True)
+    cut, fades = [], ""
+    if start is not None:
+        length = end - start
+        cut = ["-ss", str(start), "-t", str(length)]
+        fades = f"afade=t=in:d=0.05,afade=t=out:st={length - 0.3:.2f}:d=0.3,"
     subprocess.run(
         [
             "ffmpeg", "-v", "error", "-y",
-            "-stream_loop", str(repeat - 1), "-i", source,
+            "-stream_loop", str(repeat - 1), *cut, "-i", source,
             "-vn", "-map_metadata", "-1",
-            "-af", "loudnorm=I=-18:TP=-2:LRA=11",
+            "-af", fades + "loudnorm=I=-18:TP=-2:LRA=11",
             "-ac", "1", "-ar", "44100", "-b:a", "96k",
             target,
         ],
@@ -80,15 +88,18 @@ def main():
     args = parser.parse_args()
     os.makedirs(args.cache, exist_ok=True)
     with open(CREDITS, encoding="utf-8") as f:
-        credits = [e for e in json.load(f)["entries"] if "download" in e]
+        credits = [e for e in json.load(f)["entries"] if "download" in e or "cuts" in e]
     failed = 0
     for credit in credits:
         for target in credit["files"]:
             if args.only and args.only not in target:
                 continue
             try:
-                source = fetch(credit["download"], args.cache)
-                convert(source, target, credit.get("repeat", 1))
+                url, start, end = credit.get("cuts", {}).get(
+                    target, (credit.get("download"), None, None)
+                )
+                source = fetch(url, args.cache)
+                convert(source, target, credit.get("repeat", 1), start, end)
                 print("ok  ", target)
             except Exception as error:  # Keep going; report at the end.
                 failed += 1
