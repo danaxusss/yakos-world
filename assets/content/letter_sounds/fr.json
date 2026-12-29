@@ -4,8 +4,9 @@
   "language": "fr",
   "status": "draft",
   "review": "pending native-speaker review",
-  "note": "Draft content. The 26 letters plus é, vowels first then the most regular consonants, as in French syllabic reading methods, in sets that unlock as the child masters them. c, k and q make the same sound, so they sit in different sets. h is silent in French, so it is taught by its name; w by its name too. Sounds and words need review by a native French teacher before release.",
+  "note": "Draft content. The 26 letters plus é, vowels first then the most regular consonants, as in French syllabic reading methods, in sets that take turns until mastered. c, k and q make the same sound, so they sit in different sets. h is silent in French, so it is taught by its name; w by its name too. Sounds and words need review by a native French teacher before release.",
   "rounds": 5,
+  "rotateSets": true,
   "sets": [
     ["a", "i", "o", "u", "e", "e_acute"],
     ["l", "m", "r", "s", "n", "t"],

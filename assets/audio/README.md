@@ -50,6 +50,14 @@ with `python3 tools/audio/cut_elevenlabs.py`. Without credits,
 lists them in `CREDITS.csv`, which then need a credit in `NOTICE` and
 `credits.json`.
 
+**Letter sounds:** never record a sound from a spelling such as "sss" or "fff":
+the voice reads it as letter names ("S S S"). Give it the sound in IPA between
+slashes (for example `/s/` or `/ʃɪ/`), keep one sound per clip, and check it with
+a phoneme recogniser. The clips in `en/tracing/<letter>` and `ar/tracing/<letter>`
+are copies of `letter_sounds/<letter>_sound`, `ar/harakat/<letter>_a_sound` too,
+and `en/blending/<word>_sound` is joined from them: change them together.
+`en/letter_match/` holds the letter **names** ("ess"), not the sounds.
+
 # Sound effects and music
 
 `sfx/` (taps, right answer, try again, celebrate, star, giggle, whoosh, card

@@ -18,6 +18,7 @@ Map<String, dynamic> readJson(String path) =>
 PictureCatalog catalog() => PictureCatalog.fromJson(
   memory: readJson(PictureCatalog.memoryPack),
   zoo: readJson(PictureCatalog.zooPack),
+  homes: readJson(PictureCatalog.homesPack),
 );
 
 LetterSoundsPack letterPack(String lang) =>
@@ -40,7 +41,7 @@ void main() {
   group('picture catalogue', () {
     test('holds every memory card and zoo animal once, with its PNG', () {
       final c = catalog();
-      expect(c.pictures.length, 19); // The bee is in both packs.
+      expect(c.pictures.length, 31); // Shared animals are kept once.
       expect(c['bee'].category, 'animals');
       expect(c['sun'].category, 'things');
       for (final p in c.pictures) {

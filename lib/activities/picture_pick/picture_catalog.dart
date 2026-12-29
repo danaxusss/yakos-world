@@ -36,7 +36,7 @@ class PickPicture {
 }
 
 /// Every picture card the picture-pick games can use, read from the packs
-/// that already own them (memory cards and zoo animals), so a new picture
+/// that already own them (memory cards, zoo sounds and animal homes), so a new picture
 /// added there shows up here with no new code.
 class PictureCatalog {
   PictureCatalog(List<PickPicture> pictures)
@@ -45,15 +45,17 @@ class PictureCatalog {
 
   static const String memoryPack = 'assets/content/memory/pictures.json';
   static const String zooPack = 'assets/content/zoo/animal_sounds.json';
+  static const String homesPack = 'assets/content/zoo/homes.json';
 
-  /// Builds the catalogue from the two packs' JSON. A picture in both (the
+  /// Builds the catalogue from the packs' JSON. A picture in several (the
   /// bee) is kept once, as an animal.
   factory PictureCatalog.fromJson({
     required Map<String, dynamic> memory,
     required Map<String, dynamic> zoo,
+    required Map<String, dynamic> homes,
   }) {
     final pictures = <String, PickPicture>{};
-    for (final raw in zoo['items'] as List) {
+    for (final raw in [...zoo['items'] as List, ...homes['items'] as List]) {
       final item = Map<String, dynamic>.from(raw as Map);
       final id = item['id'] as String;
       pictures[id] = PickPicture(
@@ -85,9 +87,11 @@ class PictureCatalog {
     final b = bundle ?? rootBundle;
     final memory = jsonDecode(await b.loadString(memoryPack));
     final zoo = jsonDecode(await b.loadString(zooPack));
+    final homes = jsonDecode(await b.loadString(homesPack));
     return PictureCatalog.fromJson(
       memory: memory as Map<String, dynamic>,
       zoo: zoo as Map<String, dynamic>,
+      homes: homes as Map<String, dynamic>,
     );
   }
 

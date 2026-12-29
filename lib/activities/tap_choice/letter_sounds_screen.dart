@@ -9,6 +9,7 @@ import '../../audio/voice.dart';
 import '../../content/letter_sounds_pack.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../learning/adaptive_difficulty.dart';
+import '../../learning/letter_sets.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/round_progress.dart';
 import '../../widgets/yako_image.dart';
@@ -110,19 +111,12 @@ class _LetterSoundsScreenState extends State<LetterSoundsScreen> {
     });
   }
 
-  /// The letter set the child is learning now: sets unlock in order as their
-  /// letters are mastered.
-  Future<List<LetterItem>> _lettersToPlay(LetterSoundsPack pack) async {
-    final mastered = <String>{};
-    for (final item in pack.items) {
-      final skill = pack.skillId(item);
-      if (await _services.db.isSkillMastered(skill, profileId: _profileId)) {
-        mastered.add(item.id);
-      }
-    }
-    final review = Random().nextInt(pack.setCount);
-    return pack.setItems(pack.currentSet(mastered, reviewIndex: review));
-  }
+  Future<List<LetterItem>> _lettersToPlay(LetterSoundsPack pack) => nextLetters(
+    _services.db,
+    pack,
+    game: widget.activity,
+    profileId: _profileId,
+  );
 
   Future<void> _playAgain(AdaptiveDifficulty difficulty) async {
     final letters = await _lettersToPlay(_pack!);
