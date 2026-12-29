@@ -195,6 +195,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noorNamesDone => 'Bravo ! Tu as découvert tous les noms.';
 
   @override
+  String get buildWordTitle => 'Construis le mot';
+
+  @override
+  String get buildWordInstruction => 'Assemble les lettres pour former le mot.';
+
+  @override
+  String get buildWordDrop => 'Pose la lettre ici';
+
+  @override
   String get tifinaghTitle => 'Les lettres tifinagh';
 
   @override

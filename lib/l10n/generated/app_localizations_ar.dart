@@ -197,6 +197,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noorNamesDone => 'أحسنت! اكتشفت كل الأسماء.';
 
   @override
+  String get buildWordTitle => 'رَكِّبِ الْكَلِمَة';
+
+  @override
+  String get buildWordInstruction =>
+      'رَكِّبِ الْحُرُوفَ لِتَصْنَعَ الْكَلِمَة:';
+
+  @override
+  String get buildWordDrop => 'ضَعِ الْحَرْفَ هُنا';
+
+  @override
   String get tifinaghTitle => 'حروف تيفيناغ';
 
   @override

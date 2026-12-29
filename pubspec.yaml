@@ -84,6 +84,7 @@ flutter:
     - assets/pictures/props/
     - assets/pictures/zoo/
     - assets/pictures/memory/
+    - assets/pictures/build_word/
     - assets/pictures/noor/wudu/
     - assets/pictures/noor/salah/
     - assets/pictures/noor/dua/
@@ -105,6 +106,7 @@ flutter:
     - assets/content/letter_sounds/
     - assets/content/dots/
     - assets/content/harakat/
+    - assets/content/build_word/
     - assets/content/sun_moon/
     - assets/content/blending/
     - assets/content/syllables/
@@ -154,6 +156,7 @@ flutter:
     - assets/audio/ar/ui/
     - assets/audio/ar/adding/
     - assets/audio/ar/harakat/
+    - assets/audio/ar/build_word/
     - assets/audio/ar/sun_moon/
     - assets/audio/en/animals/
     - assets/audio/en/colors/

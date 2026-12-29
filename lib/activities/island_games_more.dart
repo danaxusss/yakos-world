@@ -6,6 +6,7 @@ import '../widgets/yako_image.dart';
 import '../world/world.dart';
 
 import 'balance/balance_screen.dart';
+import 'build_word/build_word_screen.dart';
 import 'code_breaker/code_breaker_screen.dart';
 import 'connect_dots/connect_dots_screen.dart';
 import 'copy_pattern/copy_pattern.dart';
@@ -252,6 +253,19 @@ final ActivityEntry tifinaghLetters = ActivityEntry(
   ),
 );
 
+/// Join Arabic letters, right to left, into the word of a picture: the tiles
+/// take their joined shapes as they meet (بـ + ـا + ب = باب).
+final ActivityEntry buildTheWord = ActivityEntry(
+  id: 'build_word',
+  titleKey: 'buildWordTitle',
+  title: (l10n) => l10n.buildWordTitle,
+  picture: Cousin.jawhar.asset('learning_reading'),
+  icon: Icons.join_inner_rounded,
+  languages: const {'ar'},
+  minBand: AgeBand.youngLearners,
+  builder: (_) => const BuildWordScreen(),
+);
+
 /// Put one, two or three dots above or below a bare letter to make the
 /// letter Kiki asks for: ب ت ث, ج خ... Arabic only.
 final ActivityEntry dotsGame = ActivityEntry(
@@ -301,6 +315,7 @@ final ActivityEntry spellIt = ActivityEntry(
 );
 
 final List<ActivityEntry> moreLetterGames = [
+  buildTheWord,
   letterBalloons,
   firstSound,
   spellIt,

@@ -107,6 +107,13 @@ assets/audio/ar/books/zama_is_great_6.mp3
 assets/audio/ar/books/zama_is_great_7.mp3
 assets/audio/ar/books/zama_is_great_8.mp3
 assets/audio/ar/books/zama_is_great_9.mp3
+assets/audio/ar/build_word/ball.mp3
+assets/audio/ar/build_word/bell.mp3
+assets/audio/ar/build_word/dates.mp3
+assets/audio/ar/build_word/door.mp3
+assets/audio/ar/build_word/drum.mp3
+assets/audio/ar/build_word/house.mp3
+assets/audio/ar/build_word/ta_marbuta.mp3
 assets/audio/ar/clock/10_00.mp3
 assets/audio/ar/clock/10_30.mp3
 assets/audio/ar/clock/11_00.mp3
@@ -391,6 +398,9 @@ assets/audio/ar/ui/balanceTitle.mp3
 assets/audio/ar/ui/balanceTooHeavy.mp3
 assets/audio/ar/ui/booksPick.mp3
 assets/audio/ar/ui/booksTitle.mp3
+assets/audio/ar/ui/buildWordDrop.mp3
+assets/audio/ar/ui/buildWordInstruction.mp3
+assets/audio/ar/ui/buildWordTitle.mp3
 assets/audio/ar/ui/clockInstruction.mp3
 assets/audio/ar/ui/clockTitle.mp3
 assets/audio/ar/ui/closeAppButton.mp3
