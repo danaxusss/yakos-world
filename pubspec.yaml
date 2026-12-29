@@ -51,7 +51,8 @@ dependencies:
   media_kit_libs_windows_video: ^1.0.11
   media_kit_libs_linux: ^1.2.1
   file_selector: ^1.1.0
-  fc_native_video_thumbnail: ^4.0.0
+  # 4.x needs iOS 16 and macOS 13; the app still runs on 15 and 12.
+  fc_native_video_thumbnail: ^3.0.1
   wakelock_plus: ^1.8.2
   web: ^1.1.2
   path: ^1.9.1
