@@ -135,7 +135,7 @@ class _SequenceScreenState extends State<SequenceScreen> {
         _showHint = false;
       case PlaceOutcome.tryAgain:
         _say(l10n.sequenceWhatNext, [_ui('sequenceWhatNext')]);
-        _yako = YakoPose.thinking;
+        _yako = YakoPose.tryAgain;
         _wobbleCard(stepIndex);
         _showHint = session.wrongTaps >= 2;
       case PlaceOutcome.shown:

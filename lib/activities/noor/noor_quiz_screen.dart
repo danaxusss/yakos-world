@@ -205,7 +205,7 @@ class _NoorQuizScreenState extends State<NoorQuizScreen> {
         _explored = null;
         if (done) unawaited(celebrateFinish(context));
       case TapOutcome.tryAgain:
-        _yako = YakoPose.thinking;
+        _yako = YakoPose.tryAgain;
         _wobble = item.id;
         _wobbles++;
         _ask();

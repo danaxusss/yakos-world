@@ -154,7 +154,7 @@ class _ColorShapeScreenState extends State<ColorShapeScreen> {
         });
       case TapOutcome.tryAgain:
         _wobble(choice);
-        setState(() => _yako = YakoPose.thinking);
+        setState(() => _yako = YakoPose.tryAgain);
         _sayQuestion();
       case TapOutcome.explored:
         // Toddlers: every tap names what they touched.

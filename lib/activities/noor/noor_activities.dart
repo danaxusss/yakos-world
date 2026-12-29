@@ -30,7 +30,7 @@ final List<ActivityEntry> noorActivities = [
     id: 'noor_surahs',
     titleKey: 'noorSurahsTitle',
     title: (l10n) => l10n.noorSurahsTitle,
-    picture: 'assets/characters/yako/learning_reading.png',
+    picture: 'assets/characters/yako/noor_reading_quran.png',
     icon: Icons.menu_book_rounded,
     builder: (_) => const SurahsScreen(),
   ),
@@ -96,7 +96,7 @@ final List<ActivityEntry> noorActivities = [
     id: 'noor_ramadan',
     titleKey: 'noorRamadanTitle',
     title: (l10n) => l10n.noorRamadanTitle,
-    picture: 'assets/characters/yako/values_ramadan_lantern.png',
+    picture: 'assets/characters/yako/noor_iftar_date.png',
     icon: Icons.nightlight_round,
     builder: (_) => NoorQuizScreen(
       assetPath: 'assets/content/noor/ramadan_eid.json',
