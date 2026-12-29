@@ -2,11 +2,11 @@
   "id": "song_box",
   "template": "song_box",
   "status": "draft",
-  "note": "Openly licensed recordings; authors and licences are in assets/content/credits/credits.json. 'language' is the sung language; leave it out for a tune without words. Pictures are emoji placeholders until illustrated covers exist.",
+  "note": "Openly licensed recordings; authors and licences are in assets/content/credits/credits.json. 'language' is the sung language; leave it out for a tune without words. Pictures are in assets/pictures/songs/ (sheet_songs).",
   "songs": [
     {
       "id": "alphabet_tune",
-      "picture": "🔤",
+      "picture": "assets/pictures/songs/blocks.png",
       "color": "#E5533D",
       "clip": "assets/audio/songs/alphabet_tune.mp3",
       "title": {
@@ -17,7 +17,7 @@
     },
     {
       "id": "twinkle_tune",
-      "picture": "⭐",
+      "picture": "assets/pictures/songs/star.png",
       "color": "#3AA6A0",
       "clip": "assets/audio/songs/twinkle_tune.mp3",
       "title": {
@@ -28,7 +28,7 @@
     },
     {
       "id": "frere_jacques_tune",
-      "picture": "🔔",
+      "picture": "assets/pictures/songs/bells.png",
       "color": "#F08A24",
       "clip": "assets/audio/songs/frere_jacques_tune.mp3",
       "title": {
@@ -39,7 +39,7 @@
     },
     {
       "id": "row_boat_tune",
-      "picture": "🚣",
+      "picture": "assets/pictures/songs/row_boat.png",
       "color": "#3B7DD8",
       "clip": "assets/audio/songs/row_boat_tune.mp3",
       "title": {
@@ -50,7 +50,7 @@
     },
     {
       "id": "mary_lamb_tune",
-      "picture": "🐑",
+      "picture": "assets/pictures/songs/lamb.png",
       "color": "#7DB547",
       "clip": "assets/audio/songs/mary_lamb_tune.mp3",
       "title": {
@@ -61,7 +61,7 @@
     },
     {
       "id": "childrens_march",
-      "picture": "🥁",
+      "picture": "assets/pictures/songs/march_drum.png",
       "color": "#C8643B",
       "clip": "assets/audio/songs/childrens_march.mp3",
       "title": {
@@ -72,7 +72,7 @@
     },
     {
       "id": "nomads",
-      "picture": "🐪",
+      "picture": "assets/pictures/songs/caravan.png",
       "color": "#D9A441",
       "clip": "assets/audio/songs/nomads.mp3",
       "title": {
@@ -83,7 +83,7 @@
     },
     {
       "id": "lullaby",
-      "picture": "🌙",
+      "picture": "assets/pictures/songs/sleepy_moon.png",
       "color": "#7357C9",
       "clip": "assets/audio/songs/lullaby.mp3",
       "title": {

@@ -7,6 +7,7 @@ import '../../app/theme.dart';
 import '../../audio/sounds.dart';
 import '../../profiles/age_band.dart';
 import '../counting/counting.dart';
+import '../../widgets/picture_art.dart';
 import 'number_game.dart';
 import '../../content/numerals.dart';
 
@@ -76,13 +77,7 @@ final NumberGame numberTrainGame = NumberGame(
   ),
 );
 
-const List<Color> _carColors = [
-  Color(0xFFC8643B),
-  Color(0xFF2B7A9B),
-  Color(0xFF7A8B3C),
-  Color(0xFFD9A441),
-  Color(0xFF6B5CA5),
-];
+const List<String> _carColors = ['red', 'blue', 'green', 'yellow', 'purple'];
 
 /// A train of numbered carriages that rolls in from the start of the line.
 /// Numbers read left to right in every language, as in school. Tapping the
@@ -127,11 +122,12 @@ class NumberTrain extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          const Expanded(child: _Engine()),
+                          const Flexible(child: _Engine()),
                           for (final (i, n) in numbers.indexed)
-                            Expanded(
+                            Flexible(
                               child: _Carriage(
                                 number: n,
                                 color: _carColors[i % _carColors.length],
@@ -157,141 +153,59 @@ class _Engine extends StatelessWidget {
   const _Engine();
 
   @override
-  Widget build(BuildContext context) =>
-      const CustomPaint(painter: _EnginePainter(), child: SizedBox.expand());
+  Widget build(BuildContext context) => AspectRatio(
+    aspectRatio: _engineRatio,
+    child: Image.asset(
+      picturePath('train', 'engine'),
+      fit: BoxFit.fill,
+      filterQuality: FilterQuality.medium,
+      excludeFromSemantics: true,
+    ),
+  );
 }
 
-class _EnginePainter extends CustomPainter {
-  const _EnginePainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = min(size.width, size.height * 1.1);
-    final left = size.width - w;
-    final bottom = size.height;
-    final body = Paint()..color = const Color(0xFFD64541);
-    final dark = Paint()..color = YakoColors.ink;
-    // Cab and boiler.
-    canvas.drawRRect(
-      RRect.fromLTRBR(
-        left + w * 0.05,
-        bottom - w * 0.85,
-        left + w * 0.5,
-        bottom - w * 0.2,
-        Radius.circular(w * 0.06),
-      ),
-      body,
-    );
-    canvas.drawRRect(
-      RRect.fromLTRBR(
-        left + w * 0.45,
-        bottom - w * 0.55,
-        left + w * 0.98,
-        bottom - w * 0.2,
-        Radius.circular(w * 0.1),
-      ),
-      body,
-    );
-    // Window and chimney.
-    canvas.drawRRect(
-      RRect.fromLTRBR(
-        left + w * 0.14,
-        bottom - w * 0.75,
-        left + w * 0.4,
-        bottom - w * 0.55,
-        Radius.circular(w * 0.04),
-      ),
-      Paint()..color = const Color(0xFFCFE8F3),
-    );
-    canvas.drawRect(
-      Rect.fromLTRB(
-        left + w * 0.72,
-        bottom - w * 0.78,
-        left + w * 0.84,
-        bottom - w * 0.55,
-      ),
-      dark,
-    );
-    for (final x in [0.25, 0.75]) {
-      canvas.drawCircle(
-        Offset(left + w * x, bottom - w * 0.12),
-        w * 0.12,
-        dark,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_EnginePainter old) => false;
-}
-
+/// A wagon with its number on the cream sign. The missing one is white.
 class _Carriage extends StatelessWidget {
   const _Carriage({required this.number, required this.color});
 
   final int? number;
-  final Color color;
+
+  /// Colour name of the wagon picture.
+  final String color;
 
   @override
   Widget build(BuildContext context) {
     final missing = number == null;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: AspectRatio(
-        aspectRatio: 0.9,
-        // Stretch: the carriage is as wide as its slot, whatever the number.
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+    return AspectRatio(
+      aspectRatio: _wagonRatio,
+      child: LayoutBuilder(
+        builder: (context, box) => Stack(
           children: [
-            Expanded(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: missing ? const Color(0x33FFFFFF) : color,
-                  borderRadius: BorderRadius.circular(16),
-                  border: missing
-                      ? Border.all(color: YakoColors.terracotta, width: 4)
-                      : null,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: FittedBox(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8),
-                        child: Text(
-                          missing ? '?' : formatNumber(number!),
-                          style: TextStyle(
-                            fontFamily: 'Andika',
-                            fontWeight: FontWeight.w700,
-                            color: missing
-                                ? YakoColors.terracotta
-                                : YakoColors.ink,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+            Positioned.fill(
+              child: Image.asset(
+                picturePath('train', 'wagon_${missing ? 'white' : color}'),
+                fit: BoxFit.fill,
+                filterQuality: FilterQuality.medium,
+                excludeFromSemantics: true,
               ),
             ),
-            SizedBox(
-              height: 20,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  for (var i = 0; i < 2; i++)
-                    Container(
-                      width: 18,
-                      height: 18,
-                      decoration: const BoxDecoration(
-                        color: YakoColors.ink,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                ],
+            Positioned.fromRect(
+              rect: Rect.fromLTRB(
+                box.maxWidth * _sign.left,
+                box.maxHeight * _sign.top,
+                box.maxWidth * _sign.right,
+                box.maxHeight * _sign.bottom,
+              ),
+              child: FittedBox(
+                child: Text(
+                  missing ? '?' : formatNumber(number!),
+                  style: TextStyle(
+                    fontFamily: 'Andika',
+                    fontWeight: FontWeight.w700,
+                    height: 1.1,
+                    color: missing ? YakoColors.terracotta : YakoColors.ink,
+                  ),
+                ),
               ),
             ),
           ],
@@ -300,3 +214,8 @@ class _Carriage extends StatelessWidget {
     );
   }
 }
+
+/// Width over height of the wagon pictures, and where their sign is.
+const double _wagonRatio = 480 / 363;
+const double _engineRatio = 480 / 428;
+const Rect _sign = Rect.fromLTRB(0.2, 0.23, 0.8, 0.64);

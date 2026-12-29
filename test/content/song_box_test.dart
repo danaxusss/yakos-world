@@ -9,7 +9,7 @@ import 'package:yakos_world/parent/credits_screen.dart';
 SongItem _song(String id, {String? language}) => SongItem(
   id: id,
   titles: const {'en': 'T', 'ar': 'T', 'fr': 'T'},
-  picture: '⭐',
+  picture: 'assets/pictures/songs/star.png',
   color: const Color(0xFF000000),
   clip: 'assets/audio/songs/$id.mp3',
   language: language,
@@ -73,7 +73,7 @@ void main() {
     expect(
       () => SongItem.fromJson({
         'id': 'x',
-        'picture': '⭐',
+        'picture': 'assets/pictures/songs/star.png',
         'color': '#000000',
         'clip': 'assets/audio/songs/x.mp3',
         'title': {'en': 'X'},

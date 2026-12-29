@@ -24,6 +24,7 @@ class SongItem {
     final language = json['language'];
     if (id is! String ||
         picture is! String ||
+        !picture.startsWith('assets/') ||
         color is! String ||
         clip is! String ||
         titles is! Map) {
@@ -57,7 +58,7 @@ class SongItem {
   final String id;
   final Map<String, String> titles;
 
-  /// A placeholder picture (emoji) until illustrated covers exist.
+  /// Full asset path, for example `assets/pictures/songs/bells.png`.
   final String picture;
   final Color color;
 
