@@ -198,7 +198,7 @@ class _PictureSortScreenState extends State<PictureSortScreen> {
           _wobbles[thing.id] = (_wobbles[thing.id] ?? 0) + 1;
           // After two tries, its basket glows.
           if (_wobbles[thing.id]! >= 2) _hintBasket = thing.basket;
-          _yako = YakoPose.thinking;
+          _yako = YakoPose.tryAgain;
         });
       case SortOutcome.explored:
         // Toddlers: name it and show where it lives. Never a "wrong".

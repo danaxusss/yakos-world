@@ -196,7 +196,7 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
     final friendHeight = min(170.0, screen.height * 0.32);
     final guestCousin = _guest.cousin;
     final guest = guestCousin == null
-        ? YakoImage(YakoPose.jumping, height: friendHeight)
+        ? YakoImage(YakoPose.star, height: friendHeight)
         : CousinView(
             guestCousin,
             height: friendHeight,

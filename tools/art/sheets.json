@@ -1039,5 +1039,334 @@
         "house"
       ]
     ]
+  },
+  "yako_turnaround": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "turnaround_front",
+        "turnaround_three_quarter_left",
+        "turnaround_side_left",
+        "turnaround_three_quarter_right",
+        "turnaround_back"
+      ]
+    ],
+    "max_px": 1050,
+    "titles": false
+  },
+  "yako_expressions": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "expression_happy",
+        "expression_laughing",
+        "expression_surprised"
+      ],
+      [
+        "expression_thinking",
+        "expression_curious",
+        "expression_proud"
+      ],
+      [
+        "expression_thumbs_up",
+        "expression_sleepy",
+        "expression_sad"
+      ]
+    ],
+    "max_px": 620,
+    "titles": false,
+    "hole_at": {
+      "expression_curious": [
+        [
+          0.715,
+          0.736
+        ]
+      ]
+    }
+  },
+  "yako_actions_a": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "pose_waving",
+        "pose_pointing"
+      ],
+      [
+        "pose_jumping",
+        "pose_clapping"
+      ]
+    ],
+    "max_px": 880,
+    "titles": false
+  },
+  "yako_actions_b": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "pose_thumbs_up",
+        "-pose_high_five"
+      ],
+      [
+        "pose_running",
+        "pose_walking"
+      ]
+    ],
+    "max_px": 880,
+    "titles": false,
+    "hole_at": {
+      "pose_thumbs_up": [
+        [
+          0.847,
+          0.571
+        ]
+      ]
+    }
+  },
+  "yako_high_five": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "pose_high_five"
+      ]
+    ],
+    "max_px": 880,
+    "titles": false
+  },
+  "yako_learning": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "learning_reading",
+        "learning_drawing"
+      ],
+      [
+        "learning_counting",
+        "learning_listening"
+      ]
+    ],
+    "max_px": 880,
+    "titles": false,
+    "hole_at": {
+      "learning_drawing": [
+        [
+          0.364,
+          0.724
+        ]
+      ],
+      "learning_listening": [
+        [
+          0.187,
+          0.514
+        ]
+      ]
+    }
+  },
+  "yako_values": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "values_dua",
+        "values_washing_hands"
+      ],
+      [
+        "values_djellaba",
+        "values_ramadan_lantern"
+      ]
+    ],
+    "max_px": 840,
+    "titles": false,
+    "strict": [
+      "values_washing_hands"
+    ],
+    "hole_at": {
+      "values_washing_hands": [
+        [
+          0.8,
+          0.64
+        ]
+      ]
+    }
+  },
+  "yako_sharing": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "values_sharing"
+      ],
+      [
+        "values_giving"
+      ]
+    ],
+    "max_px": 960,
+    "titles": false,
+    "row_edges": [
+      0,
+      1070,
+      2048
+    ],
+    "whole": true,
+    "hole_at": {
+      "values_sharing": [
+        [
+          0.3,
+          0.708
+        ]
+      ]
+    }
+  },
+  "yako_reactions": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "react_try_again",
+        "react_star"
+      ],
+      [
+        "react_shh",
+        "pose_pointing_up"
+      ]
+    ],
+    "max_px": 880,
+    "titles": false
+  },
+  "yako_music_art": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "music_xylophone",
+        "music_drum"
+      ],
+      [
+        "music_singing",
+        "art_painting"
+      ]
+    ],
+    "max_px": 880,
+    "titles": false,
+    "hole_at": {
+      "music_xylophone": [
+        [
+          0.617,
+          0.645
+        ],
+        [
+          0.476,
+          0.808
+        ]
+      ]
+    }
+  },
+  "yako_play": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "play_magnifier",
+        "play_puzzle"
+      ],
+      [
+        "play_tower",
+        "play_robot_tablet"
+      ]
+    ],
+    "max_px": 880,
+    "titles": false,
+    "hole_at": {
+      "play_magnifier": [
+        [
+          0.71,
+          0.435
+        ]
+      ],
+      "play_puzzle": [
+        [
+          0.246,
+          0.505
+        ]
+      ],
+      "play_tower": [
+        [
+          0.555,
+          0.703
+        ]
+      ]
+    }
+  },
+  "yako_world": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "world_boat",
+        "world_balloons"
+      ],
+      [
+        "world_binoculars",
+        "world_shopping"
+      ]
+    ],
+    "max_px": 880,
+    "titles": false,
+    "hole_at": {
+      "world_balloons": [
+        [
+          0.765,
+          0.341
+        ],
+        [
+          0.673,
+          0.324
+        ],
+        [
+          0.549,
+          0.424
+        ]
+      ],
+      "world_binoculars": [
+        [
+          0.783,
+          0.373
+        ]
+      ],
+      "world_shopping": [
+        [
+          0.197,
+          0.581
+        ]
+      ]
+    }
+  },
+  "yako_noor_bedtime": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "noor_reading_quran",
+        "noor_iftar_date"
+      ],
+      [
+        "noor_eid_gift",
+        "life_sleeping"
+      ]
+    ],
+    "max_px": 880,
+    "titles": false,
+    "hole_at": {
+      "noor_iftar_date": [
+        [
+          0.509,
+          0.446
+        ]
+      ]
+    }
+  },
+  "yako_icon": {
+    "out": "assets/characters/yako",
+    "rows": [
+      [
+        "app_icon"
+      ]
+    ],
+    "max_px": 768,
+    "titles": false,
+    "circle": true,
+    "rim": -0.01
   }
 }

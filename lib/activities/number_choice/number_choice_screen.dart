@@ -131,7 +131,7 @@ class _NumberChoiceScreenState extends State<NumberChoiceScreen> {
       case TapOutcome.tryAgain:
         _game.wobble(item);
         _ask();
-        setState(() => _yako = YakoPose.thinking);
+        setState(() => _yako = YakoPose.tryAgain);
       case TapOutcome.explored:
         _game.celebrate(item);
         _say(item.glyph, _config.clipsFor(_lang, item));

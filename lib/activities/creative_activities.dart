@@ -25,7 +25,7 @@ final ActivityEntry musicPad = ActivityEntry(
   id: 'music_pad',
   titleKey: 'musicPadTitle',
   title: (l10n) => l10n.musicPadTitle,
-  picture: YakoPose.happy.assetPath,
+  picture: YakoPose.xylophone.assetPath,
   icon: Icons.piano_rounded,
   builder: (_) => const MusicPadScreen(),
 );
@@ -34,7 +34,7 @@ final ActivityEntry copyTheTune = ActivityEntry(
   id: 'echo',
   titleKey: 'echoTitle',
   title: (l10n) => l10n.echoTitle,
-  picture: YakoPose.listening.assetPath,
+  picture: YakoPose.drumming.assetPath,
   icon: Icons.hearing_rounded,
   builder: (_) => const EchoScreen(),
 );
@@ -43,7 +43,7 @@ final ActivityEntry loudAndQuiet = ActivityEntry(
   id: 'loud_quiet',
   titleKey: 'gamesBLoudQuietTitle',
   title: (l10n) => l10n.gamesBLoudQuietTitle,
-  picture: YakoPose.clapping.assetPath,
+  picture: YakoPose.shh.assetPath,
   icon: Icons.volume_up_rounded,
   builder: (_) => const LoudQuietScreen(),
 );
@@ -63,7 +63,7 @@ final ActivityEntry songBox = ActivityEntry(
   id: 'song_box',
   titleKey: 'songBoxTitle',
   title: (l10n) => l10n.songBoxTitle,
-  picture: YakoPose.listening.assetPath,
+  picture: YakoPose.singing.assetPath,
   icon: Icons.queue_music_rounded,
   builder: (_) => const SongBoxScreen(),
 );
@@ -89,7 +89,7 @@ final ActivityEntry findTheColour = ActivityEntry(
   id: 'colors',
   titleKey: 'colorsTitle',
   title: (l10n) => l10n.colorsTitle,
-  picture: YakoPose.pointing.assetPath,
+  picture: YakoPose.painting.assetPath,
   icon: Icons.palette_rounded,
   builder: (_) => const ColorShapeScreen(),
 );
@@ -98,7 +98,7 @@ final ActivityEntry colouringPages = ActivityEntry(
   id: 'colouring',
   titleKey: 'colouringTitle',
   title: (l10n) => l10n.colouringTitle,
-  picture: YakoPose.drawing.assetPath,
+  picture: YakoPose.painting.assetPath,
   icon: Icons.format_color_fill_rounded,
   builder: (_) => const ColouringScreen(),
 );
@@ -141,7 +141,7 @@ final ActivityEntry whereDoILive = ActivityEntry(
   id: 'zoo_homes',
   titleKey: 'gamesBHomesTitle',
   title: (l10n) => l10n.gamesBHomesTitle,
-  picture: YakoPose.pointing.assetPath,
+  picture: YakoPose.boat.assetPath,
   icon: Icons.cottage_rounded,
   builder: (_) => PictureSortScreen(
     assetPath: 'assets/content/zoo/homes.json',
@@ -154,7 +154,7 @@ final ActivityEntry whosHiding = ActivityEntry(
   id: 'zoo_hiding',
   titleKey: 'gamesBHidingTitle',
   title: (l10n) => l10n.gamesBHidingTitle,
-  picture: YakoPose.curious.assetPath,
+  picture: YakoPose.binoculars.assetPath,
   icon: Icons.grass_rounded,
   builder: (_) => const HidingScreen(),
 );

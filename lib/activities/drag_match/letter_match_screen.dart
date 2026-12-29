@@ -152,7 +152,7 @@ class _LetterMatchScreenState extends State<LetterMatchScreen> {
       case DropOutcome.notThisOne:
         // The letter floats back; Yako names it so the child can try again.
         _say(source.say, [clip]);
-        _yako = YakoPose.thinking;
+        _yako = YakoPose.tryAgain;
         _wobbles[target.id] = (_wobbles[target.id] ?? 0) + 1;
       case DropOutcome.ignored:
         break;
