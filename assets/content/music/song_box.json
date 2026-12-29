@@ -416,6 +416,99 @@
         "ar": "شَجَرَةُ التُّفَّاحِ",
         "fr": "Le pommier"
       }
+    },
+    {
+      "id": "tekchbila",
+      "picture": "assets/pictures/noor/v2/eid_visit.png",
+      "color": "#D9578E",
+      "language": "ar",
+      "clip": "assets/audio/songs/tekchbila.mp3",
+      "title": {
+        "en": "Tekchbila",
+        "ar": "تَكْشْبِيلَة",
+        "fr": "Tekchbila"
+      }
+    },
+    {
+      "id": "petit_navire",
+      "picture": "assets/pictures/songs/row_boat.png",
+      "color": "#3B7DD8",
+      "language": "fr",
+      "clip": "assets/audio/songs/petit_navire.mp3",
+      "title": {
+        "en": "The little ship",
+        "ar": "السَّفِينَةُ الصَّغِيرَةُ",
+        "fr": "Il était un petit navire"
+      }
+    },
+    {
+      "id": "brille_petite_etoile",
+      "picture": "assets/pictures/songs/star.png",
+      "color": "#7357C9",
+      "language": "fr",
+      "clip": "assets/audio/songs/brille_petite_etoile.mp3",
+      "title": {
+        "en": "Twinkle, little star (French)",
+        "ar": "النَّجْمَةُ الصَّغِيرَةُ بِالْفَرَنْسِيَّةِ",
+        "fr": "Brille, brille, petite étoile"
+      }
+    },
+    {
+      "id": "loup_y_es_tu",
+      "picture": "assets/pictures/noor/v2/creation_trees.png",
+      "color": "#5B9A4B",
+      "language": "fr",
+      "clip": "assets/audio/songs/loup_y_es_tu.mp3",
+      "title": {
+        "en": "Wolf, are you there?",
+        "ar": "هَلْ أَنْتَ هُنَا يَا ذِئْبُ؟",
+        "fr": "Loup, y es-tu ?"
+      }
+    },
+    {
+      "id": "muffin_man",
+      "picture": "assets/pictures/noor/v2/eid_sweets.png",
+      "color": "#F08A24",
+      "language": "en",
+      "clip": "assets/audio/songs/muffin_man.mp3",
+      "title": {
+        "en": "The Muffin Man",
+        "ar": "بَائِعُ الْكَعْكِ",
+        "fr": "Le marchand de muffins"
+      }
+    },
+    {
+      "id": "alouette_tune",
+      "picture": "assets/pictures/homes/sky.png",
+      "color": "#3AA6A0",
+      "clip": "assets/audio/songs/alouette_tune.mp3",
+      "title": {
+        "en": "Alouette",
+        "ar": "لَحْنُ الْقُبَّرَةِ",
+        "fr": "Alouette"
+      }
+    },
+    {
+      "id": "pont_avignon_tune",
+      "picture": "assets/pictures/songs/bridge.png",
+      "color": "#E5533D",
+      "clip": "assets/audio/songs/pont_avignon_tune.mp3",
+      "title": {
+        "en": "On the bridge of Avignon",
+        "ar": "لَحْنُ الْجِسْرِ",
+        "fr": "Sur le pont d'Avignon"
+      }
+    },
+    {
+      "id": "roi_dagobert_tune",
+      "picture": "assets/pictures/songs/card_house.png",
+      "color": "#C8643B",
+      "clip": "assets/audio/songs/roi_dagobert_tune.mp3",
+      "title": {
+        "en": "Good King Dagobert",
+        "ar": "لَحْنُ الْمَلِكِ الطَّيِّبِ",
+        "fr": "Le bon roi Dagobert"
+      }
     }
   ]
 }

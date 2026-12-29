@@ -562,6 +562,94 @@
       "files": [
         "assets/audio/songs/testing/"
       ]
+    },
+    {
+      "work": "Tekchbila (sung)",
+      "author": "Lucyin",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ary_tekchbila_تكشبيلة.oga",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Ary_tekchbila_%D8%AA%D9%83%D8%B4%D8%A8%D9%8A%D9%84%D8%A9.oga",
+      "changes": "Converted to mono MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/tekchbila.mp3"
+      ]
+    },
+    {
+      "work": "Il était un petit navire (sung)",
+      "author": "Robin.rueth",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Petit_navire.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/6/68/Petit_navire.ogg",
+      "changes": "Converted to mono MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/petit_navire.mp3"
+      ]
+    },
+    {
+      "work": "Brille, brille, petite étoile (sung)",
+      "author": "ToluT15",
+      "licence": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brille_petite_étoile.webm",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Brille_petite_%C3%A9toile.webm",
+      "changes": "Converted to mono MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/brille_petite_etoile.mp3"
+      ]
+    },
+    {
+      "work": "Loup, y es-tu ? (sung)",
+      "author": "Gilles Mairet",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Loup-y-es-tu_(comptine).ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/4/46/Loup-y-es-tu_%28comptine%29.ogg",
+      "changes": "Converted to mono MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/loup_y_es_tu.mp3"
+      ]
+    },
+    {
+      "work": "Le marchand de muffins (sung)",
+      "author": "Sinclair Ukiri",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Muffin_Man_(performed_by_Sinclair_Ukiri).ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/f/fc/The_Muffin_Man_%28performed_by_Sinclair_Ukiri%29.ogg",
+      "changes": "Converted to mono MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/muffin_man.mp3"
+      ]
+    },
+    {
+      "work": "Alouette (tune)",
+      "author": "Ixnay",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Alouette_(song).ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/4/47/Alouette_%28song%29.ogg",
+      "changes": "Converted to mono MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/alouette_tune.mp3"
+      ]
+    },
+    {
+      "work": "Sur le pont d'Avignon (tune)",
+      "author": "CambridgeBayWeather",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sur_le_pont_d'Avignon.ogg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Sur_le_pont_d%27Avignon.ogg",
+      "changes": "Converted to mono MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/pont_avignon_tune.mp3"
+      ]
+    },
+    {
+      "work": "Le bon roi Dagobert (tune)",
+      "author": "Traditional; tune engraved by Coyau",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Le_Roi_Dagobert.oga",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/9/91/Le_Roi_Dagobert.oga",
+      "changes": "Converted to mono MP3, volume levelled",
+      "files": [
+        "assets/audio/songs/roi_dagobert_tune.mp3"
+      ]
     }
   ]
 }
