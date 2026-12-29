@@ -1031,6 +1031,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noorSurahDone => 'ما شاء الله! استمعت إلى السورة كلها.';
 
   @override
+  String get noorRepeatOn => 'ردّد بعد القارئ: مفعّل';
+
+  @override
+  String get noorRepeatOff => 'ردّد بعد القارئ: متوقف';
+
+  @override
   String get noorRecitationPending =>
       'التلاوة المسجلة برواية ورش قادمة قريبًا. إلى ذلك الحين، اقرأ مع طفلك.';
 

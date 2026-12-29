@@ -15,6 +15,12 @@ assets/audio/quran/warsh/<sss><aaa>.mp3                   e.g. quran/warsh/11200
 assets/audio/quran/warsh/<sss><aaa>_echo.mp3              optional: a child repeating that ayah, played right after it
 ```
 
+The clips of surahs 001, 112, 113 and 114 are cut from kids' repeat-after-me
+recordings by `tool/quran/cut_recitation.py`: a reciter, then a child (`_echo`);
+ayah 000 is the basmala. Permission to share them has been requested from their
+owner and is not confirmed yet, so they are **not** under CC BY-SA. Their riwaya
+is not confirmed either; the text on screen is Warsh.
+
 Quran recitation is recorded by a qualified qari (Warsh 'an Nafi' by default)
 and is never replaced by text-to-speech: until a clip exists the ayah is only
 highlighted.

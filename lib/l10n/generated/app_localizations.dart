@@ -1789,6 +1789,18 @@ abstract class AppLocalizations {
   /// **'Masha\'Allah! You listened to the whole surah.'**
   String get noorSurahDone;
 
+  /// Screen-reader label of the surah player's repeat-after-me button while it is on (a child repeats each ayah). Tapping turns it off.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat after me: on'**
+  String get noorRepeatOn;
+
+  /// Same button while repeat-after-me is off (only the reciter is heard). Tapping turns it on.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat after me: off'**
+  String get noorRepeatOff;
+
   /// Note for parents while the qari's recitation is not recorded yet. Quran is never read by the computer voice.
   ///
   /// In en, this message translates to:

@@ -1004,6 +1004,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noorSurahDone => 'Masha\'Allah! You listened to the whole surah.';
 
   @override
+  String get noorRepeatOn => 'Repeat after me: on';
+
+  @override
+  String get noorRepeatOff => 'Repeat after me: off';
+
+  @override
   String get noorRecitationPending =>
       'The recorded Warsh recitation is coming soon. Until then, read along with your child.';
 

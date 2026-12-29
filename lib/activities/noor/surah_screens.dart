@@ -19,6 +19,9 @@ import 'surah_pack.dart';
 /// Font for Quran text: KFGQPC Uthmanic Warsh, matching the source data.
 const String quranFontFamily = 'KFGQPCWarsh';
 
+/// Setting that keeps repeat-after-me `on` (default) or `off`.
+const String repeatAfterMeKey = 'noor.repeatAfterMe';
+
 /// Noor Garden green.
 const Color noorGreen = Color(0xFF3E8E5E);
 
@@ -319,6 +322,13 @@ class _RecitationScreenState extends State<RecitationScreen> {
   int _generation = 0;
   bool? _hasRecitation;
 
+  /// Repeat-after-me: on by default; off just listens to the reciter.
+  bool _repeatAfterMe = true;
+
+  /// True while the basmala before the first ayah is recited.
+  bool _basmala = false;
+  bool _settingRead = false;
+
   AppServices get _services => AppServices.of(context);
   String get _lang => Localizations.localeOf(context).languageCode;
   ClipCheck get _hasClip => widget.hasClip ?? _clipInBundle;
@@ -333,6 +343,27 @@ class _RecitationScreenState extends State<RecitationScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_settingRead) return;
+    _settingRead = true;
+    _services.db.readSetting(repeatAfterMeKey).then((value) {
+      if (mounted && value == 'off') setState(() => _repeatAfterMe = false);
+    });
+  }
+
+  /// Takes effect from the next line, so nothing is cut off mid-ayah.
+  void _toggleRepeat() {
+    setState(() => _repeatAfterMe = !_repeatAfterMe);
+    unawaited(
+      _services.db.writeSetting(
+        repeatAfterMeKey,
+        _repeatAfterMe ? 'on' : 'off',
+      ),
+    );
+  }
+
+  @override
   void dispose() {
     _generation++;
     super.dispose();
@@ -341,7 +372,12 @@ class _RecitationScreenState extends State<RecitationScreen> {
   void _play({int? from}) {
     final generation = ++_generation;
     _services.voice.stop();
-    setState(() => _session.play(from: from));
+    setState(() {
+      _session.play(from: from);
+      // Tapping an ayah goes straight to it; the play button starts a surah
+      // with its basmala.
+      _basmala = from == null && _session.index == 0;
+    });
     _run(generation);
   }
 
@@ -351,41 +387,51 @@ class _RecitationScreenState extends State<RecitationScreen> {
     setState(_session.pause);
   }
 
+  /// Plays a recitation clip if it is recorded, and says whether it was.
+  /// Quran is never read by text-to-speech: only recorded recitation.
+  Future<bool> _recite(String clip, int generation) async {
+    if (!await _hasClip(clip)) return false;
+    if (mounted && generation == _generation) {
+      await _services.voice.say(Utterance('', clips: [clip]), language: 'ar');
+    }
+    return true;
+  }
+
   Future<void> _run(int generation) async {
     bool live() => mounted && generation == _generation;
+    final pack = widget.pack;
+    final surah = widget.surah;
+    if (_basmala) {
+      await _recite(pack.basmalaClip(surah), generation);
+      if (!live()) return;
+      if (_repeatAfterMe) {
+        await _recite(pack.basmalaEchoClip(surah), generation);
+        if (!live()) return;
+      }
+      setState(() => _basmala = false);
+    }
     while (live() && _session.isPlaying) {
+      final ayah = _session.current;
+      var finished = false;
       if (_session.phase == RecitationPhase.listening) {
-        final clip = widget.pack.ayahClip(widget.surah, _session.current);
-        if (await _hasClip(clip)) {
-          if (!live()) return;
-          // Quran is never read by text-to-speech: only recorded recitation.
-          await _services.voice.say(
-            Utterance('', clips: [clip]),
-            language: 'ar',
-          );
-        } else {
+        if (!await _recite(pack.ayahClip(surah, ayah), generation)) {
           await Future<void>.delayed(_session.readAlongTime);
         }
         if (!live()) return;
-        setState(_session.recited);
+        setState(() {
+          _session.recited();
+          if (!_repeatAfterMe) finished = _session.repeated();
+        });
       } else {
         // A recorded child says the ayah back and the listener joins in;
         // without that clip, a quiet pause leaves room to repeat.
-        final echo = widget.pack.echoClip(widget.surah, _session.current);
-        if (await _hasClip(echo)) {
-          if (!live()) return;
-          await _services.voice.say(
-            Utterance('', clips: [echo]),
-            language: 'ar',
-          );
-        } else {
+        if (!await _recite(pack.echoClip(surah, ayah), generation)) {
           await Future<void>.delayed(_session.repeatTime);
         }
         if (!live()) return;
-        var finished = false;
         setState(() => finished = _session.repeated());
-        if (finished) await _celebrate();
       }
+      if (finished) await _celebrate();
     }
   }
 
@@ -440,6 +486,18 @@ class _RecitationScreenState extends State<RecitationScreen> {
                   ),
                   Expanded(child: Center(child: YakoImage(_yako, height: 130))),
                   BigRoundButton(
+                    icon: _repeatAfterMe
+                        ? Icons.record_voice_over_rounded
+                        : Icons.voice_over_off_rounded,
+                    label: _repeatAfterMe
+                        ? l10n.noorRepeatOn
+                        : l10n.noorRepeatOff,
+                    color: _repeatAfterMe ? YakoColors.terracotta : Colors.grey,
+                    size: minTouchTarget,
+                    onPressed: _toggleRepeat,
+                  ),
+                  const SizedBox(width: 12),
+                  BigRoundButton(
                     icon: playing
                         ? Icons.pause_rounded
                         : (_session.isFinished
@@ -476,6 +534,7 @@ class _RecitationScreenState extends State<RecitationScreen> {
                           ayah: widget.surah.ayat[i],
                           highlighted:
                               _session.index == i &&
+                              !_basmala &&
                               (playing || _session.isFinished),
                           repeating:
                               _session.index == i &&
