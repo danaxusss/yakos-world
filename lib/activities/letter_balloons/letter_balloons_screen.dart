@@ -139,7 +139,7 @@ class _LetterBalloonsScreenState extends State<LetterBalloonsScreen> {
         _say(target.sound, [pack.soundClip(target)]);
         setState(() => _react(YakoMotion.giggle));
       case BalloonOutcome.roundComplete:
-        _services.sounds.play(Sfx.celebrate);
+        _services.sounds.play(Sfx.star);
         game
           ..celebrate(balloon)
           ..holdSpawning = true;

@@ -8,6 +8,8 @@ import 'package:yakos_world/activities/music/music_pad_screen.dart';
 import 'package:yakos_world/activities/music/song_box_screen.dart';
 import 'package:yakos_world/activities/shapes/color_shape_screen.dart';
 import 'package:yakos_world/activities/zoo/animal_sounds_screen.dart';
+import 'package:yakos_world/app/app_services.dart';
+import 'package:yakos_world/audio/sounds.dart';
 import 'package:yakos_world/audio/tone_player.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 
@@ -62,6 +64,27 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Drum'));
     await tester.pumpAndSettle();
     expect(tones.played, ['marimba:C5', 'marimba:C6', 'drum:A2']);
+  });
+
+  testWidgets('make music: no reward sound follows the instruments', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      children: const [('Yaakoub', AgeBand.littleExplorers)],
+    );
+    await open(tester, 'Music Studio', 'Make music');
+    final sounds =
+        AppServices.of(tester.element(find.byType(MusicPadScreen))).sounds
+            as RecordingSounds;
+    sounds.played.clear();
+    for (var i = 0; i < 8; i++) {
+      await tester.tap(find.bySemanticsLabel('Drum'));
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(tones.played, hasLength(8));
+    expect(sounds.played, isEmpty);
+    await tester.pumpAndSettle();
   });
 
   testWidgets('make music: the drum is drawn and the pads fit a phone', (
