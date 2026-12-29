@@ -1735,6 +1735,30 @@ abstract class AppLocalizations {
   /// **'Listen: {sound}. Which word is it?'**
   String blendingInstruction(String sound);
 
+  /// Name of the English rhyming activity (cat and hat), spoken when its tile is tapped. Shown in English only.
+  ///
+  /// In en, this message translates to:
+  /// **'Rhyme pairs'**
+  String get rhymePairsTitle;
+
+  /// Spoken instruction of the rhyme pairs game.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap two pictures that rhyme.'**
+  String get rhymePairsInstruction;
+
+  /// Said after the two words of a rhyming pair.
+  ///
+  /// In en, this message translates to:
+  /// **'They rhyme!'**
+  String get rhymePairsMatch;
+
+  /// Said gently after two words that do not rhyme.
+  ///
+  /// In en, this message translates to:
+  /// **'Hmm, these two do not rhyme. Listen again.'**
+  String get rhymePairsNoMatch;
+
   /// Name of the English sight words activity, spoken when its tile is tapped.
   ///
   /// In en, this message translates to:

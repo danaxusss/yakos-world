@@ -22,6 +22,7 @@ import 'number_choice/number_train.dart';
 import 'picture_pick/picture_pick_games.dart';
 import 'picture_pick/picture_pick_screen.dart';
 import 'positions/positions_screen.dart';
+import 'rhyme_pairs/rhyme_pairs_screen.dart';
 import 'sort/picture_sort_screen.dart';
 import 'spell_it/spell_it_screen.dart';
 import 'spot_difference/spot_difference_screen.dart';
@@ -253,6 +254,18 @@ final ActivityEntry tifinaghLetters = ActivityEntry(
   ),
 );
 
+/// Tap two pictures whose English words rhyme, like cat and hat.
+final ActivityEntry rhymePairs = ActivityEntry(
+  id: 'rhyme_pairs',
+  titleKey: 'rhymePairsTitle',
+  title: (l10n) => l10n.rhymePairsTitle,
+  picture: Cousin.fati.asset('learning_listening'),
+  icon: Icons.hearing_rounded,
+  languages: const {'en'},
+  minBand: AgeBand.youngLearners,
+  builder: (_) => const RhymePairsScreen(),
+);
+
 /// Join Arabic letters, right to left, into the word of a picture: the tiles
 /// take their joined shapes as they meet (بـ + ـا + ب = باب).
 final ActivityEntry buildTheWord = ActivityEntry(
@@ -318,6 +331,7 @@ final List<ActivityEntry> moreLetterGames = [
   buildTheWord,
   letterBalloons,
   firstSound,
+  rhymePairs,
   spellIt,
   tifinaghLetters,
   dotsGame,

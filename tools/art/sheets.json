@@ -961,6 +961,75 @@
       ]
     ]
   },
+  "sheet_rhymes": {
+    "out": "assets/pictures/rhyme_pairs",
+    "max_px": 480,
+    "big_frac": 0.12,
+    "rows": [
+      [
+        "hat",
+        "spoon",
+        "goat",
+        "snake"
+      ],
+      [
+        "truck",
+        "mouse",
+        "house",
+        "king"
+      ],
+      [
+        "ring",
+        "fox",
+        "box",
+        "bear"
+      ],
+      [
+        "chair",
+        "sock",
+        "clock",
+        "-badge"
+      ]
+    ],
+    "holes": [
+      "ring",
+      "chair",
+      "clock"
+    ],
+    "titles": false
+  },
+  "sheet_rhymes_sticker": {
+    "sheet": "sheet_rhymes",
+    "out": "assets/pictures/stickers/games",
+    "max_px": 384,
+    "circle": true,
+    "rows": [
+      [
+        "-hat",
+        "-spoon",
+        "-goat",
+        "-snake"
+      ],
+      [
+        "-truck",
+        "-mouse",
+        "-house",
+        "-king"
+      ],
+      [
+        "-ring",
+        "-fox",
+        "-box",
+        "-bear"
+      ],
+      [
+        "-chair",
+        "-sock",
+        "-clock",
+        "rhyme_pairs"
+      ]
+    ]
+  },
   "sheet_build_word": {
     "out": "assets/pictures/build_word",
     "max_px": 400,

@@ -1001,6 +1001,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get rhymePairsTitle => 'Les rimes';
+
+  @override
+  String get rhymePairsInstruction => 'Touche deux images qui riment.';
+
+  @override
+  String get rhymePairsMatch => 'Ça rime !';
+
+  @override
+  String get rhymePairsNoMatch => 'Ces deux-là ne riment pas. Écoute encore.';
+
+  @override
   String get sightWordsTitle => 'Mots outils';
 
   @override

@@ -1014,6 +1014,20 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get rhymePairsTitle => 'كَلِمَات مُتَشَابِهَة';
+
+  @override
+  String get rhymePairsInstruction =>
+      'اِلْمِسْ صُورَتَيْنِ لَهُمَا نَفْسُ النِّهَايَة.';
+
+  @override
+  String get rhymePairsMatch => 'لَهُمَا نَفْسُ النِّهَايَة!';
+
+  @override
+  String get rhymePairsNoMatch =>
+      'هَاتَانِ لَا تَتَشَابَهَان. اِسْمَعْ مَرَّةً أُخْرَى.';
+
+  @override
   String get sightWordsTitle => 'كلمات أتعرف عليها';
 
   @override
