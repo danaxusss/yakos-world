@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Make the app icon and splash images from Yako's round app icon.
+"""Make the app icon from Yako's round app icon.
 
 Run from the repository root: python3 tools/art/make_app_icon.py
 Needs Pillow. Reads assets/characters/yako/app_icon.png and writes
 branding/. Then run:
 
     dart run flutter_launcher_icons
-    dart run flutter_native_splash:create
+
+The splash (branding/splash*.png) comes from tools/intro/make_splash.py.
 """
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -51,11 +52,6 @@ def main():
     # Android adaptive foreground: keep the face inside the 66% safe zone.
     fg = centred(Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0)), round_face(int(SIZE * 0.64)))
     fg.save(f"{OUT}/app_icon_foreground.png")
-
-    # Splash: the round face on a transparent background.
-    centred(Image.new("RGBA", (768, 768), (0, 0, 0, 0)), round_face(640)).save(
-        f"{OUT}/splash.png"
-    )
 
 
 if __name__ == "__main__":

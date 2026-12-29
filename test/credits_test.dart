@@ -10,7 +10,10 @@ void main() {
     // These folders hold only CC0 recordings from other people.
     // songs/ and music/ hold openly licensed work by other people, except
     // our own synthesised loop.
-    const ownWork = {'assets/audio/music/island_breeze.mp3'};
+    const ownWork = {
+      'assets/audio/music/island_breeze.mp3',
+      'assets/audio/sfx/intro.wav',
+    };
     for (final folder in [
       'assets/audio/sfx',
       'assets/audio/animals',
