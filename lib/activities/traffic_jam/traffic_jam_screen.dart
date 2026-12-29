@@ -616,7 +616,8 @@ class _VehicleView extends StatelessWidget {
         quarterTurns: horizontal ? 0 : 1,
         child: Image.asset(
           picture,
-          fit: BoxFit.contain,
+          // Fills its squares, so a child can count them: a bus takes three.
+          fit: BoxFit.fill,
           filterQuality: FilterQuality.medium,
           excludeFromSemantics: true,
           errorBuilder: (_, _, _) => CustomPaint(painter: fallback),
