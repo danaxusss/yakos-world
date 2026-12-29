@@ -29,5 +29,8 @@ key.properties
 # Temporary Quran recitation fetched by tool/quran/fetch_recitation.py:
 # not licensed for redistribution, so it never enters the repository.
 assets/audio/quran/warsh/*.mp3
+
+# Songs waiting for the rights holder's permission: private test builds only.
+assets/audio/songs/testing/*.mp3
 __pycache__/
 tools/store/out/

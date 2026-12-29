@@ -543,6 +543,16 @@
           41.4
         ]
       }
+    },
+    {
+      "work": "أنشودة الحروف (Arabic letters song), test builds only",
+      "author": "Tam Tam TV (قناة طم طم)",
+      "licence": "Permission pending",
+      "source": "https://www.youtube.com/watch?v=ZnnPhPAWxg4",
+      "changes": "Converted to mono MP3, volume levelled; recording not in the repository",
+      "files": [
+        "assets/audio/songs/testing/"
+      ]
     }
   ]
 }
