@@ -17,6 +17,7 @@ import '../../widgets/prop_picture.dart';
 import '../../widgets/round_progress.dart';
 import 'loud_quiet.dart';
 import '../../widgets/game_frame.dart';
+import '../../widgets/grow_to_fit.dart';
 
 const Color _musicColor = Color(0xFFC94F6D);
 
@@ -219,19 +220,23 @@ class _LoudQuietScreenState extends State<LoudQuietScreen> {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    for (final drum in Loudness.values)
-                      Drum(
-                        key: ValueKey('drum-${drum.name}'),
-                        loudness: drum,
-                        label: _word(l10n, drum),
-                        hits: _hits[drum]!,
-                        onTap: () => _tap(drum),
-                      ),
-                  ],
+                child: GrowToFit(
+                  maxScale: 1.7,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 64,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      for (final drum in Loudness.values)
+                        Drum(
+                          key: ValueKey('drum-${drum.name}'),
+                          loudness: drum,
+                          label: _word(l10n, drum),
+                          hits: _hits[drum]!,
+                          onTap: () => _tap(drum),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),

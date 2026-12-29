@@ -22,6 +22,7 @@ import 'package:yakos_world/world/world.dart';
 /// English and Arabic, and fails if anything overflows or throws.
 const Map<String, Size> _sizes = {
   'phone': Size(740, 360),
+  'tablet upright': Size(768, 1024),
   'tablet': Size(1024, 768),
   'laptop': Size(1366, 768),
   'monitor': Size(1920, 1080),

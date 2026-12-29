@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app_services.dart';
@@ -11,6 +12,7 @@ import 'parent/kid_lock.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await _phonesLieOnTheirSide();
   final db = AppDatabase();
   final settings = await AppSettings.load(db);
   final sounds = DeviceSounds(
@@ -36,4 +38,23 @@ Future<void> main() async {
       child: YakosApp(settings: settings, intro: true),
     ),
   );
+}
+
+/// The games are laid out wide, so a phone always shows them on its side.
+/// Tablets have room both ways and turn freely.
+Future<void> _phonesLieOnTheirSide() async {
+  final phone =
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+  if (!phone) return;
+  final view = PlatformDispatcher.instance.views.firstOrNull;
+  if (view == null || view.devicePixelRatio == 0) return;
+  final shortSide =
+      view.display.size.shortestSide / view.display.devicePixelRatio;
+  if (shortSide >= 600) return;
+  await SystemChrome.setPreferredOrientations(const [
+    DeviceOrientation.landscapeLeft,
+    DeviceOrientation.landscapeRight,
+  ]);
 }

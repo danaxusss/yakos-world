@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/app_localizations.dart';
@@ -74,7 +76,14 @@ class WelcomeScreen extends StatelessWidget {
                   shrinkWrap: true,
                   children: [
                     // Yako and his cousins waving in front of the islands.
-                    AspectRatio(aspectRatio: 16 / 9, child: picture),
+                    // Leaves room for the form on a landscape tablet.
+                    SizedBox(
+                      height: min(
+                        constraints.maxWidth * 9 / 16,
+                        min(360, constraints.maxHeight * 0.42),
+                      ),
+                      child: picture,
+                    ),
                     const SizedBox(height: 16),
                     ...form,
                   ],

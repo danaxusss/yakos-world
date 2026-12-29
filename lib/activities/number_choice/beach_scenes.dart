@@ -66,7 +66,8 @@ class ShellGroup extends StatelessWidget {
       builder: (context, c) {
         final rows = shellRows(count);
         final grid = shellRows(max(count, sizeLike ?? count));
-        final columns = grid.fold(0, max);
+        // 3 shells lie in one row but 4 in two rows of 2: room for both.
+        final columns = max(grid.fold(0, max), rows.fold(0, max));
         const gap = 0.15;
         final size = min(
           c.maxWidth / max(columns + gap * (columns - 1), 1),
