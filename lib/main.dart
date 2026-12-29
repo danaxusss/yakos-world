@@ -8,9 +8,12 @@ import 'audio/sounds.dart';
 import 'audio/voice.dart';
 import 'data/app_database.dart';
 import 'parent/kid_lock.dart';
+import 'tv/desktop_video.dart';
+import 'tv/tv_library.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  startDesktopVideo();
   final db = AppDatabase();
   final settings = await AppSettings.load(db);
   final sounds = DeviceSounds(
@@ -33,6 +36,7 @@ Future<void> main() async {
       voice: SettingsVoice(DeviceVoice(), settings.parent),
       settings: settings,
       sounds: sounds,
+      tv: await TvLibrary.load(db),
       child: YakosApp(settings: settings, intro: true),
     ),
   );

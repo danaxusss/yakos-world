@@ -1579,4 +1579,82 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pointerHuge => 'كبير جدًّا';
+
+  @override
+  String get tvTitle => 'تلفاز ياكو';
+
+  @override
+  String get tvPick => 'اِخْتَرْ فيديو لِتُشاهِدَهُ!';
+
+  @override
+  String get tvTimeUp =>
+      'اِنْتَهى وَقْتُ التِّلْفازِ اليَوْمَ. هَيّا نَلْعَبُ لُعْبَةً!';
+
+  @override
+  String get tvCantPlay =>
+      'أوه! هٰذا الفيديو لا يَعْمَلُ. هَيّا نَخْتارُ غَيْرَهُ.';
+
+  @override
+  String get tvPlay => 'تشغيل';
+
+  @override
+  String get tvPause => 'إيقاف مؤقت';
+
+  @override
+  String get tvBack => 'العودة إلى الفيديوهات';
+
+  @override
+  String get tvSettingsNote => 'الفيديوهات ووقت المشاهدة';
+
+  @override
+  String get tvShowSetting => 'إظهار تلفاز ياكو لطفلي';
+
+  @override
+  String get tvLimitSetting => 'وقت المشاهدة اليومي';
+
+  @override
+  String get tvLimitNote => 'لكل طفل. وهو جزء من وقت اللعب اليومي.';
+
+  @override
+  String get tvLimitByAge => 'حسب العمر (10 أو 15 دقيقة)';
+
+  @override
+  String get tvYourVideos => 'فيديوهاتك';
+
+  @override
+  String get tvIncludedVideos => 'الفيديوهات المرفقة';
+
+  @override
+  String get tvAddVideos => 'إضافة فيديوهات';
+
+  @override
+  String get tvAdding => 'جارٍ النسخ…';
+
+  @override
+  String get tvAddNote =>
+      'اختر فيديوهات MP4 من هذا الجهاز. تُنسخ إلى التطبيق وتعمل بدون إنترنت ولا تغادر الجهاز أبدًا.';
+
+  @override
+  String tvAddFailed(String names) {
+    return 'تعذّرت إضافة: $names. استعمل ملفات MP4 وتحقق من المساحة الفارغة.';
+  }
+
+  @override
+  String get tvPickerFailed => 'تعذّر فتح نافذة الملفات.';
+
+  @override
+  String tvMegabytes(int size) {
+    return '$size ميغابايت';
+  }
+
+  @override
+  String get tvRename => 'إعادة تسمية الفيديو';
+
+  @override
+  String tvDeleteTitle(String title) {
+    return 'حذف $title؟';
+  }
+
+  @override
+  String get tvDeleteNote => 'يُحذف من تلفاز ياكو. يبقى ملفك الأصلي في مكانه.';
 }

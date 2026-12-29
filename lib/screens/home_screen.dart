@@ -7,6 +7,7 @@ import '../audio/voice.dart';
 import '../characters/cousin_life.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../profiles/avatars.dart';
+import '../tv/tv_shelf_screen.dart';
 import '../widgets/parent_gate.dart';
 import '../widgets/yako_image.dart';
 import '../world/island_screen.dart';
@@ -88,7 +89,10 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: AppServices.of(context).settings,
+    listenable: Listenable.merge([
+      AppServices.of(context).settings,
+      AppServices.of(context).tv,
+    ]),
     builder: (context, _) => _build(context),
   );
 
@@ -124,6 +128,19 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (settings.parent.tv &&
+                      AppServices.of(context).tv.shelf.isNotEmpty) ...[
+                    const SizedBox(width: 12),
+                    BigRoundButton(
+                      icon: Icons.live_tv_rounded,
+                      label: l10n.tvTitle,
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const TvShelfScreen(),
+                        ),
+                      ),
+                    ),
+                  ],
                   const Spacer(),
                   ParentGateButton(
                     hint: l10n.parentGateHint,

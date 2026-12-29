@@ -650,6 +650,66 @@
       "files": [
         "assets/audio/songs/roi_dagobert_tune.mp3"
       ]
+    },
+    {
+      "work": "English alphabet and English numbers (videos), test builds only",
+      "author": "Super Simple Songs",
+      "licence": "Permission pending",
+      "source": "Supplied by the project owner",
+      "changes": "Compressed; recording not in the repository",
+      "files": [
+        "assets/videos/testing/"
+      ]
+    },
+    {
+      "work": "Arabic alphabet song (video), test builds only",
+      "author": "Tam Tam TV (قناة طم طم)",
+      "licence": "Permission pending",
+      "source": "Supplied by the project owner",
+      "changes": "Compressed; recording not in the repository",
+      "files": [
+        "assets/videos/testing/"
+      ]
+    },
+    {
+      "work": "Pingu the Baker (video), test builds only",
+      "author": "Pingu - Official Channel",
+      "licence": "Permission pending",
+      "source": "Supplied by the project owner",
+      "changes": "Compressed; recording not in the repository",
+      "files": [
+        "assets/videos/testing/"
+      ]
+    },
+    {
+      "work": "Tom & Jerry (video), test builds only",
+      "author": "WB Kids",
+      "licence": "Permission pending",
+      "source": "Supplied by the project owner",
+      "changes": "Compressed; recording not in the repository",
+      "files": [
+        "assets/videos/testing/"
+      ]
+    },
+    {
+      "work": "Pink Panther (video), test builds only",
+      "author": "To be confirmed",
+      "licence": "Permission pending",
+      "source": "Supplied by the project owner",
+      "changes": "Compressed; recording not in the repository",
+      "files": [
+        "assets/videos/testing/"
+      ]
+    },
+    {
+      "work": "Film opening",
+      "author": "Yako's World, made with Google Gemini",
+      "licence": "CC BY-SA 4.0",
+      "source": "Supplied by the project owner",
+      "changes": "Compressed",
+      "files": [
+        "assets/intro/intro.mp4"
+      ]
     }
   ]
 }

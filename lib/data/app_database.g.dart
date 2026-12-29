@@ -1008,8 +1008,26 @@ class $PlayDaysTable extends PlayDays with TableInfo<$PlayDaysTable, PlayDay> {
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _tvSecondsMeta = const VerificationMeta(
+    'tvSeconds',
+  );
   @override
-  List<GeneratedColumn> get $columns => [profileId, day, seconds, extraSeconds];
+  late final GeneratedColumn<int> tvSeconds = GeneratedColumn<int>(
+    'tv_seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    profileId,
+    day,
+    seconds,
+    extraSeconds,
+    tvSeconds,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1053,6 +1071,12 @@ class $PlayDaysTable extends PlayDays with TableInfo<$PlayDaysTable, PlayDay> {
         ),
       );
     }
+    if (data.containsKey('tv_seconds')) {
+      context.handle(
+        _tvSecondsMeta,
+        tvSeconds.isAcceptableOrUnknown(data['tv_seconds']!, _tvSecondsMeta),
+      );
+    }
     return context;
   }
 
@@ -1078,6 +1102,10 @@ class $PlayDaysTable extends PlayDays with TableInfo<$PlayDaysTable, PlayDay> {
         DriftSqlType.int,
         data['${effectivePrefix}extra_seconds'],
       )!,
+      tvSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tv_seconds'],
+      )!,
     );
   }
 
@@ -1094,11 +1122,15 @@ class PlayDay extends DataClass implements Insertable<PlayDay> {
 
   /// Extra time a parent granted that day, on top of the daily limit.
   final int extraSeconds;
+
+  /// Time spent watching Yako TV, part of [seconds].
+  final int tvSeconds;
   const PlayDay({
     required this.profileId,
     required this.day,
     required this.seconds,
     required this.extraSeconds,
+    required this.tvSeconds,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1107,6 +1139,7 @@ class PlayDay extends DataClass implements Insertable<PlayDay> {
     map['day'] = Variable<String>(day);
     map['seconds'] = Variable<int>(seconds);
     map['extra_seconds'] = Variable<int>(extraSeconds);
+    map['tv_seconds'] = Variable<int>(tvSeconds);
     return map;
   }
 
@@ -1116,6 +1149,7 @@ class PlayDay extends DataClass implements Insertable<PlayDay> {
       day: Value(day),
       seconds: Value(seconds),
       extraSeconds: Value(extraSeconds),
+      tvSeconds: Value(tvSeconds),
     );
   }
 
@@ -1129,6 +1163,7 @@ class PlayDay extends DataClass implements Insertable<PlayDay> {
       day: serializer.fromJson<String>(json['day']),
       seconds: serializer.fromJson<int>(json['seconds']),
       extraSeconds: serializer.fromJson<int>(json['extraSeconds']),
+      tvSeconds: serializer.fromJson<int>(json['tvSeconds']),
     );
   }
   @override
@@ -1139,6 +1174,7 @@ class PlayDay extends DataClass implements Insertable<PlayDay> {
       'day': serializer.toJson<String>(day),
       'seconds': serializer.toJson<int>(seconds),
       'extraSeconds': serializer.toJson<int>(extraSeconds),
+      'tvSeconds': serializer.toJson<int>(tvSeconds),
     };
   }
 
@@ -1147,11 +1183,13 @@ class PlayDay extends DataClass implements Insertable<PlayDay> {
     String? day,
     int? seconds,
     int? extraSeconds,
+    int? tvSeconds,
   }) => PlayDay(
     profileId: profileId ?? this.profileId,
     day: day ?? this.day,
     seconds: seconds ?? this.seconds,
     extraSeconds: extraSeconds ?? this.extraSeconds,
+    tvSeconds: tvSeconds ?? this.tvSeconds,
   );
   PlayDay copyWithCompanion(PlayDaysCompanion data) {
     return PlayDay(
@@ -1161,6 +1199,7 @@ class PlayDay extends DataClass implements Insertable<PlayDay> {
       extraSeconds: data.extraSeconds.present
           ? data.extraSeconds.value
           : this.extraSeconds,
+      tvSeconds: data.tvSeconds.present ? data.tvSeconds.value : this.tvSeconds,
     );
   }
 
@@ -1170,13 +1209,15 @@ class PlayDay extends DataClass implements Insertable<PlayDay> {
           ..write('profileId: $profileId, ')
           ..write('day: $day, ')
           ..write('seconds: $seconds, ')
-          ..write('extraSeconds: $extraSeconds')
+          ..write('extraSeconds: $extraSeconds, ')
+          ..write('tvSeconds: $tvSeconds')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(profileId, day, seconds, extraSeconds);
+  int get hashCode =>
+      Object.hash(profileId, day, seconds, extraSeconds, tvSeconds);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1184,7 +1225,8 @@ class PlayDay extends DataClass implements Insertable<PlayDay> {
           other.profileId == this.profileId &&
           other.day == this.day &&
           other.seconds == this.seconds &&
-          other.extraSeconds == this.extraSeconds);
+          other.extraSeconds == this.extraSeconds &&
+          other.tvSeconds == this.tvSeconds);
 }
 
 class PlayDaysCompanion extends UpdateCompanion<PlayDay> {
@@ -1192,12 +1234,14 @@ class PlayDaysCompanion extends UpdateCompanion<PlayDay> {
   final Value<String> day;
   final Value<int> seconds;
   final Value<int> extraSeconds;
+  final Value<int> tvSeconds;
   final Value<int> rowid;
   const PlayDaysCompanion({
     this.profileId = const Value.absent(),
     this.day = const Value.absent(),
     this.seconds = const Value.absent(),
     this.extraSeconds = const Value.absent(),
+    this.tvSeconds = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PlayDaysCompanion.insert({
@@ -1205,6 +1249,7 @@ class PlayDaysCompanion extends UpdateCompanion<PlayDay> {
     required String day,
     this.seconds = const Value.absent(),
     this.extraSeconds = const Value.absent(),
+    this.tvSeconds = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : profileId = Value(profileId),
        day = Value(day);
@@ -1213,6 +1258,7 @@ class PlayDaysCompanion extends UpdateCompanion<PlayDay> {
     Expression<String>? day,
     Expression<int>? seconds,
     Expression<int>? extraSeconds,
+    Expression<int>? tvSeconds,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1220,6 +1266,7 @@ class PlayDaysCompanion extends UpdateCompanion<PlayDay> {
       if (day != null) 'day': day,
       if (seconds != null) 'seconds': seconds,
       if (extraSeconds != null) 'extra_seconds': extraSeconds,
+      if (tvSeconds != null) 'tv_seconds': tvSeconds,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1229,6 +1276,7 @@ class PlayDaysCompanion extends UpdateCompanion<PlayDay> {
     Value<String>? day,
     Value<int>? seconds,
     Value<int>? extraSeconds,
+    Value<int>? tvSeconds,
     Value<int>? rowid,
   }) {
     return PlayDaysCompanion(
@@ -1236,6 +1284,7 @@ class PlayDaysCompanion extends UpdateCompanion<PlayDay> {
       day: day ?? this.day,
       seconds: seconds ?? this.seconds,
       extraSeconds: extraSeconds ?? this.extraSeconds,
+      tvSeconds: tvSeconds ?? this.tvSeconds,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1255,6 +1304,9 @@ class PlayDaysCompanion extends UpdateCompanion<PlayDay> {
     if (extraSeconds.present) {
       map['extra_seconds'] = Variable<int>(extraSeconds.value);
     }
+    if (tvSeconds.present) {
+      map['tv_seconds'] = Variable<int>(tvSeconds.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1268,6 +1320,7 @@ class PlayDaysCompanion extends UpdateCompanion<PlayDay> {
           ..write('day: $day, ')
           ..write('seconds: $seconds, ')
           ..write('extraSeconds: $extraSeconds, ')
+          ..write('tvSeconds: $tvSeconds, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2171,6 +2224,7 @@ typedef $$PlayDaysTableCreateCompanionBuilder = PlayDaysCompanion Function({
   required String day,
   Value<int> seconds,
   Value<int> extraSeconds,
+  Value<int> tvSeconds,
   Value<int> rowid,
 });
 typedef $$PlayDaysTableUpdateCompanionBuilder = PlayDaysCompanion Function({
@@ -2178,6 +2232,7 @@ typedef $$PlayDaysTableUpdateCompanionBuilder = PlayDaysCompanion Function({
   Value<String> day,
   Value<int> seconds,
   Value<int> extraSeconds,
+  Value<int> tvSeconds,
   Value<int> rowid,
 });
 
@@ -2224,6 +2279,11 @@ class $$PlayDaysTableFilterComposer
 
   ColumnFilters<int> get extraSeconds => $composableBuilder(
     column: $table.extraSeconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get tvSeconds => $composableBuilder(
+    column: $table.tvSeconds,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2275,6 +2335,11 @@ class $$PlayDaysTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get tvSeconds => $composableBuilder(
+    column: $table.tvSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$ProfilesTableOrderingComposer get profileId {
     final $$ProfilesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -2318,6 +2383,9 @@ class $$PlayDaysTableAnnotationComposer
     column: $table.extraSeconds,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get tvSeconds =>
+      $composableBuilder(column: $table.tvSeconds, builder: (column) => column);
 
   $$ProfilesTableAnnotationComposer get profileId {
     final $$ProfilesTableAnnotationComposer composer = $composerBuilder(
@@ -2375,12 +2443,14 @@ class $$PlayDaysTableTableManager
                 Value<String> day = const Value.absent(),
                 Value<int> seconds = const Value.absent(),
                 Value<int> extraSeconds = const Value.absent(),
+                Value<int> tvSeconds = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PlayDaysCompanion(
                 profileId: profileId,
                 day: day,
                 seconds: seconds,
                 extraSeconds: extraSeconds,
+                tvSeconds: tvSeconds,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2389,12 +2459,14 @@ class $$PlayDaysTableTableManager
                 required String day,
                 Value<int> seconds = const Value.absent(),
                 Value<int> extraSeconds = const Value.absent(),
+                Value<int> tvSeconds = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PlayDaysCompanion.insert(
                 profileId: profileId,
                 day: day,
                 seconds: seconds,
                 extraSeconds: extraSeconds,
+                tvSeconds: tvSeconds,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

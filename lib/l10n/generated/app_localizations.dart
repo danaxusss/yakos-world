@@ -2796,6 +2796,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Huge'**
   String get pointerHuge;
+
+  /// Name of the video player, on the home screen and in the parent area.
+  ///
+  /// In en, this message translates to:
+  /// **'Yako TV'**
+  String get tvTitle;
+
+  /// Spoken on the video shelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a video to watch!'**
+  String get tvPick;
+
+  /// Spoken when the day's TV limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'TV time is over for today. Let\'s play a game!'**
+  String get tvTimeUp;
+
+  /// Spoken when a video file cannot be played.
+  ///
+  /// In en, this message translates to:
+  /// **'Oh! This video won\'t play. Let\'s pick another one.'**
+  String get tvCantPlay;
+
+  /// Screen reader label of the play button.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get tvPlay;
+
+  /// Screen reader label of the pause button.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get tvPause;
+
+  /// Screen reader label of the button that leaves a video.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the videos'**
+  String get tvBack;
+
+  /// Parent area: what the Yako TV page is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Videos and watch time'**
+  String get tvSettingsNote;
+
+  /// Parent setting: TV on or off.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Yako TV to my child'**
+  String get tvShowSetting;
+
+  /// Parent setting: the daily TV limit.
+  ///
+  /// In en, this message translates to:
+  /// **'TV time per day'**
+  String get tvLimitSetting;
+
+  /// Explains the TV limit.
+  ///
+  /// In en, this message translates to:
+  /// **'For each child. It is part of the daily play time.'**
+  String get tvLimitNote;
+
+  /// TV limit choice that follows the child's age band.
+  ///
+  /// In en, this message translates to:
+  /// **'By age (10 or 15 min)'**
+  String get tvLimitByAge;
+
+  /// Heading above the videos a parent added.
+  ///
+  /// In en, this message translates to:
+  /// **'Your videos'**
+  String get tvYourVideos;
+
+  /// Heading above the videos that come with the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Included videos'**
+  String get tvIncludedVideos;
+
+  /// Button that opens the device's file picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Add videos'**
+  String get tvAddVideos;
+
+  /// Shown while videos are copied into the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Copying…'**
+  String get tvAdding;
+
+  /// Explains adding videos.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose MP4 videos on this device. They are copied into the app, play without internet and never leave the device.'**
+  String get tvAddNote;
+
+  /// Shown when files could not be copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add: {names}. Use MP4 files and check the free space.'**
+  String tvAddFailed(String names);
+
+  /// Shown when the file picker fails.
+  ///
+  /// In en, this message translates to:
+  /// **'The file window could not open.'**
+  String get tvPickerFailed;
+
+  /// Size of a video.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} MB'**
+  String tvMegabytes(int size);
+
+  /// Dialog title and button.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename video'**
+  String get tvRename;
+
+  /// Asks before deleting a video.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}?'**
+  String tvDeleteTitle(String title);
+
+  /// Explains what deleting does.
+  ///
+  /// In en, this message translates to:
+  /// **'It is removed from Yako TV. Your original file stays where it is.'**
+  String get tvDeleteNote;
 }
 
 class _AppLocalizationsDelegate

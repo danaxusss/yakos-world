@@ -45,6 +45,17 @@ dependencies:
   intl: any
   flutter_localizations:
     sdk: flutter
+  video_player: ^2.14.1
+  video_player_platform_interface: ^6.9.0
+  video_player_media_kit: ^2.0.0
+  media_kit_libs_windows_video: ^1.0.11
+  media_kit_libs_linux: ^1.2.1
+  file_selector: ^1.1.0
+  # 4.x needs iOS 16 and macOS 13; the app still runs on 15 and 12.
+  fc_native_video_thumbnail: ^3.0.1
+  wakelock_plus: ^1.8.2
+  web: ^1.1.2
+  path: ^1.9.1
 
 dev_dependencies:
   flutter_test:
@@ -106,6 +117,10 @@ flutter:
     - assets/content/colors/
     - assets/content/colouring/
     - assets/content/credits/
+    - assets/content/tv/
+    - assets/intro/
+    - assets/videos/
+    - assets/videos/testing/
     - assets/content/letter_sounds/
     - assets/content/dots/
     - assets/content/harakat/
