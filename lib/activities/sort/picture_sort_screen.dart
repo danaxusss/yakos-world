@@ -472,7 +472,10 @@ class _SortThingCardState extends State<SortThingCard>
                       child: SortThingPicture(widget.thing, size: 56),
                     ),
                   ),
-                  SizedBox(height: 40, child: LamWord(written)),
+                  SizedBox(
+                    height: 40,
+                    child: ExcludeSemantics(child: LamWord(written)),
+                  ),
                 ],
               ),
       ),
