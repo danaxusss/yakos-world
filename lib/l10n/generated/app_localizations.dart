@@ -2640,6 +2640,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close Yako\'s World'**
   String get closeAppButton;
+
+  /// Setting for how big the mouse pointer is.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouse pointer size'**
+  String get pointerSizeSetting;
+
+  /// Explains the mouse pointer size setting to the parent.
+  ///
+  /// In en, this message translates to:
+  /// **'A bigger pointer is easier for little ones to follow.'**
+  String get pointerSizeNote;
+
+  /// Mouse pointer size: the computer's own pointer.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get pointerNormal;
+
+  /// Mouse pointer size, one step above normal.
+  ///
+  /// In en, this message translates to:
+  /// **'Big'**
+  String get pointerBig;
+
+  /// Mouse pointer size, two steps above normal.
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger'**
+  String get pointerBigger;
+
+  /// Largest mouse pointer size.
+  ///
+  /// In en, this message translates to:
+  /// **'Huge'**
+  String get pointerHuge;
 }
 
 class _AppLocalizationsDelegate
