@@ -282,6 +282,8 @@
   "noorSurahsTitle": "Petites sourates",
   "noorSurahsInstruction": "Choisis une sourate. Écoute, puis répète après le récitateur.",
   "noorSurahDone": "Machallah ! Tu as écouté toute la sourate.",
+  "noorRepeatOn": "Répète après moi : activé",
+  "noorRepeatOff": "Répète après moi : désactivé",
   "noorRecitationPending": "La récitation enregistrée en lecture Warch arrive bientôt. En attendant, lisez avec votre enfant.",
   "backButton": "Retour",
   "playButton": "Écouter",
@@ -423,5 +425,11 @@
   "songBoxInstruction": "Touche une image pour écouter une chanson ! Touche-la encore pour arrêter.",
   "kidLockSetting": "Verrou enfant sur cet ordinateur",
   "kidLockNote": "Plein écran. La touche Windows, Alt+Tab et le Gestionnaire des tâches sont bloqués. Alt+F4 ferme toujours l'application.",
-  "closeAppButton": "Fermer le monde de Yako"
+  "closeAppButton": "Fermer le monde de Yako",
+  "pointerSizeSetting": "Taille du pointeur de la souris",
+  "pointerSizeNote": "Un grand pointeur est plus facile à suivre pour les petits.",
+  "pointerNormal": "Normal",
+  "pointerBig": "Grand",
+  "pointerBigger": "Plus grand",
+  "pointerHuge": "Très grand"
 }

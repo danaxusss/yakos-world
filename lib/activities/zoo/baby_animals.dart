@@ -89,7 +89,7 @@ class AnimalPair {
     'bird': ('animal_bird', 'home_nest'),
     'fish': ('animal_fish', 'home_sea'),
     'rabbit': ('animal_rabbit', 'home_burrow'),
-    'cow': ('animal_cow', 'home_farm'),
+    'cow': ('cow_mother', 'home_farm'),
     'camel': ('animal_camel', 'home_desert'),
     'penguin': ('animal_penguin', 'home_ice'),
   };

@@ -10,6 +10,7 @@ import '../../characters/friends.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
+import '../../widgets/prop_picture.dart';
 import 'four_in_a_row.dart';
 
 /// How long Yako "thinks" before dropping its disc.
@@ -349,16 +350,17 @@ class _Hole extends StatelessWidget {
   }
 }
 
-/// A disc: the child's golden star disc or Yako's blue moon disc, drawn in
-/// code.
+/// A disc: the child's golden star disc or Yako's blue moon disc.
 class _Disc extends StatelessWidget {
   const _Disc({required this.mark});
 
   final Mark mark;
 
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(painter: _DiscPainter(mark), child: const SizedBox.expand());
+  Widget build(BuildContext context) => PropPicture(
+    asset: propPath(mark == Mark.child ? 'disc_star' : 'disc_moon'),
+    fallback: _DiscPainter(mark),
+  );
 }
 
 class _DiscPainter extends CustomPainter {

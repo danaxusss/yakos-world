@@ -13,6 +13,7 @@ class SongItem {
     required this.color,
     required this.clip,
     this.language,
+    this.testing = false,
   });
 
   factory SongItem.fromJson(Map<String, dynamic> json) {
@@ -24,6 +25,7 @@ class SongItem {
     final language = json['language'];
     if (id is! String ||
         picture is! String ||
+        !picture.startsWith('assets/') ||
         color is! String ||
         clip is! String ||
         titles is! Map) {
@@ -51,13 +53,14 @@ class SongItem {
       color: parseHexColor(color),
       clip: clip,
       language: language as String?,
+      testing: json['testing'] == true,
     );
   }
 
   final String id;
   final Map<String, String> titles;
 
-  /// A placeholder picture (emoji) until illustrated covers exist.
+  /// Full asset path, for example `assets/pictures/songs/bells.png`.
   final String picture;
   final Color color;
 
@@ -66,6 +69,10 @@ class SongItem {
 
   /// Language that is sung, or null for a tune without words.
   final String? language;
+
+  /// Waiting for the rights holder's permission: the recording is not in the
+  /// repository, so only private test builds have it.
+  final bool testing;
 
   bool get isTune => language == null;
 
@@ -94,11 +101,23 @@ class SongBoxPack {
   static const String assetPath = 'assets/content/music/song_box.json';
 
   static Future<SongBoxPack> load({AssetBundle? bundle}) async {
-    final text = await (bundle ?? rootBundle).loadString(assetPath);
-    return SongBoxPack.fromJson(jsonDecode(text) as Map<String, dynamic>);
+    final assets = bundle ?? rootBundle;
+    final text = await assets.loadString(assetPath);
+    final pack = SongBoxPack.fromJson(jsonDecode(text) as Map<String, dynamic>);
+    if (!pack.songs.any((s) => s.testing)) return pack;
+    final manifest = await AssetManifest.loadFromAssetBundle(assets);
+    return pack.withBundled(manifest.listAssets().toSet());
   }
 
   final List<SongItem> songs;
+
+  /// Leaves out testing songs whose recording is not in this build.
+  SongBoxPack withBundled(Set<String> assets) => SongBoxPack(
+    songs: [
+      for (final song in songs)
+        if (!song.testing || assets.contains(song.clip)) song,
+    ],
+  );
 
   /// Order for a child playing in [lang]: songs sung in their language
   /// first, then tunes without words, then songs in other languages.

@@ -21,6 +21,17 @@ SurahPack loadPack() => SurahPack.fromJson(
       as Map<String, dynamic>,
 );
 
+/// Keeps the clips it was asked to play, in order.
+class ClipVoice extends RecordingVoice {
+  final List<String> clips = [];
+
+  @override
+  Future<void> say(Utterance utterance, {required String language}) async {
+    clips.addAll(utterance.clips);
+    await Future<void>.delayed(const Duration(seconds: 1));
+  }
+}
+
 void main() {
   group('surah pack', () {
     final pack = loadPack();
@@ -55,6 +66,10 @@ void main() {
       expect(
         pack.ayahClip(ikhlas, ikhlas.ayat.first),
         'assets/audio/quran/warsh/112001.mp3',
+      );
+      expect(
+        pack.echoClip(ikhlas, ikhlas.ayat.first),
+        'assets/audio/quran/warsh/112001_echo.mp3',
       );
     });
 
@@ -160,5 +175,106 @@ void main() {
     expect(celebrated, isTrue);
     expect((await StickerBook.load(db, profile.id)).has('noor_surahs'), isTrue);
     await tester.pump(const Duration(seconds: 5));
+  });
+
+  group('recorded recitation', () {
+    const base = 'assets/audio/quran/warsh';
+
+    Future<(AppDatabase, ClipVoice)> open(
+      WidgetTester tester, {
+      String? setting,
+    }) async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final profile = await db.addProfile(name: 'Y', ageBand: 'curiousMinds');
+      if (setting != null) await db.writeSetting(repeatAfterMeKey, setting);
+      final voice = ClipVoice();
+      final pack = loadPack();
+      await tester.pumpWidget(
+        AppServices(
+          db: db,
+          voice: voice,
+          settings: AppSettings(db, profiles: [profile]),
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: RecitationScreen(
+              pack: pack,
+              surah: pack.surahs[1],
+              hasClip: (_) async => true,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return (db, voice);
+    }
+
+    Future<void> listen(WidgetTester tester, int seconds) async {
+      for (var i = 0; i < seconds; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+    }
+
+    Future<void> stop(WidgetTester tester) async {
+      await tester.tap(find.byIcon(Icons.pause_rounded));
+      await tester.pump(const Duration(seconds: 2));
+    }
+
+    testWidgets('basmala first, then each ayah and its echo', (tester) async {
+      final (_, voice) = await open(tester);
+      await tester.tap(find.byIcon(Icons.play_arrow_rounded));
+      await listen(tester, 6);
+      expect(voice.clips.take(5), [
+        '$base/112000.mp3',
+        '$base/112000_echo.mp3',
+        '$base/112001.mp3',
+        '$base/112001_echo.mp3',
+        '$base/112002.mp3',
+      ]);
+      await stop(tester);
+    });
+
+    testWidgets('repeat-after-me can be turned off, and stays off', (
+      tester,
+    ) async {
+      final (db, voice) = await open(tester);
+      await tester.tap(find.byIcon(Icons.record_voice_over_rounded));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.voice_over_off_rounded), findsOneWidget);
+      expect(await db.readSetting(repeatAfterMeKey), 'off');
+      await tester.tap(find.byIcon(Icons.play_arrow_rounded));
+      await listen(tester, 4);
+      expect(voice.clips.take(3), [
+        '$base/112000.mp3',
+        '$base/112001.mp3',
+        '$base/112002.mp3',
+      ]);
+      await stop(tester);
+    });
+
+    testWidgets('the saved choice is used; tapping an ayah skips the basmala', (
+      tester,
+    ) async {
+      final (_, voice) = await open(tester, setting: 'off');
+      expect(find.byIcon(Icons.voice_over_off_rounded), findsOneWidget);
+      await tester.tap(find.byType(AyahView).first);
+      await listen(tester, 3);
+      expect(voice.clips.take(2), ['$base/112001.mp3', '$base/112002.mp3']);
+      await stop(tester);
+    });
+
+    test('every line of every surah has a reciter clip and an echo', () {
+      final pack = loadPack();
+      for (final s in pack.surahs) {
+        for (final clip in [
+          pack.basmalaClip(s),
+          pack.basmalaEchoClip(s),
+          for (final a in s.ayat) ...[pack.ayahClip(s, a), pack.echoClip(s, a)],
+        ]) {
+          expect(File(clip).existsSync(), isTrue, reason: clip);
+        }
+      }
+    });
   });
 }

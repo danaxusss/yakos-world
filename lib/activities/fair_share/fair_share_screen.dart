@@ -12,6 +12,7 @@ import '../../content/numerals.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/friend_game_bar.dart';
+import '../../widgets/prop_picture.dart';
 import '../feed_camel/feed_camel_screen.dart' show DateFruit;
 import 'fair_share.dart';
 
@@ -380,21 +381,24 @@ class _PlateState extends State<_Plate> with SingleTickerProviderStateMixin {
                     button: true,
                     label: l10n.fairSharePlate,
                     child: Material(
-                      color: Colors.white,
-                      shape: const StadiumBorder(
-                        side: BorderSide(color: Color(0xFF2B7A9B), width: 6),
-                      ),
-                      elevation: 3,
+                      type: MaterialType.transparency,
                       child: InkWell(
                         key: ValueKey('plate${widget.index}'),
-                        customBorder: const StadiumBorder(),
+                        customBorder: const OvalBorder(),
                         onTap: widget.onTap,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: LayoutBuilder(
-                            builder: (context, box) => _dates(
-                              plateDateSize(box.biggest, widget.capacity),
-                              l10n.fairShareTakeBack,
+                        child: PropPicture(
+                          asset: propPath('plate'),
+                          fallback: const _PlatePainter(),
+                          fit: BoxFit.fill,
+                          child: FractionallySizedBox(
+                            // The cream middle of the painted plate.
+                            widthFactor: 0.56,
+                            heightFactor: 0.56,
+                            child: LayoutBuilder(
+                              builder: (context, box) => _dates(
+                                plateDateSize(box.biggest, widget.capacity),
+                                l10n.fairShareTakeBack,
+                              ),
                             ),
                           ),
                         ),
@@ -442,6 +446,27 @@ class _PlateState extends State<_Plate> with SingleTickerProviderStateMixin {
       ],
     ),
   );
+}
+
+/// A plain plate, if the picture is missing.
+class _PlatePainter extends CustomPainter {
+  const _PlatePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final plate = (Offset.zero & size).deflate(4);
+    canvas.drawOval(plate, Paint()..color = Colors.white);
+    canvas.drawOval(
+      plate,
+      Paint()
+        ..color = const Color(0xFF2B7A9B)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 6,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_PlatePainter old) => false;
 }
 
 /// The dates still to share. Tapping one reminds the child to tap a plate.

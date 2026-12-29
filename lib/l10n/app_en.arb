@@ -1344,6 +1344,14 @@
   "@noorSurahDone": {
     "description": "Spoken when the child has listened to every ayah. Encouragement only, never a score."
   },
+  "noorRepeatOn": "Repeat after me: on",
+  "@noorRepeatOn": {
+    "description": "Screen-reader label of the surah player's repeat-after-me button while it is on (a child repeats each ayah). Tapping turns it off."
+  },
+  "noorRepeatOff": "Repeat after me: off",
+  "@noorRepeatOff": {
+    "description": "Same button while repeat-after-me is off (only the reciter is heard). Tapping turns it on."
+  },
   "noorRecitationPending": "The recorded Warsh recitation is coming soon. Until then, read along with your child.",
   "@noorRecitationPending": {
     "description": "Note for parents while the qari's recitation is not recorded yet. Quran is never read by the computer voice."
@@ -1946,5 +1954,29 @@
   "closeAppButton": "Close Yako's World",
   "@closeAppButton": {
     "description": "Button in the parent area that closes the app on a computer."
+  },
+  "pointerSizeSetting": "Mouse pointer size",
+  "@pointerSizeSetting": {
+    "description": "Setting for how big the mouse pointer is."
+  },
+  "pointerSizeNote": "A bigger pointer is easier for little ones to follow.",
+  "@pointerSizeNote": {
+    "description": "Explains the mouse pointer size setting to the parent."
+  },
+  "pointerNormal": "Normal",
+  "@pointerNormal": {
+    "description": "Mouse pointer size: the computer's own pointer."
+  },
+  "pointerBig": "Big",
+  "@pointerBig": {
+    "description": "Mouse pointer size, one step above normal."
+  },
+  "pointerBigger": "Bigger",
+  "@pointerBigger": {
+    "description": "Mouse pointer size, two steps above normal."
+  },
+  "pointerHuge": "Huge",
+  "@pointerHuge": {
+    "description": "Largest mouse pointer size."
   }
 }

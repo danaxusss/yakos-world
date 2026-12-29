@@ -12,6 +12,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
 import '../../widgets/friend_game_bar.dart';
+import '../../widgets/prop_picture.dart';
 import 'feed_camel.dart';
 import '../../content/numerals.dart';
 
@@ -382,8 +383,10 @@ class _BowlState extends State<_Bowl> with SingleTickerProviderStateMixin {
               scale: widget.full ? 1.05 : 1,
               duration: const Duration(milliseconds: 300),
               curve: Curves.elasticOut,
-              child: CustomPaint(
-                painter: const _BowlPainter(),
+              child: PropPicture(
+                asset: propPath('bowl_plain'),
+                fallback: const _BowlPainter(),
+                fit: BoxFit.fill,
                 child: LayoutBuilder(
                   builder: (context, c) => Stack(
                     children: [

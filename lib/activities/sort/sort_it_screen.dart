@@ -11,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../profiles/age_band.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/big_round_button.dart';
+import '../../widgets/prop_picture.dart';
 import '../../widgets/yako_image.dart';
 import '../picture_choice/picture.dart';
 import '../picture_choice/picture_game.dart' show colorName, shapeName;
@@ -414,6 +415,63 @@ class _ThingState extends State<_Thing> with SingleTickerProviderStateMixin {
 
 /// A basket: shows its colour or shape on the front, glows while a thing is
 /// dragged over it, and holds what was sorted into it.
+/// A woven basket stretched to its space, with room inside for the sign and
+/// the sorted things.
+class _BasketFrame extends StatelessWidget {
+  const _BasketFrame({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: minTouchTarget),
+    child: LayoutBuilder(
+      builder: (context, box) => PropPicture(
+        asset: propPath('basket'),
+        fallback: const _BasketPainter(),
+        fit: BoxFit.fill,
+        child: Padding(
+          // Below the rim and inside the curved sides.
+          padding: EdgeInsets.fromLTRB(
+            box.maxWidth * 0.12,
+            box.maxHeight * 0.36,
+            box.maxWidth * 0.12,
+            box.maxHeight * 0.06,
+          ),
+          child: child,
+        ),
+      ),
+    ),
+  );
+}
+
+/// A plain basket, if the picture is missing.
+class _BasketPainter extends CustomPainter {
+  const _BasketPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final body = RRect.fromRectAndCorners(
+      (Offset.zero & size).deflate(3),
+      topLeft: const Radius.circular(12),
+      topRight: const Radius.circular(12),
+      bottomLeft: const Radius.circular(40),
+      bottomRight: const Radius.circular(40),
+    );
+    canvas.drawRRect(body, Paint()..color = const Color(0xFFE9D3A3));
+    canvas.drawRRect(
+      body,
+      Paint()
+        ..color = const Color(0xFF9B6B3A)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BasketPainter old) => false;
+}
+
 class _BasketView extends StatelessWidget {
   const _BasketView({
     required this.basket,
@@ -443,72 +501,69 @@ class _BasketView extends StatelessWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onTap,
-              child: AnimatedContainer(
+              child: AnimatedScale(
+                scale: hovering ? 1.05 : 1,
                 duration: const Duration(milliseconds: 150),
-                constraints: const BoxConstraints(minHeight: minTouchTarget),
-                decoration: BoxDecoration(
-                  color: hovering
-                      ? const Color(0xFFF6E3B4)
-                      : const Color(0xFFE9D3A3),
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(12),
-                    bottom: Radius.circular(40),
-                  ),
-                  border: Border.all(
-                    color: const Color(0xFF9B6B3A),
-                    width: hovering ? 8 : 5,
-                  ),
-                ),
-                padding: const EdgeInsets.all(10),
-                child: LayoutBuilder(
-                  builder: (context, box) {
-                    final sign = SizedBox.square(
-                      dimension: 64,
-                      child: CustomPaint(painter: _BasketSign(basket)),
-                    );
-                    final sorted = [
-                      for (final item in items)
-                        SizedBox.square(
-                          dimension: 44,
-                          child: PictureView(item.picture),
+                child: _BasketFrame(
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final sign = SizedBox.square(
+                        dimension: 64,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFFFDF5),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(5),
+                            child: CustomPaint(painter: _BasketSign(basket)),
+                          ),
                         ),
-                    ];
-                    // A short basket (a phone held sideways): the sign at
-                    // the start and the sorted things beside it, scaled
-                    // down to stay inside the basket.
-                    if (box.maxHeight < 64 + 6 + 44) {
-                      return Row(
-                        children: [
-                          FittedBox(child: sign),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                spacing: 4,
-                                children: sorted,
+                      );
+                      final sorted = [
+                        for (final item in items)
+                          SizedBox.square(
+                            dimension: 44,
+                            child: PictureView(item.picture),
+                          ),
+                      ];
+                      // A short basket (a phone held sideways): the sign at
+                      // the start and the sorted things beside it, scaled
+                      // down to stay inside the basket.
+                      if (box.maxHeight < 64 + 6 + 44) {
+                        return Row(
+                          children: [
+                            FittedBox(child: sign),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  spacing: 4,
+                                  children: sorted,
+                                ),
                               ),
+                            ),
+                          ],
+                        );
+                      }
+                      return Column(
+                        children: [
+                          sign,
+                          const SizedBox(height: 6),
+                          Expanded(
+                            child: Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 4,
+                              runSpacing: 4,
+                              children: sorted,
                             ),
                           ),
                         ],
                       );
-                    }
-                    return Column(
-                      children: [
-                        sign,
-                        const SizedBox(height: 6),
-                        Expanded(
-                          child: Wrap(
-                            alignment: WrapAlignment.center,
-                            spacing: 4,
-                            runSpacing: 4,
-                            children: sorted,
-                          ),
-                        ),
-                      ],
-                    );
-                  },
+                    },
+                  ),
                 ),
               ),
             ),

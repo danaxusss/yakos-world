@@ -1004,6 +1004,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noorSurahDone => 'Masha\'Allah! You listened to the whole surah.';
 
   @override
+  String get noorRepeatOn => 'Repeat after me: on';
+
+  @override
+  String get noorRepeatOff => 'Repeat after me: off';
+
+  @override
   String get noorRecitationPending =>
       'The recorded Warsh recitation is coming soon. Until then, read along with your child.';
 
@@ -1455,4 +1461,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get closeAppButton => 'Close Yako\'s World';
+
+  @override
+  String get pointerSizeSetting => 'Mouse pointer size';
+
+  @override
+  String get pointerSizeNote =>
+      'A bigger pointer is easier for little ones to follow.';
+
+  @override
+  String get pointerNormal => 'Normal';
+
+  @override
+  String get pointerBig => 'Big';
+
+  @override
+  String get pointerBigger => 'Bigger';
+
+  @override
+  String get pointerHuge => 'Huge';
 }

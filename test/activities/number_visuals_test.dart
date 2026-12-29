@@ -83,7 +83,7 @@ void main() {
     );
   });
 
-  testWidgets('number train carriages fill their slot on a phone', (
+  testWidgets('number train wagons are big and couple together on a phone', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -99,17 +99,14 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final one = tester.getSize(
+    Rect wagon(String number) => tester.getRect(
       find
-          .ancestor(of: find.text('1'), matching: find.byType(DecoratedBox))
-          .at(1),
+          .ancestor(of: find.text(number), matching: find.byType(AspectRatio))
+          .first,
     );
-    final gap = tester.getSize(
-      find
-          .ancestor(of: find.text('?'), matching: find.byType(DecoratedBox))
-          .at(1),
-    );
-    expect(one.width, greaterThan(100));
-    expect(gap.width, one.width);
+    // As tall as the space allows, in their own shape, buffer to buffer.
+    expect(wagon('1').height, greaterThan(60));
+    expect(wagon('?').width, closeTo(wagon('1').width, 0.5));
+    expect(wagon('2').left, closeTo(wagon('1').right, 0.5));
   });
 }
