@@ -382,17 +382,24 @@ class _StoryScreenState extends State<StoryScreen> {
       StoryInteractionType.count => objectSize + 12,
       StoryInteractionType.tap => 0.0,
     };
-    final characterHeight = (height - band - 24).clamp(80.0, 280.0);
+    final characterHeight = (height - band - 32).clamp(80.0, 320.0);
     // Scaled down, never cut, on small screens.
     final characters = FittedBox(
       fit: BoxFit.scaleDown,
+      alignment: band == 0 ? Alignment.bottomCenter : Alignment.center,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           for (var i = 0; i < page.characters.length; i++)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 28),
+              // Someone drawn to the waist stands behind the page's lower edge.
+              padding: EdgeInsets.fromLTRB(
+                28,
+                0,
+                28,
+                band == 0 && !_waistUp(session, i) ? 24 : 0,
+              ),
               child: _character(session, i, characterHeight),
             ),
         ],
@@ -414,7 +421,7 @@ class _StoryScreenState extends State<StoryScreen> {
           ),
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: EdgeInsets.only(top: 8, bottom: band == 0 ? 0 : 8),
             child: characters,
           ),
         ),
@@ -463,6 +470,11 @@ class _StoryScreenState extends State<StoryScreen> {
       child: child,
     );
   }
+
+  bool _waistUp(StorySession session, int i) => characterAsset(
+    session.page.characters[i].who,
+    session.pictureOf(i),
+  ).endsWith('yako/values_ramadan_lantern.png');
 
   Widget _character(StorySession session, int i, double height) {
     final character = session.page.characters[i];
