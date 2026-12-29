@@ -123,6 +123,9 @@ def ui_clips(lang):
     for key, text in arb.items():
         if key.startswith("@") or "{" in text:
             continue
+        # Games shown in one language only need no recording in the others.
+        if lang != "en" and key.startswith("rhymePairs"):
+            continue
         yield audio(lang, "ui", key), text
 
 
@@ -352,6 +355,15 @@ def rhyme_clips(lang):
             yield audio(lang, "rhymes", f"{rhyme['id']}_{i}"), line.strip()
 
 
+def rhyme_pair_clips(lang):
+    """Rhyme pairs (English only): one clip per word, some shared with other games."""
+    path = f"assets/content/rhyme_pairs/{lang}.json"
+    if os.path.exists(path):
+        for pair in load(path)["pairs"]:
+            for word in pair["words"]:
+                yield f"assets/audio/{lang}/{word['clip']}.mp3", word["word"]
+
+
 def book_clips(lang):
     """books/<id>_0.mp3 is the title on the cover, then one clip per page."""
     for name in load("assets/content/books/shelf.json")["books"]:
@@ -386,6 +398,7 @@ SOURCES = [
     connect_dots_clips,
     tifinagh_clips,
     rhyme_clips,
+    rhyme_pair_clips,
     book_clips,
 ]
 

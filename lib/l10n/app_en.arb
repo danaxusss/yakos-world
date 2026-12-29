@@ -1254,6 +1254,22 @@
       }
     }
   },
+  "rhymePairsTitle": "Rhyme pairs",
+  "@rhymePairsTitle": {
+    "description": "Name of the English rhyming activity (cat and hat), spoken when its tile is tapped. Shown in English only."
+  },
+  "rhymePairsInstruction": "Tap two pictures that rhyme.",
+  "@rhymePairsInstruction": {
+    "description": "Spoken instruction of the rhyme pairs game."
+  },
+  "rhymePairsMatch": "They rhyme!",
+  "@rhymePairsMatch": {
+    "description": "Said after the two words of a rhyming pair."
+  },
+  "rhymePairsNoMatch": "Hmm, these two do not rhyme. Listen again.",
+  "@rhymePairsNoMatch": {
+    "description": "Said gently after two words that do not rhyme."
+  },
   "sightWordsTitle": "Tricky words",
   "@sightWordsTitle": {
     "description": "Name of the English sight words activity, spoken when its tile is tapped."

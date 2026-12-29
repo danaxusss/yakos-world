@@ -19,6 +19,7 @@ import 'number_choice/number_train.dart';
 import 'picture_pick/picture_pick_games.dart';
 import 'picture_pick/picture_pick_screen.dart';
 import 'positions/positions_screen.dart';
+import 'rhyme_pairs/rhyme_pairs_screen.dart';
 import 'spot_difference/spot_difference_screen.dart';
 import 'tictactoe/tictactoe_screen.dart';
 import 'tower/tower_screen.dart';
@@ -248,9 +249,22 @@ final ActivityEntry tifinaghLetters = ActivityEntry(
   ),
 );
 
+/// Tap two pictures whose English words rhyme, like cat and hat.
+final ActivityEntry rhymePairs = ActivityEntry(
+  id: 'rhyme_pairs',
+  titleKey: 'rhymePairsTitle',
+  title: (l10n) => l10n.rhymePairsTitle,
+  picture: Cousin.fati.asset('learning_listening'),
+  icon: Icons.hearing_rounded,
+  languages: const {'en'},
+  minBand: AgeBand.youngLearners,
+  builder: (_) => const RhymePairsScreen(),
+);
+
 final List<ActivityEntry> moreLetterGames = [
   letterBalloons,
   firstSound,
+  rhymePairs,
   tifinaghLetters,
 ];
 final List<ActivityEntry> moreNumberGames = [

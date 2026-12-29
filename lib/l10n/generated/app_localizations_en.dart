@@ -939,6 +939,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get rhymePairsTitle => 'Rhyme pairs';
+
+  @override
+  String get rhymePairsInstruction => 'Tap two pictures that rhyme.';
+
+  @override
+  String get rhymePairsMatch => 'They rhyme!';
+
+  @override
+  String get rhymePairsNoMatch => 'Hmm, these two do not rhyme. Listen again.';
+
+  @override
   String get sightWordsTitle => 'Tricky words';
 
   @override
