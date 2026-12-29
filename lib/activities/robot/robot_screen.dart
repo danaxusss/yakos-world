@@ -200,7 +200,7 @@ class _RobotScreenState extends State<RobotScreen> {
     setState(() {
       _program.add(move);
       _failedAt = -1;
-      _yako = YakoPose.thinking;
+      _yako = YakoPose.curious;
     });
   }
 
@@ -214,7 +214,7 @@ class _RobotScreenState extends State<RobotScreen> {
       } else {
         _program.removeAt(i);
       }
-      _yako = YakoPose.thinking;
+      _yako = YakoPose.curious;
     });
   }
 

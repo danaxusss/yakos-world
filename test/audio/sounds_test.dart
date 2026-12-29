@@ -15,8 +15,11 @@ void main() {
   test('every sound effect file exists', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     for (final sfx in Sfx.values) {
-      final data = await rootBundle.load(sfx.assetPath);
-      expect(data.lengthInBytes, greaterThan(1000), reason: sfx.assetPath);
+      for (var i = 0; i < sfx.variants; i++) {
+        final path = sfx.variantPath(i);
+        final data = await rootBundle.load(path);
+        expect(data.lengthInBytes, greaterThan(1000), reason: path);
+      }
     }
     final music = await rootBundle.load('assets/${DeviceSounds.musicAsset}');
     expect(music.lengthInBytes, greaterThan(10000));

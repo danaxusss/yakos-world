@@ -37,7 +37,7 @@ enum CousinMotion {
     Duration(milliseconds: 900),
     body: 'pose_jumping',
     face: 'expression_laughing',
-    sound: Sfx.celebrate,
+    sound: Sfx.whoosh,
   ),
 
   /// Quick little bounces while clapping.
@@ -45,7 +45,7 @@ enum CousinMotion {
     Duration(milliseconds: 800),
     body: 'pose_clapping',
     face: 'expression_proud',
-    sound: Sfx.star,
+    sound: Sfx.tap,
   ),
 
   /// Two happy hops with a lean: a finished game.
@@ -53,7 +53,7 @@ enum CousinMotion {
     Duration(milliseconds: 1100),
     body: 'pose_thumbs_up',
     face: 'expression_laughing',
-    sound: Sfx.correct,
+    sound: Sfx.giggle,
   ),
 
   /// A slow tilt from side to side.

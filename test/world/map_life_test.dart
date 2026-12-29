@@ -79,7 +79,7 @@ void main() {
     await tester.tapAt(scene.sun);
     await tester.tapAt(const Offset(600, 330));
     await tester.tapAt(scene.boat(0));
-    expect(sounds.played, [Sfx.star, Sfx.flip, Sfx.correct]);
+    expect(sounds.played, [Sfx.tap, Sfx.flip, Sfx.whoosh]);
     // The reactions play out and then the map rests again.
     await tester.pumpAndSettle();
     expect(tester.hasRunningAnimations, isFalse);

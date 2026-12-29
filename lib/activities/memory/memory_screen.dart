@@ -104,7 +104,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
         }
       case FlipOutcome.different:
         _say(word, [wordClip]);
-        _yako = YakoPose.thinking;
+        // Looking and remembering is the game, not a mistake: no sound.
+        _yako = YakoPose.curious;
         _turnBack = Timer(const Duration(milliseconds: 1400), () {
           if (!mounted) return;
           setState(() {
