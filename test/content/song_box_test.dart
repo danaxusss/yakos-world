@@ -24,7 +24,9 @@ void main() {
 
   test('every song plays a credited file that exists', () {
     for (final song in pack.songs) {
-      expect(File(song.clip).existsSync(), isTrue, reason: song.clip);
+      if (!song.testing) {
+        expect(File(song.clip).existsSync(), isTrue, reason: song.clip);
+      }
       expect(credits.any((c) => c.covers(song.clip)), isTrue, reason: song.id);
     }
   });
@@ -46,6 +48,12 @@ void main() {
       'CC BY-SA 4.0',
     };
     for (final credit in credits) {
+      if (credit.files.every(
+        (f) => f.startsWith('assets/audio/songs/testing/'),
+      )) {
+        expect(credit.licence, 'Permission pending', reason: credit.work);
+        continue;
+      }
       final isSong = credit.files.any(
         (f) =>
             f.startsWith('assets/audio/songs/') ||
@@ -55,6 +63,23 @@ void main() {
         expect(allowed, contains(credit.licence), reason: credit.work);
       }
     }
+  });
+
+  test('a song waiting for permission shows only when it is bundled', () {
+    for (final song in pack.songs) {
+      expect(
+        song.testing,
+        song.clip.startsWith('assets/audio/songs/testing/'),
+        reason: song.id,
+      );
+    }
+    final waiting = pack.songs.firstWhere((s) => s.testing);
+    expect(pack.withBundled({}).songs, isNot(contains(waiting)));
+    expect(pack.withBundled({waiting.clip}).songs, contains(waiting));
+    expect(
+      pack.withBundled({}).songs.length,
+      pack.songs.where((s) => !s.testing).length,
+    );
   });
 
   test("songs in the child's language come first, then tunes", () {

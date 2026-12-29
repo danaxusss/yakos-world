@@ -34,5 +34,8 @@ assets/audio/quran/warsh/*.mp3
 !assets/audio/quran/warsh/112*.mp3
 !assets/audio/quran/warsh/113*.mp3
 !assets/audio/quran/warsh/114*.mp3
+
+# Songs waiting for the rights holder's permission: private test builds only.
+assets/audio/songs/testing/*.mp3
 __pycache__/
 tools/store/out/
