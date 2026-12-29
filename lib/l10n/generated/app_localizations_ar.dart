@@ -197,6 +197,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noorNamesDone => 'أحسنت! اكتشفت كل الأسماء.';
 
   @override
+  String get buildWordTitle => 'رَكِّبِ الْكَلِمَة';
+
+  @override
+  String get buildWordInstruction =>
+      'رَكِّبِ الْحُرُوفَ لِتَصْنَعَ الْكَلِمَة:';
+
+  @override
+  String get buildWordDrop => 'ضَعِ الْحَرْفَ هُنا';
+
+  @override
   String get tifinaghTitle => 'حروف تيفيناغ';
 
   @override
@@ -504,6 +514,37 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get friendSalmaHello =>
       'السلام عليكم! أنا سلمى الحمامة. هيّا نكون لطفاء معًا.';
+
+  @override
+  String get dotsGameTitle => 'لُعْبَةُ النِّقاط';
+
+  @override
+  String dotsGameInstruction(String letter) {
+    return 'ضَعِ النِّقاطَ لِتَصْنَعَ حَرْفَ $letter';
+  }
+
+  @override
+  String dotsGameMadeOther(String letter) {
+    return 'هَذا حَرْفُ $letter';
+  }
+
+  @override
+  String dotsGameChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نِقاط',
+      two: 'نُقْطَتان',
+      one: 'نُقْطَةٌ واحِدَة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dotsGameAbove => 'فَوْقَ الحَرْف';
+
+  @override
+  String get dotsGameBelow => 'تَحْتَ الحَرْف';
 
   @override
   String get harakatTitle => 'الحركات';

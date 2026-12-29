@@ -194,6 +194,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noorNamesDone => 'Well done! You found every beautiful name.';
 
   @override
+  String get buildWordTitle => 'Build the word';
+
+  @override
+  String get buildWordInstruction => 'Join the letters to build the word.';
+
+  @override
+  String get buildWordDrop => 'Drop the letter here';
+
+  @override
   String get tifinaghTitle => 'Tifinagh letters';
 
   @override
@@ -470,6 +479,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get friendSalmaHello =>
       'Peace be upon you! I\'m Salma the dove. Let\'s be kind together.';
+
+  @override
+  String get dotsGameTitle => 'The dots game';
+
+  @override
+  String dotsGameInstruction(String letter) {
+    return 'Add the dots to make $letter';
+  }
+
+  @override
+  String dotsGameMadeOther(String letter) {
+    return 'This is $letter';
+  }
+
+  @override
+  String dotsGameChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dots',
+      one: 'One dot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dotsGameAbove => 'Above the letter';
+
+  @override
+  String get dotsGameBelow => 'Below the letter';
 
   @override
   String get harakatTitle => 'Short vowels';

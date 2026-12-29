@@ -1029,5 +1029,15 @@
         "rhyme_pairs"
       ]
     ]
+  },
+  "sheet_build_word": {
+    "out": "assets/pictures/build_word",
+    "max_px": 400,
+    "rows": [
+      [
+        "door",
+        "house"
+      ]
+    ]
   }
 }

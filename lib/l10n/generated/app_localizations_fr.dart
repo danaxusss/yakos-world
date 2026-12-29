@@ -195,6 +195,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noorNamesDone => 'Bravo ! Tu as découvert tous les noms.';
 
   @override
+  String get buildWordTitle => 'Construis le mot';
+
+  @override
+  String get buildWordInstruction => 'Assemble les lettres pour former le mot.';
+
+  @override
+  String get buildWordDrop => 'Pose la lettre ici';
+
+  @override
   String get tifinaghTitle => 'Les lettres tifinagh';
 
   @override
@@ -481,6 +490,36 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get friendSalmaHello =>
       'Salam ! Je suis Salma la colombe. Soyons gentils ensemble.';
+
+  @override
+  String get dotsGameTitle => 'Le jeu des points';
+
+  @override
+  String dotsGameInstruction(String letter) {
+    return 'Mets les points pour faire $letter';
+  }
+
+  @override
+  String dotsGameMadeOther(String letter) {
+    return 'C\'est la lettre $letter';
+  }
+
+  @override
+  String dotsGameChip(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count points',
+      one: 'Un point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dotsGameAbove => 'Au-dessus de la lettre';
+
+  @override
+  String get dotsGameBelow => 'Au-dessous de la lettre';
 
   @override
   String get harakatTitle => 'Les voyelles courtes';
