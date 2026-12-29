@@ -127,6 +127,8 @@ class _MusicPadScreenState extends State<MusicPadScreen> {
                             child: Center(
                               child: YakoImage(
                                 _yako,
+                                // Only the instruments sound here.
+                                poseSounds: false,
                                 height: screen.maxHeight < 500 ? 88 : 130,
                               ),
                             ),
