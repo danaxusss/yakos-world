@@ -792,7 +792,7 @@
       [
         "lamb",
         "march_drum",
-        "caravan",
+        "-caravan",
         "sleepy_moon"
       ],
       [
@@ -865,7 +865,7 @@
         "animal_rabbit"
       ],
       [
-        "animal_camel",
+        "-animal_camel",
         "animal_penguin",
         "-turtle",
         "-bear"
@@ -873,8 +873,7 @@
     ],
     "holes": [
       "home_desert",
-      "animal_bird",
-      "animal_camel"
+      "animal_bird"
     ]
   },
   "sheet_extras_v6": {
@@ -940,5 +939,26 @@
       2048
     ],
     "join": true
+  },
+  "sheet_camels": {
+    "out": "assets/pictures/zoo_families",
+    "max_px": 480,
+    "rows": [
+      [
+        "animal_camel",
+        "-caravan"
+      ]
+    ]
+  },
+  "sheet_camels_song": {
+    "sheet": "sheet_camels",
+    "out": "assets/pictures/songs",
+    "max_px": 480,
+    "rows": [
+      [
+        "-animal_camel",
+        "caravan"
+      ]
+    ]
   }
 }

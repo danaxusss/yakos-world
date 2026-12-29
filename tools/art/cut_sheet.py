@@ -16,7 +16,8 @@ across rows; "max_px" shrinks each picture to fit that size (and runs pngquant i
 each row its own output folder; "holes" names figures
 whose enclosed page white (a basket handle, a ring) is see-through; "titles": false keeps teal figures that look like titles; "join" (with
 "row_edges") joins parts drawn above each other; "shadow" drops white
-sticker borders and grey drop shadows; "circle" cuts round stickers as clean discs that
+sticker borders and grey drop shadows; "sheet" names the
+picture file when an entry reuses another sheet; "circle" cuts round stickers as clean discs that
 keep their white die-cut rim.
 Needs Pillow, numpy and scipy.
 """
@@ -178,6 +179,7 @@ def save(im, lab, item, path, flip, max_px=None, holes=False, shadow=False):
 
 
 def cut(name, spec):
+    name = spec.get("sheet", name)
     src = os.path.join("art", "sheets", f"{name}.png")
     if not os.path.exists(src):
         # Big 4K sheets are kept as high-quality JPEGs to keep the repo small.
