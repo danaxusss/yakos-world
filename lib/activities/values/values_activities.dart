@@ -72,7 +72,7 @@ final Map<String, String> helpingStepArt = {
 /// Illustrated magic words (`assets/pictures/values/`), and existing
 /// pictures that fit a scene until its own vignette is drawn.
 const Map<String, String> valuesArt = {
-  // Feelings stories (sheet_feelings_deeds).
+  // Feelings stories (yako_scenes_09 to 12).
   'tower': 'assets/pictures/values/feel_tower.png',
   'present': 'assets/pictures/values/feel_present.png',
   'bedtime': 'assets/pictures/values/feel_bedtime.png',
@@ -80,7 +80,7 @@ const Map<String, String> valuesArt = {
   'park': 'assets/pictures/values/feel_park.png',
   'balloon': 'assets/pictures/values/feel_balloon.png',
   'puzzle': 'assets/pictures/values/feel_puzzle.png',
-  // Magic-words scenes (sheet_manners).
+  // Magic-words scenes (yako_scenes_13 to 15).
   'bump': 'assets/pictures/values/scene_bump.png',
   'toy': 'assets/pictures/values/scene_toy.png',
   'school': 'assets/pictures/values/scene_school.png',
