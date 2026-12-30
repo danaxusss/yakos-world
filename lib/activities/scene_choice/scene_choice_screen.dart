@@ -268,7 +268,9 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
     final scene = session.current;
     final asset = session.isSolved ? scene.revealAsset : scene.yakoAsset;
     // On a short screen the scene is no taller than the buttons beside it.
-    final size = isShortScreen(context) ? 160.0 : 150.0;
+    final size = isShortScreen(context)
+        ? 160.0
+        : (MediaQuery.sizeOf(context).height * 0.27).clamp(150.0, 240.0);
     final Widget child;
     if (asset != null) {
       child = Image.asset(
@@ -284,11 +286,11 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
         height: size,
         decoration: BoxDecoration(
           color: Colors.white,
-          shape: BoxShape.circle,
+          borderRadius: BorderRadius.circular(size * 0.14),
           border: Border.all(color: widget.color, width: 4),
         ),
         alignment: Alignment.center,
-        child: widget.picture(scene.icon!, size * 0.64),
+        child: widget.picture(scene.icon!, size - 14),
       );
     }
     final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
