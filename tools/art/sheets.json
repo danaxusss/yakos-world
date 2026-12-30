@@ -56,7 +56,7 @@
         "eid_sweets"
       ],
       [
-        "eid_visit",
+        "-eid_visit",
         "creation_sun",
         "creation_moon",
         "creation_stars",
@@ -296,88 +296,6 @@
       ]
     ]
   },
-  "sheet_feelings_deeds": {
-    "out": "assets/pictures/values",
-    "rows": [
-      [
-        "feel_tower",
-        "feel_present",
-        "feel_bedtime",
-        "feel_drawing"
-      ],
-      [
-        "feel_park",
-        "feel_balloon",
-        "feel_puzzle",
-        "deed_share"
-      ],
-      [
-        "deed_help",
-        "deed_tidy",
-        "deed_plants",
-        "deed_animals"
-      ],
-      [
-        "deed_thanks",
-        "deed_clean"
-      ]
-    ],
-    "max_px": 640
-  },
-  "sheet_manners": {
-    "out": "assets/pictures/values",
-    "max_px": 640,
-    "rows": [
-      [
-        "scene_bump",
-        "scene_toy",
-        "scene_school",
-        "scene_talking"
-      ],
-      [
-        "scene_water",
-        "scene_coat",
-        "scene_spill",
-        "scene_new_friend"
-      ],
-      [
-        "scene_market",
-        "scene_neighbour",
-        "-family",
-        "scene_djellaba"
-      ]
-    ]
-  },
-  "sheet_helping": {
-    "out": "assets/pictures/values",
-    "max_px": 640,
-    "rows": [
-      [
-        "step_pick_up",
-        "step_in_box",
-        "step_close_lid",
-        "step_on_shelf"
-      ],
-      [
-        "step_tablecloth",
-        "step_plates",
-        "step_bread",
-        "step_call_family"
-      ],
-      [
-        "step_fill_can",
-        "step_carry_can",
-        "step_pour",
-        "step_bloom"
-      ],
-      [
-        "step_wash_hands",
-        "step_break_bread",
-        "step_give_piece",
-        "step_eat_together"
-      ]
-    ]
-  },
   "sheet_props_v4": {
     "out": "assets/pictures/props",
     "max_px": 512,
@@ -523,8 +441,8 @@
       [
         "stamps",
         "colors",
-        "values_feelings",
-        "values_manners"
+        "-values_feelings",
+        "-values_manners"
       ],
       [
         "values_helping",
@@ -1284,7 +1202,7 @@
       ],
       [
         "mouth",
-        "nose"
+        "-nose"
       ]
     ],
     "max_px": 640,
@@ -1382,7 +1300,7 @@
       ],
       [
         "play",
-        "give"
+        "-give"
       ]
     ],
     "max_px": 640,
@@ -1393,7 +1311,7 @@
     "out": "assets/pictures/noor/kind",
     "rows": [
       [
-        "walk_past",
+        "-walk_past",
         "thanks"
       ],
       [
@@ -1502,5 +1420,227 @@
     ],
     "max_px": 512,
     "titles": false
+  },
+  "yako_scenes_11": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "feel_puzzle",
+        "-deed_share"
+      ],
+      [
+        "deed_help",
+        "deed_tidy"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_12": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "deed_plants",
+        "deed_animals"
+      ],
+      [
+        "deed_thanks",
+        "deed_clean"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_13": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "-scene_bump",
+        "scene_toy"
+      ],
+      [
+        "scene_school",
+        "scene_talking"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_14": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "scene_water",
+        "scene_coat"
+      ],
+      [
+        "scene_spill",
+        "scene_new_friend"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_15": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "scene_market",
+        "scene_neighbour"
+      ],
+      [
+        "scene_djellaba",
+        "step_pick_up"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_16": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "step_in_box",
+        "step_close_lid"
+      ],
+      [
+        "step_on_shelf",
+        "step_tablecloth"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_17": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "step_plates",
+        "step_bread"
+      ],
+      [
+        "step_call_family",
+        "step_fill_can"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_18": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "step_carry_can",
+        "step_pour"
+      ],
+      [
+        "step_bloom",
+        "step_wash_hands"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_19": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "step_break_bread",
+        "step_give_piece"
+      ],
+      [
+        "step_eat_together",
+        "-eid_visit"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_19_v2": {
+    "sheet": "yako_scenes_19",
+    "out": "assets/pictures/noor/v2",
+    "rows": [
+      [
+        "-step_break_bread",
+        "-step_give_piece"
+      ],
+      [
+        "-step_eat_together",
+        "eid_visit"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_20": {
+    "out": "assets/pictures/stickers/games",
+    "rows": [
+      [
+        "values_feelings",
+        "values_manners"
+      ]
+    ],
+    "max_px": 384,
+    "titles": false,
+    "circle": true
+  },
+  "yako_scenes_22": {
+    "out": "assets/pictures/noor/wudu",
+    "rows": [
+      [
+        "-give",
+        "-walk_past"
+      ],
+      [
+        "nose",
+        "-ruku"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_23": {
+    "out": "assets/pictures/values",
+    "rows": [
+      [
+        "deed_share",
+        "scene_bump"
+      ],
+      [
+        "-give",
+        "-walk_past"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
+  },
+  "yako_scenes_23_kind": {
+    "sheet": "yako_scenes_23",
+    "out": "assets/pictures/noor/kind",
+    "rows": [
+      [
+        "-deed_share",
+        "-scene_bump"
+      ],
+      [
+        "give",
+        "walk_past"
+      ]
+    ],
+    "max_px": 640,
+    "titles": false,
+    "panels": true
   }
 }

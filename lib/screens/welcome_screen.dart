@@ -6,7 +6,7 @@ import '../l10n/generated/app_localizations.dart';
 import 'parent_area_screen.dart';
 import 'profile_editor_screen.dart';
 
-/// Welcome illustration (from Nouredine's art, see art/sheets/welcome.png).
+/// Welcome illustration (from Nouredine's art, see art/sheets/welcome.jpg).
 const String welcomePicture = 'assets/pictures/scenes/welcome.jpg';
 
 /// First launch, for a parent: pick the language and add the first child.
