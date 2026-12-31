@@ -119,6 +119,12 @@
   },
   "sheet_friends": {
     "out": "assets/characters/friends",
+    "hole_at": {
+      "jamal_standing": [[0.41, 0.82], [0.555, 0.445]],
+      "jamal_waving": [[0.41, 0.82], [0.42, 0.455]],
+      "jamal_cheering": [[0.37, 0.43]],
+      "jamal_laughing": [[0.41, 0.82], [0.535, 0.445]]
+    },
     "rows": [
       [
         "kiki_standing",
