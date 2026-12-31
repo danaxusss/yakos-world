@@ -1,4 +1,5 @@
 import 'cousins.dart';
+import 'painted_scenes.dart';
 
 /// Yako and his cousins: everyone a child can choose as the main character.
 enum GameCharacter {
@@ -88,7 +89,7 @@ class Cast {
   String picture(String asset) {
     if (isStandard) return asset;
     final own = _own.firstMatch(asset);
-    if (own == null) return asset;
+    if (own == null) return paintedPicture(hero, asset);
     final role = GameCharacter.byName(own[1])!;
     final actor = playing(role);
     if (actor == role) return asset;
@@ -152,7 +153,7 @@ class Cast {
   CastLine? line(String key) {
     if (isStandard) return null;
     if (key == 'homeGreeting') return CastLine('castHello', [hero]);
-    // The praise also follows the short tales, whose pictures show Yako.
+    // The recorded praise names Yako.
     if (key == 'valuesFeelingsPraise') return const CastLine('praiseGreat');
     final found = _lines[key];
     if (found == null) return null;

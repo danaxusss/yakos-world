@@ -1,0 +1,283 @@
+{
+ "01": {
+  "rows": [
+   [
+    "noor/wudu/bismillah",
+    "noor/wudu/arms"
+   ],
+   [
+    "noor/wudu/ears",
+    "noor/wudu/face"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "02": {
+  "rows": [
+   [
+    "noor/wudu/feet",
+    "noor/wudu/head"
+   ],
+   [
+    "noor/wudu/mouth",
+    "noor/wudu/nose"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "03": {
+  "rows": [
+   [
+    "noor/dua/eating",
+    "noor/dua/leaving_home"
+   ],
+   [
+    "noor/dua/sleeping",
+    "noor/dua/waking"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "04": {
+  "rows": [
+   [
+    "noor/kind/carry",
+    "noor/kind/eat_dirty"
+   ],
+   [
+    "noor/kind/grab",
+    "noor/kind/help"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "05": {
+  "rows": [
+   [
+    "noor/kind/keep",
+    "noor/kind/play"
+   ],
+   [
+    "noor/kind/share",
+    "noor/kind/thanks"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "06": {
+  "rows": [
+   [
+    "noor/kind/walk_away",
+    "noor/kind/wash"
+   ],
+   [
+    "noor/kind/give",
+    "noor/kind/walk_past"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "07": {
+  "rows": [
+   [
+    "values/deed_animals",
+    "values/deed_clean"
+   ],
+   [
+    "values/deed_help",
+    "values/deed_plants"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "08": {
+  "rows": [
+   [
+    "values/deed_thanks",
+    "values/deed_tidy"
+   ],
+   [
+    "values/feel_balloon",
+    "values/feel_bedtime"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "09": {
+  "rows": [
+   [
+    "values/feel_drawing",
+    "values/feel_present"
+   ],
+   [
+    "values/feel_puzzle",
+    "values/feel_tower"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "10": {
+  "rows": [
+   [
+    "values/help_set_table",
+    "values/help_tidy_toys"
+   ],
+   [
+    "values/help_water_plant",
+    "values/scene_coat"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "11": {
+  "rows": [
+   [
+    "values/scene_market",
+    "values/scene_neighbour"
+   ],
+   [
+    "values/scene_new_friend",
+    "values/scene_school"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "12": {
+  "rows": [
+   [
+    "values/scene_spill",
+    "values/scene_talking"
+   ],
+   [
+    "values/scene_water",
+    "values/step_bloom"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "13": {
+  "rows": [
+   [
+    "values/step_bread",
+    "values/step_break_bread"
+   ],
+   [
+    "values/step_call_family",
+    "values/step_carry_can"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "14": {
+  "rows": [
+   [
+    "values/step_close_lid",
+    "values/step_fill_can"
+   ],
+   [
+    "values/step_in_box",
+    "values/step_on_shelf"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "15": {
+  "rows": [
+   [
+    "values/step_pick_up",
+    "values/step_plates"
+   ],
+   [
+    "values/step_pour",
+    "values/step_tablecloth"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "16": {
+  "rows": [
+   [
+    "values/step_wash_hands",
+    "values/word_excuse_me"
+   ],
+   [
+    "values/word_please",
+    "noor/v2/eid_visit"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "17": {
+  "rows": [
+   [
+    "values/deed_share",
+    "values/scene_bump"
+   ],
+   [
+    "values/word_sorry",
+    "values/word_hello"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "18": {
+  "rows": [
+   [
+    "values/feel_park",
+    "values/help_share_snack"
+   ],
+   [
+    "values/scene_toy",
+    "values/step_eat_together"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "19": {
+  "rows": [
+   [
+    "values/step_give_piece",
+    "values/word_thank_you"
+   ],
+   [
+    "values/scene_djellaba",
+    "-"
+   ]
+  ],
+  "kind": "panels"
+ },
+ "20": {
+  "rows": [
+   [
+    "noor/salah/takbir",
+    "noor/salah/qiyam",
+    "noor/salah/ruku"
+   ],
+   [
+    "noor/salah/sujud",
+    "noor/salah/jalsa",
+    "noor/salah/taslim"
+   ]
+  ],
+  "kind": "figures"
+ },
+ "21": {
+  "rows": [
+   [
+    "stickers/games/values_feelings",
+    "stickers/games/values_manners"
+   ]
+  ],
+  "kind": "circle"
+ },
+ "22": {
+  "rows": [
+   [
+    "stickers/games/story_fati_apple",
+    "stickers/games/story_jasmine_tidy",
+    "stickers/games/story_jawhar_ball"
+   ]
+  ],
+  "kind": "circle"
+ }
+}

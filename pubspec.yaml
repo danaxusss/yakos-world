@@ -110,6 +110,11 @@ flutter:
     - assets/pictures/stickers/
     - assets/pictures/stickers/games/
     - assets/pictures/islands/
+    - assets/pictures/heroes/yako/
+    - assets/pictures/heroes/fati/
+    - assets/pictures/heroes/jasmine/
+    - assets/pictures/heroes/jawhar/
+    - assets/pictures/heroes/lyna/
     - assets/pictures/songs/
     - assets/pictures/rhyme_pairs/
     - assets/pictures/traffic/
