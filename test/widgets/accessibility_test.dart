@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/voice.dart';
+import 'package:yakos_world/characters/cast.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/parent/dashboard_screen.dart';
 import 'package:yakos_world/screens/parent_area_screen.dart';
@@ -16,6 +17,7 @@ Future<void> pumpScreen(WidgetTester tester, Widget screen, String lang) async {
     db,
     locale: Locale(lang),
     profiles: await db.allProfiles(),
+    heroes: {for (final p in await db.allProfiles()) p.id: GameCharacter.yako},
   );
   tester.view.physicalSize = const Size(1280, 800);
   tester.view.devicePixelRatio = 1;

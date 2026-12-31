@@ -13,6 +13,7 @@ import '../widgets/yako_image.dart';
 import '../world/island_screen.dart';
 import '../world/world.dart';
 import '../world/world_map.dart';
+import 'hero_picker_screen.dart';
 import 'parent_area_screen.dart';
 import '../rewards/sticker_book_screen.dart';
 import '../app/theme.dart';
@@ -125,6 +126,18 @@ class HomeScreen extends StatelessWidget {
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => const StickerBookScreen(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  BigRoundButton(
+                    icon: Icons.face_rounded,
+                    picture: 'assets/characters/yako/app_avatar.png',
+                    label: l10n.heroChange,
+                    color: Colors.white,
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const HeroPickerScreen(),
                       ),
                     ),
                   ),

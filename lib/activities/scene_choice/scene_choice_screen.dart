@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_services.dart';
@@ -275,6 +276,9 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
     if (asset != null) {
       child = Image.asset(
         asset,
+        // The painted tales show Yako himself, so his face answers them,
+        // whoever the child plays as.
+        bundle: scene.isStory ? rootBundle : null,
         key: ValueKey('${scene.id}:$asset'),
         height: size,
         excludeFromSemantics: true,

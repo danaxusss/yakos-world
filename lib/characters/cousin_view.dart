@@ -8,6 +8,8 @@ import '../audio/sounds.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../widgets/motion_prefs.dart';
 import '../widgets/yako_motion.dart';
+import 'cast.dart';
+import 'cast_scope.dart';
 import 'cousins.dart';
 
 export 'cousins.dart' show Cousin;
@@ -364,6 +366,14 @@ class _CousinViewState extends State<CousinView>
     super.dispose();
   }
 
+  /// The height of whoever is seen in this cousin's place.
+  double _size(BuildContext context) =>
+      CastScope.of(context)
+          .playing(GameCharacter.values.byName(widget.cousin.name))
+          .cousin
+          ?.size ??
+      1;
+
   @override
   Widget build(BuildContext context) {
     final mirror = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
@@ -372,9 +382,7 @@ class _CousinViewState extends State<CousinView>
       width: widget.height * CousinView.aspectRatio,
       // A baby stands lower than the others; the box to tap stays as big.
       child: FractionallySizedBox(
-        heightFactor: widget.framing == CousinFraming.body
-            ? widget.cousin.size
-            : 1,
+        heightFactor: widget.framing == CousinFraming.body ? _size(context) : 1,
         alignment: Alignment.bottomCenter,
         child: Image.asset(
           widget.cousin.asset(_shown.picture(widget.framing)),

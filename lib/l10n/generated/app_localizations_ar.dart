@@ -1223,6 +1223,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get storyNameJasmine => 'ياسمين';
 
   @override
+  String get storyNameLyna => 'لينا';
+
+  @override
   String get storyNameJawhar => 'جَوْهَر';
 
   @override
@@ -1660,4 +1663,202 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tvDeleteNote => 'يُحذف من تلفاز ياكو. يبقى ملفك الأصلي في مكانه.';
+
+  @override
+  String castHello(String name) {
+    return 'مرحبًا! أنا $name. هيّا نلعب!';
+  }
+
+  @override
+  String castFourInARow(String name) {
+    return 'أَنْتَ النَّجْمَةُ، وَ$name الْقَمَرُ. اُنْقُرْ عَلى عَمودٍ لِتُسْقِطَ قُرْصًا. اِصْنَعْ أَرْبَعَةً في صَفٍّ!';
+  }
+
+  @override
+  String castCode(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'خَبَّأَتْ',
+      'other': 'خَبَّأَ',
+    });
+    return '$_temp0 $name رَمْزًا سِرِّيًّا مِنَ الْأَلْوانِ. اِخْتَرْ لَوْنًا لِكُلِّ مَكانٍ، ثُمَّ اُنْقُرْ عَلى عَلامَةِ الصَّحِّ. النَّجْمَةُ تَعْني: لَوْنٌ صَحيحٌ في مَكانِهِ. الدّائِرَةُ تَعْني: لَوْنٌ صَحيحٌ في مَكانٍ آخَرَ.';
+  }
+
+  @override
+  String castPlayWith(String name) {
+    return 'اِلْعَبْ مَعَ $name';
+  }
+
+  @override
+  String castTicTacToe(String name) {
+    return 'أَنْتَ النَّجْمَةُ، وَ$name الْقَمَرُ. ضَعْ ثَلاثَ نُجومٍ في صَفٍّ واحِدٍ!';
+  }
+
+  @override
+  String castEcho(String name) {
+    return 'استمع إلى $name، ثم اعزف النغمات نفسها.';
+  }
+
+  @override
+  String castSleepy(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'نعسانة',
+      'other': 'نعسان',
+    });
+    return '$name $_temp0. حان وقت اللعب في الخارج! أراك غدًا.';
+  }
+
+  @override
+  String castPillars(String name) {
+    return 'استمع إلى $name واضغط على ركن الإسلام المناسب.';
+  }
+
+  @override
+  String castRamadan(String name) {
+    return 'جاء رمضان! استمع إلى $name واضغط على الصورة المناسبة.';
+  }
+
+  @override
+  String castDua(String name) {
+    return 'استمع إلى دعاء $name. متى نقوله؟ اضغط على الصورة.';
+  }
+
+  @override
+  String castFeelsTitle(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'تَشْعُرُ',
+      'other': 'يَشْعُرُ',
+    });
+    return 'بِماذا $_temp0 $name؟';
+  }
+
+  @override
+  String castFeels(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'تَشْعُر',
+      'other': 'يَشْعُر',
+    });
+    return 'انْظُرْ إلى $name. بِماذا $_temp0؟';
+  }
+
+  @override
+  String castAppleTitle(String name) {
+    return 'تُفّاحَةُ $name';
+  }
+
+  @override
+  String castHasApple(String name) {
+    return 'مَعَ $name تُفّاحَةٌ حَمْراءُ كَبيرَةٌ.';
+  }
+
+  @override
+  String castHungry(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': '$name جائِعَةٌ. بَطْنُها يُقَرْقِرُ!',
+      'other': '$name جائِعٌ. بَطْنُهُ يُقَرْقِرُ!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String castWhatToDo(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'تَفْعَلُ',
+      'other': 'يَفْعَلُ',
+    });
+    return 'ماذا $_temp0 $name؟';
+  }
+
+  @override
+  String castEatTogether(String name, String other, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'تَأْكُلانِ',
+      'other': 'يَأْكُلانِ',
+    });
+    return '$name وَ$other $_temp0 مَعًا. لَذيذٌ!';
+  }
+
+  @override
+  String castBallTitle(String name) {
+    return 'كُرَةُ $name';
+  }
+
+  @override
+  String castLovesFootball(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'تُحِبُّ',
+      'other': 'يُحِبُّ',
+    });
+    return '$name $_temp0 كُرَةَ القَدَمِ.';
+  }
+
+  @override
+  String castWantsTurn(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'تُريدُ',
+      'other': 'يُريدُ',
+    });
+    return '$name $_temp0 دَوْرًا أَيْضًا.';
+  }
+
+  @override
+  String castKick(String name, String other, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'اِرْكُلي',
+      'other': 'اِرْكُلْ',
+    });
+    return '$_temp0 يا $name! ثُمَّ دَوْرُ $other.';
+  }
+
+  @override
+  String castCountGoals(String name) {
+    return 'عُدَّ الأَهْدافَ مَعَ $name!';
+  }
+
+  @override
+  String castTidyTitle(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'تُرَتِّبُ',
+      'other': 'يُرَتِّبُ',
+    });
+    return '$name $_temp0';
+  }
+
+  @override
+  String castHelpTidy(String name) {
+    return 'ساعِدْ $name في جَمْعِ الأَلْعابِ!';
+  }
+
+  @override
+  String castThankYou(String name) {
+    return 'شُكْرًا يا $name! القِراءَةُ مَعًا مُمْتِعَةٌ.';
+  }
+
+  @override
+  String castHasCookies(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'تَفْعَلُ',
+      'other': 'يَفْعَلُ',
+    });
+    return 'مَعَ $name حَلْوى. ماذا $_temp0؟';
+  }
+
+  @override
+  String castCarriesFood(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': '$name تُساعِدُ',
+      'other': '$name يُساعِدُ',
+    });
+    return '$_temp0 في حَمْلِ الطَّعامِ.';
+  }
+
+  @override
+  String get heroTitle => 'مَنْ تُريدُ أَنْ تَكونَ؟';
+
+  @override
+  String heroConfirm(String name) {
+    return 'اِلْعَبْ مَعَ $name';
+  }
+
+  @override
+  String get heroChange => 'غَيِّرْ شَخْصِيَّتي';
 }

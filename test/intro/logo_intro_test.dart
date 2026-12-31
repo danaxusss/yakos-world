@@ -9,6 +9,7 @@ import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/sounds.dart';
 import 'package:yakos_world/audio/voice.dart';
+import 'package:yakos_world/characters/cast.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/intro/logo_intro.dart';
 import 'package:yakos_world/intro/logo_stage.dart';
@@ -38,6 +39,9 @@ void main() {
       db,
       locale: Locale(language),
       profiles: await db.allProfiles(),
+      heroes: {
+        for (final p in await db.allProfiles()) p.id: GameCharacter.yako,
+      },
     );
     final sounds = RecordingSounds();
     final voice = RecordingVoice();

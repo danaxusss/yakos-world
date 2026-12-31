@@ -2137,6 +2137,12 @@ abstract class AppLocalizations {
   /// **'Jasmine'**
   String get storyNameJasmine;
 
+  /// Name of the baby cousin Lyna, spoken when she is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyna'**
+  String get storyNameLyna;
+
   /// Jawhar's name, read by screen readers on story characters the child can tap.
   ///
   /// In en, this message translates to:
@@ -2940,6 +2946,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It is removed from Yako TV. Your original file stays where it is.'**
   String get tvDeleteNote;
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello! I\'m {name}. Let\'s play!'**
+  String castHello(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the star, {name} is the moon. Tap a column to drop a disc. Make four in a row!'**
+  String castFourInARow(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hid a secret colour code. Pick a colour for each place, then press the tick. A star means right colour, right place. A circle means right colour, wrong place.'**
+  String castCode(String name, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'Play with {name}'**
+  String castPlayWith(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'You are the star, {name} is the moon. Put three stars in a row!'**
+  String castTicTacToe(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to {name}, then play the same notes.'**
+  String castEcho(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is sleepy. Time to play outside! See you tomorrow.'**
+  String castSleepy(String name, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to {name} and tap the right pillar of Islam.'**
+  String castPillars(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan is here! Listen to {name} and tap the right picture.'**
+  String castRamadan(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to {name}\'s du\'a. When do we say it? Tap the picture.'**
+  String castDua(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'How does {name} feel?'**
+  String castFeelsTitle(String name, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at {name}. How does {gender, select, girl{she} other{he}} feel?'**
+  String castFeels(String name, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s apple'**
+  String castAppleTitle(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has a big red apple.'**
+  String castHasApple(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is hungry. {gender, select, girl{Her} other{His}} tummy rumbles!'**
+  String castHungry(String name, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'What should {name} do?'**
+  String castWhatToDo(String name, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} and {other} eat together. Yum!'**
+  String castEatTogether(String name, String other, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s ball'**
+  String castBallTitle(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} loves to play football.'**
+  String castLovesFootball(String name, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants a turn too.'**
+  String castWantsTurn(String name, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'Kick, {name}! Then it is {other}\'s turn.'**
+  String castKick(String name, String other, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the goals with {name}!'**
+  String castCountGoals(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} tidies up'**
+  String castTidyTitle(String name, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'Help {name} put the toys away!'**
+  String castHelpTidy(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you, {name}! Reading together is cosy.'**
+  String castThankYou(String name);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has cookies. What should {gender, select, girl{she} other{he}} do?'**
+  String castHasCookies(String name, String gender);
+
+  /// The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} helps carry the food.'**
+  String castCarriesFood(String name, String gender);
+
+  /// Asked aloud when the child picks the main character.
+  ///
+  /// In en, this message translates to:
+  /// **'Who do you want to be?'**
+  String get heroTitle;
+
+  /// Label of the button that confirms the main character.
+  ///
+  /// In en, this message translates to:
+  /// **'Play with {name}'**
+  String heroConfirm(String name);
+
+  /// Label of the home screen button that opens the character picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my character'**
+  String get heroChange;
 }
 
 class _AppLocalizationsDelegate

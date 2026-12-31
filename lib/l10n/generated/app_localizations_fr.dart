@@ -1212,6 +1212,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get storyNameJasmine => 'Jasmine';
 
   @override
+  String get storyNameLyna => 'Lyna';
+
+  @override
   String get storyNameJawhar => 'Jawhar';
 
   @override
@@ -1650,4 +1653,154 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tvDeleteNote =>
       'Elle est retirée de Yako TV. Votre fichier d\'origine reste à sa place.';
+
+  @override
+  String castHello(String name) {
+    return 'Bonjour ! Je suis $name. On joue ?';
+  }
+
+  @override
+  String castFourInARow(String name) {
+    return 'Tu es l\'étoile, $name est la lune. Touche une colonne pour lâcher un jeton. Aligne-en quatre !';
+  }
+
+  @override
+  String castCode(String name, String gender) {
+    return '$name a caché un code secret de couleurs. Choisis une couleur pour chaque place, puis touche la coche. Une étoile : bonne couleur, bonne place. Un rond : bonne couleur, mauvaise place.';
+  }
+
+  @override
+  String castPlayWith(String name) {
+    return 'Joue avec $name';
+  }
+
+  @override
+  String castTicTacToe(String name) {
+    return 'Tu es l\'étoile, $name est la lune. Aligne trois étoiles !';
+  }
+
+  @override
+  String castEcho(String name) {
+    return 'Écoute $name, puis joue les mêmes notes.';
+  }
+
+  @override
+  String castSleepy(String name, String gender) {
+    return '$name a sommeil. C\'est l\'heure de jouer dehors ! À demain.';
+  }
+
+  @override
+  String castPillars(String name) {
+    return 'Écoute $name et touche le bon pilier de l\'islam.';
+  }
+
+  @override
+  String castRamadan(String name) {
+    return 'C\'est le Ramadan ! Écoute $name et touche la bonne image.';
+  }
+
+  @override
+  String castDua(String name) {
+    return 'Écoute la doua de $name. Quand la dit-on ? Touche l\'image.';
+  }
+
+  @override
+  String castFeelsTitle(String name, String gender) {
+    return 'Comment se sent $name ?';
+  }
+
+  @override
+  String castFeels(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': '-elle',
+      'other': '-il',
+    });
+    return 'Regarde $name. Comment se sent$_temp0 ?';
+  }
+
+  @override
+  String castAppleTitle(String name) {
+    return 'La pomme de $name';
+  }
+
+  @override
+  String castHasApple(String name) {
+    return '$name a une grosse pomme rouge.';
+  }
+
+  @override
+  String castHungry(String name, String gender) {
+    return '$name a faim. Son ventre gargouille !';
+  }
+
+  @override
+  String castWhatToDo(String name, String gender) {
+    return 'Que doit faire $name ?';
+  }
+
+  @override
+  String castEatTogether(String name, String other, String gender) {
+    return '$name et $other mangent ensemble. Miam !';
+  }
+
+  @override
+  String castBallTitle(String name) {
+    return 'Le ballon de $name';
+  }
+
+  @override
+  String castLovesFootball(String name, String gender) {
+    return '$name adore jouer au foot.';
+  }
+
+  @override
+  String castWantsTurn(String name, String gender) {
+    return '$name veut jouer aussi.';
+  }
+
+  @override
+  String castKick(String name, String other, String gender) {
+    return 'Tire, $name ! Puis c\'est à $other.';
+  }
+
+  @override
+  String castCountGoals(String name) {
+    return 'Compte les buts avec $name !';
+  }
+
+  @override
+  String castTidyTitle(String name, String gender) {
+    return '$name range';
+  }
+
+  @override
+  String castHelpTidy(String name) {
+    return 'Aide $name à ranger les jouets !';
+  }
+
+  @override
+  String castThankYou(String name) {
+    return 'Merci, $name ! Lire ensemble, c\'est doux.';
+  }
+
+  @override
+  String castHasCookies(String name, String gender) {
+    return '$name a des biscuits. Que faire ?';
+  }
+
+  @override
+  String castCarriesFood(String name, String gender) {
+    return '$name aide à porter le repas.';
+  }
+
+  @override
+  String get heroTitle => 'Qui veux-tu être ?';
+
+  @override
+  String heroConfirm(String name) {
+    return 'Jouer avec $name';
+  }
+
+  @override
+  String get heroChange => 'Changer de personnage';
 }

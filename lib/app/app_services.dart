@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../audio/sounds.dart';
 import '../audio/voice.dart';
+import '../characters/cast.dart';
 import '../data/app_database.dart';
 import '../parent/parent_settings.dart';
 import '../profiles/age_band.dart';
@@ -21,8 +22,10 @@ class AppSettings extends ChangeNotifier {
     this._locale = const Locale('en'),
     List<Profile> profiles = const [],
     this._activeProfileId,
+    Map<int, GameCharacter> heroes = const {},
     ParentSettings? parent,
-  }) : _profiles = List.of(profiles),
+  }) : _heroes = Map.of(heroes),
+       _profiles = List.of(profiles),
        parent = parent ?? ParentSettings(_db) {
     // Screens that listen to the app settings also follow parent choices.
     this.parent.addListener(notifyListeners);
@@ -31,6 +34,9 @@ class AppSettings extends ChangeNotifier {
   static const String localeKey = 'locale';
   static const String activeProfileKey = 'activeProfileId';
 
+  /// Where the main character of child [profileId] is kept.
+  static String heroKey(int profileId) => 'hero.$profileId';
+
   final AppDatabase _db;
 
   /// Parent choices: Noor Garden, sound, contrast, daily time limit.
@@ -38,6 +44,7 @@ class AppSettings extends ChangeNotifier {
   Locale _locale;
   List<Profile> _profiles;
   int? _activeProfileId;
+  final Map<int, GameCharacter> _heroes;
 
   Locale get locale => _locale;
   List<Profile> get profiles => List.unmodifiable(_profiles);
@@ -54,13 +61,38 @@ class AppSettings extends ChangeNotifier {
   AgeBand get ageBand =>
       AgeBand.fromName(activeProfile?.ageBand ?? AgeBand.curiousMinds.name);
 
+  /// Who plays whom for the child who is playing.
+  Cast get cast => Cast(_heroes[activeProfile?.id] ?? GameCharacter.yako);
+
+  /// Whether the child who is playing still has to choose a main character.
+  bool get needsHero {
+    final player = activeProfile;
+    return player != null && !_heroes.containsKey(player.id);
+  }
+
+  /// Makes [hero] the main character of the child who is playing.
+  Future<void> chooseHero(GameCharacter hero) async {
+    final player = activeProfile;
+    if (player == null) return;
+    _heroes[player.id] = hero;
+    notifyListeners();
+    await _db.writeSetting(heroKey(player.id), hero.name);
+  }
+
   static Future<AppSettings> load(AppDatabase db) async {
     final code = await db.readSetting(localeKey);
     final match = supportedAppLocales.where((l) => l.languageCode == code);
+    final profiles = await db.allProfiles();
+    final heroes = <int, GameCharacter>{};
+    for (final p in profiles) {
+      final hero = GameCharacter.byName(await db.readSetting(heroKey(p.id)));
+      if (hero != null) heroes[p.id] = hero;
+    }
     return AppSettings(
       db,
+      heroes: heroes,
       locale: match.isEmpty ? supportedAppLocales.first : match.first,
-      profiles: await db.allProfiles(),
+      profiles: profiles,
       activeProfileId: int.tryParse(
         await db.readSetting(activeProfileKey) ?? '',
       ),

@@ -7,6 +7,7 @@ import 'package:yakos_world/app/transitions.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/sounds.dart';
 import 'package:yakos_world/audio/voice.dart';
+import 'package:yakos_world/characters/cast.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/screens/parent_area_screen.dart';
@@ -62,6 +63,7 @@ void main() {
     addTearDown(db.close);
     await db.addProfile(name: 'Yaakoub', ageBand: AgeBand.curiousMinds.name);
     final settings = AppSettings(db, profiles: await db.allProfiles());
+    await settings.chooseHero(GameCharacter.yako);
     final sounds = RecordingSounds();
     tester.view.physicalSize = const Size(1280, 800);
     tester.view.devicePixelRatio = 1;
