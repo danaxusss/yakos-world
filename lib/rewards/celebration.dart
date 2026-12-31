@@ -52,7 +52,8 @@ enum CelebrationGuest {
   yako,
   fati,
   jasmine,
-  jawhar;
+  jawhar,
+  lyna;
 
   /// The cousin, or null for Yako.
   Cousin? get cousin => switch (this) {
@@ -60,6 +61,7 @@ enum CelebrationGuest {
     fati => Cousin.fati,
     jasmine => Cousin.jasmine,
     jawhar => Cousin.jawhar,
+    lyna => Cousin.lyna,
   };
 }
 

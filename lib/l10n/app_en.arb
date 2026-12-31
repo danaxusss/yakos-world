@@ -1499,6 +1499,10 @@
   "@animCousinJawhar": {
     "description": "Name of Yako's cousin Jawhar."
   },
+  "animCousinLyna": "Lyna",
+  "@animCousinLyna": {
+    "description": "Name of Yako's baby cousin Lyna (1 and a half)."
+  },
   "storyIslandName": "Story Tree",
   "@storyIslandName": {
     "description": "Name of the island with picture stories about Yako's cousins, spoken when it is tapped."

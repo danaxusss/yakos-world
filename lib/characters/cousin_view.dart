@@ -207,6 +207,7 @@ String cousinName(Cousin cousin, AppLocalizations l10n) => switch (cousin) {
   Cousin.fati => l10n.animCousinFati,
   Cousin.jasmine => l10n.animCousinJasmine,
   Cousin.jawhar => l10n.animCousinJawhar,
+  Cousin.lyna => l10n.animCousinLyna,
 };
 
 /// One of Yako's cousins, alive: shows the picture of each motion and moves
@@ -369,15 +370,21 @@ class _CousinViewState extends State<CousinView>
     final image = SizedBox(
       height: widget.height,
       width: widget.height * CousinView.aspectRatio,
-      child: Image.asset(
-        widget.cousin.asset(_shown.picture(widget.framing)),
-        height: widget.height,
-        fit: BoxFit.contain,
+      // A baby stands lower than the others; the box to tap stays as big.
+      child: FractionallySizedBox(
+        heightFactor: widget.framing == CousinFraming.body
+            ? widget.cousin.size
+            : 1,
         alignment: Alignment.bottomCenter,
-        gaplessPlayback: true,
-        filterQuality: FilterQuality.medium,
-        excludeFromSemantics: true,
-        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        child: Image.asset(
+          widget.cousin.asset(_shown.picture(widget.framing)),
+          fit: BoxFit.contain,
+          alignment: Alignment.bottomCenter,
+          gaplessPlayback: true,
+          filterQuality: FilterQuality.medium,
+          excludeFromSemantics: true,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
       ),
     );
     final animated = AnimatedBuilder(

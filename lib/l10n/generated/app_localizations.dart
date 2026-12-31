@@ -1999,6 +1999,12 @@ abstract class AppLocalizations {
   /// **'Jawhar'**
   String get animCousinJawhar;
 
+  /// Name of Yako's baby cousin Lyna (1 and a half).
+  ///
+  /// In en, this message translates to:
+  /// **'Lyna'**
+  String get animCousinLyna;
+
   /// Name of the island with picture stories about Yako's cousins, spoken when it is tapped.
   ///
   /// In en, this message translates to:

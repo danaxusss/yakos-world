@@ -153,6 +153,16 @@
     "fr": "Jawhar"
    },
    "friend": true
+  },
+  {
+   "id": "lyna",
+   "picture": "assets/characters/lyna/app_avatar.png",
+   "words": {
+    "en": "Lyna",
+    "ar": "لِينَا",
+    "fr": "Lyna"
+   },
+   "friend": true
   }
  ]
 }

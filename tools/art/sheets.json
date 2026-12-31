@@ -1642,5 +1642,82 @@
     "max_px": 640,
     "titles": false,
     "panels": true
+  },
+  "lyna": {
+    "out": "assets/characters/lyna",
+    "rows": [
+      [
+        "turnaround_front",
+        "turnaround_side_left",
+        "turnaround_back",
+        "turnaround_three_quarter_left"
+      ],
+      [
+        "expression_happy",
+        "expression_laughing",
+        "expression_surprised",
+        "expression_sleepy",
+        "expression_sad",
+        "expression_curious",
+        "expression_clapping"
+      ],
+      [
+        "pose_waving",
+        "pose_walking",
+        "pose_sitting",
+        "pose_pointing",
+        "pose_jumping",
+        "pose_hugging_teddy",
+        "pose_thumbs_up"
+      ]
+    ],
+    "flip": [
+      "turnaround_side_left"
+    ],
+    "max_px": 620,
+    "titles": false,
+    "hole_at": {
+      "expression_sleepy": [
+        [
+          0.741,
+          0.716
+        ]
+      ]
+    }
+  },
+  "lyna_mirrored": {
+    "sheet": "lyna",
+    "out": "assets/characters/lyna",
+    "rows": [
+      [
+        "-front",
+        "-side",
+        "-back",
+        "turnaround_three_quarter_right"
+      ],
+      [
+        "-expression_happy",
+        "-expression_laughing",
+        "-expression_surprised",
+        "-expression_sleepy",
+        "-expression_sad",
+        "-expression_curious",
+        "-expression_clapping"
+      ],
+      [
+        "-pose_waving",
+        "-pose_walking",
+        "-pose_sitting",
+        "-pose_pointing",
+        "-pose_jumping",
+        "-pose_hugging_teddy",
+        "-pose_thumbs_up"
+      ]
+    ],
+    "flip": [
+      "turnaround_three_quarter_right"
+    ],
+    "max_px": 620,
+    "titles": false
   }
 }
