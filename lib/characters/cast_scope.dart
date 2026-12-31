@@ -80,20 +80,16 @@ class ActivityCast extends StatelessWidget {
   const ActivityCast({
     super.key,
     required this.activityId,
-    required this.noor,
     required this.child,
   });
 
   final String activityId;
-
-  /// Whether the game is in Noor Garden.
-  final bool noor;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final cast = CastScope.of(context);
-    final here = cast.forActivity(activityId, noor: noor);
+    final here = cast.forActivity(activityId);
     return here == cast ? child : LocalCast(cast: here, child: child);
   }
 }

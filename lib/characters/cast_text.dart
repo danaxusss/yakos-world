@@ -19,14 +19,6 @@ mixin CastText on AppLocalizations {
     GameCharacter.jasmine => super.storyNameJasmine,
     GameCharacter.jawhar => super.storyNameJawhar,
     GameCharacter.lyna => super.storyNameLyna,
-    GameCharacter.kiki => super.friendKiki,
-    GameCharacter.jamal => super.friendJamal,
-    GameCharacter.qonfod => super.friendQonfod,
-    GameCharacter.bip => super.friendBip,
-    GameCharacter.bellarej => super.friendBellarej,
-    GameCharacter.mimi => super.friendMimi,
-    GameCharacter.tala => super.friendTala,
-    GameCharacter.salma => super.friendSalma,
   };
 
   String _name(GameCharacter role, String plain) =>
@@ -43,14 +35,6 @@ mixin CastText on AppLocalizations {
     return switch (line.key) {
       'homeGreeting' => super.homeGreeting,
       'praiseGreat' => super.praiseGreat,
-      'friendKikiHello' => super.friendKikiHello,
-      'friendJamalHello' => super.friendJamalHello,
-      'friendQonfodHello' => super.friendQonfodHello,
-      'friendBipHello' => super.friendBipHello,
-      'friendBellarejHello' => super.friendBellarejHello,
-      'friendMimiHello' => super.friendMimiHello,
-      'friendTalaHello' => super.friendTalaHello,
-      'friendSalmaHello' => super.friendSalmaHello,
       'castHello' => castHello(name),
       'castFourInARow' => castFourInARow(name),
       'castCode' => castCode(name, gender),
@@ -88,34 +72,6 @@ mixin CastText on AppLocalizations {
   @override
   String get valuesFeelingsPraise =>
       _line('valuesFeelingsPraise', super.valuesFeelingsPraise);
-
-  @override
-  String get friendKikiHello => _line('friendKikiHello', super.friendKikiHello);
-
-  @override
-  String get friendJamalHello =>
-      _line('friendJamalHello', super.friendJamalHello);
-
-  @override
-  String get friendQonfodHello =>
-      _line('friendQonfodHello', super.friendQonfodHello);
-
-  @override
-  String get friendBipHello => _line('friendBipHello', super.friendBipHello);
-
-  @override
-  String get friendBellarejHello =>
-      _line('friendBellarejHello', super.friendBellarejHello);
-
-  @override
-  String get friendMimiHello => _line('friendMimiHello', super.friendMimiHello);
-
-  @override
-  String get friendTalaHello => _line('friendTalaHello', super.friendTalaHello);
-
-  @override
-  String get friendSalmaHello =>
-      _line('friendSalmaHello', super.friendSalmaHello);
 
   @override
   String get fourInARowInstruction =>
@@ -249,31 +205,6 @@ mixin CastText on AppLocalizations {
 
   @override
   String get storyNameLyna => _name(GameCharacter.lyna, super.storyNameLyna);
-
-  @override
-  String get friendKiki => _name(GameCharacter.kiki, super.friendKiki);
-
-  @override
-  String get friendJamal => _name(GameCharacter.jamal, super.friendJamal);
-
-  @override
-  String get friendQonfod => _name(GameCharacter.qonfod, super.friendQonfod);
-
-  @override
-  String get friendBip => _name(GameCharacter.bip, super.friendBip);
-
-  @override
-  String get friendBellarej =>
-      _name(GameCharacter.bellarej, super.friendBellarej);
-
-  @override
-  String get friendMimi => _name(GameCharacter.mimi, super.friendMimi);
-
-  @override
-  String get friendTala => _name(GameCharacter.tala, super.friendTala);
-
-  @override
-  String get friendSalma => _name(GameCharacter.salma, super.friendSalma);
 }
 
 class _CastEn extends AppLocalizationsEn with CastText {

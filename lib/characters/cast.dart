@@ -1,34 +1,20 @@
 import 'cousins.dart';
-import 'friends.dart';
 
-/// Everyone a child can choose as the main character.
+/// Yako and his cousins: everyone a child can choose as the main character.
 enum GameCharacter {
   yako(girl: false),
   fati(girl: true, cousin: Cousin.fati),
   jasmine(girl: true, cousin: Cousin.jasmine),
   jawhar(girl: false, cousin: Cousin.jawhar),
-  lyna(girl: true, cousin: Cousin.lyna),
-  kiki(girl: false, friend: Friend.kiki),
-  jamal(girl: false, friend: Friend.jamal),
-  qonfod(girl: false, friend: Friend.qonfod),
-  bip(girl: false, friend: Friend.bip),
-  bellarej(girl: false, friend: Friend.bellarej),
-  mimi(girl: true, friend: Friend.mimi),
-  tala(girl: true, friend: Friend.tala),
-  salma(girl: true, friend: Friend.salma);
+  lyna(girl: true, cousin: Cousin.lyna);
 
-  const GameCharacter({required this.girl, this.cousin, this.friend});
+  const GameCharacter({required this.girl, this.cousin});
 
   /// Whether sentences about this character use the feminine.
   final bool girl;
 
   /// Set for Yako's cousins.
   final Cousin? cousin;
-
-  /// Set for the animal and robot friends, who only have a few poses.
-  final Friend? friend;
-
-  bool get isFriend => friend != null;
 
   /// The character with this [name], or null.
   static GameCharacter? byName(String? name) {
@@ -40,21 +26,16 @@ enum GameCharacter {
 
   /// Clip of this character's name in `assets/audio/<lang>/ui/`.
   String get nameClip =>
-      friend?.nameKey ??
       'storyName${name[0].toUpperCase()}${name.substring(1)}';
 
   /// This character's own picture for the menus.
   String get portrait =>
-      friend?.asset(FriendPose.standing) ??
-      cousin?.avatar ??
-      'assets/characters/yako/app_avatar.png';
+      cousin?.avatar ?? 'assets/characters/yako/app_avatar.png';
 
   /// This character's own whole-body picture, saying hello.
-  String get wavingPicture =>
-      friend?.asset(FriendPose.waving) ??
-      'assets/characters/$name/pose_waving.png';
+  String get wavingPicture => 'assets/characters/$name/pose_waving.png';
 
-  /// Whether this character's folder has [picture]. Always false for a friend.
+  /// Whether this character's folder has [picture].
   bool has(String picture) => switch (this) {
     yako => yakoPictures.contains(picture),
     _ =>
@@ -92,47 +73,26 @@ class Cast {
     return role;
   }
 
-  /// The cast inside one game. A few games only work with the usual one:
-  /// friends have no faces for the feelings game and do not pray, and
-  /// "Feed the camel" needs its camel.
-  Cast forActivity(String activityId, {required bool noor}) {
-    if (hero.isFriend && (noor || activityId == 'values_feelings')) {
-      return standard;
-    }
-    // The stamps are everyone's own portraits.
-    if (activityId == 'stamps' ||
-        hero == GameCharacter.jamal && activityId == 'feed_camel') {
-      return standard;
-    }
-    return activityId.startsWith('story_') ? Cast(hero, inStory: true) : this;
-  }
+  /// The cast inside one game. The stamps are everyone's own portraits.
+  Cast forActivity(String activityId) => switch (activityId) {
+    'stamps' => standard,
+    _ when activityId.startsWith('story_') => Cast(hero, inStory: true),
+    _ => this,
+  };
 
   static final RegExp _own = RegExp(
     r'^assets/characters/(yako|fati|jasmine|jawhar|lyna)/(\w+)\.png$',
-  );
-  static final RegExp _friend = RegExp(
-    r'^assets/characters/friends/([a-z]+)_(\w+)\.png$',
   );
 
   /// The picture to show where a screen asked for [asset].
   String picture(String asset) {
     if (isStandard) return asset;
-    final friend = _friend.firstMatch(asset);
-    if (friend != null) {
-      if (friend[1] != hero.name) return asset;
-      return 'assets/characters/yako/${_yakoForFriend[friend[2]] ?? 'turnaround_front'}.png';
-    }
     final own = _own.firstMatch(asset);
     if (own == null) return asset;
     final role = GameCharacter.byName(own[1])!;
     final actor = playing(role);
     if (actor == role) return asset;
     final wanted = own[2]!;
-    final actorFriend = actor.friend;
-    if (actorFriend != null) {
-      if (!inStory && _showsAnAction(wanted)) return asset;
-      return actorFriend.asset(_friendPose(wanted));
-    }
     for (final picture in [
       wanted,
       ...?_closest[wanted],
@@ -146,32 +106,6 @@ class Cast {
     }
     return asset;
   }
-
-  static bool _showsAnAction(String picture) =>
-      picture.startsWith('values_') || picture.startsWith('noor_');
-
-  static FriendPose _friendPose(String picture) => switch (picture) {
-    'pose_waving' || 'world_boat' => FriendPose.waving,
-    'pose_jumping' ||
-    'pose_clapping' ||
-    'pose_high_five' ||
-    'pose_thumbs_up' ||
-    'react_star' ||
-    'world_balloons' ||
-    'expression_proud' ||
-    'expression_thumbs_up' => FriendPose.cheering,
-    'expression_happy' ||
-    'expression_laughing' ||
-    'music_singing' => FriendPose.laughing,
-    _ => FriendPose.standing,
-  };
-
-  static const Map<String, String> _yakoForFriend = {
-    'standing': 'turnaround_front',
-    'waving': 'pose_waving',
-    'laughing': 'pose_clapping',
-    'cheering': 'pose_jumping',
-  };
 
   /// Pictures that say the same thing, best first.
   static const Map<String, List<String>> _closest = {
@@ -217,21 +151,12 @@ class Cast {
   /// the message stays as it is.
   CastLine? line(String key) {
     if (isStandard) return null;
-    if (key == 'homeGreeting') {
-      final friend = hero.friend;
-      return friend == null
-          ? CastLine('castHello', [hero])
-          : CastLine(friend.helloKey);
-    }
-    if (hero.friend?.helloKey == key) return const CastLine('homeGreeting');
+    if (key == 'homeGreeting') return CastLine('castHello', [hero]);
     // The praise also follows the short tales, whose pictures show Yako.
-    if (key == 'valuesFeelingsPraise') {
-      return hero.isFriend ? null : const CastLine('praiseGreat');
-    }
+    if (key == 'valuesFeelingsPraise') return const CastLine('praiseGreat');
     final found = _lines[key];
     if (found == null) return null;
-    final (template, roles, kidsOnly) = found;
-    if (kidsOnly && hero.isFriend) return null;
+    final (template, roles) = found;
     final actors = [for (final r in roles) playing(r)];
     var same = true;
     for (var i = 0; i < roles.length; i++) {
@@ -241,52 +166,48 @@ class Cast {
   }
 
   /// Messages that name a character: the template that says the same about
-  /// someone else, whose places it names, and whether friends are left out
-  /// (see [forActivity]).
-  static const Map<String, (String, List<GameCharacter>, bool)> _lines = {
-    'fourInARowInstruction': ('castFourInARow', [GameCharacter.yako], false),
-    'codeInstruction': ('castCode', [GameCharacter.yako], false),
-    'tictactoeTitle': ('castPlayWith', [GameCharacter.yako], false),
-    'tictactoeInstruction': ('castTicTacToe', [GameCharacter.yako], false),
-    'echoInstruction': ('castEcho', [GameCharacter.yako], false),
-    'sleepGoodbye': ('castSleepy', [GameCharacter.yako], false),
-    'noorPillarsInstruction': ('castPillars', [GameCharacter.yako], true),
-    'noorRamadanInstruction': ('castRamadan', [GameCharacter.yako], true),
-    'noorDuaInstruction': ('castDua', [GameCharacter.yako], true),
-    'valuesFeelingsTitle': ('castFeelsTitle', [GameCharacter.yako], true),
-    'valuesFeelingsQuestion': ('castFeels', [GameCharacter.yako], true),
-    'storyFatiAppleTitle': ('castAppleTitle', [GameCharacter.fati], false),
-    'storyFatiApple1': ('castHasApple', [GameCharacter.fati], false),
-    'storyFatiApple2': ('castHungry', [GameCharacter.yako], false),
-    'storyFatiApple3': ('castWhatToDo', [GameCharacter.fati], false),
+  /// someone else, and whose places it names.
+  static const Map<String, (String, List<GameCharacter>)> _lines = {
+    'fourInARowInstruction': ('castFourInARow', [GameCharacter.yako]),
+    'codeInstruction': ('castCode', [GameCharacter.yako]),
+    'tictactoeTitle': ('castPlayWith', [GameCharacter.yako]),
+    'tictactoeInstruction': ('castTicTacToe', [GameCharacter.yako]),
+    'echoInstruction': ('castEcho', [GameCharacter.yako]),
+    'sleepGoodbye': ('castSleepy', [GameCharacter.yako]),
+    'noorPillarsInstruction': ('castPillars', [GameCharacter.yako]),
+    'noorRamadanInstruction': ('castRamadan', [GameCharacter.yako]),
+    'noorDuaInstruction': ('castDua', [GameCharacter.yako]),
+    'valuesFeelingsTitle': ('castFeelsTitle', [GameCharacter.yako]),
+    'valuesFeelingsQuestion': ('castFeels', [GameCharacter.yako]),
+    'storyFatiAppleTitle': ('castAppleTitle', [GameCharacter.fati]),
+    'storyFatiApple1': ('castHasApple', [GameCharacter.fati]),
+    'storyFatiApple2': ('castHungry', [GameCharacter.yako]),
+    'storyFatiApple3': ('castWhatToDo', [GameCharacter.fati]),
     'storyFatiApple5': (
       'castEatTogether',
       [GameCharacter.yako, GameCharacter.fati],
-      false,
     ),
-    'storyJawharBallTitle': ('castBallTitle', [GameCharacter.jawhar], false),
-    'storyJawharBall1': ('castLovesFootball', [GameCharacter.jawhar], false),
-    'storyJawharBall2': ('castWantsTurn', [GameCharacter.fati], false),
-    'storyJawharBall3': ('castWhatToDo', [GameCharacter.jawhar], false),
+    'storyJawharBallTitle': ('castBallTitle', [GameCharacter.jawhar]),
+    'storyJawharBall1': ('castLovesFootball', [GameCharacter.jawhar]),
+    'storyJawharBall2': ('castWantsTurn', [GameCharacter.fati]),
+    'storyJawharBall3': ('castWhatToDo', [GameCharacter.jawhar]),
     'storyJawharBall4': (
       'castKick',
       [GameCharacter.fati, GameCharacter.jawhar],
-      false,
     ),
-    'storyJawharBall5': ('castCountGoals', [GameCharacter.jawhar], false),
-    'storyJasmineTidyTitle': ('castTidyTitle', [GameCharacter.jasmine], false),
-    'storyJasmineTidy2': ('castWhatToDo', [GameCharacter.jasmine], false),
-    'storyJasmineTidy3': ('castHelpTidy', [GameCharacter.jasmine], false),
-    'storyJasmineTidy6': ('castThankYou', [GameCharacter.jasmine], false),
-    'storyRamadan4': ('castHasCookies', [GameCharacter.jasmine], false),
-    'storyRamadan5': ('castCarriesFood', [GameCharacter.jawhar], false),
+    'storyJawharBall5': ('castCountGoals', [GameCharacter.jawhar]),
+    'storyJasmineTidyTitle': ('castTidyTitle', [GameCharacter.jasmine]),
+    'storyJasmineTidy2': ('castWhatToDo', [GameCharacter.jasmine]),
+    'storyJasmineTidy3': ('castHelpTidy', [GameCharacter.jasmine]),
+    'storyJasmineTidy6': ('castThankYou', [GameCharacter.jasmine]),
+    'storyRamadan4': ('castHasCookies', [GameCharacter.jasmine]),
+    'storyRamadan5': ('castCarriesFood', [GameCharacter.jawhar]),
   };
 
   /// Every message a cast can change.
   static Iterable<String> get lineKeys => [
     'homeGreeting',
     'valuesFeelingsPraise',
-    for (final f in Friend.values) f.helloKey,
     ..._lines.keys,
   ];
 

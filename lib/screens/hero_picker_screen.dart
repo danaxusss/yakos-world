@@ -93,7 +93,7 @@ class _HeroPickerState extends State<_HeroPicker> {
             final choices = GridView(
               padding: const EdgeInsets.all(12),
               gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 150,
+                maxCrossAxisExtent: 210,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
               ),

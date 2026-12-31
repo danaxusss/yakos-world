@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_services.dart';
@@ -840,8 +839,6 @@ class _BipSpriteState extends State<BipSprite> with TickerProviderStateMixin {
     };
     final image = Image.asset(
       BipSprite.asset(cheering: widget.cheering),
-      // The robot of this game is always Bip, also when the child plays as him.
-      bundle: rootBundle,
       height: widget.size,
       fit: BoxFit.contain,
       gaplessPlayback: true,

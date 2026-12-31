@@ -1,7 +1,7 @@
 # Choosing the main character
 
 Before a child's first game, and from the round face button on the map, the
-child picks who to play as: Yako, a cousin or one of the friends
+child picks who to play as: Yako or one of his cousins, never an animal friend
 (`lib/screens/hero_picker_screen.dart`). Each child on the device has their
 own choice, kept in the setting `hero.<profile id>`.
 
@@ -21,5 +21,4 @@ happens in one place, `lib/characters/cast.dart`:
 A new message that names a character needs a `cast*` template and a line in
 `Cast._lines`.
 
-Painted scenes (`assets/pictures/`) with Yako in them do not change. In Noor
-Garden and the feelings game an animal friend hands the lead back to Yako.
+Painted scenes (`assets/pictures/`) with Yako in them do not change.

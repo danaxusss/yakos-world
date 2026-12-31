@@ -81,7 +81,6 @@ class _IslandScreenState extends State<IslandScreen> {
           friend: island.friend,
           child: ActivityCast(
             activityId: activity.id,
-            noor: island.id == 'noor',
             child: Builder(builder: activity.builder),
           ),
         ),

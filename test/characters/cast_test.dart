@@ -13,7 +13,6 @@ import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/characters/cast.dart';
 import 'package:yakos_world/characters/cast_scope.dart';
 import 'package:yakos_world/characters/cast_text.dart';
-import 'package:yakos_world/characters/friends.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 
@@ -70,7 +69,11 @@ void main() {
         for (final asset in assets) {
           final shown = cast.picture(asset);
           expect(File(shown).existsSync(), isTrue, reason: '$asset: $shown');
-          final role = GameCharacter.byName(owner(asset))!;
+          final role = GameCharacter.byName(owner(asset));
+          if (role == null) {
+            expect(shown, asset, reason: 'the animal friends never change');
+            continue;
+          }
           if (inStory || cast.playing(role) == role) {
             expect(owner(shown), cast.playing(role).name, reason: asset);
           }
@@ -122,14 +125,13 @@ void main() {
     expect(ar.storyJasmineTidy2, contains('يَفْعَلُ'));
   });
 
-  test('friends keep out of the feelings game and Noor Garden', () {
-    const kiki = Cast(GameCharacter.kiki);
-    expect(kiki.forActivity('noor_dua', noor: true), Cast.standard);
-    expect(kiki.forActivity('values_feelings', noor: false), Cast.standard);
-    expect(kiki.line('noorDuaInstruction'), isNull);
-    expect(kiki.forActivity('memory', noor: false), kiki);
-    const fati = Cast(GameCharacter.fati);
-    expect(fati.forActivity('noor_dua', noor: true), fati);
+  test('only Yako and his cousins can be chosen', () {
+    expect(
+      [for (final c in GameCharacter.values) c.name],
+      ['yako', 'fati', 'jasmine', 'jawhar', 'lyna'],
+    );
+    // A choice that is no longer offered falls back to Yako.
+    expect(GameCharacter.byName('kiki'), isNull);
   });
 
   test('stories keep each character the same person on every page', () {
@@ -138,7 +140,7 @@ void main() {
         jsonDecode(File(f.path).readAsStringSync()) as Map<String, dynamic>,
       );
       for (final hero in heroes) {
-        final cast = Cast(hero).forActivity('story_${story.id}', noor: false);
+        final cast = Cast(hero).forActivity('story_${story.id}');
         for (final page in story.pages) {
           for (final c in page.characters) {
             expect(
@@ -164,7 +166,7 @@ void main() {
     await settings.chooseHero(GameCharacter.fati);
     await settings.addProfile(name: 'B', ageBand: AgeBand.curiousMinds);
     expect(settings.needsHero, isTrue);
-    await settings.chooseHero(GameCharacter.mimi);
+    await settings.chooseHero(GameCharacter.lyna);
     await settings.selectProfile(first.id);
 
     final again = await AppSettings.load(db);
@@ -178,16 +180,16 @@ void main() {
     await say('assets/audio/en/ui/storyFatiApple1.mp3');
     await say('assets/audio/en/ui/homeButton.mp3');
     await say('assets/audio/en/numbers/3.mp3');
-    await again.chooseHero(GameCharacter.mimi);
+    await again.chooseHero(GameCharacter.lyna);
     await say('assets/audio/en/ui/homeGreeting.mp3');
-    await say('assets/audio/en/ui/${Friend.mimi.helloKey}.mp3');
+    await say('assets/audio/en/ui/friendMimiHello.mp3');
     expect(inner.clips, [
       'assets/audio/en/ui/castHello_fati.mp3',
       'assets/audio/en/ui/castHasApple_yako.mp3',
       'assets/audio/en/ui/homeButton.mp3',
       'assets/audio/en/numbers/3.mp3',
+      'assets/audio/en/ui/castHello_lyna.mp3',
       'assets/audio/en/ui/friendMimiHello.mp3',
-      'assets/audio/en/ui/homeGreeting.mp3',
     ]);
   });
 

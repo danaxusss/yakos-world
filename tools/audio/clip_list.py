@@ -172,7 +172,7 @@ PROMPT_KEYS = [
 ]
 
 
-# Everyone a child can play as: (name, girl, an animal or robot friend), the
+# Everyone a child can play as: (name, girl), the
 # places in the stories, and the messages that name someone. Read from
 # lib/characters/cast.dart, so a new character or line is listed by itself.
 def cast_clips(lang):
@@ -180,32 +180,31 @@ def cast_clips(lang):
     with open("lib/characters/cast.dart", encoding="utf-8") as f:
         code = f.read()
     everyone = {
-        m[1]: (m[2] == "true", "Friend." in m[3])
-        for m in re.finditer(r"^  (\w+)\(girl: (true|false)(.*?)\)[,;]", code, re.M)
+        m[1]: m[2] == "true"
+        for m in re.finditer(r"^  (\w+)\(girl: (true|false).*?\)[,;]", code, re.M)
     }
     arb = load(f"lib/l10n/app_{lang}.arb")
 
     def name(who):
-        kind = "friend" if everyone[who][1] else "storyName"
-        return arb[kind + who.capitalize()]
+        return arb["storyName" + who.capitalize()]
 
-    lines = [("castHello", ["yako"], True)]
+    lines = [("castHello", ["yako"])]
     for m in re.finditer(r"^    '\w+': \((.*?)\),$", code, re.M | re.S):
         template = re.search(r"'(cast\w+)'", m[1])
         if template:
             roles = re.findall(r"GameCharacter\.(\w+)", m[1])
-            lines.append((template[1], roles, m[1].rstrip(", \n").endswith("true")))
+            lines.append((template[1], roles))
     seen = set()
     for hero in everyone:
-        for template, roles, kids_only in lines:
-            if hero == "yako" or kids_only and everyone[hero][1]:
+        for template, roles in lines:
+            if hero == "yako":
                 continue
             who = [{"yako": hero, hero: "yako"}.get(r, r) for r in roles]
             clip = "_".join([template, *who])
             if who == roles or clip in seen:
                 continue
             seen.add(clip)
-            girls = [everyone[w][0] for w in who]
+            girls = [everyone[w] for w in who]
             girl = all(girls) if template == "castEatTogether" else girls[0]
             args = {"name": name(who[0]), "other": name(who[-1]), "gender": "girl" if girl else "boy"}
             yield audio(lang, "ui", clip), icu(arb[template], args)

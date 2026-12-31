@@ -119,7 +119,6 @@ Future<void> main() async {
           friend: island.friend,
           child: ActivityCast(
             activityId: a.id,
-            noor: island.id == 'noor',
             child: Builder(builder: a.builder),
           ),
         );
