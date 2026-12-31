@@ -11,6 +11,7 @@ import 'package:yakos_world/l10n/generated/app_localizations.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/rewards/activity_scope.dart';
 import 'package:yakos_world/rewards/sticker_book_screen.dart';
+import 'package:yakos_world/screens/hero_picker_screen.dart';
 import 'package:yakos_world/screens/home_screen.dart';
 import 'package:yakos_world/screens/parent_area_screen.dart';
 import 'package:yakos_world/screens/welcome_screen.dart';
@@ -87,6 +88,7 @@ void checkEveryScreen(String lang) {
 
   final screens = <String, Widget Function()>{
     'map': HomeScreen.new,
+    'character picker': HeroPickerScreen.new,
     'sticker book': StickerBookScreen.new,
     'parent area': ParentAreaScreen.new,
     'welcome': WelcomeScreen.new,

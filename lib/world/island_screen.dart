@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app/app_services.dart';
 import '../app/theme.dart';
 import '../audio/voice.dart';
+import '../characters/cast_scope.dart';
 import '../characters/friends.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../rewards/activity_scope.dart';
@@ -78,7 +79,11 @@ class _IslandScreenState extends State<IslandScreen> {
         builder: (context) => ActivityScope(
           activityId: activity.id,
           friend: island.friend,
-          child: Builder(builder: activity.builder),
+          child: ActivityCast(
+            activityId: activity.id,
+            noor: island.id == 'noor',
+            child: Builder(builder: activity.builder),
+          ),
         ),
       ),
     );

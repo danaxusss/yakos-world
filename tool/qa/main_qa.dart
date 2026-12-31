@@ -1,6 +1,7 @@
 // Opens any screen straight from the address bar, for visual checks:
 //   flutter build web -t tool/qa/main_qa.dart
 //   /?lang=ar&band=littleExplorers&open=memory      (a game)
+//   &hero=fati plays as Fati; open=hero is the character picker
 //   /?open=island:zoo | map | stickers | parent | welcome | tv | sleep
 // Never part of a release build. `window.qaTargets()` lists what can be
 // touched and `qaSaid` in the console logs every line Yako says.
@@ -10,13 +11,18 @@ import 'dart:js_interop';
 import 'package:material_ui/material_ui.dart';
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/theme.dart';
+import 'package:yakos_world/audio/cast_voice.dart';
 import 'package:yakos_world/audio/sounds.dart';
 import 'package:yakos_world/audio/voice.dart';
+import 'package:yakos_world/characters/cast.dart';
+import 'package:yakos_world/characters/cast_scope.dart';
+import 'package:yakos_world/characters/cast_text.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/l10n/generated/app_localizations.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/rewards/activity_scope.dart';
 import 'package:yakos_world/rewards/sticker_book_screen.dart';
+import 'package:yakos_world/screens/hero_picker_screen.dart';
 import 'package:yakos_world/screens/home_screen.dart';
 import 'package:yakos_world/screens/parent_area_screen.dart';
 import 'package:yakos_world/screens/welcome_screen.dart';
@@ -90,12 +96,16 @@ Future<void> main() async {
       ageBand: AgeBand.fromName(q['band'] ?? 'curiousMinds'),
     );
   }
+  await settings.chooseHero(
+    GameCharacter.byName(q['hero']) ?? GameCharacter.yako,
+  );
   _qaTargets = (() => _targets().toJS).toJS;
   Widget screen = switch (open) {
     'map' => const HomeScreen(),
     'stickers' => const StickerBookScreen(),
     'parent' => const ParentAreaScreen(),
     'welcome' => const WelcomeScreen(),
+    'hero' => const HeroPickerScreen(),
     'tv' => const TvShelfScreen(),
     'tvsettings' => const TvSettingsScreen(),
     _ => const SizedBox(),
@@ -107,7 +117,11 @@ Future<void> main() async {
         screen = ActivityScope(
           activityId: a.id,
           friend: island.friend,
-          child: Builder(builder: a.builder),
+          child: ActivityCast(
+            activityId: a.id,
+            noor: island.id == 'noor',
+            child: Builder(builder: a.builder),
+          ),
         );
       }
     }
@@ -116,19 +130,22 @@ Future<void> main() async {
   runApp(
     AppServices(
       db: db,
-      voice: _LogVoice(),
+      voice: CastVoice(_LogVoice(), settings),
       settings: settings,
       sounds: RecordingSounds(),
       tv: await TvLibrary.load(db),
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        locale: locale,
-        supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        theme: yakoTheme(locale),
-        builder: (_, child) =>
-            q['scale'] == 'off' ? child! : UiScale(child: child!),
-        home: screen,
+      child: CastScope(
+        cast: settings.cast,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          locale: locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: CastTextDelegate.all(settings.cast),
+          theme: yakoTheme(locale),
+          builder: (_, child) =>
+              q['scale'] == 'off' ? child! : UiScale(child: child!),
+          home: screen,
+        ),
       ),
     ),
   );

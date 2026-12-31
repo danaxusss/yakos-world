@@ -1591,6 +1591,10 @@
   "@storyNameJasmine": {
     "description": "Jasmine's name, read by screen readers on story characters the child can tap."
   },
+  "storyNameLyna": "Lyna",
+  "@storyNameLyna": {
+    "description": "Name of the baby cousin Lyna, spoken when she is picked."
+  },
   "storyNameJawhar": "Jawhar",
   "@storyNameJawhar": {
     "description": "Jawhar's name, read by screen readers on story characters the child can tap."
@@ -2176,5 +2180,310 @@
   "tvDeleteNote": "It is removed from Yako TV. Your original file stays where it is.",
   "@tvDeleteNote": {
     "description": "Explains what deleting does."
+  },
+  "castHello": "Hello! I'm {name}. Let's play!",
+  "@castHello": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castFourInARow": "You are the star, {name} is the moon. Tap a column to drop a disc. Make four in a row!",
+  "@castFourInARow": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castCode": "{name} hid a secret colour code. Pick a colour for each place, then press the tick. A star means right colour, right place. A circle means right colour, wrong place.",
+  "@castCode": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castPlayWith": "Play with {name}",
+  "@castPlayWith": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castTicTacToe": "You are the star, {name} is the moon. Put three stars in a row!",
+  "@castTicTacToe": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castEcho": "Listen to {name}, then play the same notes.",
+  "@castEcho": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castSleepy": "{name} is sleepy. Time to play outside! See you tomorrow.",
+  "@castSleepy": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castPillars": "Listen to {name} and tap the right pillar of Islam.",
+  "@castPillars": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castRamadan": "Ramadan is here! Listen to {name} and tap the right picture.",
+  "@castRamadan": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castDua": "Listen to {name}'s du'a. When do we say it? Tap the picture.",
+  "@castDua": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castFeelsTitle": "How does {name} feel?",
+  "@castFeelsTitle": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castFeels": "Look at {name}. How does {gender, select, girl{she} other{he}} feel?",
+  "@castFeels": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castAppleTitle": "{name}'s apple",
+  "@castAppleTitle": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castHasApple": "{name} has a big red apple.",
+  "@castHasApple": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castHungry": "{name} is hungry. {gender, select, girl{Her} other{His}} tummy rumbles!",
+  "@castHungry": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castWhatToDo": "What should {name} do?",
+  "@castWhatToDo": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castEatTogether": "{name} and {other} eat together. Yum!",
+  "@castEatTogether": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castBallTitle": "{name}'s ball",
+  "@castBallTitle": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castLovesFootball": "{name} loves to play football.",
+  "@castLovesFootball": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castWantsTurn": "{name} wants a turn too.",
+  "@castWantsTurn": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castKick": "Kick, {name}! Then it is {other}'s turn.",
+  "@castKick": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castCountGoals": "Count the goals with {name}!",
+  "@castCountGoals": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castTidyTitle": "{name} tidies up",
+  "@castTidyTitle": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castHelpTidy": "Help {name} put the toys away!",
+  "@castHelpTidy": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castThankYou": "Thank you, {name}! Reading together is cosy.",
+  "@castThankYou": {
+    "description": "The same line about another character, when the child plays as someone other than Yako.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "castHasCookies": "{name} has cookies. What should {gender, select, girl{she} other{he}} do?",
+  "@castHasCookies": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "castCarriesFood": "{name} helps carry the food.",
+  "@castCarriesFood": {
+    "description": "The same line about another character, when the child plays as someone other than Yako. gender is girl or boy; when two characters do something together it is girl only if both are girls.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "heroTitle": "Who do you want to be?",
+  "@heroTitle": {
+    "description": "Asked aloud when the child picks the main character."
+  },
+  "heroConfirm": "Play with {name}",
+  "@heroConfirm": {
+    "description": "Label of the button that confirms the main character.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "heroChange": "Change my character",
+  "@heroChange": {
+    "description": "Label of the home screen button that opens the character picker."
   }
 }

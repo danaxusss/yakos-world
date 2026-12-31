@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app/app_services.dart';
 import 'app/yakos_app.dart';
+import 'audio/cast_voice.dart';
 import 'audio/settings_voice.dart';
 import 'audio/sounds.dart';
 import 'audio/voice.dart';
@@ -35,7 +36,7 @@ Future<void> main() async {
   runApp(
     AppServices(
       db: db,
-      voice: SettingsVoice(DeviceVoice(), settings.parent),
+      voice: CastVoice(SettingsVoice(DeviceVoice(), settings.parent), settings),
       settings: settings,
       sounds: sounds,
       tv: await TvLibrary.load(db),

@@ -1195,6 +1195,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storyNameJasmine => 'Jasmine';
 
   @override
+  String get storyNameLyna => 'Lyna';
+
+  @override
   String get storyNameJawhar => 'Jawhar';
 
   @override
@@ -1630,4 +1633,162 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tvDeleteNote =>
       'It is removed from Yako TV. Your original file stays where it is.';
+
+  @override
+  String castHello(String name) {
+    return 'Hello! I\'m $name. Let\'s play!';
+  }
+
+  @override
+  String castFourInARow(String name) {
+    return 'You are the star, $name is the moon. Tap a column to drop a disc. Make four in a row!';
+  }
+
+  @override
+  String castCode(String name, String gender) {
+    return '$name hid a secret colour code. Pick a colour for each place, then press the tick. A star means right colour, right place. A circle means right colour, wrong place.';
+  }
+
+  @override
+  String castPlayWith(String name) {
+    return 'Play with $name';
+  }
+
+  @override
+  String castTicTacToe(String name) {
+    return 'You are the star, $name is the moon. Put three stars in a row!';
+  }
+
+  @override
+  String castEcho(String name) {
+    return 'Listen to $name, then play the same notes.';
+  }
+
+  @override
+  String castSleepy(String name, String gender) {
+    return '$name is sleepy. Time to play outside! See you tomorrow.';
+  }
+
+  @override
+  String castPillars(String name) {
+    return 'Listen to $name and tap the right pillar of Islam.';
+  }
+
+  @override
+  String castRamadan(String name) {
+    return 'Ramadan is here! Listen to $name and tap the right picture.';
+  }
+
+  @override
+  String castDua(String name) {
+    return 'Listen to $name\'s du\'a. When do we say it? Tap the picture.';
+  }
+
+  @override
+  String castFeelsTitle(String name, String gender) {
+    return 'How does $name feel?';
+  }
+
+  @override
+  String castFeels(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'she',
+      'other': 'he',
+    });
+    return 'Look at $name. How does $_temp0 feel?';
+  }
+
+  @override
+  String castAppleTitle(String name) {
+    return '$name\'s apple';
+  }
+
+  @override
+  String castHasApple(String name) {
+    return '$name has a big red apple.';
+  }
+
+  @override
+  String castHungry(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'Her',
+      'other': 'His',
+    });
+    return '$name is hungry. $_temp0 tummy rumbles!';
+  }
+
+  @override
+  String castWhatToDo(String name, String gender) {
+    return 'What should $name do?';
+  }
+
+  @override
+  String castEatTogether(String name, String other, String gender) {
+    return '$name and $other eat together. Yum!';
+  }
+
+  @override
+  String castBallTitle(String name) {
+    return '$name\'s ball';
+  }
+
+  @override
+  String castLovesFootball(String name, String gender) {
+    return '$name loves to play football.';
+  }
+
+  @override
+  String castWantsTurn(String name, String gender) {
+    return '$name wants a turn too.';
+  }
+
+  @override
+  String castKick(String name, String other, String gender) {
+    return 'Kick, $name! Then it is $other\'s turn.';
+  }
+
+  @override
+  String castCountGoals(String name) {
+    return 'Count the goals with $name!';
+  }
+
+  @override
+  String castTidyTitle(String name, String gender) {
+    return '$name tidies up';
+  }
+
+  @override
+  String castHelpTidy(String name) {
+    return 'Help $name put the toys away!';
+  }
+
+  @override
+  String castThankYou(String name) {
+    return 'Thank you, $name! Reading together is cosy.';
+  }
+
+  @override
+  String castHasCookies(String name, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'girl': 'she',
+      'other': 'he',
+    });
+    return '$name has cookies. What should $_temp0 do?';
+  }
+
+  @override
+  String castCarriesFood(String name, String gender) {
+    return '$name helps carry the food.';
+  }
+
+  @override
+  String get heroTitle => 'Who do you want to be?';
+
+  @override
+  String heroConfirm(String name) {
+    return 'Play with $name';
+  }
+
+  @override
+  String get heroChange => 'Change my character';
 }

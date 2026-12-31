@@ -14,6 +14,7 @@ import 'package:yakos_world/activities/tap_choice/letter_sounds_screen.dart';
 import 'package:yakos_world/app/app_services.dart';
 import 'package:yakos_world/app/yakos_app.dart';
 import 'package:yakos_world/audio/voice.dart';
+import 'package:yakos_world/characters/cast.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/l10n/generated/app_localizations.dart';
 import 'package:yakos_world/parent/dashboard_screen.dart';
@@ -23,6 +24,7 @@ import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/profiles/avatars.dart';
 import 'package:yakos_world/screens/profile_editor_screen.dart';
 import 'package:yakos_world/screens/welcome_screen.dart';
+import 'package:yakos_world/screens/hero_picker_screen.dart';
 import 'package:yakos_world/screens/home_screen.dart';
 import 'package:yakos_world/screens/parent_area_screen.dart';
 import 'package:yakos_world/widgets/big_round_button.dart';
@@ -46,6 +48,7 @@ Future<(AppDatabase, RecordingVoice, AppSettings)> pumpApp(
     db,
     locale: Locale(language),
     profiles: await db.allProfiles(),
+    heroes: {for (final p in await db.allProfiles()) p.id: GameCharacter.yako},
   );
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -84,6 +87,33 @@ void main() {
       expect(Directionality.of(context), direction);
     });
   }
+
+  testWidgets('a new child first chooses who to be', (tester) async {
+    final (_, voice, settings) = await pumpApp(tester);
+    await settings.addProfile(name: 'Lina', ageBand: AgeBand.curiousMinds);
+    await tester.pumpAndSettle();
+    expect(find.byType(HeroPickerScreen), findsOneWidget);
+    expect(voice.said.last, 'Who do you want to be?');
+    await tester.tap(find.bySemanticsLabel('Fati'));
+    await tester.pumpAndSettle();
+    expect(voice.said.last, 'Fati');
+    await tester.tap(find.bySemanticsLabel('Play with Fati'));
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(settings.cast.hero, GameCharacter.fati);
+    await tester.tap(find.bySemanticsLabel("Hello! I'm Fati. Let's play!"));
+    expect(voice.said.last, "Hello! I'm Fati. Let's play!");
+
+    // And can change their mind.
+    await tester.tap(find.bySemanticsLabel('Change my character'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Yako'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Play with Yako'));
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(settings.cast, Cast.standard);
+  });
 
   testWidgets('tapping Yako speaks the greeting', (tester) async {
     final (_, voice, _) = await pumpApp(tester);
@@ -281,6 +311,9 @@ void main() {
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
+    expect(find.byType(HeroPickerScreen), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('Play with Yako'));
+    await tester.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);
     expect(settings.activeProfile?.name, 'Yaakoub');
     expect(settings.ageBand, AgeBand.littleExplorers);
