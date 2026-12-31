@@ -1143,6 +1143,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get animCousinJawhar => 'Jawhar';
 
   @override
+  String get animCousinLyna => 'Lyna';
+
+  @override
   String get storyIslandName => 'L\'arbre à histoires';
 
   @override

@@ -10,6 +10,7 @@ import 'package:yakos_world/audio/sounds.dart';
 import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/characters/cousin_life.dart';
 import 'package:yakos_world/characters/cousin_view.dart';
+import 'package:yakos_world/characters/cousins.dart' show cousinPoses;
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/l10n/generated/app_localizations.dart';
 import 'package:yakos_world/world/map_life.dart';
@@ -93,6 +94,23 @@ void main() {
         }
       }
     }
+  });
+
+  test('every cousin can show every shared picture', () {
+    for (final cousin in Cousin.values) {
+      for (final picture in [...cousinPoses, ...cousin.valuesPictures]) {
+        final path = cousin.asset(picture);
+        expect(File(path).existsSync(), isTrue, reason: path);
+      }
+    }
+  });
+
+  testWidgets('baby Lyna is smaller but as easy to tap', (tester) async {
+    await _pump(tester, const CousinView(Cousin.lyna, height: 100));
+    expect(find.bySemanticsLabel('Lyna'), findsOneWidget);
+    expect(tester.getSize(find.byType(CousinView)).height, 100);
+    expect(tester.getSize(find.byType(Image)).height, closeTo(80, 0.01));
+    await tester.pumpWidget(const SizedBox());
   });
 
   test('tap reactions are happy, and only think and sad are held', () {

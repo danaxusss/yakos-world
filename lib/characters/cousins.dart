@@ -24,21 +24,47 @@ enum Cousin {
     'values_teddy',
     'values_washing_hands',
     'values_plant',
-  ]);
+  ]),
 
-  const Cousin(this.valuesPictures);
+  /// The baby of the family. Her sheet has fewer pictures than the others',
+  /// so the missing ones show the closest picture she has.
+  lyna(
+    [],
+    size: 0.8,
+    standIns: {
+      'expression_thinking': 'expression_curious',
+      'expression_proud': 'expression_clapping',
+      'expression_thumbs_up': 'expression_laughing',
+      'pose_clapping': 'pose_hugging_teddy',
+      'pose_high_five': 'pose_waving',
+      'pose_running': 'pose_walking',
+      'learning_reading': 'pose_sitting',
+      'learning_drawing': 'pose_sitting',
+      'learning_counting': 'pose_pointing',
+      'learning_listening': 'expression_curious',
+    },
+  );
+
+  const Cousin(this.valuesPictures, {this.size = 1, this.standIns = const {}});
 
   /// This cousin's own values pictures, left to right on the sheet.
   final List<String> valuesPictures;
 
+  /// Standing height beside the other cousins.
+  final double size;
+
+  /// Pictures shown in place of the ones this cousin does not have.
+  final Map<String, String> standIns;
+
   /// Asset path of one picture, for example `cousinPoses.first`.
-  String asset(String picture) => 'assets/characters/$name/$picture.png';
+  String asset(String picture) =>
+      'assets/characters/$name/${standIns[picture] ?? picture}.png';
 
   /// Round face for menus and badges.
   String get avatar => asset('app_avatar');
 }
 
-/// Pictures every cousin has, named as in Yako's folder.
+/// Pictures every cousin can show, named as in Yako's folder.
 const List<String> cousinPoses = [
   'turnaround_front',
   'turnaround_three_quarter_left',
