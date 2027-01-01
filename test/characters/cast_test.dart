@@ -105,9 +105,8 @@ void main() {
       }
     }
     expect(
-      const Cast(
-        GameCharacter.fati,
-      ).picture('assets/pictures/stickers/games/story_fati_apple.png'),
+      const Cast(GameCharacter.fati)
+          .picture('assets/pictures/stickers/games/story_fati_apple.png'),
       'assets/pictures/heroes/yako/stickers_games_story_fati_apple.webp',
     );
     expect(

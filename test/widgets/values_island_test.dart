@@ -8,6 +8,7 @@ import 'package:yakos_world/activities/scene_choice/scene_choice_pack.dart';
 import 'package:yakos_world/activities/scene_choice/scene_choice_screen.dart';
 import 'package:yakos_world/activities/sequence/sequence_screen.dart';
 import 'package:yakos_world/activities/values/values_activities.dart';
+import 'package:yakos_world/characters/cast.dart';
 import 'package:yakos_world/l10n/generated/app_localizations.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 import 'package:yakos_world/widgets/picture_art.dart';
@@ -75,6 +76,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(voice.said.last, '$answer! Yes! You know how Yako feels.');
     expect(find.bySemanticsLabel('Next'), findsOneWidget);
+  });
+
+  testWidgets('a story about Yako is not told when Fati plays', (tester) async {
+    final (_, voice, settings) = await pumpApp(tester);
+    await settings.chooseHero(GameCharacter.fati);
+    await tester.pumpAndSettle();
+    await open(tester, 'Values House', 'How does Fati feel?');
+    expect(voice.said.last, 'Look at Fati. How does she feel?');
+    expect(find.text('Look at Fati. How does she feel?'), findsOneWidget);
+    expect(find.textContaining('Yako'), findsNothing);
   });
 
   testWidgets('magic words: listen to a scene and pick the polite word', (

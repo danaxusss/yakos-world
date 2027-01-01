@@ -2,6 +2,9 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../characters/cast.dart';
+import '../../characters/cast_scope.dart';
+
 /// The feelings a [FeelingFace] can show; their names are the picture keys
 /// in `assets/content/values/feelings.json`.
 enum Feeling {
@@ -32,27 +35,42 @@ class FeelingFace extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: size,
-    child: DecoratedBox(
-      decoration: BoxDecoration(shape: BoxShape.circle, color: feeling.color),
-      child: ClipOval(
-        child: Padding(
-          padding: EdgeInsets.only(top: size * 0.06),
-          child: Image.asset(
-            'assets/characters/yako/expression_${feeling.name}.png',
-            fit: BoxFit.cover,
-            alignment: Alignment.topCenter,
-            filterQuality: FilterQuality.medium,
-            excludeFromSemantics: true,
-            errorBuilder: (_, _, _) =>
-                CustomPaint(painter: FeelingFacePainter(feeling)),
+  Widget build(BuildContext context) {
+    final face = _faceAlignment(
+      CastScope.of(context).playing(GameCharacter.yako),
+    );
+    return SizedBox.square(
+      dimension: size,
+      child: DecoratedBox(
+        decoration: BoxDecoration(shape: BoxShape.circle, color: feeling.color),
+        child: ClipOval(
+          child: Padding(
+            padding: EdgeInsets.only(
+              top: face == Alignment.topCenter ? size * 0.06 : 0,
+            ),
+            child: Image.asset(
+              'assets/characters/yako/expression_${feeling.name}.png',
+              fit: BoxFit.cover,
+              alignment: face,
+              filterQuality: FilterQuality.medium,
+              excludeFromSemantics: true,
+              errorBuilder: (_, _, _) =>
+                  CustomPaint(painter: FeelingFacePainter(feeling)),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
+
+/// Where the face sits in a character's picture: Fati's hair bun and Jawhar's
+/// long neck leave no room for eyes and mouth in a crop from the top.
+Alignment _faceAlignment(GameCharacter who) => switch (who) {
+  GameCharacter.fati => const Alignment(0, 0.4),
+  GameCharacter.jawhar => Alignment.center,
+  _ => Alignment.topCenter,
+};
 
 class FeelingFacePainter extends CustomPainter {
   FeelingFacePainter(this.feeling);

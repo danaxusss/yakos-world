@@ -8,6 +8,8 @@ import '../../app/app_services.dart';
 import '../../app/theme.dart';
 import '../../audio/sounds.dart';
 import '../../audio/voice.dart';
+import '../../characters/cast.dart';
+import '../../characters/cast_scope.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../rewards/celebration.dart';
 import '../../widgets/answer_feedback.dart';
@@ -109,9 +111,21 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
     _askScene();
   }
 
+  /// The scene's own sentence, or null to ask the general question. The
+  /// sentences and their clips name Yako, so they only fit while he plays
+  /// himself; the picture tells the story for everyone else.
+  String? _storyText(Scene scene) {
+    final text = scene.promptText(_lang);
+    if (text == null) return null;
+    final yakoPlays =
+        CastScope.of(context).playing(GameCharacter.yako) == GameCharacter.yako;
+    final namesYako = text.contains('Yako') || text.contains('ياكو');
+    return namesYako && !yakoPlays ? null : text;
+  }
+
   void _askScene() {
     final scene = _session!.current;
-    final story = scene.promptText(_lang);
+    final story = _storyText(scene);
     if (story != null) {
       _say(story, [_pack!.sceneClip(_lang, scene)]);
     } else {
@@ -198,7 +212,7 @@ class _SceneChoiceScreenState extends State<SceneChoiceScreen> {
                         child: Padding(
                           padding: EdgeInsets.all(short ? 8 : 14),
                           child: Text(
-                            session.current.promptText(_lang) ??
+                            _storyText(session.current) ??
                                 widget.question(l10n),
                             textAlign: TextAlign.center,
                             style: TextStyle(fontSize: short ? 20 : 24),
