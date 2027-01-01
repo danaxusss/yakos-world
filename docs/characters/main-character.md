@@ -21,4 +21,7 @@ happens in one place, `lib/characters/cast.dart`:
 A new message that names a character needs a `cast*` template and a line in
 `Cast._lines`.
 
-Painted scenes (`assets/pictures/`) with Yako in them do not change.
+- Painted scenes: `lib/characters/painted_scenes.dart` lists the pictures in
+  `assets/pictures/` with Yako painted in. Each has a version per cousin in
+  `assets/pictures/heroes/<name>/`, cut from `/mnt/project-files/hero-scenes/raw/` (project files, not the repo) by
+  `tools/art/cut_heroes.py`. A new picture with Yako in it needs all four.

@@ -13,6 +13,7 @@ import 'package:yakos_world/audio/voice.dart';
 import 'package:yakos_world/characters/cast.dart';
 import 'package:yakos_world/characters/cast_scope.dart';
 import 'package:yakos_world/characters/cast_text.dart';
+import 'package:yakos_world/characters/painted_scenes.dart';
 import 'package:yakos_world/data/app_database.dart';
 import 'package:yakos_world/profiles/age_band.dart';
 
@@ -88,6 +89,30 @@ void main() {
         );
       }
     }
+  });
+
+  test('every painted scene has a version for every hero', () {
+    for (final scene in [...paintedScenes, ...cousinStickers.keys]) {
+      final asset = 'assets/pictures/$scene.png';
+      expect(File(asset).existsSync(), isTrue, reason: asset);
+      expect(Cast.standard.picture(asset), asset);
+      for (final hero in heroes) {
+        final shown = Cast(hero).picture(asset);
+        expect(File(shown).existsSync(), isTrue, reason: shown);
+        if (paintedScenes.contains(scene)) {
+          expect(shown.split('/')[3], hero.name);
+        }
+      }
+    }
+    expect(
+      const Cast(GameCharacter.fati)
+          .picture('assets/pictures/stickers/games/story_fati_apple.png'),
+      'assets/pictures/heroes/yako/stickers_games_story_fati_apple.webp',
+    );
+    expect(
+      const Cast(GameCharacter.fati).picture('assets/pictures/zoo/cat.png'),
+      'assets/pictures/zoo/cat.png',
+    );
   });
 
   test('the texts and clips name the cast', () {
